@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="143" height="141" viewBox="0 0 143 141">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_5179" data-name="Rectangle 5179" width="143" height="141" rx="10" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g id="Mask_Group_6" data-name="Mask Group 6" opacity="0.2" clip-path="url(#clip-path)">
+    <g id="_70f4c1cabf1e5ed51900aa2f770c4062" data-name="70f4c1cabf1e5ed51900aa2f770c4062" transform="translate(-30.771 25.645) rotate(-30)">
+      <path id="Path_18953" data-name="Path 18953" d="M82.506,0A82.506,82.506,0,1,1,0,82.506,82.506,82.506,0,0,1,82.506,0Z" transform="translate(0 0)" fill="#27c1fd"/>
+      <path id="Path_18940" data-name="Path 18940" d="M82.506,82.506A82.506,82.506,0,0,1,0,165.012V0A82.506,82.506,0,0,1,82.506,82.506Z" transform="translate(82.506 0)" fill="#0092df"/>
+      <path id="Path_18941" data-name="Path 18941" d="M38.525,77.028a5.5,5.5,0,0,1-3.905-1.6L1.618,42.1A5.523,5.523,0,0,1,9.428,34.29l29.1,29.427,62.1-62.1a5.523,5.523,0,0,1,7.811,7.811l-66,66A5.5,5.5,0,0,1,38.525,77.028Z" transform="translate(27.48 43.981)" fill="#eef5fd"/>
+      <path id="Path_18942" data-name="Path 18942" d="M53.409,9.428,0,63V47.381L45.6,1.618a5.523,5.523,0,1,1,7.811,7.811Z" transform="translate(82.506 43.981)" fill="#d7e2f2"/>
+    </g>
+  </g>
+</svg>

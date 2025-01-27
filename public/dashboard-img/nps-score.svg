@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="134.02" height="132.146" viewBox="0 0 134.02 132.146">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_19937" data-name="Rectangle 19937" width="134.02" height="132.146" rx="10" transform="translate(0 0)" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g id="Mask_Group_2279" data-name="Mask Group 2279" opacity="0.2" clip-path="url(#clip-path)">
+    <g id="Group_40687" data-name="Group 40687" transform="translate(2.155 -32.99)">
+      <ellipse id="Ellipse_804" data-name="Ellipse 804" cx="79.381" cy="79.381" rx="79.381" ry="79.381" transform="translate(0 0)" fill="#ffd833"/>
+      <ellipse id="Ellipse_805" data-name="Ellipse 805" cx="20.838" cy="20.838" rx="20.838" ry="20.838" transform="translate(82.027 48.29)" fill="#f1f1f2"/>
+      <ellipse id="Ellipse_806" data-name="Ellipse 806" cx="13.23" cy="13.23" rx="13.23" ry="13.23" transform="translate(85.996 62.513)" fill="#5bc8ff"/>
+      <ellipse id="Ellipse_807" data-name="Ellipse 807" cx="8.269" cy="8.269" rx="8.269" ry="8.269" transform="translate(90.958 67.474)" fill="#4f4d4d"/>
+      <ellipse id="Ellipse_808" data-name="Ellipse 808" cx="20.838" cy="20.838" rx="20.838" ry="20.838" transform="translate(35.06 48.29)" fill="#f1f1f2"/>
+      <ellipse id="Ellipse_809" data-name="Ellipse 809" cx="13.23" cy="13.23" rx="13.23" ry="13.23" transform="translate(46.306 62.513)" fill="#5bc8ff"/>
+      <ellipse id="Ellipse_810" data-name="Ellipse 810" cx="8.269" cy="8.269" rx="8.269" ry="8.269" transform="translate(51.267 67.474)" fill="#4f4d4d"/>
+      <path id="Path_40750" data-name="Path 40750" d="M11.6,38.784S16.892,6.37,47.983,23.57C47.983,23.57,14.246-18.436,11.6,38.784Zm87.981,0S94.289,6.37,63.2,23.57C63.529,23.57,97.265-18.436,99.581,38.784ZM91.973,88.067a88.355,88.355,0,0,1-72.1,0c-.331,0-.331,0-.331-.331.662.661,12.9,8.6,15.876,15.545,3.308,7.607,8.6,13.23,20.507,13.23s17.2-5.292,20.507-13.23C79.4,96.336,91.643,88.067,92.3,87.736l-.331.331Z" transform="translate(23.46 16.782)" fill="#4f4d4d"/>
+      <path id="Path_40751" data-name="Path 40751" d="M43.922,41.738c14.222,0,21.83-2.315,26.791-7.938a88.264,88.264,0,0,1-53.913,0C22.092,39.423,29.7,41.738,43.922,41.738Z" transform="translate(35.459 74.688)" fill="#fff"/>
+      <path id="Path_40752" data-name="Path 40752" d="M51.391,44.792c-6.946-9.923-24.145-9.923-31.091,0C27.577,52.4,44.114,52.4,51.391,44.792Z" transform="translate(43.536 82.879)" fill="#dd454d"/>
+      <g id="Group_40686" data-name="Group 40686" transform="translate(13.561 89.304)">
+        <ellipse id="Ellipse_811" data-name="Ellipse 811" cx="8.6" cy="8.6" rx="8.6" ry="8.6" transform="translate(114.441)" fill="#ffa07b"/>
+        <ellipse id="Ellipse_812" data-name="Ellipse 812" cx="8.6" cy="8.6" rx="8.6" ry="8.6" fill="#ffa07b"/>
+      </g>
+    </g>
+  </g>
+</svg>

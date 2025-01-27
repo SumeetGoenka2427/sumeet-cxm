@@ -1,7 +1,29 @@
 <?php
 
+use App\Http\Controllers\dashboard\NewDashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+
+Route::get('new-dashboard', [NewDashboardController::class, 'dashboard'])->name('new-dashboard');
+Route::get('month-onps', [NewDashboardController::class, 'monthOnps'])->name('monthOnps');
+Route::get('onboarding-nps', [NewDashboardController::class, 'onboardingNps'])->name('onboardingNps');
+Route::get('one-glance', [NewDashboardController::class, 'oneGlance'])->name('oneGlance');
+Route::get('performance-asm', [NewDashboardController::class, 'performanceAsm'])->name('performanceAsm');
+Route::get('performance-rsm', [NewDashboardController::class, 'performanceRsm'])->name('performanceRsm');
+Route::get('performance-zsm', [NewDashboardController::class, 'performanceZsm'])->name('performanceZsm');
+Route::get('product-wise-nps', [NewDashboardController::class, 'productWiseNps'])->name('productWiseNps');
+Route::get('state-nps', [NewDashboardController::class, 'regionNps'])->name('regionNps');
+Route::get('benchmarking', [NewDashboardController::class, 'benchChart'])->name('benchChart');
+Route::get('trend-chart', [NewDashboardController::class, 'trendChart'])->name('trendChart');
+
+Route::get('voc', [NewDashboardController::class, 'voc'])->name('voc');
+Route::get('storeTriggeredCountFor2024', [NewDashboardController::class, 'storeTriggeredCountFor2024']);
+Route::get('dynamicSqlView', [NewDashboardController::class, 'callDynamicSqlView']);
+Route::get('storeNpsAggregate', [NewDashboardController::class, 'storeNpsAggregate']);
+Route::get('storeNpsAggregateRegion', [NewDashboardController::class, 'storeNpsAggregateRegion']);
+Route::get('storeNpsAggregateState', [NewDashboardController::class, 'storeNpsAggregateState']);
+Route::get('/test-livewire', [NewDashboardController::class, 'testLivewire']);

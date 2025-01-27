@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="67" height="66.826" viewBox="0 0 67 66.826">
+  <g id="Group_39146" data-name="Group 39146" transform="translate(-3.826 -4)">
+    <rect id="Rectangle_19903" data-name="Rectangle 19903" width="67" height="7" rx="3" transform="translate(3.826 63.826)" fill="#43a047"/>
+    <rect id="Rectangle_19904" data-name="Rectangle 19904" width="22.218" height="7.141" transform="translate(26.218 63.511)" fill="#ffb300"/>
+    <path id="Path_40222" data-name="Path 40222" d="M7.571,54H26.217v7.141H7.571A3.572,3.572,0,0,1,4,57.571H4A3.572,3.572,0,0,1,7.571,54Z" transform="translate(0 9.511)" fill="#e53935"/>
+    <path id="Path_40223" data-name="Path 40223" d="M56.11,24.788A20.788,20.788,0,1,0,28.947,44.57l5.49,8.922A1.037,1.037,0,0,0,36.2,53.5L41.7,44.571A20.79,20.79,0,0,0,56.11,24.788Z" transform="translate(2.004 0)" fill="#ffb300"/>
+    <g id="Group_39145" data-name="Group 39145" transform="translate(25.445 17.331)">
+      <ellipse id="Ellipse_637" data-name="Ellipse 637" cx="3.5" cy="3" rx="3.5" ry="3" transform="translate(0.381 0.495)" fill="#eceff1"/>
+      <ellipse id="Ellipse_638" data-name="Ellipse 638" cx="3.5" cy="3" rx="3.5" ry="3" transform="translate(16.381 0.495)" fill="#eceff1"/>
+      <path id="Path_40224" data-name="Path 40224" d="M37.712,29.38H28.19a1.19,1.19,0,0,1,0-2.38h9.522a1.19,1.19,0,1,1,0,2.38Z" transform="translate(-21.07 -12.956)" fill="#eceff1"/>
+    </g>
+  </g>
+</svg>
