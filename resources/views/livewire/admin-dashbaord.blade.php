@@ -163,6 +163,7 @@
                 </div>
             </div>
 
+            <livewire:trend-chart />
         </div>
     </div>
 </div>

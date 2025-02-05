@@ -1,7 +1,7 @@
 <div>
     <style>
         .tableDiv {
-            max-height: 300px;
+            max-height: 400px;
             overflow-y: auto;
         }
 
@@ -39,7 +39,13 @@
                 <div class="row px-md-1  mb-3">
                     <div class="col-md-6 px-md-2">
                         <div class="border rounded-3 p-3 h-100">
-                            <div id="wheelerLoan" style="height: 260px;"></div>
+                            @if (!empty($npsData))
+                                <livewire:charts.chart-component :chart-data="$npsData" :chart-type="'column'"
+                                    title="Month Wise NPS" x-axis="month" y-axis="nps_score" lable="month"
+                                    score="nps_score" wire:key="{{ md5(json_encode($npsData)) }}" />
+                            @else
+                                <p class="text-center">No data available for the selected filters.</p>
+                            @endif
                         </div>
                     </div>
                     <div class="col-md-6 px-md-2">
@@ -86,7 +92,13 @@
                 <div class="row px-md-1 mb-3">
                     <div class="col-md-6 px-md-2">
                         <div class="border rounded-3 p-3 h-100">
-                            <div id="regionWise" style="height: 260px;"></div>
+                            @if (!empty($regionData))
+                                <livewire:charts.chart-component :chart-data="$regionData" :chart-type="'column'"
+                                    title="Month Wise NPS" x-axis="month" y-axis="nps_score" lable="region"
+                                    score="nps_score" wire:key="{{ md5(json_encode($regionData)) }}" />
+                            @else
+                                <p class="text-center">No data available for the selected filters.</p>
+                            @endif
                         </div>
                     </div>
                     <div class="col-md-6 px-md-2">
@@ -133,8 +145,19 @@
                     </div>
                 </div>
                 <div class="row px-md-1 mb-3">
-                    <div class="col-md-12 px-md-2">
-                        <div class="table-responsive tableDiv ">
+                    <div class="col-md-6 px-md-2">
+                        <div class="border rounded-3 p-3 h-100">
+                            @if (!empty($surveyData))
+                                <livewire:charts.chart-component :chart-data="$surveyData" :chart-type="'pie'"
+                                    title="Month Wise NPS" x-axis="month" y-axis="nps_score" lable="survey"
+                                    score="nps_score"  wire:key="{{ md5(json_encode($surveyData)) }}" />
+                            @else
+                                <p class="text-center">No data available for the selected filters.</p>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="col-md-6 px-md-2">
+                        <div class="table-responsive tableDiv">
                             <table class="table">
                                 <thead>
                                     <tr>
@@ -181,7 +204,15 @@
 
                 <div class="row px-md-1">
                     <div class="col-md-7 px-md-2">
-                        <div id="regionMap" style="width: 100%;height: 400px;"></div>
+                        <!-- For TreeMap -->
+                        @if (!empty($stateData))
+                            <livewire:charts.chart-component :chart-data="$stateData" :chart-type="'treemap'" title="State Wise NPS"
+                                x-axis="state" y-axis="nps_score" lable="state" score="nps_score"
+                                wire:key="{{ md5(json_encode($stateData)) }}" />
+                        @else
+                            <p class="text-center">No data available for the selected filters.</p>
+                        @endif
+
                     </div>
                     <div class="col-md-5 px-md-2">
                         <div class="table-responsive tableDiv ">
@@ -210,192 +241,4 @@
             </div>
         </div>
     </div>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-    <script src="https://code.highcharts.com/maps/highmaps.js"></script>
-    <script src="https://code.highcharts.com/highcharts.js"></script>
-    <script>
-        Highcharts.chart('wheelerLoan', {
-            chart: {
-                backgroundColor: 'transparent'
-            },
-            title: {
-                text: null,
-            },
-            credits: false,
-            xAxis: [{
-                categories: @json($npsData->pluck('month'))
-            }],
-            yAxis: [{
-                gridLineWidth: 0,
-                labels: {
-                    enabled: true,
-                },
-                title: {
-                    text: 'NPS Score',
-                },
-            }, {
-                gridLineWidth: 0,
-                title: {
-                    text: '% Response',
-                },
-                opposite: true,
-                labels: {
-                    enabled: true,
-                    format: '{value}%',
-                },
-            }],
-            tooltip: {
-                shared: true
-            },
-            series: [{
-                name: '% Response',
-                type: 'column',
-                yAxis: 1,
-                data: @json($npsData->pluck('response_percentage')),
-                color: '#FFBA00'
-            }, {
-                name: 'NPS Score',
-                type: 'line',
-                data: @json($npsData->pluck('nps_score')),
-                color: '#2BA0D6',
-            }],
-            plotOptions: {
-                series: {
-                    point: {
-                        events: {
-                            click: function() {
-                                var region = this.category;
-                                openModal(region);
-                            }
-                        }
-                    }
-                }
-            }
-        });
-
-
-        Highcharts.chart('regionWise', {
-            chart: {
-                backgroundColor: 'transparent' // Optional: Set background to transparent
-            },
-            title: {
-                text: null,
-            },
-            credits: false,
-            xAxis: [{
-                categories: @json($regionData->pluck('region'))
-            }],
-            yAxis: [{
-                gridLineWidth: 0,
-                labels: {
-                    enabled: true,
-                },
-                title: {
-                    text: 'NPS Score',
-                },
-            }, {
-                gridLineWidth: 0,
-                title: {
-                    text: 'Response Count',
-                },
-                opposite: true,
-                labels: {
-                    enabled: true,
-                    format: '{value}%', // Format percentage values
-                },
-            }],
-            tooltip: {
-                shared: true
-            },
-            series: [{
-                name: 'Response Count',
-                type: 'column',
-                yAxis: 1,
-                data: @json($regionData->pluck('response_count')),
-                color: '#FFBA00'
-            }, {
-                name: 'NPS Score',
-                type: 'line',
-                data: @json($regionData->pluck('nps_score')),
-                color: '#2BA0D6',
-            }],
-            plotOptions: {
-                series: {
-                    point: {
-                        events: {
-                            click: function() {
-                                var region = this.category;
-                                openModal(region); // Call modal on region click
-                            }
-                        }
-                    }
-                }
-            }
-        });
-
-    </script>
-
-    <script src="https://www.amcharts.com/lib/4/core.js"></script>
-    <script src="https://www.amcharts.com/lib/4/maps.js"></script>
-    <script src="https://www.amcharts.com/lib/4/geodata/india2019High.js"></script>
-    <script src="https://www.amcharts.com/lib/4/themes/animated.js"></script>
-
-    <script>
-        am4core.useTheme(am4themes_animated);
-
-        var chart3 = am4core.create("regionMap", am4maps.MapChart);
-
-        chart3.seriesContainer.draggable = false;
-        chart3.seriesContainer.resizable = false;
-        chart3.chartContainer.wheelable = false;
-
-        chart3.geodata = am4geodata_india2019High;
-
-        var polygonSeries = chart3.series.push(new am4maps.MapPolygonSeries());
-
-        let mapData = @json($stateData);
-        let stateCodes = @json(config('constants.stateMap'));
-
-        let transformedData = mapData
-            .map(data => {
-
-                const normalizedState = data.state.trim().replace(/\s+/g, ' ').toLowerCase().replace(/\b\w/g, char => char.toUpperCase());
-
-                const stateCode = stateCodes[normalizedState];
-
-                if (!stateCode) return null;
-
-                return {
-                    id: stateCode,
-                    state: normalizedState,
-                    nps: parseFloat(data.nps_score),
-                    responses: data.response_count,
-                    color: getHeatmapColor(parseFloat(data.nps_score)),
-                };
-            })
-            .filter(data => data !== null);
-
-
-        polygonSeries.useGeodata = true;
-        polygonSeries.data = transformedData;
-
-        let polygonTemplate = polygonSeries.mapPolygons.template;
-        polygonTemplate.propertyFields.fill = "color";
-        polygonTemplate.tooltipText = "{state}\nNPS: {nps}\nResponses: {responses}";
-        polygonTemplate.nonScalingStroke = true;
-        polygonTemplate.strokeWidth = 0.5;
-
-        let hs = polygonTemplate.states.create("hover");
-        hs.properties.fill = am4core.color("#0066FF"); //Blue
-
-        function getHeatmapColor(nps) {
-            if (nps >= 60) return "rgba(0, 128, 0, 0.8)"; // Green
-            if (nps >= 50) return "rgba(255, 165, 0, 0.8)"; // Amber
-            return "rgba(255, 0, 0, 0.8)"; // Red
-        }
-    </script>
-
 </div>

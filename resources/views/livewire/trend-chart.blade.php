@@ -1,12 +1,10 @@
 <div>
-    <div class="dashboardMain" style="padding-top:76px">
-        <div class="container-fluid">
-            <div class="cardBox mb-3">
-                <div class="d-flex justify-content-between align-items-center gap-3 mb-3 border-bottom pb-2">
-                    <h3 class="fw-semibold mb-0 fs-6">Trend Chart</h3>
-                </div>
-                <div id="trendChart"></div>
-            </div>
+    <div class="cardBox mb-3">
+        <div class="d-flex justify-content-between align-items-center gap-3 mb-3 border-bottom pb-2">
+            <h3 class="fw-semibold mb-0 fs-6">Trend Chart</h3>
+        </div>
+        <div id="trendChart">
+            {{-- chart will be rendered here --}}
         </div>
     </div>
 

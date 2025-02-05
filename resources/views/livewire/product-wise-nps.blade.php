@@ -38,8 +38,13 @@
                     <div class="row px-md-1 mb-3">
                         <div class="col-md-6 px-md-2">
                             <div class="border rounded-3 p-3 h-100">
-                                <div id="{{ Str::slug($survey['survey_name'], '_') }}Chart" style="height: 260px;">
-                                </div>
+                                @if (!empty($survey['monthly_data']))
+                                    <livewire:charts.chart-component :chart-data="$survey['monthly_data']" :chart-type="'column'"
+                                        title="Product Wise NPS" x-axis="month" y-axis="nps_score" lable="month"
+                                        score="nps_score" wire:key="{{ md5(json_encode($survey['monthly_data'])) }}" />
+                                @else
+                                    <p class="text-center">No data available for the selected filters.</p>
+                                @endif
                             </div>
                         </div>
                         <div class="col-md-6 px-md-2">
@@ -74,72 +79,5 @@
             </div>
         </div>
     </div>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-    <script src="https://code.highcharts.com/highcharts.js"></script>
-    @foreach ($surveyData as $survey)
-        <script>
-            Highcharts.chart('{{ Str::slug($survey['survey_name'], '_') }}Chart', {
-                chart: {
-                    backgroundColor: 'transparent'
-                },
-                title: {
-                    text: null,
-                },
-                credits: false,
-                xAxis: [{
-                    categories: @json(array_column($survey['monthly_data'], 'month')),
-                }],
-                yAxis: [{
-                    gridLineWidth: 0,
-                    labels: {
-                        enabled: true,
-                    },
-                    title: {
-                        text: 'NPS Score',
-                    },
-                }, {
-                    gridLineWidth: 0,
-                    title: {
-                        text: '% Response',
-                    },
-                    opposite: true,
-                    labels: {
-                        enabled: true,
-                        format: '{value}%',
-                    },
-                }],
-                tooltip: {
-                    shared: true
-                },
-                series: [{
-                    name: '% Response',
-                    type: 'column',
-                    yAxis: 1,
-                    data: @json(array_column($survey['monthly_data'], 'response_percentage')),
-                    color: '#FFBA00'
-                }, {
-                    name: 'NPS Score',
-                    type: 'line',
-                    data: @json(array_column($survey['monthly_data'], 'nps_score')),
-                    color: '#2BA0D6'
-                }],
-                plotOptions: {
-                    series: {
-                        point: {
-                            events: {
-                                click: function() {
-                                    var region = this.category;
-                                    openModal(region);
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        </script>
-    @endforeach
 
 </div>

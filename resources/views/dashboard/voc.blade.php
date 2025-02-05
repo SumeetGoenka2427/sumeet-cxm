@@ -122,8 +122,7 @@
                                 </button>
                             </li>
                             <li class="nav-item">
-                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#freeTxt6"
-                                    type="button">
+                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#freeTxt6" type="button">
                                     Dummy Text
                                     <div class="d-flex justify-content-between mt-2">
                                         <div class="contribution">
@@ -152,40 +151,73 @@
                         </div>
                     </div>
                 </div>
+
                 <div>
-                    <div>
-                        <img src="{{ asset('dashboard-img/cloud-bg.png') }}" alt="" class="w-100 h-100 py-3">
-                    </div>
-                    <div class="tabs-al-cloud mb-3">
-                        <ul class="nav nav-pills clouds justify-content-end" role="tablist">
-                            <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill"
-                                    data-bs-target="#tabAll" type="button">Overall</button>
-                            </li>
-                            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill"
-                                    data-bs-target="#tabPromotor" type="button">Promotor</button></li>
-                            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill"
-                                    data-bs-target="#tabPassive" type="button">Passive</button></li>
-                            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill"
-                                    data-bs-target="#TabDetractor" type="button">Detractor</button></li>
-                        </ul>
-                    </div>
-                    <div class="tab-content">
-                        <div class="tab-pane fade active show" id="tabAll">
-                            <figure class="p-3"><a href="#" data-bs-toggle="modal"><img
-                                        src="{{ asset('dashboard-img/graph.svg') }}"></a>
-                            </figure>
+                    <div class="boxDiv w-100 position-relative mb-3" id="word-cloud">
+
+                        <div class="world_Cloud bg-gradient mb-3">
+                            <div class="w-100 h-100">
+                                <img src="{{ asset('dashboard-img/cloud-bg.png') }}" alt=""
+                                    class="w-100 h-100 py-3">
+                            </div>
                         </div>
-                        <div class="tab-pane fade" id="tabPromotor">
-                            <figure class="p-3"><a href="#" data-bs-toggle="modal"><img src="{{ asset('dashboard-img/graph.svg') }}">
-                                </a></figure>
+                        <div class="preg d-flex mb-3">
+                            <i class="bi bi-info-circle-fill"></i>&nbsp;
+                            <p class="fontsi12 text-black m-0 ps-1">Word clouds are visual representations of text
+                                data, where the size of each word indicates its frequency or importance in the
+                                dataset.</p>
                         </div>
-                        <div class="tab-pane fade" id="tabPassive">
-                            <figure class="p-3"><a href="#" data-bs-toggle="modal"><img src="{{ asset('dashboard-img/graph.svg') }}">
-                                </a></figure>
+
+                        <div class="tbs-all d-flex justify-content-between align-items-center">
+                            <div class="Expt">
+
+                            </div>
+                            <div class="tabs-al-cloud">
+                                <ul class="nav nav-pills clouds mb-3" id="pills-tab" role="tablist">
+                                    <li class="nav-item">
+                                        <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill"
+                                            data-bs-target="#pills-home" type="button" role="tab"
+                                            style="padding: 8px 38px;" aria-controls="pills-home"
+                                            aria-selected="true">All</button>
+                                    </li>
+                                    <li class="nav-item">
+                                        <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill"
+                                            data-bs-target="#pills-profile" type="button" role="tab"
+                                            aria-controls="pills-profile" aria-selected="false">Promoter</button>
+                                    </li>
+                                    <li class="nav-item">
+                                        <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill"
+                                            data-bs-target="#pills-contact" type="button" role="tab"
+                                            aria-controls="pills-contact" aria-selected="false">Passive</button>
+                                    </li>
+                                    <li class="nav-item">
+                                        <button class="nav-link" id="pills-disabled-tab" data-bs-toggle="pill"
+                                            data-bs-target="#pills-disabled" type="button" role="tab"
+                                            aria-controls="pills-disabled" aria-selected="false">Detractor</button>
+                                    </li>
+                                </ul>
+
+                            </div>
+
                         </div>
-                        <div class="tab-pane fade" id="TabDetractor">
-                            <figure class="p-3"><a href="#" data-bs-toggle="modal"><img src="{{ asset('dashboard-img/graph.svg') }}">
-                                </a></figure>
+                        <div class="position-relative w-100" style="min-height:300px;">
+                            <div class="Dashboardloader" style="display:none">
+                                <img src="../img/loader.gif">
+                            </div>
+                            <div class="tab-content tbbbb" id="pills-tabContent">
+                                <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
+                                    aria-labelledby="pills-home-tab" tabindex="0">
+
+                                </div>
+                                <div class="tab-pane fade" id="pills-profile" role="tabpanel"
+                                    aria-labelledby="pills-profile-tab" tabindex="0">...</div>
+                                <div class="tab-pane fade" id="pills-contact" role="tabpanel"
+                                    aria-labelledby="pills-contact-tab" tabindex="0">...</div>
+                                <div class="tab-pane fade" id="pills-disabled" role="tabpanel"
+                                    aria-labelledby="pills-ste-tab" tabindex="0">...</div>
+                                <div class="tab-pane fade" id="pills-ste" role="tabpanel"
+                                    aria-labelledby="pills-ste-tab" tabindex="0">...</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -198,6 +230,68 @@
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
     <script src="https://code.highcharts.com/maps/highmaps.js"></script>
     <script src="https://code.highcharts.com/highcharts.js"></script>
+
+    <script>
+        var csrfToken = $('meta[name="csrf-token"]').attr('content');
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': csrfToken
+            }
+        });
+        // wordcloud ajax
+        $.ajax({
+            url: "{{ route('survey.word-cloud') }}",
+            method: "POST",
+            data: {
+                survey_id: '{{ $survey_id }}',
+                start_date: '{{ $start_date }}',
+                end_date: '{{ $end_date }}',
+                SERVICECENTRE: SERVICECENTRE
+            },
+            beforeSend: function() {
+                $(".Dashboardloader").show();
+            },
+            success: function(response) {
+                $(".Dashboardloader").hide();
+                allData = response.word_cloud_all.replace(/[^A-Za-z0-9\w\ -]/g, '');
+                promoterData = response.word_cloud_promoter.replace(/[^A-Za-z0-9\w\ -]/g, '');
+                passiveData = response.word_cloud_passive.replace(/[^A-Za-z0-9\w\ -]/g, '');
+                detractorData = response.word_cloud_detrector.replace(/[^A-Za-z0-9\w\ -]/g, '');
+                // create charts for all tabs on page load
+                createChart('pills-home', processData(allData));
+                createChart('pills-profile', processData(promoterData));
+                createChart('pills-contact', processData(passiveData));
+                createChart('pills-disabled', processData(detractorData));
+                // Perform any further processing or display the data as needed
+            },
+            error: function(xhr, status, error) {
+                console.log("Error: " + error);
+            }
+        });
+        // Handle tab change event
+        $('.clouds button').on('shown.bs.tab', function(e) {
+            var tabId = e.target.getAttribute('aria-controls');
+            var chartData = [];
+            // get data based on active tab
+            switch (tabId) {
+                case 'pills-home':
+                    chartData = processData(allData);
+                    break;
+                case 'pills-profile':
+                    chartData = processData(promoterData);
+                    break;
+                case 'pills-contact':
+                    chartData = processData(passiveData);
+                    break;
+                case 'pills-disabled':
+                    chartData = processData(detractorData);
+                    break;
+            }
+
+            // create chart for active tab
+            createChart(tabId, chartData);
+        });
+    </script>
     <script>
         Highcharts.chart('chart2', {
             chart: {
@@ -252,5 +346,88 @@
                 ],
             }]
         });
+    </script>
+
+    <!-- wordcloud script -->
+    <script>
+        function createChart(id, data) {
+            var options = {
+                chart: {
+                    height: '70%'
+                },
+                plotOptions: {
+                    wordcloud: {
+                        point: {
+                            enabled: false
+                        }
+                    }
+                },
+                series: [{
+                    type: 'wordcloud',
+                    data: data,
+                    name: 'Level',
+                    spiral: 'archimedean',
+                    point: {
+                        events: {
+                            click: function(event) {}
+                        }
+                    },
+                    rotation: {
+                        from: 0,
+                        to: 0
+                    },
+                }],
+                credits: {
+                    enabled: false
+                },
+                title: {
+                    text: ''
+                }
+            };
+            Highcharts.chart(id, options, function(chart) {
+                chart.series[0].data.forEach(function(point) {});
+            });
+        }
+
+        function processData(data) {
+            var lines = data.split(/[,\. ]+/g);
+            var processedData = [];
+            lines.forEach(function(word) {
+                var obj = processedData.find(function(obj) {
+                    return obj.name === word;
+                });
+                if (obj) {
+                    obj.weight += 1;
+                } else {
+                    if (processedData.length < 25) {
+                        processedData.push({
+                            name: word,
+                            weight: 1
+                        });
+                    }
+                }
+            });
+            return processedData;
+        }
+
+        function renderChart(data) {
+            var chartData = processData(data);
+            Highcharts.chart('chart-container', {
+                series: [{
+                    type: 'wordcloud',
+                    data: chartData,
+                    name: 'Word Frequency'
+                }],
+                title: {
+                    text: 'Word Frequency Chart'
+                },
+                plotOptions: {
+                    wordcloud: {
+                        minFontSize: 10,
+                        maxFontSize: 100
+                    }
+                }
+            });
+        }
     </script>
 @endsection

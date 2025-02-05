@@ -21,7 +21,7 @@
         <div class="container-fluid">
             <div class="cardBox mb-3">
                 @foreach ($finalRegionData as $region => $regionData)
-                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
                         <h3 class="fs-6 fw-bold m-0">{{ $region }} Region</h3>
                         <div class="dropdown">
                             <button class="bg-transparent border-0 p-0" type="button" data-bs-toggle="dropdown"
@@ -40,9 +40,14 @@
                         <!-- Chart Section -->
                         <div class="col-md-6 px-md-2">
                             <div class="border rounded-3 p-3 h-100">
-                                <div id="{{ Str::slug($region, '_') }}Chart" style="height: 260px;">
-                                    <!-- Placeholder for Region Chart -->
-                                </div>
+                                @if (!empty($regionData['monthly_data']))
+                                    <livewire:charts.chart-component :chart-data="$regionData['monthly_data']" :chart-type="'column'"
+                                        title="Region Wise NPS" x-axis="month" y-axis="nps_score" lable="month"
+                                        score="nps_score"
+                                        wire:key="{{ md5(json_encode($regionData['monthly_data'])) }}" />
+                                @else
+                                    <p class="text-center">No data available for the selected filters.</p>
+                                @endif
                             </div>
                         </div>
 
@@ -79,75 +84,5 @@
         </div>
     </div>
 
-    <!-- Scripts -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-    <script src="https://code.highcharts.com/highcharts.js"></script>
-
-    <!-- Charts Initialization -->
-    @foreach ($finalRegionData as $region => $regionData)
-        <script>
-            Highcharts.chart('{{ Str::slug($region, '_') }}Chart', {
-                chart: {
-                    backgroundColor: 'transparent'
-                },
-                title: {
-                    text: '{{ $region }} Region',
-                },
-                credits: false,
-                xAxis: [{
-                    categories: @json(array_column($regionData['monthly_data'], 'month')),
-                }],
-                yAxis: [{
-                    gridLineWidth: 0,
-                    labels: {
-                        enabled: true,
-                    },
-                    title: {
-                        text: 'NPS Score',
-                    },
-                }, {
-                    gridLineWidth: 0,
-                    title: {
-                        text: '% Response',
-                    },
-                    opposite: true,
-                    labels: {
-                        enabled: true,
-                        format: '{value}%',
-                    },
-                }],
-                tooltip: {
-                    shared: true
-                },
-                series: [{
-                    name: '% Response',
-                    type: 'column',
-                    yAxis: 1,
-                    data: @json(array_column($regionData['monthly_data'], 'response_count')),
-                    color: '#FFBA00'
-                }, {
-                    name: 'NPS Score',
-                    type: 'line',
-                    data: @json(array_column($regionData['monthly_data'], 'nps_score')),
-                    color: '#2BA0D6'
-                }],
-                plotOptions: {
-                    series: {
-                        point: {
-                            events: {
-                                click: function() {
-                                    var month = this.category;
-                                    openModal(month, '{{ $region }}');
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        </script>
-    @endforeach
 
 </div>

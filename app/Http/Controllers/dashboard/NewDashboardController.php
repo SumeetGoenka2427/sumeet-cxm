@@ -76,6 +76,21 @@ class NewDashboardController extends Controller
         return view('dashboard.trend-chart');
     }
 
+    public function showMtdYtd()
+    {
+        return view('dashboard.mtd-ytd');
+    }
+
+    public function customerSearch()
+    {
+        return view('dashboard.customer-search');
+    }
+
+    public function userList()
+    {
+        return view('dashboard.user-list');
+    }
+
     public function storeTriggeredCountFor2024()
     {
         $surveys = Survey::where('is_published', '1')->get();

@@ -19,6 +19,9 @@ Route::get('product-wise-nps', [NewDashboardController::class, 'productWiseNps']
 Route::get('state-nps', [NewDashboardController::class, 'regionNps'])->name('regionNps');
 Route::get('benchmarking', [NewDashboardController::class, 'benchChart'])->name('benchChart');
 Route::get('trend-chart', [NewDashboardController::class, 'trendChart'])->name('trendChart');
+Route::get('mtd-ytd', [NewDashboardController::class, 'showMtdYtd'])->name('showMtdYtd');
+Route::get('customer-search', [NewDashboardController::class, 'customerSearch'])->name('customerSearch');
+Route::get('user-list', [NewDashboardController::class, 'userList'])->name('userList');
 
 Route::get('voc', [NewDashboardController::class, 'voc'])->name('voc');
 Route::get('storeTriggeredCountFor2024', [NewDashboardController::class, 'storeTriggeredCountFor2024']);

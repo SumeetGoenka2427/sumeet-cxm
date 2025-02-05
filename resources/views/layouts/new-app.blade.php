@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>L&T Finance</title>
+    <title>Survey CXM</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
@@ -12,6 +12,10 @@
     <link href="{{ asset('dashboard-css/style.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
+
     @livewireStyles
 </head>
 
@@ -48,11 +52,23 @@
                 <li class="{{ request()->routeIs('benchChart') ? 'current' : '' }}">
                     <a href="{{ route('benchChart') }}">Benchmarking</a>
                 </li>
-                <li class="{{ request()->routeIs('trendChart') ? 'current' : '' }}">
+                {{-- <li class="{{ request()->routeIs('trendChart') ? 'current' : '' }}">
                     <a href="{{ route('trendChart') }}">Trend Chart</a>
-                </li>
+                </li> --}}
                 <li class="{{ request()->routeIs('voc') ? 'current' : '' }}">
                     <a href="{{ route('voc') }}">Customer Verbatim</a>
+                </li>
+                <li class="{{ request()->routeIs('benchChart') ? 'current' : '' }}">
+                    <a href="{{ route('benchChart') }}">Question Wise Response</a>
+                </li>
+                <li class="{{ request()->routeIs('showMtdYtd') ? 'current' : '' }}">
+                    <a href="{{ route('showMtdYtd') }}">MTD & YTD</a>
+                </li>
+                <li class="{{ request()->routeIs('customerSearch') ? 'current' : '' }}">
+                    <a href="{{ route('customerSearch') }}">NPS Search</a>
+                </li>
+                <li class="{{ request()->routeIs('userList') ? 'current' : '' }}">
+                    <a href="{{ route('userList') }}">User Management</a>
                 </li>
                 <li class="{{ request()->routeIs('performanceAsm') ? 'current' : '' }}">
                     <a href="{{ route('performanceAsm') }}">Asm Performance</a>
@@ -75,6 +91,7 @@
     </main>
 
     @livewireScripts
+    @livewireChartsScripts
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
@@ -82,6 +99,13 @@
     <script src="https://code.highcharts.com/highcharts.js"></script>
 
     <script src="https://code.highcharts.com/modules/wordcloud.js"></script>
+
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+
+    @stack('scripts')
 </body>
 
 </html>
