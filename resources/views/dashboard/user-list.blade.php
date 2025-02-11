@@ -28,7 +28,7 @@
     <div class="dashboardMain">
         <div class="profileHeader d-flex justify-content-between align-items-center">
             <h5 class="mb-0">User Management</h5>
-            <a href="#" class="btn wiseNps mb-3">+ Add User</a>
+            <a href="#" class="btn wiseNps mb-3" data-bs-toggle="modal" data-bs-target="#addUserModal">+ Add User</a>
         </div>
 
         <div class="container-fluid">
@@ -45,67 +45,37 @@
                                         <th>#</th>
                                         <th>Name</th>
                                         <th>Email</th>
-                                        <th>Role</th>
                                         <th>Status</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>John Doe</td>
-                                        <td>johndoe@example.com</td>
-                                        <td>Admin</td>
-                                        <td><span class="badge bg-success">Active</span></td>
-                                        <td>
-                                            <a href="#" class="btn btn-warning btn-sm">Edit</a>
-                                            <button class="btn btn-danger btn-sm">Delete</button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>Jane Smith</td>
-                                        <td>janesmith@example.com</td>
-                                        <td>Editor</td>
-                                        <td><span class="badge bg-success">Active</span></td>
-                                        <td>
-                                            <a href="#" class="btn btn-warning btn-sm">Edit</a>
-                                            <button class="btn btn-danger btn-sm">Delete</button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>Robert Johnson</td>
-                                        <td>robertj@example.com</td>
-                                        <td>Viewer</td>
-                                        <td><span class="badge bg-danger">Inactive</span></td>
-                                        <td>
-                                            <a href="#" class="btn btn-warning btn-sm">Edit</a>
-                                            <button class="btn btn-danger btn-sm">Delete</button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>4</td>
-                                        <td>Emily Davis</td>
-                                        <td>emilyd@example.com</td>
-                                        <td>Admin</td>
-                                        <td><span class="badge bg-success">Active</span></td>
-                                        <td>
-                                            <a href="#" class="btn btn-warning btn-sm">Edit</a>
-                                            <button class="btn btn-danger btn-sm">Delete</button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>5</td>
-                                        <td>Michael Brown</td>
-                                        <td>michaelb@example.com</td>
-                                        <td>Editor</td>
-                                        <td><span class="badge bg-danger">Inactive</span></td>
-                                        <td>
-                                            <a href="#" class="btn btn-warning btn-sm">Edit</a>
-                                            <button class="btn btn-danger btn-sm">Delete</button>
-                                        </td>
-                                    </tr>
+                                    @foreach ($users as $user)
+                                        <tr>
+                                            <td>{{ $loop->iteration }}</td>
+                                            <td>{{ $user->name }}</td>
+                                            <td>{{ $user->email }}</td>
+
+                                            <td>
+                                                <span class="badge {{ $user->status == 1 ? 'bg-success' : 'bg-danger' }}">
+                                                    {{ $user->status == 1 ? 'Active' : 'Inactive' }}
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <a href="#" class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                                    data-bs-target="#editUserModal" data-id="{{ $user->id }}"
+                                                    data-name="{{ $user->name }}" data-email="{{ $user->email }}"
+                                                    data-status="{{ $user->status }}">Edit</a>
+                                                <form action="{{ route('user.delete', $user->id) }}" method="POST"
+                                                    style="display:inline;">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -115,6 +85,79 @@
         </div>
     </div>
 
+    <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editUserModalLabel">Edit User</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" action="{{ route('user.update') }}">
+                        @csrf
+                        @method('PUT')
+
+                        <!-- Hidden input for user ID -->
+                        <input type="hidden" id="userId" name="id">
+
+                        <div class="mb-3">
+                            <label for="editUserName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="editUserName" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editUserEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="editUserEmail" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editUserStatus" class="form-label">Status</label>
+                            <select class="form-control" id="editUserStatus" name="status" required>
+                                <option value="1">Active</option>
+                                <option value="0">Inactive</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update User</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addUserModalLabel">Add New User</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" action="{{ route('user.store') }}">
+                        @csrf
+                        <div class="mb-3">
+                            <label for="userName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="userName" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="userEmail" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userRole" class="form-label">Role</label>
+                            <input type="text" class="form-control" id="userRole" name="role" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userStatus" class="form-label">Status</label>
+                            <select class="form-control" id="userStatus" name="status" required>
+                                <option value="1">Active</option>
+                                <option value="0">Inactive</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add User</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @push('scripts')
@@ -123,9 +166,22 @@
             $('#userTable').DataTable({
                 responsive: true,
                 dom: 'Bfrtip',
-                buttons: [
-                    'copy', 'csv', 'excel', 'pdf', 'print'
-                ]
+                buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
+            });
+
+            // Populate Edit User Modal
+            $('#editUserModal').on('show.bs.modal', function(event) {
+                var button = $(event.relatedTarget); // Button that triggered the modal
+                var userId = button.data('id');
+                var userName = button.data('name');
+                var userEmail = button.data('email');
+                var userStatus = button.data('status');
+
+                var modal = $(this);
+                modal.find('#userId').val(userId);
+                modal.find('#editUserName').val(userName);
+                modal.find('#editUserEmail').val(userEmail);
+                modal.find('#editUserStatus').val(userStatus);
             });
         });
     </script>

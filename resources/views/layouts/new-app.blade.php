@@ -21,13 +21,29 @@
 
 <body>
     <header class="mainHeader">
-        <div class="container-fluid">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
             <figure class="mb-0">
                 <img src="{{ asset('dashboard-img/logo.svg') }}" alt="">
             </figure>
+            <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="profileDropdown"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-person-circle"></i> {{ auth()->user()->name }}
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="profileDropdown">
+                    <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profile</a></li>
+                    <li>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="dropdown-item ">Logout</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
         </div>
     </header>
 
+    @include('layouts.toasts')
     <div class="sideBar">
         <div class="sideBarMenu">
             <h5 class="dashboard-heading">Dashboard</h5>
@@ -67,8 +83,8 @@
                 <li class="{{ request()->routeIs('customerSearch') ? 'current' : '' }}">
                     <a href="{{ route('customerSearch') }}">NPS Search</a>
                 </li>
-                <li class="{{ request()->routeIs('userList') ? 'current' : '' }}">
-                    <a href="{{ route('userList') }}">User Management</a>
+                <li class="{{ request()->routeIs('user.list') ? 'current' : '' }}">
+                    <a href="{{ route('user.list') }}">User Management</a>
                 </li>
                 <li class="{{ request()->routeIs('performanceAsm') ? 'current' : '' }}">
                     <a href="{{ route('performanceAsm') }}">Asm Performance</a>
@@ -80,9 +96,12 @@
                     <a href="{{ route('performanceZsm') }}">Zsm Performance</a>
                 </li>
             </ul>
-            <button type="button" class="logoutBtn mt-4">
-                <img src="{{ asset('dashboard-img/logoutIocn.svg') }}" alt="Log Out" width="20"> Log Out
-            </button>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="logoutBtn mt-4">
+                    <img src="{{ asset('dashboard-img/logoutIocn.svg') }}" alt="Log Out" width="20"> Log Out
+                </button>
+            </form>
         </div>
     </div>
 

@@ -1,32 +1,51 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\dashboard\NewDashboardController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middleware('guest');
+Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 
-Route::get('new-dashboard', [NewDashboardController::class, 'dashboard'])->name('new-dashboard');
-Route::get('month-onps', [NewDashboardController::class, 'monthOnps'])->name('monthOnps');
-Route::get('onboarding-nps', [NewDashboardController::class, 'onboardingNps'])->name('onboardingNps');
-Route::get('one-glance', [NewDashboardController::class, 'oneGlance'])->name('oneGlance');
-Route::get('performance-asm', [NewDashboardController::class, 'performanceAsm'])->name('performanceAsm');
-Route::get('performance-rsm', [NewDashboardController::class, 'performanceRsm'])->name('performanceRsm');
-Route::get('performance-zsm', [NewDashboardController::class, 'performanceZsm'])->name('performanceZsm');
-Route::get('product-wise-nps', [NewDashboardController::class, 'productWiseNps'])->name('productWiseNps');
-Route::get('state-nps', [NewDashboardController::class, 'regionNps'])->name('regionNps');
-Route::get('benchmarking', [NewDashboardController::class, 'benchChart'])->name('benchChart');
-Route::get('trend-chart', [NewDashboardController::class, 'trendChart'])->name('trendChart');
-Route::get('mtd-ytd', [NewDashboardController::class, 'showMtdYtd'])->name('showMtdYtd');
-Route::get('customer-search', [NewDashboardController::class, 'customerSearch'])->name('customerSearch');
-Route::get('user-list', [NewDashboardController::class, 'userList'])->name('userList');
+Route::middleware(['auth'])->group(function () {
+    Route::get('new-dashboard', [NewDashboardController::class, 'dashboard'])->name('new-dashboard');
+    Route::get('month-onps', [NewDashboardController::class, 'monthOnps'])->name('monthOnps');
+    Route::get('onboarding-nps', [NewDashboardController::class, 'onboardingNps'])->name('onboardingNps');
+    Route::get('one-glance', [NewDashboardController::class, 'oneGlance'])->name('oneGlance');
+    Route::get('performance-asm', [NewDashboardController::class, 'performanceAsm'])->name('performanceAsm');
+    Route::get('performance-rsm', [NewDashboardController::class, 'performanceRsm'])->name('performanceRsm');
+    Route::get('performance-zsm', [NewDashboardController::class, 'performanceZsm'])->name('performanceZsm');
+    Route::get('product-wise-nps', [NewDashboardController::class, 'productWiseNps'])->name('productWiseNps');
+    Route::get('state-nps', [NewDashboardController::class, 'regionNps'])->name('regionNps');
+    Route::get('benchmarking', [NewDashboardController::class, 'benchChart'])->name('benchChart');
+    Route::get('trend-chart', [NewDashboardController::class, 'trendChart'])->name('trendChart');
+    Route::get('mtd-ytd', [NewDashboardController::class, 'showMtdYtd'])->name('showMtdYtd');
+    Route::get('customer-search', [NewDashboardController::class, 'customerSearch'])->name('customerSearch');
+    Route::get('user-list', [UserController::class, 'userList'])->name('user.list');
+    Route::post('/user/store', [UserController::class, 'storeUser'])->name('user.store');
 
-Route::get('voc', [NewDashboardController::class, 'voc'])->name('voc');
-Route::get('storeTriggeredCountFor2024', [NewDashboardController::class, 'storeTriggeredCountFor2024']);
-Route::get('dynamicSqlView', [NewDashboardController::class, 'callDynamicSqlView']);
-Route::get('storeNpsAggregate', [NewDashboardController::class, 'storeNpsAggregate']);
-Route::get('storeNpsAggregateRegion', [NewDashboardController::class, 'storeNpsAggregateRegion']);
-Route::get('storeNpsAggregateState', [NewDashboardController::class, 'storeNpsAggregateState']);
-Route::get('/test-livewire', [NewDashboardController::class, 'testLivewire']);
+    Route::put('/user/update', [UserController::class, 'updateUser'])->name('user.update');
+    Route::delete('/user/delete/{id}', [UserController::class, 'deleteUser'])->name('user.delete');
+
+
+    Route::get('voc', [NewDashboardController::class, 'voc'])->name('voc');
+    Route::get('storeTriggeredCountFor2024', [NewDashboardController::class, 'storeTriggeredCountFor2024']);
+    Route::get('dynamicSqlView', [NewDashboardController::class, 'callDynamicSqlView']);
+    Route::get('storeNpsAggregate', [NewDashboardController::class, 'storeNpsAggregate']);
+    Route::get('storeNpsAggregateRegion', [NewDashboardController::class, 'storeNpsAggregateRegion']);
+    Route::get('storeNpsAggregateState', [NewDashboardController::class, 'storeNpsAggregateState']);
+    Route::get('/test-livewire', [NewDashboardController::class, 'testLivewire']);
+
+    // Profile Routes
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+
+    // Logout
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+});

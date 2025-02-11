@@ -49,14 +49,17 @@ img {
 }
 
 .btn-primary {
-    background-color: #0092DF;
     font-size: 14px;
     color: #fff;
-    border-radius: 40px;
-    padding: 8px;
     min-width: 90px;
-    border: 0;
-
+    background: #004182;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    font-size: 13px;
+    padding: 10px 15px;
 }
 
 .wiseNps{
