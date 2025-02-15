@@ -8,11 +8,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="{{ asset('dashboard-css/style.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
 
@@ -83,17 +85,11 @@
                 <li class="{{ request()->routeIs('customerSearch') ? 'current' : '' }}">
                     <a href="{{ route('customerSearch') }}">NPS Search</a>
                 </li>
-                <li class="{{ request()->routeIs('user.list') ? 'current' : '' }}">
-                    <a href="{{ route('user.list') }}">User Management</a>
+                <li class="{{ request()->routeIs('user') ? 'current' : '' }}">
+                    <a href="{{ route('user') }}">User Management</a>
                 </li>
                 <li class="{{ request()->routeIs('performanceAsm') ? 'current' : '' }}">
                     <a href="{{ route('performanceAsm') }}">Asm Performance</a>
-                </li>
-                <li class="{{ request()->routeIs('performanceRsm') ? 'current' : '' }}">
-                    <a href="{{ route('performanceRsm') }}">Rsm Performance</a>
-                </li>
-                <li class="{{ request()->routeIs('performanceZsm') ? 'current' : '' }}">
-                    <a href="{{ route('performanceZsm') }}">Zsm Performance</a>
                 </li>
             </ul>
             <form method="POST" action="{{ route('logout') }}">
@@ -110,6 +106,7 @@
     </main>
 
     @livewireScripts
+    <x-livewire-alert::scripts />
     @livewireChartsScripts
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
@@ -123,6 +120,8 @@
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+    <!-- Alerts -->
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     @stack('scripts')
 </body>

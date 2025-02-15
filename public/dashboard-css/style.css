@@ -217,6 +217,16 @@ img {
     background-attachment: fixed;
 }
 
+.dashboardMainNew {
+    padding-left: 260px;
+    padding-top: 100px;
+    background: url(../images/bg-img.png);
+    background-position: right top 50px;
+    background-size: 90%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
 .dashboardMain .container-fluid {
     padding-left: 20px;
     padding-right: 20px;

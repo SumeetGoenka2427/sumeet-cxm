@@ -27,12 +27,20 @@ Route::middleware(['auth'])->group(function () {
     Route::get('trend-chart', [NewDashboardController::class, 'trendChart'])->name('trendChart');
     Route::get('mtd-ytd', [NewDashboardController::class, 'showMtdYtd'])->name('showMtdYtd');
     Route::get('customer-search', [NewDashboardController::class, 'customerSearch'])->name('customerSearch');
+
+
     Route::get('user-list', [UserController::class, 'userList'])->name('user.list');
     Route::post('/user/store', [UserController::class, 'storeUser'])->name('user.store');
 
     Route::put('/user/update', [UserController::class, 'updateUser'])->name('user.update');
     Route::delete('/user/delete/{id}', [UserController::class, 'deleteUser'])->name('user.delete');
 
+    Route::prefix('user-management')->group(function () {
+        Route::get('user', 'App\Http\Controllers\UserController@userIndex')->name('user');
+        Route::get('role', 'App\Http\Controllers\UserController@roleIndex')->name('role');
+        Route::post('save-user-permissions', 'App\Http\Controllers\UserController@saveUserPermissions')->name('save.user.permissions');
+        Route::post('save-role-permissions', 'App\Http\Controllers\UserController@saveRolePermissions')->name('save.role.permissions');
+    });
 
     Route::get('voc', [NewDashboardController::class, 'voc'])->name('voc');
     Route::get('storeTriggeredCountFor2024', [NewDashboardController::class, 'storeTriggeredCountFor2024']);
