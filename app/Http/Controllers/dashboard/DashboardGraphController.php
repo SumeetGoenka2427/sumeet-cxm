@@ -65,7 +65,7 @@ class DashboardGraphController extends Controller
         // Fetch the surveys
         $surveys = Survey::where('is_published', '1')
             ->whereIn('id', [1, 4, 5, 6, 7, 8])
-            ->select('id', 'survey_name')
+            ->select('id', 'name')
             ->get();
 
         $wordCloudData = [];
@@ -137,7 +137,7 @@ class DashboardGraphController extends Controller
 
             $wordCloudData[] = [
                 'survey_id' => $currentSurveyId,
-                'survey_name' => $survey->survey_name,
+                'name' => $survey->name,
                 'word_cloud_all' => $wordCloudAll,
                 'word_cloud_promoter' => $wordCloudPromoter,
                 'word_cloud_passive' => $wordCloudPassive,

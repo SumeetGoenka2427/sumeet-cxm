@@ -20,7 +20,7 @@ class DateFilter extends Component
     {
         $this->filters = $filters;
         $this->surveys = Survey::where('is_published', '1')->where('id', '<', '10')
-            ->select('id', 'survey_name')->get();
+            ->select('id', 'name')->get();
 
         $this->startDate = now()->toDateString();
         $this->endDate = now()->toDateString();

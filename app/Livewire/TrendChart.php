@@ -61,7 +61,7 @@ class TrendChart extends Component
                 $monthlyData[$monthYear] = round($nps, 2);
             }
 
-            $surveyName = Survey::where('id', $surveyId)->value('survey_name');
+            $surveyName = Survey::where('id', $surveyId)->value('name');
             $npsData[$surveyName] = $monthlyData;
         }
 

@@ -4,7 +4,7 @@
             <div class="d-flex align-items-center gap-2">
 
             </div>
-            <livewire:date-filter :filters="['survey', 'dateRange']" />
+            <livewire:date-filter :filters="['survey','month','year']" />
         </div>
         <div class="container-fluid">
             <div class="row mb-3  px-md-1 scrollSection" id="summarySection">
@@ -94,7 +94,7 @@
                                             <tr>
                                                 <td class="text-center">
                                                     <a href="javascript:void(0);"
-                                                        class="tdLink">{{ $productData['survey_name'] }}</a>
+                                                        class="tdLink">{{ $productData['name'] }}</a>
                                                 </td>
                                                 <td class="text-center">
                                                     {{ number_format($productData['last_month']['response_count'] ?? 0) }}

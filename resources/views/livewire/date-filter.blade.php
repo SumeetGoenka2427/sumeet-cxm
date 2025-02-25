@@ -5,7 +5,7 @@
                 <option value="">Select Survey</option>
                 @foreach ($surveys as $survey)
                     <option value="{{ $survey['id'] }}" @selected($selectedSurvey == $survey['id'])>
-                        {{ $survey['survey_name'] }}
+                        {{ $survey['name'] }}
                     </option>
                 @endforeach
             </select>

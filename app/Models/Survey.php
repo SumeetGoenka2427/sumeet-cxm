@@ -13,12 +13,10 @@ class Survey extends Model
 
     protected $table = 'surveys';
 
+    protected $guarded = [];
 
-    protected $fillable = [
-        'survey_link_qrcode','hit_count','is_published'
-     ];
-
-     public function getSurveyQuestion() {
-        return $this->hasMany(SurveyQuestion::class);
-     }
+    public function questions()
+    {
+        return $this->hasMany(Question::class);
+    }
 }

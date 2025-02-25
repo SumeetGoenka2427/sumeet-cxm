@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\dashboard\CrosstabController;
 use App\Http\Controllers\dashboard\NewDashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Survey\CreateSurveyController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -12,6 +14,10 @@ Route::get('/', function () {
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middleware('guest');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+
+Route::get('survey-list', [CreateSurveyController::class, 'surveyList'])->name('surveyList');
+Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])->name('create-survey');
+Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('new-dashboard', [NewDashboardController::class, 'dashboard'])->name('new-dashboard');
@@ -23,6 +29,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('performance-zsm', [NewDashboardController::class, 'performanceZsm'])->name('performanceZsm');
     Route::get('product-wise-nps', [NewDashboardController::class, 'productWiseNps'])->name('productWiseNps');
     Route::get('state-nps', [NewDashboardController::class, 'regionNps'])->name('regionNps');
+    Route::get('city-wise/{state}', [NewDashboardController::class, 'cityWiseData'])->name('cityWiseData');
     Route::get('benchmarking', [NewDashboardController::class, 'benchChart'])->name('benchChart');
     Route::get('trend-chart', [NewDashboardController::class, 'trendChart'])->name('trendChart');
     Route::get('mtd-ytd', [NewDashboardController::class, 'showMtdYtd'])->name('showMtdYtd');
@@ -48,8 +55,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('storeNpsAggregate', [NewDashboardController::class, 'storeNpsAggregate']);
     Route::get('storeNpsAggregateRegion', [NewDashboardController::class, 'storeNpsAggregateRegion']);
     Route::get('storeNpsAggregateState', [NewDashboardController::class, 'storeNpsAggregateState']);
+    Route::get('storeNpsAggregateStateCity', [NewDashboardController::class, 'storeNpsAggregateStateCity']);
     Route::get('/test-livewire', [NewDashboardController::class, 'testLivewire']);
 
+
+    Route::get('/crosstab', [CrosstabController::class, 'index'])->name('crosstab');
+    Route::post('/crosstab-generate', [CrosstabController::class, 'generate'])->name('crosstab.generate');
     // Profile Routes
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');

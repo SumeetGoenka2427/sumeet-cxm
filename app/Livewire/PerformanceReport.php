@@ -30,7 +30,7 @@ class PerformanceReport extends Component
         $this->type = $type;
         $surveys = Survey::where('is_published', '1')
             ->whereIn('id', [1, 4, 5, 6, 7, 8])
-            ->select('id', 'survey_name')
+            ->select('id', 'name')
             ->get();
 
         $month = Carbon::now()->subMonths(4)->startOfMonth();

@@ -17,6 +17,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 
     @livewireStyles
 </head>
@@ -27,6 +28,10 @@
             <figure class="mb-0">
                 <img src="{{ asset('dashboard-img/logo.svg') }}" alt="">
             </figure>
+            {{-- <a href="{{ route('surveyList') }}" class="px-4 py-2 rounded-lg shadow-md transition btn-primary">
+                Survey List
+            </a> --}}
+
             <div class="dropdown">
                 <button class="btn btn-secondary dropdown-toggle" type="button" id="profileDropdown"
                     data-bs-toggle="dropdown" aria-expanded="false">
@@ -66,19 +71,21 @@
                 <li class="{{ request()->routeIs('oneGlance') ? 'current' : '' }}">
                     <a href="{{ route('oneGlance') }}">NPS At One Glance</a>
                 </li>
-
+                <li class="{{ request()->routeIs('crosstab') ? 'current' : '' }}">
+                    <a href="{{ route('crosstab') }}">Crosstab</a>
+                </li>
                 <li class="{{ request()->routeIs('benchChart') ? 'current' : '' }}">
                     <a href="{{ route('benchChart') }}">Benchmarking</a>
                 </li>
                 {{-- <li class="{{ request()->routeIs('trendChart') ? 'current' : '' }}">
                     <a href="{{ route('trendChart') }}">Trend Chart</a>
                 </li> --}}
-                <li class="{{ request()->routeIs('voc') ? 'current' : '' }}">
+                {{-- <li class="{{ request()->routeIs('voc') ? 'current' : '' }}">
                     <a href="{{ route('voc') }}">Customer Verbatim</a>
                 </li>
                 <li class="{{ request()->routeIs('benchChart') ? 'current' : '' }}">
                     <a href="{{ route('benchChart') }}">Question Wise Response</a>
-                </li>
+                </li> --}}
                 <li class="{{ request()->routeIs('showMtdYtd') ? 'current' : '' }}">
                     <a href="{{ route('showMtdYtd') }}">MTD & YTD</a>
                 </li>
@@ -87,9 +94,6 @@
                 </li>
                 <li class="{{ request()->routeIs('user') ? 'current' : '' }}">
                     <a href="{{ route('user') }}">User Management</a>
-                </li>
-                <li class="{{ request()->routeIs('performanceAsm') ? 'current' : '' }}">
-                    <a href="{{ route('performanceAsm') }}">Asm Performance</a>
                 </li>
             </ul>
             <form method="POST" action="{{ route('logout') }}">

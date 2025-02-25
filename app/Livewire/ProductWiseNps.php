@@ -91,10 +91,10 @@ class ProductWiseNps extends Component
                 ];
             }
 
-            $surveyName = Survey::where('id', $surveyId)->value('survey_name');
+            $surveyName = Survey::where('id', $surveyId)->value('name');
 
             $surveyData[] = [
-                'survey_name' => $surveyName,
+                'name' => $surveyName,
                 'monthly_data' => $monthlyData,
             ];
         }

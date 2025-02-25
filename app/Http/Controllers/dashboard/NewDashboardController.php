@@ -61,6 +61,12 @@ class NewDashboardController extends Controller
         return view('dashboard.region-wise');
     }
 
+    public function cityWiseData($state)
+    {
+        $state = base64_decode($state);
+        return view('dashboard.city-wise-data', compact('state'));
+    }
+
     public function voc()
     {
         return view('dashboard.voc');
@@ -134,7 +140,7 @@ class NewDashboardController extends Controller
     {
         $surveys = Survey::where('is_published', '1')
             ->whereIn('id', [1, 4, 5, 6, 7, 8])
-            ->select('id', 'survey_name')
+            ->select('id', 'name')
             ->get();
 
         foreach ($surveys as $survey) {
@@ -415,6 +421,96 @@ class NewDashboardController extends Controller
                         'month' => $row->month,
                         'year' => $row->year,
                         'state' => $row->state,
+                    ],
+                    [
+                        'triggered_count' => $triggeredCount,
+                        'response_count' => $responseCount,
+                        'response_percentage' => round($responsePercentage, 2),
+                        'nps_score' => round($npsScore, 2),
+                        'promoters' => $promoters,
+                        'detractors' => $detractors,
+                        'updated_at' => Carbon::now(),
+                    ]
+                );
+            }
+        }
+    }
+
+    public function storeNpsAggregateStateCity()
+    {
+        $surveys = Survey::where('is_published', '1')->where('id', 4)->get();
+
+        $startDate = '2024-01-01';
+        $endDate = now()->toDateString();
+
+        foreach ($surveys as $survey) {
+            $surveyId = $survey->id;
+            $responseTable = 'survey_dynamic_id_' . $surveyId;
+            $triggeredTable = 'survey_dynamic_id_' . $surveyId . '_nr';
+
+            $npsSlug = SurveyQuestion::where('survey_id', $surveyId)
+                ->whereIn('question_type', ['NPS_2', 'NPS_1'])
+                ->value('question_slug');
+
+            $triggeredData = DB::table($triggeredTable)
+                ->select(
+                    DB::raw('
+                    COUNT(*) AS triggered_count,
+                    MONTH(created_at) AS month,
+                    YEAR(created_at) AS year,
+                    UPPER(state) AS state,
+                    UPPER(city) AS city
+                ')
+                )
+                ->whereBetween('created_at', [$startDate, $endDate])
+                ->whereNotNull('state')
+                ->where('state', '<>', '')
+                ->groupBy(DB::raw('YEAR(created_at), MONTH(created_at), state, city'))
+                ->get();
+
+            $responseData = DB::table($responseTable . ' AS r')
+                ->join($triggeredTable . ' AS t', 'r.survey_response_id', '=', 't.survey_response_id')
+                ->select(
+                    DB::raw('
+                    MONTH(r.created_at) AS month,
+                    YEAR(r.created_at) AS year,
+                    COUNT(r.id) AS response_count,
+                    UPPER(t.state) AS state,
+                    UPPER(t.city) AS city,
+                    SUM(CASE WHEN ' . $npsSlug . ' >= 9 THEN 1 ELSE 0 END) AS promoters,
+                    SUM(CASE WHEN ' . $npsSlug . ' <= 6 THEN 1 ELSE 0 END) AS detractors
+                ')
+                )
+                ->whereBetween('r.created_at', [$startDate, $endDate])
+                ->whereNotNull('t.state')
+                ->where('t.state', '<>', '')
+                ->whereNotNull($npsSlug)
+                ->groupBy(DB::raw('YEAR(r.created_at), MONTH(r.created_at), t.state, t.city'))
+                ->get();
+
+            foreach ($responseData as $row) {
+                $triggeredRow = $triggeredData->firstWhere(function ($item) use ($row) {
+                    return $item->month == $row->month && $item->year == $row->year && $item->state == $row->state;
+                });
+
+                $responseCount = $row->response_count;
+                $promoters = $row->promoters;
+                $detractors = $row->detractors;
+                $triggeredCount = $triggeredRow ? $triggeredRow->triggered_count : 0;
+
+                $npsScore = $responseCount > 0
+                    ? (($promoters - $detractors) / $responseCount) * 100
+                    : 0;
+
+                $responsePercentage = min($triggeredCount > 0 ? ($responseCount / $triggeredCount) * 100 : 0, 100);
+
+                DB::table('survey_monthly_aggregate_city')->updateOrInsert(
+                    [
+                        'survey_id' => $surveyId,
+                        'month' => $row->month,
+                        'year' => $row->year,
+                        'state' => $row->state,
+                        'city' => $row->city,
                     ],
                     [
                         'triggered_count' => $triggeredCount,

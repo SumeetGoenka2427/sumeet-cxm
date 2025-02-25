@@ -15,14 +15,14 @@
             <div class="d-flex align-items-center gap-2">
 
             </div>
-            <livewire:date-filter :filters="['survey', 'dateRange', 'year', 'month']" />
+            <livewire:date-filter :filters="['survey', 'year', 'month']" />
         </div>
         <div class="container-fluid">
             <div class="cardBox mb-3">
                 <h3 class="fs-6 fw-bold  mb-4">Product wise Onboarding NPS Summary</h3>
                 @foreach ($surveyData as $survey)
                     <div class="d-flex justify-content-between">
-                        <h3 class="fs-7 fw-semibold mb-3">{{ $survey['survey_name'] }}</h3>
+                        <h3 class="fs-7 fw-semibold mb-3">{{ $survey['name'] }}</h3>
                         <div class="dropdown ">
                             <button class="bg-transparent border-0 p-0" type="button" data-bs-toggle="dropdown"
                                 aria-expanded="false">

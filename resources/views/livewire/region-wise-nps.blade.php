@@ -21,7 +21,7 @@
         </div>
         <div class="container-fluid">
             <div class="cardBox mb-3">
-                <h3 class="fs-6 fw-bold mb-3">State wise NPS & Response</h3>
+                <h3 class="fs-6 fw-bold mb-3">State Wise Performance</h3>
                 <div class="row px-md-1">
                     <div class="col-md-7 px-md-2">
                         <div id="stateMap" style="width: 100%;height: 400px;"></div>
@@ -33,7 +33,9 @@
                                     <tr>
                                         <th>States</th>
                                         <th class="text-center">Responses</th>
-                                        <th class="text-center">NPS</th>
+                                        <th class="text-center">Performance</th>
+                                        <th class="text-center">City</th>
+
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -42,6 +44,10 @@
                                             <td>{{ $data['state'] }}</td>
                                             <td class="text-center">{{ number_format($data['response_count']) }}</td>
                                             <td class="text-center">{{ $data['nps_score'] }}</td>
+                                            <td class="text-center">
+                                                <a
+                                                    href="{{ route('cityWiseData', ['state' => base64_encode($data['state'])]) }}">View</a>
+                                            </td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -111,12 +117,23 @@
         polygonTemplate.nonScalingStroke = true;
         polygonTemplate.strokeWidth = 0.5;
 
+        polygonTemplate.events.on("hit", function(ev) {
+            let state = ev.target.dataItem.dataContext.state;
+            if (state) {
+                let encodedState = btoa(state); // Base64 encode the state
+                window.location.href = "{{ route('cityWiseData', ['state' => '__STATE__']) }}".replace('__STATE__',
+                    encodedState);
+            }
+        });
+
+
+
         let hs = polygonTemplate.states.create("hover");
         hs.properties.fill = am4core.color("#0066FF"); //Blue
 
         function getHeatmapColor(nps) {
             if (nps >= 60) return "rgba(0, 128, 0, 0.8)"; // Green
-            if (nps >= 50) return "rgba(255, 165, 0, 0.8)"; // Amber
+            if (nps >= 45) return "rgba(255, 165, 0, 0.8)"; // Amber
             return "rgba(255, 0, 0, 0.8)"; // Red
         }
     </script>
