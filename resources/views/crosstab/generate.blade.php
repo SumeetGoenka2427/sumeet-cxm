@@ -24,7 +24,7 @@
                                     @foreach ($columns as $col)
                                         <th>{{ $col }}</th>
                                     @endforeach
-                                </tr>\
+                                </tr>
                             </thead>
                             <tbody>
                                 @foreach ($crosstab as $rowKey => $rowData)
