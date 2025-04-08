@@ -416,22 +416,22 @@
                         <table class="table table-bordered table-hover">
                             <thead>
                                 <tr class="bg-gray-100">
-                                    <th class="px-4 py-2 border">Lead Source</th>
-                                    <th class="px-4 py-2 border">State</th>
-                                    <th class="px-4 py-2 border">City</th>
-                                    <th class="px-4 py-2 border">NPS</th>
-                                    <th class="px-4 py-2 border">Responses</th>
-                                    <th class="px-4 py-2 border">Details</th>
+                                    <th class="px-4 py-2 border text-center">Lead Source</th>
+                                    <th class="px-4 py-2 border text-center">State</th>
+                                    <th class="px-4 py-2 border text-center">City</th>
+                                    <th class="px-4 py-2 border text-center">NPS</th>
+                                    <th class="px-4 py-2 border text-center">Responses</th>
+                                    <th class="px-4 py-2 border text-center">Details</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($leadSourceNps as $row)
                                 <tr>
-                                    <td class="px-4 py-2 border">{{ $row['lead_source'] }}</td>
-                                    <td class="px-4 py-2 border">{{ $row['state'] }}</td>
-                                    <td class="px-4 py-2 border">{{ $row['city'] }}</td>
-                                    <td class="px-4 py-2 border">{{ $row['nps'] }}</td>
-                                    <td class="px-4 py-2 border">{{ $row['responses'] }}</td>
+                                    <td class="px-4 py-2 border text-center">{{ $row['lead_source'] }}</td>
+                                    <td class="px-4 py-2 border text-center">{{ $row['state'] }}</td>
+                                    <td class="px-4 py-2 border text-center">{{ $row['city'] }}</td>
+                                    <td class="px-4 py-2 border text-center">{{ $row['nps'] }}</td>
+                                    <td class="px-4 py-2 border text-center">{{ $row['responses'] }}</td>
                                     <td class="text-center">
                                         <button
                                             wire:click="leadDetails('{{ $row['lead_source'] }}', '{{ $row['city'] }}', '{{ $row['survey'] }}')"
@@ -454,23 +454,23 @@
                         <table class="table table-bordered table-hover">
                             <thead>
                                 <tr class="bg-gray-100">
-                                    <th class="px-4 py-2 border">Lead ID</th>
-                                    <th class="px-4 py-2 border">Lead Pin Code</th>
-                                    <th class="px-4 py-2 border">Lead Status</th>
-                                    <th class="px-4 py-2 border">Site Visit Date</th>
-                                    <th class="px-4 py-2 border">Visit Status</th>
-                                    <th class="px-4 py-2 border">NPS</th>
+                                    <th class="px-4 py-2 border text-center">Lead ID</th>
+                                    <th class="px-4 py-2 border text-center">Lead Pin Code</th>
+                                    <th class="px-4 py-2 border text-center">Lead Status</th>
+                                    <th class="px-4 py-2 border text-center">Site Visit Date</th>
+                                    <th class="px-4 py-2 border text-center">Visit Status</th>
+                                    <th class="px-4 py-2 border text-center">NPS</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($leadDetailsData as $lead)
                                 <tr>
-                                    <td class="px-4 py-2 border">{{ $lead['lead_id'] }}</td>
-                                    <td class="px-4 py-2 border">{{ $lead['pin_code'] }}</td>
-                                    <td class="px-4 py-2 border">{{ $lead['status'] }}</td>
-                                    <td class="px-4 py-2 border">{{ $lead['visit_date'] }}</td>
-                                    <td class="px-4 py-2 border">{{ $lead['visit_status'] }}</td>
-                                    <td class="px-4 py-2 border">{{ $lead['nps'] }}</td>
+                                    <td class="px-4 py-2 border text-center">{{ $lead['lead_id'] }}</td>
+                                    <td class="px-4 py-2 border text-center">{{ $lead['pin_code'] }}</td>
+                                    <td class="px-4 py-2 border text-center">{{ $lead['status'] }}</td>
+                                    <td class="px-4 py-2 border text-center">{{ $lead['visit_date'] }}</td>
+                                    <td class="px-4 py-2 border text-center">{{ $lead['visit_status'] }}</td>
+                                    <td class="px-4 py-2 border text-center">{{ $lead['nps'] }}</td>
                                 </tr>
                                 @endforeach
                             </tbody>

@@ -1,6 +1,70 @@
 <div>
     <div class="dashboardMain">
+        <div class="profileHeader">
+            <div class="d-flex align-items-center gap-2">
+                <span id="greeting"></span>
+            </div>
+            <livewire:date-filter :filters="['survey', 'month', 'year']" />
+        </div>
         <div class="container-fluid">
+            <div class="row mb-3  px-md-1 scrollSection" id="summarySection">
+                <div class="col-md-3 px-md-2">
+                    <div class="cardBox countResponase h-100">
+                        <figure class="m-0 position-absolute end-0 top-0">
+                            <img src="{{ asset('dashboard-img/contactresponded.svg') }}" alt="survey-invitations"
+                                width="70">
+                        </figure>
+                        <p>Data Triggered</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <b class="border-end-0">{{ $npsData['triggered_count'] }}</b>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 px-md-2">
+                    <div class="cardBox countResponase h-100">
+                        <figure class="m-0 position-absolute end-0 top-0">
+                            <img src="{{ asset('dashboard-img/survey-invitations.svg') }}" alt="survey-invitations"
+                                width="70">
+                        </figure>
+                        <p>Response Received</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <b class="border-end-0">{{ $npsData['response_count'] }}</b>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 px-md-2">
+                    <div class="cardBox countResponase h-100">
+                        <figure class="m-0 position-absolute end-0 top-0">
+                            <img src="{{ asset('dashboard-img/percentage-response.svg') }}" alt="survey-invitations"
+                                width="70">
+                        </figure>
+                        <p>% Response</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <b class="border-end-0">{{ $npsData['response_percentage'] }}%</b>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 px-md-2">
+                    <div class="cardBox countResponase p-2 h-100">
+                        <figure class="m-0 position-absolute end-0 top-0">
+                            <img src="{{ asset('dashboard-img/nps-score.svg') }}" alt="survey-invitations"
+                                width="70">
+                        </figure>
+                        <p>NPS Score</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <b class="border-end-0">{{ $npsData['nps_score'] }}</b>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="cardBox mb-3">
 
                 {{-- Survey-wise NPS --}}
@@ -452,8 +516,8 @@
             series: parallelData.map((item, i) => ({
                 name: item.category,
                 data: [
-                    item.sentiment, // Raw value (-5 to +5)
-                    item.nps // Raw value (0–100)
+                    item.sentiment,
+                    item.nps
                 ],
                 color: Highcharts.getOptions().colors[i % 10],
                 dashStyle: i % 2 === 0 ? 'Solid' : 'Dash'
@@ -476,6 +540,26 @@
                 align: 'right',
                 verticalAlign: 'middle'
             }
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const greetingEl = document.getElementById('greeting');
+            const now = new Date();
+            const hour = now.getHours();
+            let greeting = 'Hello';
+
+            if (hour >= 5 && hour < 12) {
+                greeting = 'Good Morning';
+            } else if (hour >= 12 && hour < 17) {
+                greeting = 'Good Afternoon';
+            } else if (hour >= 17 && hour < 22) {
+                greeting = 'Good Evening';
+            } else {
+                greeting = 'Good Night';
+            }
+
+            greetingEl.innerText = greeting;
         });
     </script>
 </div>

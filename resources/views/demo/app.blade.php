@@ -33,11 +33,11 @@
             <h3>DASHBOARD CONTENTS</h3>
             <ul class="mt-3">
                 <li class="{{ request()->routeIs('summary.dashboard') ? 'current' : '' }}">
-                    <a href="{{ route('summary.dashboard') }}">SUMMARY</a>
+                    <a href="{{ route('summary.dashboard') }}">Dashboard</a>
                 </li>
 
                 <li class="{{ request()->routeIs('demo.dashboard') ? 'current' : '' }}">
-                    <a href="{{ route('demo.dashboard') }}">State wise NPS & Response</a>
+                    <a href="{{ route('demo.dashboard') }}">State Wise NPS </a>
                 </li>
             </ul>
 

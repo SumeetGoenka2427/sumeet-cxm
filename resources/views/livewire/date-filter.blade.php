@@ -1,7 +1,7 @@
 <div class="d-flex align-items-center gap-3">
     @if (in_array('survey', $filters))
         <div>
-            <select wire:change="updateSelectedSurvey($event.target.value)" class="form-select">
+            <select wire:change="updateSelectedSurvey($event.target.value)" class="form-select" style="font-size:14px">
                 <option value="">Select Survey</option>
                 @foreach ($surveys as $survey)
                     <option value="{{ $survey['id'] }}" @selected($selectedSurvey == $survey['id'])>
@@ -14,7 +14,7 @@
 
     @if (in_array('month', $filters))
         <div>
-            <select wire:change="updateSelectedMonth($event.target.value)" class="form-select">
+            <select wire:change="updateSelectedMonth($event.target.value)" class="form-select" style="font-size:14px">
                 <option value="">Select Month</option>
                 @for ($month = 1; $month <= 12; $month++)
                     @php $paddedMonth = str_pad($month, 2, '0', STR_PAD_LEFT); @endphp
@@ -28,7 +28,7 @@
 
     @if (in_array('year', $filters))
         <div>
-            <select wire:change="updateSelectedYear($event.target.value)" class="form-select">
+            <select wire:change="updateSelectedYear($event.target.value)" class="form-select" style="font-size:14px">
                 <option value="">Select Year</option>
                 @foreach (range(now()->year - 5, now()->year) as $year)
                     <option value="{{ $year }}" @selected($selectedYear == $year)>
