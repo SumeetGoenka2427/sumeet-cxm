@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\dashboard\CrosstabController;
+use App\Http\Controllers\dashboard\DemoController;
 use App\Http\Controllers\dashboard\NewDashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Survey\CreateSurveyController;
@@ -18,6 +19,8 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 Route::get('survey-list', [CreateSurveyController::class, 'surveyList'])->name('surveyList');
 Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])->name('create-survey');
 Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');
+
+Route::get('demo-dashboard', [DemoController::class, 'index'])->name('demo.dashboard');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('new-dashboard', [NewDashboardController::class, 'dashboard'])->name('new-dashboard');
