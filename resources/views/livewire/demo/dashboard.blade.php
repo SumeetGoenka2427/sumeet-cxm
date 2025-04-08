@@ -3,184 +3,380 @@
         .tableDiv {
             max-height: 300px;
             overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
         }
 
-        .table-body {
-            max-height: calc(5 * 40px);
-            overflow-y: auto;
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            position: sticky;
+            top: 0;
+            background: #f8f9fa;
+            z-index: 10;
+        }
+
+        .zone-tabs .nav-link {
+            padding: 8px 15px;
+            font-size: 14px;
+            border-radius: 20px;
+            margin-right: 5px;
+            color: #495057;
+            border: 1px solid #dee2e6;
+        }
+
+        .zone-tabs .nav-link.active {
+            background-color: #0d6efd;
+            color: white;
+            border-color: #0d6efd;
+        }
+
+        .cardBox {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .zone-content h5 {
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .btn-details {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #495057;
+        }
+
+        .btn-details:hover {
+            background: #e9ecef;
         }
     </style>
 
     <div class="dashboardMain">
         <div class="container-fluid">
             <div class="cardBox mb-3">
-
-
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h3 class="fs-6 fw-bold m-0">Region Wise NPS | All Products</h3>
-                    <ul class="nav nav-pills m-0 tabsPd" id="pills-tab" role="tablist">
+                    <ul class="nav nav-pills m-0 zone-tabs" id="pills-tab" role="tablist">
                         <li class="nav-item">
-                            <button class="nav-link zone-btn active" data-zone="all" type="button"
-                                onclick="resetMap(this)">All
-                                Zones</button>
+                            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#all-zones"
+                                type="button">All Zones</button>
                         </li>
                         <li class="nav-item">
-                            <button class="nav-link zone-btn" data-zone="North" type="button"
-                                onclick="filterZone('North', this)">North</button>
+                            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#north-zone"
+                                type="button">North</button>
                         </li>
                         <li class="nav-item">
-                            <button class="nav-link zone-btn" data-zone="South" type="button"
-                                onclick="filterZone('South', this)">South</button>
+                            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#south-zone"
+                                type="button">South</button>
                         </li>
                         <li class="nav-item">
-                            <button class="nav-link zone-btn" data-zone="East" type="button"
-                                onclick="filterZone('East', this)">East</button>
+                            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#east-zone"
+                                type="button">East</button>
                         </li>
                         <li class="nav-item">
-                            <button class="nav-link zone-btn" data-zone="West" type="button"
-                                onclick="filterZone('West', this)">West</button>
+                            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#west-zone"
+                                type="button">West</button>
                         </li>
                         <li class="nav-item">
-                            <button class="nav-link zone-btn" data-zone="Central" type="button"
-                                onclick="filterZone('Central', this)">Central</button>
+                            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#central-zone"
+                                type="button">Central</button>
                         </li>
                     </ul>
                 </div>
 
-                <div class="row align-items-center mt-5">
+                <div class="row align-items-center mt-4">
                     <div class="col-md-6 px-md-2 text-center">
-                        <div id="regionMap" style="width: 100%; height: 300px;"></div>
+                        <div id="regionMap" style="width: 100%; height: 300px; border-radius: 8px;"></div>
                     </div>
                     <div class="col-md-6 px-md-2">
-                        <div id="zone-all" class="zone-content">
-                            <h5>All Zones</h5>
-                            <div class="table-responsive tableDiv">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center">Sr No.</th>
-                                            <th class="text-center">Journey</th>
-                                            <th class="text-center">State</th>
-                                            <th class="text-center">NPS</th>
-                                            <th class="text-center">Responses</th>
-                                            <th class="text-center">Details</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="table-body-all"></tbody>
-                                </table>
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="all-zones">
+                                <h5>All Zones</h5>
+                                <div class="table-responsive tableDiv">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center">Sr No.</th>
+                                                <th>Journey</th>
+                                                <th>State</th>
+                                                <th class="text-center">NPS</th>
+                                                <th class="text-center">Responses</th>
+                                                <th class="text-center">Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($npsData['all'] as $group)
+                                                @foreach ($group['data'] as $index => $item)
+                                                    <tr>
+                                                        <td class="text-center">{{ $index + 1 }}</td>
+                                                        <td>{{ $item['survey'] }}</td>
+                                                        <td>{{ $item['region'] }}</td>
+                                                        <td class="text-center">{{ $item['nps'] }}</td>
+                                                        <td class="text-center">{{ $item['responses'] }}</td>
+                                                        <td class="text-center">
+                                                            <button
+                                                                wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
+                                                                class="btn btn-details btn-sm">
+                                                                <i class="fas fa-eye"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
-                        </div>
 
-                        <div id="zone-North" class="zone-content" style="display: none;">
-                            <h5>North Zone</h5>
-                            <div class="table-responsive tableDiv">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center">Sr No.</th>
-                                            <th class="text-center">Journey</th>
-                                            <th class="text-center">State</th>
-                                            <th class="text-center">NPS</th>
-                                            <th class="text-center">Responses</th>
-                                            <th class="text-center">Details</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="table-body-North"></tbody>
-                                </table>
+                            <div class="tab-pane fade" id="north-zone">
+                                <h5>North Zone</h5>
+                                <div class="table-responsive tableDiv">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center">Sr No.</th>
+                                                <th>Journey</th>
+                                                <th>State</th>
+                                                <th class="text-center">NPS</th>
+                                                <th class="text-center">Responses</th>
+                                                <th class="text-center">Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if (isset($npsData['North']))
+                                                @foreach ($npsData['North'] as $group)
+                                                    @foreach ($group['data'] as $index => $item)
+                                                        <tr>
+                                                            <td class="text-center">{{ $index + 1 }}</td>
+                                                            <td>{{ $item['survey'] }}</td>
+                                                            <td>{{ $item['region'] }}</td>
+                                                            <td class="text-center">{{ $item['nps'] }}</td>
+                                                            <td class="text-center">{{ $item['responses'] }}</td>
+                                                            <td class="text-center">
+                                                                <button
+                                                                    wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
+                                                                    class="btn btn-details btn-sm">
+                                                                    <i class="fas fa-eye"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                @endforeach
+                                            @else
+                                                <tr>
+                                                    <td colspan="6" class="text-center text-muted">No data available
+                                                    </td>
+                                                </tr>
+                                            @endif
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
-                        </div>
 
-                        <div id="zone-South" class="zone-content" style="display: none;">
-                            <h5>South Zone</h5>
-                            <div class="table-responsive tableDiv">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center">Sr No.</th>
-                                            <th class="text-center">Journey</th>
-                                            <th class="text-center">State</th>
-                                            <th class="text-center">NPS</th>
-                                            <th class="text-center">Responses</th>
-                                            <th class="text-center">Details</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="table-body-South"></tbody>
-                                </table>
+                            <div class="tab-pane fade" id="south-zone">
+                                <h5>South Zone</h5>
+                                <div class="table-responsive tableDiv">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center">Sr No.</th>
+                                                <th>Journey</th>
+                                                <th>State</th>
+                                                <th class="text-center">NPS</th>
+                                                <th class="text-center">Responses</th>
+                                                <th class="text-center">Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if (isset($npsData['South']))
+                                                @foreach ($npsData['South'] as $group)
+                                                    @foreach ($group['data'] as $index => $item)
+                                                        <tr>
+                                                            <td class="text-center">{{ $index + 1 }}</td>
+                                                            <td>{{ $item['survey'] }}</td>
+                                                            <td>{{ $item['region'] }}</td>
+                                                            <td class="text-center">{{ $item['nps'] }}</td>
+                                                            <td class="text-center">{{ $item['responses'] }}</td>
+                                                            <td class="text-center">
+                                                                <button
+                                                                    wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
+                                                                    class="btn btn-details btn-sm">
+                                                                    <i class="fas fa-eye"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                @endforeach
+                                            @else
+                                                <tr>
+                                                    <td colspan="6" class="text-center text-muted">No data available
+                                                    </td>
+                                                </tr>
+                                            @endif
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
-                        </div>
 
-                        <div id="zone-East" class="zone-content" style="display: none;">
-                            <h5>East Zone</h5>
-                            <div class="table-responsive tableDiv">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center">Sr No.</th>
-                                            <th class="text-center">Journey</th>
-                                            <th class="text-center">State</th>
-                                            <th class="text-center">NPS</th>
-                                            <th class="text-center">Responses</th>
-                                            <th class="text-center">Details</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="table-body-East"></tbody>
-                                </table>
+                            <div class="tab-pane fade" id="east-zone">
+                                <h5>East Zone</h5>
+                                <div class="table-responsive tableDiv">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center">Sr No.</th>
+                                                <th>Journey</th>
+                                                <th>State</th>
+                                                <th class="text-center">NPS</th>
+                                                <th class="text-center">Responses</th>
+                                                <th class="text-center">Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if (isset($npsData['East']))
+                                                @foreach ($npsData['East'] as $group)
+                                                    @foreach ($group['data'] as $index => $item)
+                                                        <tr>
+                                                            <td class="text-center">{{ $index + 1 }}</td>
+                                                            <td>{{ $item['survey'] }}</td>
+                                                            <td>{{ $item['region'] }}</td>
+                                                            <td class="text-center">{{ $item['nps'] }}</td>
+                                                            <td class="text-center">{{ $item['responses'] }}</td>
+                                                            <td class="text-center">
+                                                                <button
+                                                                    wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
+                                                                    class="btn btn-details btn-sm">
+                                                                    <i class="fas fa-eye"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                @endforeach
+                                            @else
+                                                <tr>
+                                                    <td colspan="6" class="text-center text-muted">No data
+                                                        available</td>
+                                                </tr>
+                                            @endif
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
-                        </div>
-                        <div id="zone-West" class="zone-content" style="display: none;">
-                            <h5>West Zone</h5>
-                            <div class="table-responsive tableDiv">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center">Sr No.</th>
-                                            <th class="text-center">Journey</th>
-                                            <th class="text-center">State</th>
-                                            <th class="text-center">NPS</th>
-                                            <th class="text-center">Responses</th>
-                                            <th class="text-center">Details</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="table-body-West"></tbody>
-                                </table>
-                            </div>
-                        </div>
 
-                        <div id="zone-Central" class="zone-content" style="display: none;">
-                            <h5>Central Zone</h5>
-                            <div class="table-responsive tableDiv">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center">Sr No.</th>
-                                            <th class="text-center">Journey</th>
-                                            <th class="text-center">State</th>
-                                            <th class="text-center">NPS</th>
-                                            <th class="text-center">Responses</th>
-                                            <th class="text-center">Details</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="table-body-Central"></tbody>
-                                </table>
+                            <div class="tab-pane fade" id="west-zone">
+                                <h5>West Zone</h5>
+                                <div class="table-responsive tableDiv">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center">Sr No.</th>
+                                                <th>Journey</th>
+                                                <th>State</th>
+                                                <th class="text-center">NPS</th>
+                                                <th class="text-center">Responses</th>
+                                                <th class="text-center">Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if (isset($npsData['West']))
+                                                @foreach ($npsData['West'] as $group)
+                                                    @foreach ($group['data'] as $index => $item)
+                                                        <tr>
+                                                            <td class="text-center">{{ $index + 1 }}</td>
+                                                            <td>{{ $item['survey'] }}</td>
+                                                            <td>{{ $item['region'] }}</td>
+                                                            <td class="text-center">{{ $item['nps'] }}</td>
+                                                            <td class="text-center">{{ $item['responses'] }}</td>
+                                                            <td class="text-center">
+                                                                <button
+                                                                    wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
+                                                                    class="btn btn-details btn-sm">
+                                                                    <i class="fas fa-eye"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                @endforeach
+                                            @else
+                                                <tr>
+                                                    <td colspan="6" class="text-center text-muted">No data
+                                                        available</td>
+                                                </tr>
+                                            @endif
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane fade" id="central-zone">
+                                <h5>Central Zone</h5>
+                                <div class="table-responsive tableDiv">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center">Sr No.</th>
+                                                <th>Journey</th>
+                                                <th>State</th>
+                                                <th class="text-center">NPS</th>
+                                                <th class="text-center">Responses</th>
+                                                <th class="text-center">Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if (isset($npsData['Central']))
+                                                @foreach ($npsData['Central'] as $group)
+                                                    @foreach ($group['data'] as $index => $item)
+                                                        <tr>
+                                                            <td class="text-center">{{ $index + 1 }}</td>
+                                                            <td>{{ $item['survey'] }}</td>
+                                                            <td>{{ $item['region'] }}</td>
+                                                            <td class="text-center">{{ $item['nps'] }}</td>
+                                                            <td class="text-center">{{ $item['responses'] }}</td>
+                                                            <td class="text-center">
+                                                                <button
+                                                                    wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
+                                                                    class="btn btn-details btn-sm">
+                                                                    <i class="fas fa-eye"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                @endforeach
+                                            @else
+                                                <tr>
+                                                    <td colspan="6" class="text-center text-muted">No data
+                                                        available</td>
+                                                </tr>
+                                            @endif
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-
                 <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
-                    <h3 class="fs-7 fw-semibold m-0">City Wise NPS</h3>
+                    <h3 class="fs-6 fw-semibold m-0">City Wise NPS</h3>
                 </div>
 
-                <div wire:key="city-nps-table">
+                <div>
                     @if (!empty($cityNpsMap))
-                            <div class="table-responsive tableDiv">
-                            <table class="table table-bordered">
+                        <div class="table-responsive tableDiv">
+                            <table class="table table-bordered table-hover">
                                 <thead>
                                     <tr>
                                         <th class="text-center">Sr No.</th>
-                                        <th class="text-center">Journey</th>
-                                        <th class="text-center">City</th>
+                                        <th>Journey</th>
+                                        <th>City</th>
                                         <th class="text-center">NPS</th>
                                         <th class="text-center">Responses</th>
                                     </tr>
@@ -189,8 +385,8 @@
                                     @foreach ($cityNpsMap as $index => $city)
                                         <tr>
                                             <td class="text-center">{{ $index + 1 }}</td>
-                                            <td class="text-center">{{ $city['survey'] }}</td>
-                                            <td class="text-center">{{ $city['city'] }}</td>
+                                            <td>{{ $city['survey'] }}</td>
+                                            <td>{{ $city['city'] }}</td>
                                             <td class="text-center">{{ $city['nps'] }}</td>
                                             <td class="text-center">{{ $city['responses'] }}</td>
                                         </tr>
@@ -199,19 +395,20 @@
                             </table>
                         </div>
                     @else
-                        <p class="text-muted">Click a state to view city-wise NPS.</p>
+                        <div class="alert alert-info">
+                            Click on a state's "View Details" button to see city-wise NPS data.
+                        </div>
                     @endif
                 </div>
-
             </div>
         </div>
     </div>
-
 
     <script src="https://www.amcharts.com/lib/4/core.js"></script>
     <script src="https://www.amcharts.com/lib/4/maps.js"></script>
     <script src="https://www.amcharts.com/lib/4/geodata/india2019High.js"></script>
     <script src="https://www.amcharts.com/lib/4/themes/animated.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
 
     <script>
         am4core.useTheme(am4themes_animated);
@@ -234,7 +431,7 @@
             "South": "#99CCFF",
             "East": "#99FF99",
             "West": "#FFCC99",
-            "Central": "#D1B3FF", // Light Purple for Central
+            "Central": "#D1B3FF",
         };
         const zones = {
             "North": ["IN-JK", "IN-LA", "IN-PB", "IN-HR", "IN-HP", "IN-UT", "IN-DL", "IN-CH", "IN-RJ", "IN-UP"],
@@ -243,29 +440,18 @@
             "East": ["IN-WB", "IN-OR", "IN-JH", "IN-BR", "IN-SK", "IN-AS", "IN-AR", "IN-MN", "IN-NL", "IN-MZ", "IN-TR",
                 "IN-ML"
             ],
-            "Central": ["IN-MP", "IN-CH", "IN-UP", "IN-CG"] // MP, Chhattisgarh, parts of UP & CH
+            "Central": ["IN-MP", "IN-CH", "IN-UP", "IN-CG"]
         };
-
 
         const allStates = [].concat(...Object.values(zones));
 
-        // Inline NPS data from Blade (provided via Livewire)
-        const npsData = @json($npsData);
-
         document.addEventListener('DOMContentLoaded', () => {
-            setMapDataForAllZones();
-            fetchNpsData("all");
-        });
-
-        function setMapDataForAllZones() {
+            // Initialize map with all zones
             polygonSeries.data = allStates.map(state => ({
                 id: state,
                 fill: am4core.color(zoneColors[getZoneForState(state)])
             }));
-            polygonSeries.invalidateData();
-            showZoneContent("all");
-            updateActiveButton(document.querySelector('[data-zone="all"]'));
-        }
+        });
 
         function getZoneForState(state) {
             for (const zone in zones) {
@@ -276,79 +462,25 @@
             return null;
         }
 
-        function filterZone(selectedZone, button) {
-            polygonSeries.data = allStates.map(state => ({
-                id: state,
-                fill: am4core.color(zones[selectedZone].includes(state) ? zoneColors[selectedZone] : "#E0E0E0")
-            }));
-            polygonSeries.invalidateData();
-            chart.goHome();
-            showZoneContent(selectedZone);
-            updateActiveButton(button);
-            fetchNpsData(selectedZone);
-        }
-
-        function resetMap(button = null) {
-            setMapDataForAllZones();
-            chart.goHome();
-            updateActiveButton(button || document.querySelector('[data-zone="all"]'));
-            fetchNpsData("all");
-        }
-
-        function updateActiveButton(activeButton) {
-            document.querySelectorAll(".zone-btn").forEach(btn => btn.classList.remove("active"));
-            if (activeButton) activeButton.classList.add("active");
-        }
-
-        function fetchNpsData(region) {
-            const surveyGroups = npsData[region] || [];
-            let flatData = [];
-
-            // Flatten the nested survey > data structure
-            surveyGroups.forEach(group => {
-                if (group.data && Array.isArray(group.data)) {
-                    flatData = flatData.concat(group.data);
+        document.querySelectorAll('.zone-tabs .nav-link').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const target = this.getAttribute('data-bs-target');
+                if (target === '#all-zones') {
+                    polygonSeries.data = allStates.map(state => ({
+                        id: state,
+                        fill: am4core.color(zoneColors[getZoneForState(state)])
+                    }));
+                } else {
+                    const zone = target.replace('#', '').replace('-zone', '');
+                    polygonSeries.data = allStates.map(state => ({
+                        id: state,
+                        fill: am4core.color(zones[zone].includes(state) ? zoneColors[zone] :
+                            "#E0E0E0")
+                    }));
                 }
+                polygonSeries.invalidateData();
+                chart.goHome();
             });
-
-            populateTable(region, flatData);
-        }
-
-        function populateTable(region, data) {
-            const tableBody = document.getElementById(`table-body-${region}`);
-            if (tableBody) {
-                tableBody.innerHTML = "";
-                data.forEach((item, index) => {
-                    tableBody.innerHTML += `
-                    <tr>
-                        <td class="text-center">${index + 1}</td>
-                        <td class="text-center">${item.survey}</td>
-                        <td class="text-center">${item.region}</td>
-                        <td class="text-center">${item.nps}</td>
-                        <td class="text-center">${item.responses}</td>
-                        <td class="text-center">
-                            <button onclick="fetchCityNps('${item.survey}', '${item.region}')" class="btn btn-sm btn-primary">
-                                👁️
-                            </button>
-                        </td>
-                    </tr>
-                `;
-                });
-            }
-        }
-
-        function fetchCityNps(survey, region) {
-            @this.call('fetchCityNps', survey, region);
-        }
-
-        function showZoneContent(zone) {
-            document.querySelectorAll(".zone-content").forEach(div => {
-                div.style.display = "none";
-            });
-            const selectedZoneTable = document.getElementById(`zone-${zone}`);
-            if (selectedZoneTable) {
-                selectedZoneTable.style.display = "block";
-            }
-        }
+        });
     </script>
 </div>
