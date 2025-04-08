@@ -114,22 +114,22 @@
                                         </thead>
                                         <tbody>
                                             @foreach ($npsData['all'] as $group)
-                                                @foreach ($group['data'] as $index => $item)
-                                                    <tr>
-                                                        <td class="text-center">{{ $index + 1 }}</td>
-                                                        <td>{{ $item['survey'] }}</td>
-                                                        <td>{{ $item['region'] }}</td>
-                                                        <td class="text-center">{{ $item['nps'] }}</td>
-                                                        <td class="text-center">{{ $item['responses'] }}</td>
-                                                        <td class="text-center">
-                                                            <button
-                                                                wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
-                                                                class="btn btn-details btn-sm">
-                                                                <i class="fas fa-eye"></i>
-                                                            </button>
-                                                        </td>
-                                                    </tr>
-                                                @endforeach
+                                            @foreach ($group['data'] as $index => $item)
+                                            <tr>
+                                                <td class="text-center">{{ $index + 1 }}</td>
+                                                <td>{{ $item['survey'] }}</td>
+                                                <td>{{ $item['region'] }}</td>
+                                                <td class="text-center">{{ $item['nps'] }}</td>
+                                                <td class="text-center">{{ $item['responses'] }}</td>
+                                                <td class="text-center">
+                                                    <button
+                                                        wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
+                                                        class="btn btn-details btn-sm">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            @endforeach
                                             @endforeach
                                         </tbody>
                                     </table>
@@ -152,29 +152,29 @@
                                         </thead>
                                         <tbody>
                                             @if (isset($npsData['North']))
-                                                @foreach ($npsData['North'] as $group)
-                                                    @foreach ($group['data'] as $index => $item)
-                                                        <tr>
-                                                            <td class="text-center">{{ $index + 1 }}</td>
-                                                            <td>{{ $item['survey'] }}</td>
-                                                            <td>{{ $item['region'] }}</td>
-                                                            <td class="text-center">{{ $item['nps'] }}</td>
-                                                            <td class="text-center">{{ $item['responses'] }}</td>
-                                                            <td class="text-center">
-                                                                <button
-                                                                    wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
-                                                                    class="btn btn-details btn-sm">
-                                                                    <i class="fas fa-eye"></i>
-                                                                </button>
-                                                            </td>
-                                                        </tr>
-                                                    @endforeach
-                                                @endforeach
+                                            @foreach ($npsData['North'] as $group)
+                                            @foreach ($group['data'] as $index => $item)
+                                            <tr>
+                                                <td class="text-center">{{ $index + 1 }}</td>
+                                                <td>{{ $item['survey'] }}</td>
+                                                <td>{{ $item['region'] }}</td>
+                                                <td class="text-center">{{ $item['nps'] }}</td>
+                                                <td class="text-center">{{ $item['responses'] }}</td>
+                                                <td class="text-center">
+                                                    <button
+                                                        wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
+                                                        class="btn btn-details btn-sm">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            @endforeach
+                                            @endforeach
                                             @else
-                                                <tr>
-                                                    <td colspan="6" class="text-center text-muted">No data available
-                                                    </td>
-                                                </tr>
+                                            <tr>
+                                                <td colspan="6" class="text-center text-muted">No data available
+                                                </td>
+                                            </tr>
                                             @endif
                                         </tbody>
                                     </table>
@@ -197,29 +197,29 @@
                                         </thead>
                                         <tbody>
                                             @if (isset($npsData['South']))
-                                                @foreach ($npsData['South'] as $group)
-                                                    @foreach ($group['data'] as $index => $item)
-                                                        <tr>
-                                                            <td class="text-center">{{ $index + 1 }}</td>
-                                                            <td>{{ $item['survey'] }}</td>
-                                                            <td>{{ $item['region'] }}</td>
-                                                            <td class="text-center">{{ $item['nps'] }}</td>
-                                                            <td class="text-center">{{ $item['responses'] }}</td>
-                                                            <td class="text-center">
-                                                                <button
-                                                                    wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
-                                                                    class="btn btn-details btn-sm">
-                                                                    <i class="fas fa-eye"></i>
-                                                                </button>
-                                                            </td>
-                                                        </tr>
-                                                    @endforeach
-                                                @endforeach
+                                            @foreach ($npsData['South'] as $group)
+                                            @foreach ($group['data'] as $index => $item)
+                                            <tr>
+                                                <td class="text-center">{{ $index + 1 }}</td>
+                                                <td>{{ $item['survey'] }}</td>
+                                                <td>{{ $item['region'] }}</td>
+                                                <td class="text-center">{{ $item['nps'] }}</td>
+                                                <td class="text-center">{{ $item['responses'] }}</td>
+                                                <td class="text-center">
+                                                    <button
+                                                        wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
+                                                        class="btn btn-details btn-sm">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            @endforeach
+                                            @endforeach
                                             @else
-                                                <tr>
-                                                    <td colspan="6" class="text-center text-muted">No data available
-                                                    </td>
-                                                </tr>
+                                            <tr>
+                                                <td colspan="6" class="text-center text-muted">No data available
+                                                </td>
+                                            </tr>
                                             @endif
                                         </tbody>
                                     </table>
@@ -242,29 +242,29 @@
                                         </thead>
                                         <tbody>
                                             @if (isset($npsData['East']))
-                                                @foreach ($npsData['East'] as $group)
-                                                    @foreach ($group['data'] as $index => $item)
-                                                        <tr>
-                                                            <td class="text-center">{{ $index + 1 }}</td>
-                                                            <td>{{ $item['survey'] }}</td>
-                                                            <td>{{ $item['region'] }}</td>
-                                                            <td class="text-center">{{ $item['nps'] }}</td>
-                                                            <td class="text-center">{{ $item['responses'] }}</td>
-                                                            <td class="text-center">
-                                                                <button
-                                                                    wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
-                                                                    class="btn btn-details btn-sm">
-                                                                    <i class="fas fa-eye"></i>
-                                                                </button>
-                                                            </td>
-                                                        </tr>
-                                                    @endforeach
-                                                @endforeach
+                                            @foreach ($npsData['East'] as $group)
+                                            @foreach ($group['data'] as $index => $item)
+                                            <tr>
+                                                <td class="text-center">{{ $index + 1 }}</td>
+                                                <td>{{ $item['survey'] }}</td>
+                                                <td>{{ $item['region'] }}</td>
+                                                <td class="text-center">{{ $item['nps'] }}</td>
+                                                <td class="text-center">{{ $item['responses'] }}</td>
+                                                <td class="text-center">
+                                                    <button
+                                                        wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
+                                                        class="btn btn-details btn-sm">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            @endforeach
+                                            @endforeach
                                             @else
-                                                <tr>
-                                                    <td colspan="6" class="text-center text-muted">No data
-                                                        available</td>
-                                                </tr>
+                                            <tr>
+                                                <td colspan="6" class="text-center text-muted">No data
+                                                    available</td>
+                                            </tr>
                                             @endif
                                         </tbody>
                                     </table>
@@ -287,29 +287,29 @@
                                         </thead>
                                         <tbody>
                                             @if (isset($npsData['West']))
-                                                @foreach ($npsData['West'] as $group)
-                                                    @foreach ($group['data'] as $index => $item)
-                                                        <tr>
-                                                            <td class="text-center">{{ $index + 1 }}</td>
-                                                            <td>{{ $item['survey'] }}</td>
-                                                            <td>{{ $item['region'] }}</td>
-                                                            <td class="text-center">{{ $item['nps'] }}</td>
-                                                            <td class="text-center">{{ $item['responses'] }}</td>
-                                                            <td class="text-center">
-                                                                <button
-                                                                    wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
-                                                                    class="btn btn-details btn-sm">
-                                                                    <i class="fas fa-eye"></i>
-                                                                </button>
-                                                            </td>
-                                                        </tr>
-                                                    @endforeach
-                                                @endforeach
+                                            @foreach ($npsData['West'] as $group)
+                                            @foreach ($group['data'] as $index => $item)
+                                            <tr>
+                                                <td class="text-center">{{ $index + 1 }}</td>
+                                                <td>{{ $item['survey'] }}</td>
+                                                <td>{{ $item['region'] }}</td>
+                                                <td class="text-center">{{ $item['nps'] }}</td>
+                                                <td class="text-center">{{ $item['responses'] }}</td>
+                                                <td class="text-center">
+                                                    <button
+                                                        wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
+                                                        class="btn btn-details btn-sm">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            @endforeach
+                                            @endforeach
                                             @else
-                                                <tr>
-                                                    <td colspan="6" class="text-center text-muted">No data
-                                                        available</td>
-                                                </tr>
+                                            <tr>
+                                                <td colspan="6" class="text-center text-muted">No data
+                                                    available</td>
+                                            </tr>
                                             @endif
                                         </tbody>
                                     </table>
@@ -332,29 +332,29 @@
                                         </thead>
                                         <tbody>
                                             @if (isset($npsData['Central']))
-                                                @foreach ($npsData['Central'] as $group)
-                                                    @foreach ($group['data'] as $index => $item)
-                                                        <tr>
-                                                            <td class="text-center">{{ $index + 1 }}</td>
-                                                            <td>{{ $item['survey'] }}</td>
-                                                            <td>{{ $item['region'] }}</td>
-                                                            <td class="text-center">{{ $item['nps'] }}</td>
-                                                            <td class="text-center">{{ $item['responses'] }}</td>
-                                                            <td class="text-center">
-                                                                <button
-                                                                    wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
-                                                                    class="btn btn-details btn-sm">
-                                                                    <i class="fas fa-eye"></i>
-                                                                </button>
-                                                            </td>
-                                                        </tr>
-                                                    @endforeach
-                                                @endforeach
+                                            @foreach ($npsData['Central'] as $group)
+                                            @foreach ($group['data'] as $index => $item)
+                                            <tr>
+                                                <td class="text-center">{{ $index + 1 }}</td>
+                                                <td>{{ $item['survey'] }}</td>
+                                                <td>{{ $item['region'] }}</td>
+                                                <td class="text-center">{{ $item['nps'] }}</td>
+                                                <td class="text-center">{{ $item['responses'] }}</td>
+                                                <td class="text-center">
+                                                    <button
+                                                        wire:click="fetchCityNps('{{ $item['survey'] }}', '{{ $item['region'] }}')"
+                                                        class="btn btn-details btn-sm">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            @endforeach
+                                            @endforeach
                                             @else
-                                                <tr>
-                                                    <td colspan="6" class="text-center text-muted">No data
-                                                        available</td>
-                                                </tr>
+                                            <tr>
+                                                <td colspan="6" class="text-center text-muted">No data
+                                                    available</td>
+                                            </tr>
                                             @endif
                                         </tbody>
                                     </table>
@@ -370,113 +370,113 @@
 
                 <div>
                     @if (!empty($cityNpsMap))
-                        <div class="table-responsive tableDiv">
-                            <table class="table table-bordered table-hover">
-                                <thead>
-                                    <tr>
-                                        <th class="text-center">Sr No.</th>
-                                        <th>Journey</th>
-                                        <th>City</th>
-                                        <th class="text-center">NPS</th>
-                                        <th class="text-center">Responses</th>
-                                        <th class="text-center">Details</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($cityNpsMap as $index => $city)
-                                        <tr>
-                                            <td class="text-center">{{ $index + 1 }}</td>
-                                            <td>{{ $city['survey'] }}</td>
-                                            <td>{{ $city['city'] }}</td>
-                                            <td class="text-center">{{ $city['nps'] }}</td>
-                                            <td class="text-center">{{ $city['responses'] }}</td>
-                                            <td class="text-center">
-                                                <button
-                                                    wire:click="leadSource('{{ $city['survey'] }}', '{{ $city['city'] }}')"
-                                                    class="btn btn-details btn-sm">
-                                                    <i class="fas fa-eye"></i>
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
+                    <div class="table-responsive tableDiv">
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Sr No.</th>
+                                    <th>Journey</th>
+                                    <th>City</th>
+                                    <th class="text-center">NPS</th>
+                                    <th class="text-center">Responses</th>
+                                    <th class="text-center">Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($cityNpsMap as $index => $city)
+                                <tr>
+                                    <td class="text-center">{{ $index + 1 }}</td>
+                                    <td>{{ $city['survey'] }}</td>
+                                    <td>{{ $city['city'] }}</td>
+                                    <td class="text-center">{{ $city['nps'] }}</td>
+                                    <td class="text-center">{{ $city['responses'] }}</td>
+                                    <td class="text-center">
+                                        <button
+                                            wire:click="leadSource('{{ $city['survey'] }}', '{{ $city['city'] }}')"
+                                            class="btn btn-details btn-sm">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                     @else
-                        <div class="alert alert-info">
-                            Click on a state's "View Details" button to see city-wise NPS data.
-                        </div>
+                    <div class="alert alert-info">
+                        Click on a state's "View Details" button to see city-wise NPS data.
+                    </div>
                     @endif
                 </div>
 
                 @if (!empty($leadSourceNps))
-                    <div class="mt-4">
-                        <h5 class="font-bold text-lg mb-2">NPS by Lead Source (City Level)</h5>
-                        <div class="table-responsive tableDiv">
-                            <table class="table table-bordered table-hover">
-                                <thead>
-                                    <tr class="bg-gray-100">
-                                        <th class="px-4 py-2 border">Lead Source</th>
-                                        <th class="px-4 py-2 border">State</th>
-                                        <th class="px-4 py-2 border">City</th>
-                                        <th class="px-4 py-2 border">NPS</th>
-                                        <th class="px-4 py-2 border">Responses</th>
-                                        <th class="px-4 py-2 border">Details</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($leadSourceNps as $row)
-                                        <tr>
-                                            <td class="px-4 py-2 border">{{ $row['lead_source'] }}</td>
-                                            <td class="px-4 py-2 border">{{ $row['state'] }}</td>
-                                            <td class="px-4 py-2 border">{{ $row['city'] }}</td>
-                                            <td class="px-4 py-2 border">{{ $row['nps'] }}</td>
-                                            <td class="px-4 py-2 border">{{ $row['responses'] }}</td>
-                                            <td class="text-center">
-                                                <button
-                                                    wire:click="leadDetails('{{ $row['lead_source'] }}', '{{ $row['city'] }}', '{{ $row['survey'] }}')"
-                                                    class="btn btn-details btn-sm">
-                                                    <i class="fas fa-eye"></i>
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
+                <div class="mt-4">
+                    <h5 class="font-bold text-lg mb-2">NPS by Lead Source (City Level)</h5>
+                    <div class="table-responsive tableDiv">
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="px-4 py-2 border">Lead Source</th>
+                                    <th class="px-4 py-2 border">State</th>
+                                    <th class="px-4 py-2 border">City</th>
+                                    <th class="px-4 py-2 border">NPS</th>
+                                    <th class="px-4 py-2 border">Responses</th>
+                                    <th class="px-4 py-2 border">Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($leadSourceNps as $row)
+                                <tr>
+                                    <td class="px-4 py-2 border">{{ $row['lead_source'] }}</td>
+                                    <td class="px-4 py-2 border">{{ $row['state'] }}</td>
+                                    <td class="px-4 py-2 border">{{ $row['city'] }}</td>
+                                    <td class="px-4 py-2 border">{{ $row['nps'] }}</td>
+                                    <td class="px-4 py-2 border">{{ $row['responses'] }}</td>
+                                    <td class="text-center">
+                                        <button
+                                            wire:click="leadDetails('{{ $row['lead_source'] }}', '{{ $row['city'] }}', '{{ $row['survey'] }}')"
+                                            class="btn btn-details btn-sm">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
                     </div>
+                </div>
                 @endif
 
                 @if (!empty($leadDetailsData))
-                    <div class="mt-4">
-                        <h5 class="font-bold text-lg mb-2">Lead Details</h5>
-                        <div class="table-responsive tableDiv">
-                            <table class="table table-bordered table-hover">
-                                <thead>
-                                    <tr class="bg-gray-100">
-                                        <th class="px-4 py-2 border">Lead ID</th>
-                                        <th class="px-4 py-2 border">Lead Pin Code</th>
-                                        <th class="px-4 py-2 border">Lead Status</th>
-                                        <th class="px-4 py-2 border">Site Visit Date</th>
-                                        <th class="px-4 py-2 border">Visit Status</th>
-                                        <th class="px-4 py-2 border">NPS</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($leadDetailsData as $lead)
-                                        <tr>
-                                            <td class="px-4 py-2 border">{{ $lead['lead_id'] }}</td>
-                                            <td class="px-4 py-2 border">{{ $lead['pin_code'] }}</td>
-                                            <td class="px-4 py-2 border">{{ $lead['status'] }}</td>
-                                            <td class="px-4 py-2 border">{{ $lead['visit_date'] }}</td>
-                                            <td class="px-4 py-2 border">{{ $lead['visit_status'] }}</td>
-                                            <td class="px-4 py-2 border">{{ $lead['nps'] }}</td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
+                <div class="mt-4">
+                    <h5 class="font-bold text-lg mb-2">Lead Details</h5>
+                    <div class="table-responsive tableDiv">
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="px-4 py-2 border">Lead ID</th>
+                                    <th class="px-4 py-2 border">Lead Pin Code</th>
+                                    <th class="px-4 py-2 border">Lead Status</th>
+                                    <th class="px-4 py-2 border">Site Visit Date</th>
+                                    <th class="px-4 py-2 border">Visit Status</th>
+                                    <th class="px-4 py-2 border">NPS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($leadDetailsData as $lead)
+                                <tr>
+                                    <td class="px-4 py-2 border">{{ $lead['lead_id'] }}</td>
+                                    <td class="px-4 py-2 border">{{ $lead['pin_code'] }}</td>
+                                    <td class="px-4 py-2 border">{{ $lead['status'] }}</td>
+                                    <td class="px-4 py-2 border">{{ $lead['visit_date'] }}</td>
+                                    <td class="px-4 py-2 border">{{ $lead['visit_status'] }}</td>
+                                    <td class="px-4 py-2 border">{{ $lead['nps'] }}</td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
                     </div>
+                </div>
                 @endif
             </div>
         </div>
@@ -489,29 +489,23 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
 
     <script>
-        am4core.useTheme(am4themes_animated);
+        function getZoneForState(state) {
+            for (const zone in zones) {
+                if (zones[zone].includes(state)) {
+                    return zone;
+                }
+            }
+            return null;
+        }
 
-        var chart = am4core.create("regionMap", am4maps.MapChart);
-        chart.geodata = am4geodata_india2019High;
-        chart.projection = new am4maps.projections.Miller();
-
-        var polygonSeries = chart.series.push(new am4maps.MapPolygonSeries());
-        polygonSeries.useGeodata = true;
-
-        var polygonTemplate = polygonSeries.mapPolygons.template;
-        polygonTemplate.tooltipText = "{name}";
-        polygonTemplate.nonScalingStroke = true;
-        polygonTemplate.strokeWidth = 0.5;
-        polygonTemplate.propertyFields.fill = "fill";
-
-        const zoneColors = {
+        var zoneColors = {
             "North": "#FF9999",
             "South": "#99CCFF",
             "East": "#99FF99",
             "West": "#FFCC99",
             "Central": "#D1B3FF",
         };
-        const zones = {
+        var zones = {
             "North": ["IN-JK", "IN-LA", "IN-PB", "IN-HR", "IN-HP", "IN-UT", "IN-DL", "IN-CH", "IN-RJ", "IN-UP"],
             "South": ["IN-AP", "IN-KA", "IN-KL", "IN-TN", "IN-TG", "IN-PY", "IN-LD", "IN-AN"],
             "West": ["IN-GJ", "IN-MH", "IN-GA", "IN-DD", "IN-DN"],
@@ -521,24 +515,52 @@
             "Central": ["IN-MP", "IN-CH", "IN-UP", "IN-CG"]
         };
 
-        const allStates = [].concat(...Object.values(zones));
+        function initStateChart() {
+            am4core.useTheme(am4themes_animated);
+            var chart = am4core.create("regionMap", am4maps.MapChart);
+            chart.geodata = am4geodata_india2019High;
+            chart.projection = new am4maps.projections.Miller();
 
-        document.addEventListener('DOMContentLoaded', () => {
-            // Initialize map with all zones
+            var polygonSeries = chart.series.push(new am4maps.MapPolygonSeries());
+            polygonSeries.useGeodata = true;
+
+            var polygonTemplate = polygonSeries.mapPolygons.template;
+            polygonTemplate.tooltipText = "{name}";
+            polygonTemplate.nonScalingStroke = true;
+            polygonTemplate.strokeWidth = 0.5;
+            polygonTemplate.propertyFields.fill = "fill";
+
+
+
+            var allStates = [].concat(...Object.values(zones));
+            console.log(allStates);
             polygonSeries.data = allStates.map(state => ({
                 id: state,
                 fill: am4core.color(zoneColors[getZoneForState(state)])
             }));
+            // document.addEventListener('DOMContentLoaded', () => {
+            //     // Initialize map with all zones
+            //     polygonSeries.data = allStates.map(state => ({
+            //         id: state,
+            //         fill: am4core.color(zoneColors[getZoneForState(state)])
+            //     }));
+            // });
+        }
+
+        window.addEventListener('contentChanged', e => {
+            setTimeout(() => {
+                initStateChart();
+            }, 10)
         });
 
-        function getZoneForState(state) {
-            for (const zone in zones) {
-                if (zones[zone].includes(state)) {
-                    return zone;
-                }
-            }
-            return null;
-        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initStateChart();
+        });
+
+
+
+
 
         document.querySelectorAll('.zone-tabs .nav-link').forEach(tab => {
             tab.addEventListener('click', function() {

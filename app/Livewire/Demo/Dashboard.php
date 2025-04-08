@@ -114,6 +114,8 @@ class Dashboard extends Component
         })->values()->toArray();
 
         $this->cityNpsMap = $grouped;
+
+        $this->dispatch('contentChanged');
     }
 
     public function leadSource($survey, $city)
@@ -149,8 +151,8 @@ class Dashboard extends Component
                 'responses' => $total,
             ];
         }
-
         $this->leadSourceNps = $result;
+        $this->dispatch('contentChanged');
     }
 
     public function leadDetails($leadSource, $city, $survey)
@@ -178,6 +180,7 @@ class Dashboard extends Component
                 'nps' => $lead['NPS Rating'] ?? '',
             ];
         })->values()->all();
+        $this->dispatch('contentChanged');
     }
 
     public function render()
