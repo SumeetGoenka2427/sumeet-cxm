@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Livewire\Demo;
+
+use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
+
+class SummaryDashboard extends Component
+{
+    public $surveyNps = [];
+    public $stateNps = [];
+    public $leadSourceNps = [];
+    public $projectDescriptionNps = [];
+    public $wordCloud = [];
+    public $freeTextGrouped = [];
+    public $sentimentScores = [];
+
+    public function mount()
+    {
+        $filePath = storage_path('app/public/excel/demo-data.xlsx');
+        $data = Excel::toArray([], $filePath)[0];
+        $headers = array_map('trim', $data[0]);
+        $rows = array_slice($data, 1);
+
+        $leads = collect($rows)->map(fn($row) => array_combine($headers, $row))->filter();
+
+        $this->surveyNps = $this->calculateNps($leads, 'Journey');
+        $this->stateNps = $this->calculateNps($leads, 'Lead State')->sortByDesc('nps')->take(5)->values();
+        $this->leadSourceNps = $this->calculateNps($leads, 'Lead Source')->sortByDesc('nps')->values();
+        $this->projectDescriptionNps = $this->calculateNps($leads, 'Project Description')->sortByDesc('nps')->values();
+
+        $this->wordCloud = $this->generateWordCloud($leads);
+        $this->sentimentScores = $leads->groupBy('Sentiments')->map(fn($g) => $g->count())->toArray();
+    }
+
+    public function calculateNps($leads, $groupBy)
+    {
+        return $leads->groupBy($groupBy)->map(function ($group, $key) use ($groupBy) {
+            $ratings = $group->pluck('NPS Rating')->filter()->map(fn($r) => (int)$r);
+            $total = $ratings->count();
+            if ($total === 0) return ['parameter' => $key, 'nps' => 0, 'responses' => 0];
+
+            $promoters = $ratings->filter(fn($v) => $v >= 9)->count();
+            $detractors = $ratings->filter(fn($v) => $v <= 6)->count();
+            $nps = round((($promoters - $detractors) / $total) * 100);
+
+            return [
+                'parameter' => $key,
+                'nps' => $nps,
+                'responses' => $total
+            ];
+        })->values();
+    }
+
+    public function generateWordCloud($leads)
+    {
+        $texts = $leads->pluck('Free Text Category')->filter()->implode(' ');
+        $words = str_word_count(strtolower($texts), 1);
+        $filtered = array_filter($words, fn($word) => strlen($word) > 3);
+        $counts = array_count_values($filtered);
+        arsort($counts);
+        return array_slice($counts, 0, 50);
+    }
+
+    public function render()
+    {
+        return view('livewire.demo.summary-dashboard');
+    }
+}

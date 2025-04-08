@@ -32,12 +32,12 @@
         <div class="sideBarMenu">
             <h3>DASHBOARD CONTENTS</h3>
             <ul class="mt-3">
-                <li class="{{ request()->routeIs('new-dashboard') ? 'current' : '' }}">
-                    <a href="{{ route('new-dashboard') }}">SUMMARY</a>
+                <li class="{{ request()->routeIs('summary.dashboard') ? 'current' : '' }}">
+                    <a href="{{ route('summary.dashboard') }}">SUMMARY</a>
                 </li>
 
-                <li class="{{ request()->routeIs('regionNps') ? 'current' : '' }}">
-                    <a href="{{ route('regionNps') }}">State wise NPS & Response</a>
+                <li class="{{ request()->routeIs('demo.dashboard') ? 'current' : '' }}">
+                    <a href="{{ route('demo.dashboard') }}">State wise NPS & Response</a>
                 </li>
             </ul>
 

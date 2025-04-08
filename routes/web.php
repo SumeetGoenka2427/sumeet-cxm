@@ -21,6 +21,7 @@ Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])
 Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');
 
 Route::get('demo-dashboard', [DemoController::class, 'index'])->name('demo.dashboard');
+Route::get('summary-dashboard', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('new-dashboard', [NewDashboardController::class, 'dashboard'])->name('new-dashboard');

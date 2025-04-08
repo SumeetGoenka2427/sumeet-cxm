@@ -11,4 +11,8 @@ class DemoController extends Controller
     {
         return view('demo.dashboard');
     }
+    public function summaryDashboard()
+    {
+        return view('demo.summary-dashboard');
+    }
 }

@@ -10,6 +10,8 @@ class Dashboard extends Component
 {
     public $npsData = [];
     public $cityNpsMap = [];
+    public $leadSourceNps = [];
+    public $leadDetailsData = [];
 
     public function mount()
     {
@@ -112,6 +114,70 @@ class Dashboard extends Component
         })->values()->toArray();
 
         $this->cityNpsMap = $grouped;
+    }
+
+    public function leadSource($survey, $city)
+    {
+        $filePath = storage_path('app/public/excel/demo-data.xlsx');
+        $data = Excel::toArray([], $filePath)[0];
+        $headers = array_map('trim', $data[0]);
+        $rows = array_slice($data, 1);
+
+        $leads = collect($rows)->map(function ($row) use ($headers) {
+            return array_combine($headers, $row);
+        })->filter();
+
+        $filteredLeads = $leads->where('Journey', $survey)->where('Lead City', $city);
+
+        $groupedByLeadSource = $filteredLeads->groupBy('Lead Source');
+
+        $result = [];
+
+        foreach ($groupedByLeadSource as $leadSource => $entries) {
+            $promoters = $entries->where('NPS Rating', '>=', 9)->count();
+            $detractors = $entries->where('NPS Rating', '<=', 6)->count();
+            $total = $entries->count();
+
+            $npsScore = $total > 0 ? round((($promoters - $detractors) / $total) * 100, 2) : 0;
+
+            $result[] = [
+                'lead_source' => $leadSource,
+                'survey' => $survey,
+                'state' => $entries->first()['Lead State'] ?? 'N/A',
+                'city' => $entries->first()['Lead City'] ?? 'N/A',
+                'nps' => $npsScore,
+                'responses' => $total,
+            ];
+        }
+
+        $this->leadSourceNps = $result;
+    }
+
+    public function leadDetails($leadSource, $city, $survey)
+    {
+        $filePath = storage_path('app/public/excel/demo-data.xlsx');
+        $data = Excel::toArray([], $filePath)[0];
+        $headers = array_map('trim', $data[0]);
+        $rows = array_slice($data, 1);
+
+        $leads = collect($rows)->map(function ($row) use ($headers) {
+            return array_combine($headers, $row);
+        })->filter();
+
+        $filteredLeads = $leads->where('Journey', $survey)
+            ->where('Lead City', $city)
+            ->where('Lead Source', $leadSource);
+
+        $this->leadDetailsData = $filteredLeads->map(function ($lead) {
+            return [
+                'lead_id' => $lead['Lead ID'] ?? '',
+                'pin_code' => $lead['Lead Pin Code'] ?? '',
+                'status' => $lead['Lead Status'] ?? '',
+                'visit_date' => $lead['Site Visit Date'] ?? '',
+                'visit_status' => $lead['Visit Status'] ?? '',
+                'nps' => $lead['NPS Rating'] ?? '',
+            ];
+        })->values()->all();
     }
 
     public function render()
