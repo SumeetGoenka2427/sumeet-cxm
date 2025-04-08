@@ -8,12 +8,12 @@
                     <h3 class="fs-6 fw-bold m-0">Survey-wise NPS</h3>
                 </div>
                 <div class="row px-md-1 mb-4">
-                    <div class="col-md-6 px-md-2">
+                    <div class="col-md-5 px-md-2">
                         <div class="border rounded-3 p-3 h-100">
                             <div id="survey-nps-chart" style="height: 300px; width: 100%;"></div>
                         </div>
                     </div>
-                    <div class="col-md-6 px-md-2">
+                    <div class="col-md-7 px-md-2">
                         <div class="table-responsive tableDiv border rounded-3 p-3 h-100">
                             <table class="table table-hover">
                                 <thead>
@@ -21,14 +21,20 @@
                                         <th>Survey</th>
                                         <th>NPS</th>
                                         <th>Responses</th>
+                                        <th>Promoters</th>
+                                        <th>Passives</th>
+                                        <th>Detractors</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($surveyNps as $row)
                                         <tr>
                                             <td>{{ $row['parameter'] }}</td>
-                                            <td>{{ $row['nps'] }}</td>
-                                            <td>{{ $row['responses'] }}</td>
+                                            <td class="text-center">{{ $row['nps'] }}</td>
+                                            <td class="text-center">{{ $row['responses'] }}</td>
+                                            <td class="text-center">{{ $row['promoters'] }}</td>
+                                            <td class="text-center">{{ $row['passives'] }}</td>
+                                            <td class="text-center">{{ $row['detractors'] }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -42,12 +48,12 @@
                     <h3 class="fs-6 fw-bold m-0">Top 5 States by NPS</h3>
                 </div>
                 <div class="row px-md-1 mb-4">
-                    <div class="col-md-6 px-md-2">
+                    <div class="col-md-5 px-md-2">
                         <div class="border rounded-3 p-3 h-100">
                             <div id="state-nps-chart" style="height: 300px;"></div>
                         </div>
                     </div>
-                    <div class="col-md-6 px-md-2">
+                    <div class="col-md-7 px-md-2">
                         <div class="table-responsive tableDiv border rounded-3 p-3 h-100">
                             <table class="table table-hover">
                                 <thead>
@@ -55,14 +61,21 @@
                                         <th>State</th>
                                         <th>NPS</th>
                                         <th>Responses</th>
+                                        <th>Promoters</th>
+                                        <th>Passives</th>
+                                        <th>Detractors</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($stateNps as $row)
                                         <tr>
                                             <td>{{ $row['parameter'] }}</td>
-                                            <td>{{ $row['nps'] }}</td>
-                                            <td>{{ $row['responses'] }}</td>
+                                            <td class="text-center">{{ $row['nps'] }}</td>
+                                            <td class="text-center">{{ $row['responses'] }}</td>
+                                            <td class="text-center">{{ $row['promoters'] }}</td>
+                                            <td class="text-center">{{ $row['passives'] }}</td>
+                                            <td class="text-center">{{ $row['detractors'] }}</td>
+
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -76,12 +89,12 @@
                     <h3 class="fs-6 fw-bold m-0">Lead Source NPS</h3>
                 </div>
                 <div class="row px-md-1 mb-4">
-                    <div class="col-md-6 px-md-2">
+                    <div class="col-md-5 px-md-2">
                         <div class="border rounded-3 p-3 h-100">
                             <div id="leadsource-nps-chart" style="height: 300px;"></div>
                         </div>
                     </div>
-                    <div class="col-md-6 px-md-2">
+                    <div class="col-md-7 px-md-2">
                         <div class="table-responsive tableDiv border rounded-3 p-3 h-100">
                             <table class="table table-hover">
                                 <thead>
@@ -89,14 +102,21 @@
                                         <th>Lead Source</th>
                                         <th>NPS</th>
                                         <th>Responses</th>
+                                        <th>Promoters</th>
+                                        <th>Passives</th>
+                                        <th>Detractors</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($leadSourceNps as $row)
                                         <tr>
                                             <td>{{ $row['parameter'] }}</td>
-                                            <td>{{ $row['nps'] }}</td>
-                                            <td>{{ $row['responses'] }}</td>
+                                            <td class="text-center">{{ $row['nps'] }}</td>
+                                            <td class="text-center">{{ $row['responses'] }}</td>
+                                            <td class="text-center">{{ $row['promoters'] }}</td>
+                                            <td class="text-center">{{ $row['passives'] }}</td>
+                                            <td class="text-center">{{ $row['detractors'] }}</td>
+
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -110,12 +130,12 @@
                     <h3 class="fs-6 fw-bold m-0">Project Description NPS</h3>
                 </div>
                 <div class="row px-md-1 mb-4">
-                    <div class="col-md-6 px-md-2">
+                    <div class="col-md-5 px-md-2">
                         <div class="border rounded-3 p-3 h-100">
                             <div id="projectdesc-nps-chart" style="height: 300px;"></div>
                         </div>
                     </div>
-                    <div class="col-md-6 px-md-2">
+                    <div class="col-md-7 px-md-2">
                         <div class="table-responsive tableDiv border rounded-3 p-3 h-100">
                             <table class="table table-hover">
                                 <thead>
@@ -123,14 +143,21 @@
                                         <th>Description</th>
                                         <th>NPS</th>
                                         <th>Responses</th>
+                                        <th>Promoters</th>
+                                        <th>Passives</th>
+                                        <th>Detractors</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($projectDescriptionNps as $row)
                                         <tr>
                                             <td>{{ $row['parameter'] }}</td>
-                                            <td>{{ $row['nps'] }}</td>
-                                            <td>{{ $row['responses'] }}</td>
+                                            <td class="text-center">{{ $row['nps'] }}</td>
+                                            <td class="text-center">{{ $row['responses'] }}</td>
+                                            <td class="text-center">{{ $row['promoters'] }}</td>
+                                            <td class="text-center">{{ $row['passives'] }}</td>
+                                            <td class="text-center">{{ $row['detractors'] }}</td>
+
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -158,7 +185,7 @@
                 <div class="row px-md-1 mb-4">
                     <div class="col-md-12 px-md-2">
                         <div class="border rounded-3 p-3">
-                            <div id="sentiment-chart" style="height: 300px;"></div>
+                            <div id="parallel-coordinates-chart" style="height: 500px; width: 100%;"></div>
                         </div>
                     </div>
                 </div>
@@ -195,6 +222,9 @@
                 },
                 title: {
                     text: title
+                },
+                credits: {
+                    enabled: false
                 },
                 xAxis: [{
                     categories: categories,
@@ -264,14 +294,6 @@
         );
 
         makeChart(
-            'state-nps-chart',
-            'Top States NPS',
-            stateNps.map(r => r.parameter),
-            stateNps.map(r => r.nps),
-            stateNps.map(r => r.responses)
-        );
-
-        makeChart(
             'leadsource-nps-chart',
             'Lead Source NPS',
             leadSourceNps.map(r => r.parameter),
@@ -298,43 +320,162 @@
             }],
             title: {
                 text: 'Free Text Word Cloud'
-            }
+            },
+            credits: {
+                enabled: false
+            },
         });
 
-        Highcharts.chart('sentiment-chart', {
+        Highcharts.chart('state-nps-chart', {
             chart: {
-                polar: true,
-                type: 'line'
+                type: 'pie',
+                options3d: {
+                    enabled: true,
+                    alpha: 45,
+                    beta: 0
+                }
             },
             title: {
-                text: 'Sentiment Score',
-                align: 'center'
+                text: 'Top States NPS Distribution'
+            },
+            credits: {
+                enabled: false
+            },
+            tooltip: {
+                pointFormat: '{series.name}: <b>{point.y} NPS</b>'
+            },
+            accessibility: {
+                point: {
+                    valueSuffix: ' NPS'
+                }
+            },
+            plotOptions: {
+                pie: {
+                    innerSize: 80, // donut style
+                    depth: 45,
+                    allowPointSelect: true,
+                    cursor: 'pointer',
+                    dataLabels: {
+                        enabled: true,
+                        format: '<b>{point.name}</b>: {point.y}'
+                    }
+                }
+            },
+            series: [{
+                name: 'NPS',
+                data: stateNps.map(row => ({
+                    name: row.parameter,
+                    y: row.nps
+                }))
+            }]
+        });
+    </script>
+
+    <script>
+        const parallelData = @json($loadPolarData);
+        const categories = ['Sentiment Score', 'NPS Rating'];
+
+        Highcharts.chart('parallel-coordinates-chart', {
+            chart: {
+                polar: true,
+                type: 'line',
+                backgroundColor: '#f8f9fa'
+            },
+            title: {
+                text: '<b>Sentiment (-5 to +5) vs NPS (0–100)</b>',
+                style: {
+                    fontSize: '16px'
+                }
             },
             pane: {
-                size: '80%'
+                size: '85%'
             },
             xAxis: {
-                categories: Object.keys(sentiments),
+                categories: categories,
                 tickmarkPlacement: 'on',
-                lineWidth: 0
+                lineWidth: 0,
+                labels: {
+                    style: {
+                        fontWeight: 'bold'
+                    }
+                }
             },
             yAxis: {
                 gridLineInterpolation: 'polygon',
-                lineWidth: 0,
-                min: 0,
-                title: {
-                    text: 'Response Count'
-                }
+                lineWidth: 1,
+                min: -5, // Sentiment minimum
+                max: 100, // NPS maximum
+                tickPositions: [-5, 0, 25, 50, 75, 100], // Explicit ticks for clarity
+                labels: {
+                    formatter: function() {
+                        // Label Sentiment (-5 to +5) and NPS (0–100) clearly
+                        return this.value === -5 ? '-5 (Negative)' :
+                            this.value === 0 ? '0 (Neutral)' :
+                            this.value === 100 ? '100 (Max NPS)' : this.value;
+                    }
+                },
+                plotBands: [{
+                    from: -5,
+                    to: 0,
+                    color: 'rgba(255, 100, 100, 0.1)', // Negative sentiment
+                    label: {
+                        text: 'Negative Sentiment',
+                        align: 'center'
+                    }
+                }, {
+                    from: 0,
+                    to: 50,
+                    color: 'rgba(255, 212, 96, 0.1)', // Low NPS
+                    label: {
+                        text: 'Low NPS',
+                        align: 'center'
+                    }
+                }, {
+                    from: 50,
+                    to: 100,
+                    color: 'rgba(100, 255, 100, 0.1)', // High NPS
+                    label: {
+                        text: 'High NPS',
+                        align: 'center'
+                    }
+                }]
             },
             tooltip: {
                 shared: true,
-                pointFormat: '<span style="color:{series.color}">●</span> {series.name}: <b>{point.y}</b><br/>'
+                pointFormat: '<span style="color:{series.color}">●</span> {series.name}: ' +
+                    '<b>{point.y}</b> (' +
+                    (this.x === 'Sentiment Score' ?
+                        (point.y > 0 ? '+' : '') + '{point.y}' :
+                        '{point.y}%') +
+                    ')<br/>'
             },
-            series: [{
-                name: 'Responses',
-                data: Object.values(sentiments),
-                pointPlacement: 'on'
-            }]
+            series: parallelData.map((item, i) => ({
+                name: item.category,
+                data: [
+                    item.sentiment, // Raw value (-5 to +5)
+                    item.nps // Raw value (0–100)
+                ],
+                color: Highcharts.getOptions().colors[i % 10],
+                dashStyle: i % 2 === 0 ? 'Solid' : 'Dash'
+            })),
+            plotOptions: {
+                series: {
+                    pointPlacement: 'on',
+                    marker: {
+                        enabled: true,
+                        radius: 4
+                    },
+                    states: {
+                        hover: {
+                            lineWidthPlus: 2
+                        }
+                    }
+                }
+            },
+            legend: {
+                align: 'right',
+                verticalAlign: 'middle'
+            }
         });
     </script>
 </div>

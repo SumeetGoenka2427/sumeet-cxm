@@ -14,6 +14,7 @@ class SummaryDashboard extends Component
     public $wordCloud = [];
     public $freeTextGrouped = [];
     public $sentimentScores = [];
+    public $loadPolarData = [];
 
     public function mount()
     {
@@ -30,6 +31,7 @@ class SummaryDashboard extends Component
         $this->projectDescriptionNps = $this->calculateNps($leads, 'Project Description')->sortByDesc('nps')->values();
 
         $this->wordCloud = $this->generateWordCloud($leads);
+        $this->loadPolarData = $this->loadPolarData($leads);
         $this->sentimentScores = $leads->groupBy('Sentiments')->map(fn($g) => $g->count())->toArray();
     }
 
@@ -47,7 +49,10 @@ class SummaryDashboard extends Component
             return [
                 'parameter' => $key,
                 'nps' => $nps,
-                'responses' => $total
+                'responses' => $total,
+                'promoters' => $promoters,
+                'detractors' => $detractors,
+                'passives' => $total - $promoters - $detractors
             ];
         })->values();
     }
@@ -60,6 +65,51 @@ class SummaryDashboard extends Component
         $counts = array_count_values($filtered);
         arsort($counts);
         return array_slice($counts, 0, 50);
+    }
+
+    public function loadPolarData($leads)
+    {
+        $grouped = [];
+
+        foreach ($leads as $row) {
+            $category = $row['Free Text Category'] ?? 'Unknown';
+            $sentiment = strtolower(trim($row['Sentiments'] ?? ''));
+            $nps = intval($row['NPS Rating'] ?? 0);
+
+            if (!isset($grouped[$category])) {
+                $grouped[$category] = [
+                    'nps_total' => 0,
+                    'nps_count' => 0,
+                    'positive' => 0,
+                    'negative' => 0,
+                    'total' => 0,
+                ];
+            }
+
+            $grouped[$category]['nps_total'] += $nps;
+            $grouped[$category]['nps_count'] += 1;
+
+            if ($sentiment === 'positive') $grouped[$category]['positive'] += 1;
+            elseif ($sentiment === 'negative') $grouped[$category]['negative'] += 1;
+
+            $grouped[$category]['total'] += 1;
+        }
+
+        $polarData = [];
+
+        foreach ($grouped as $category => $data) {
+            $avgNps = $data['nps_count'] ? ($data['nps_total'] / $data['nps_count']) * 10 : 0;
+            $posPercent = $data['total'] ? ($data['positive'] / $data['total']) * 100 : 0;
+            $negPercent = $data['total'] ? ($data['negative'] / $data['total']) * 100 : 0;
+            $sentimentScore = (($posPercent - $negPercent) * 5) / 100;
+
+            $polarData[] = [
+                'category' => $category,
+                'sentiment' => round($sentimentScore, 2),
+                'nps' => round($avgNps, 2),
+            ];
+        }
+        return $polarData;
     }
 
     public function render()
