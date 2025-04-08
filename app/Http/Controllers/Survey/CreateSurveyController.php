@@ -3,13 +3,14 @@
 namespace App\Http\Controllers\Survey;
 
 use App\Http\Controllers\Controller;
+use App\Models\Survey;
 use Illuminate\Http\Request;
 
 class CreateSurveyController extends Controller
 {
     public function index($surveyId)
     {
-        return view('survey.create',compact('surveyId'));
+        return view('survey.create', compact('surveyId'));
     }
 
     public function surveyList()
@@ -19,6 +20,6 @@ class CreateSurveyController extends Controller
 
     public function preview($surveyId)
     {
-        return view('survey.preview',compact('surveyId'));
+        return view('survey.preview', compact('surveyId'));
     }
 }

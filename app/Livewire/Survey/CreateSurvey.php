@@ -6,10 +6,13 @@ use Livewire\Component;
 use App\Models\Question;
 use App\Models\Option;
 use App\Models\Survey;
+use Livewire\WithFileUploads;
 use Illuminate\Support\Str;
 
 class CreateSurvey extends Component
 {
+    use WithFileUploads;
+
     public $surveyId;
     public $questions = [];
     public string $fontColor = '#000000';
@@ -21,10 +24,75 @@ class CreateSurvey extends Component
         'question-added' => 'addQuestion',
     ];
 
+    public $suggestedQuestions = [
+        'nps' => ['How likely are you to recommend us to a friend or colleague?'],
+        'mcq' => ['Which of the following services have you used?'],
+        'radio' => ['How satisfied are you with our service?'],
+        'rating' => ['Rate your overall experience.'],
+        'matrix' => ['Evaluate the following aspects of our service.'],
+        'input' => ['What is your name?'],
+        'file' => ['Please upload your resume.'],
+        'text' => ['Please share your feedback.'],
+        'datetime' => ['When would you prefer the appointment?'],
+    ];
+
     public function mount($surveyId)
     {
         $this->surveyId = $surveyId;
+
+        $survey = Survey::with('questions.options')->findOrFail($surveyId);
+
+        $this->font = $survey->font ?? 'Arial';
+        $this->fontColor = $survey->text_color ?? '#000000';
+        $this->buttonColor = $survey->button_color ?? '#007bff';
+
+        $this->questions = $survey->questions->map(function ($question) {
+            $q = [
+                'id' => $question->id,
+                'type' => $question->type,
+                'question_text' => $question->question,
+            ];
+
+            if (in_array($question->type, ['mcq', 'radio'])) {
+                $q['options'] = $question->options->map(function ($option) {
+                    return [
+                        'text' => $option->option,
+                        'image' => $option->image ? asset('storage/' . $option->image) : null,
+                    ];
+                })->toArray();
+            }
+
+            if ($question->type === 'rating') {
+                $q['rating_scale'] = $question->scale ?? 5;
+                $q['rating_design'] = $question->design ?? 'buttons';
+            }
+
+            if ($question->type === 'nps') {
+                $q['rating_scale'] = $question->scale ?? 10;
+                $q['rating_design'] = $question->design ?? false;
+            }
+
+            if ($question->type === 'matrix') {
+                $q['rows'] = ['Row 1', 'Row 2'];
+                $q['columns'] = ['Column 1', 'Column 2'];
+            }
+
+            if ($question->type === 'datetime') {
+                $q['datetime'] = now()->format('Y-m-d\TH:i');
+            }
+
+            if ($question->type === 'input') {
+                $q['input'] = '';
+            }
+
+            if ($question->type === 'text') {
+                $q['text'] = '';
+            }
+
+            return $q;
+        })->toArray();
     }
+
 
     public function updateSurveyStyles($data)
     {
@@ -38,11 +106,14 @@ class CreateSurvey extends Component
         $question = [
             'id' => uniqid(),
             'type' => $type,
-            'question_text' => '',
+            'question_text' => $this->suggestedQuestions[$type][0] ?? '',
         ];
 
         if (in_array($type, ['mcq', 'radio'])) {
-            $question['options'] = ['', ''];
+            $question['options'] = [
+                ['text' => '', 'image' => null],
+                ['text' => '', 'image' => null],
+            ];
         }
 
         if ($type === 'rating') {
@@ -71,15 +142,15 @@ class CreateSurvey extends Component
         $this->questions = array_values($this->questions);
     }
 
-    public function addOption($index)
+    public function addOption($questionIndex)
     {
-        $this->questions[$index]['options'][] = '';
+        $this->questions[$questionIndex]['options'][] = ['text' => '', 'image' => null];
     }
 
-    public function removeOption($index, $optionIndex)
+    public function removeOption($questionIndex, $optionIndex)
     {
-        unset($this->questions[$index]['options'][$optionIndex]);
-        $this->questions[$index]['options'] = array_values($this->questions[$index]['options']);
+        unset($this->questions[$questionIndex]['options'][$optionIndex]);
+        $this->questions[$questionIndex]['options'] = array_values($this->questions[$questionIndex]['options']);
     }
 
     public function updateRatingScale($index, $scale)
@@ -98,6 +169,12 @@ class CreateSurvey extends Component
     {
         $this->questions[$index]['rating_scale'] = (int) $scale;
         $this->dispatch('updateNPSScale', index: $index, scale: (int) $scale);
+    }
+
+    public function updateNPSReverseRating($index, $value)
+    {
+        $this->questions[$index]['rating_design'] = (bool) $value;
+        $this->dispatch('updateNPSReverseRating', index: $index, value: (bool) $value);
     }
 
     public function addMatrixRow($index)
@@ -136,7 +213,17 @@ class CreateSurvey extends Component
 
             if (in_array($q['type'], ['mcq', 'radio'])) {
                 foreach ($q['options'] as $option) {
-                    Option::create(['question_id' => $question->id, 'option' => $option]);
+                    $imagePath = null;
+
+                    if (isset($option['image']) && is_object($option['image'])) {
+                        $imagePath = $option['image']->store('survey-options', 'public');
+                    }
+
+                    Option::create([
+                        'question_id' => $question->id,
+                        'option' => $option['text'] ?? '',
+                        'image' => $imagePath,
+                    ]);
                 }
             }
         }

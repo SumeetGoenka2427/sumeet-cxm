@@ -23,20 +23,19 @@
         }
     </style>
 
-
     <div class="dashboardMain" style="padding-top:76px">
         <div class="container-fluid">
             <form wire:submit.prevent="saveSurvey" class="mt-4 space-y-4 text-black">
                 @foreach ($questions as $index => $question)
                     <div class="p-4 border rounded-lg shadow-sm mb-6">
-                        <h5 class="text-lg font-semibold mb-2 capitalize question-title">{{ ucfirst($question['type']) }} Question</h5>
-                        <textarea class="w-full p-2 border rounded form-control mb-4"
-                            wire:model="questions.{{ $index }}.question_text" placeholder="Enter question"></textarea>
+                        <h5 class="text-lg font-semibold mb-2 capitalize question-title">{{ ucfirst($question['type']) }}
+                            Question</h5>
+                        <textarea class="w-full p-2 border rounded form-control mb-4" wire:model="questions.{{ $index }}.question_text"
+                            placeholder="Enter question"></textarea>
 
                         @if ($question['type'] === 'nps')
                             <div>
-                                <select class=""
-                                    wire:change="updateNPSScale({{ $index }}, $event.target.value)">
+                                <select wire:change="updateNPSScale({{ $index }}, $event.target.value)">
                                     <option value="1" {{ $question['rating_scale'] == 1 ? 'selected' : '' }}>
                                         Standard Rating (0-10)
                                     </option>
@@ -48,10 +47,18 @@
                                     </option>
                                 </select>
 
+                                <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                                    <input type="checkbox"
+                                        wire:change="updateNPSReverseRating({{ $index }}, $event.target.checked)"
+                                        {{ $question['rating_design'] ?? false ? 'checked' : '' }}>
+                                    Reverse Rating
+                                </label>
+
                                 @livewire(
                                     'survey.nps-question',
                                     [
                                         'ratingScale' => $question['rating_scale'],
+                                        'reverseRating' => $question['rating_design'] ?? false,
                                         'index' => $index,
                                     ],
                                     key('rating-scale-' . $index)
@@ -59,20 +66,48 @@
                             </div>
                         @elseif (in_array($question['type'], ['mcq', 'radio']))
                             <div class="p-4 border rounded-lg shadow-sm">
-                                <div class="mt-2">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                     @foreach ($question['options'] as $optionIndex => $option)
-                                        <div class="flex items-center gap-2 mb-2">
-                                            <input type="text" class="p-2 border rounded"
-                                                wire:model="questions.{{ $index }}.options.{{ $optionIndex }}"
-                                                placeholder="Enter option">
+                                        <div class="border p-3 rounded-lg shadow-sm relative bg-gray-50">
+                                            {{-- Remove Button --}}
                                             @if ($optionIndex > 1)
-                                                <button type="button" class="text-red-500"
-                                                    wire:click="removeOption({{ $index }}, {{ $optionIndex }})">❌</button>
+                                                <button type="button"
+                                                    class="absolute top-2 right-2 text-red-600 hover:text-red-800 text-sm"
+                                                    wire:click="removeOption({{ $index }}, {{ $optionIndex }})"
+                                                    title="Remove Option">✖</button>
                                             @endif
+
+                                            {{-- Option Text --}}
+                                            <input type="text"
+                                                class="w-full mt-1 p-2 border rounded focus:outline-none focus:ring focus:ring-blue-200"
+                                                wire:model="questions.{{ $index }}.options.{{ $optionIndex }}.text"
+                                                placeholder="Option text">
+
+                                            {{-- Image Upload --}}
+                                            <div class="mt-3">
+                                                @if (!empty($option['image']))
+                                                    <div class="mb-2">
+                                                        <img src="{{ is_object($option['image']) ? $option['image']->temporaryUrl() : (Str::startsWith($option['image'], 'http') ? $option['image'] : asset('storage/' . $option['image'])) }}"
+                                                            style="max-width: 100px; height: auto; object-fit: cover; border-radius: 6px; border: 1px solid #ddd;"
+                                                            alt="Option Image">
+                                                    </div>
+                                                @endif
+
+                                                <input type="file"
+                                                    wire:model="questions.{{ $index }}.options.{{ $optionIndex }}.image"
+                                                    class="block w-full text-sm text-gray-700">
+                                                @error("questions.$index.options.$optionIndex.image")
+                                                    <span class="text-red-500 text-xs">{{ $message }}</span>
+                                                @enderror
+                                            </div>
                                         </div>
                                     @endforeach
-                                    <button type="button" class="px-4 py-2 bg-green-500 rounded"
-                                        wire:click="addOption({{ $index }})">➕</button>
+                                </div>
+
+                                <div class="mt-4">
+                                    <button type="button"
+                                        class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded transition"
+                                        wire:click="addOption({{ $index }})">➕ Add Option</button>
                                 </div>
                             </div>
                         @elseif ($question['type'] === 'rating')
@@ -93,9 +128,11 @@
                                         {{ $question['rating_design'] == 'buttons' ? 'selected' : '' }}>Buttons
                                     </option>
                                     <option value="slider"
-                                        {{ $question['rating_design'] == 'slider' ? 'selected' : '' }}>Slider</option>
+                                        {{ $question['rating_design'] == 'slider' ? 'selected' : '' }}>
+                                        Slider</option>
                                     <option value="stars"
-                                        {{ $question['rating_design'] == 'stars' ? 'selected' : '' }}>Stars</option>
+                                        {{ $question['rating_design'] == 'stars' ? 'selected' : '' }}>
+                                        Stars</option>
                                 </select>
 
                                 @livewire(
@@ -158,7 +195,6 @@
                         </button>
                     </div>
                 @endforeach
-
 
                 @if ($questions)
                     <button type="submit" class="btn-primary save-button">Save Survey</button>

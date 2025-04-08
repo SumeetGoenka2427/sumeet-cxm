@@ -8,8 +8,12 @@ class NpsQuestion extends Component
 {
     public $index;
     public $ratingScale;
+    public $reverseRating = false;
 
-    protected $listeners = ['updateNPSScale'];
+    protected $listeners = [
+        'updateNPSScale',
+        'updateNPSReverseRating',
+    ];
 
     public function mount($ratingScale, $index)
     {
@@ -21,6 +25,13 @@ class NpsQuestion extends Component
     {
         if ($index == $this->index) {
             $this->ratingScale = (int) $scale;
+        }
+    }
+
+    public function updateNPSReverseRating($index, $value)
+    {
+        if ($index == $this->index) {
+            $this->reverseRating = $value;
         }
     }
 

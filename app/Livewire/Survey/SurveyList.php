@@ -8,7 +8,7 @@ use App\Models\Survey;
 class SurveyList extends Component
 {
     public $surveys;
-    public $showModal = false;
+    public $showModal = true;
     public $surveyName = '';
 
     public function mount()

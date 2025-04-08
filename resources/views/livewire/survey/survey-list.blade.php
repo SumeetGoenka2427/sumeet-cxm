@@ -16,6 +16,7 @@
                         <tr class="bg-gray-200">
                             <th class="border border-gray-300 px-4 py-2 text-left">#</th>
                             <th class="border border-gray-300 px-4 py-2 text-left">Survey Name</th>
+                            <th class="border border-gray-300 px-4 py-2 text-left">Edit</th>
                             <th class="border border-gray-300 px-4 py-2 text-left">Preview</th>
                             <th class="border border-gray-300 px-4 py-2 text-left">Created At</th>
                         </tr>
@@ -25,7 +26,10 @@
                             <tr class="hover:bg-gray-100">
                                 <td class="border border-gray-300 px-4 py-2">{{ $index + 1 }}</td>
                                 <td class="border border-gray-300 px-4 py-2">{{ $survey->name }}</td>
-                                <td><a href="{{ route('survey-preview', ['surveyId' => $survey->id]) }}" class="">
+                                <td class="border border-gray-300 px-4 py-2"><a href="{{ route('create-survey', ['surveyId' => $survey->id]) }}" class="">
+                                        Edit Survey
+                                    </a></td>
+                                <td class="border border-gray-300 px-4 py-2"><a href="{{ route('survey-preview', ['surveyId' => $survey->id]) }}" class="">
                                         Preview Survey
                                     </a></td>
 
