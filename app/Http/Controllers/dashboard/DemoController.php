@@ -11,6 +11,10 @@ class DemoController extends Controller
     {
         return view('demo.dashboard');
     }
+    public function sentimentChart()
+    {
+        return view('demo.sentiment-chart');
+    }
     public function summaryDashboard()
     {
         return view('demo.summary-dashboard');

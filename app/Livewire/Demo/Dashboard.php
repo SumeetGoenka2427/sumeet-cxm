@@ -114,6 +114,8 @@ class Dashboard extends Component
         })->values()->toArray();
 
         $this->cityNpsMap = $grouped;
+        $this->leadSourceNps = [];
+        $this->leadDetailsData = [];
 
         $this->dispatch('contentChanged');
     }
@@ -152,6 +154,7 @@ class Dashboard extends Component
             ];
         }
         $this->leadSourceNps = $result;
+        $this->leadDetailsData = [];
         $this->dispatch('contentChanged');
     }
 

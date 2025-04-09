@@ -39,6 +39,9 @@
                 <li class="{{ request()->routeIs('demo.dashboard') ? 'current' : '' }}">
                     <a href="{{ route('demo.dashboard') }}">State Wise NPS </a>
                 </li>
+                <li class="{{ request()->routeIs('sentiment.chart') ? 'current' : '' }}">
+                    <a href="{{ route('sentiment.chart') }}">Category & Sentiment</a>
+                </li>
             </ul>
 
             <button type="button" class="logoutBtn"><img src="{{ asset('dashboard-img/logoutIocn.svg') }}"
