@@ -19,6 +19,88 @@
     @livewireStyles
 </head>
 
+<!-- Chatbot Styles -->
+<style>
+    .chatbot-icon {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #007bff;
+        color: white;
+        font-size: 26px;
+        padding: 12px 16px;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 1000;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .chatbot-box {
+        position: fixed;
+        bottom: 80px;
+        right: 20px;
+        width: 300px;
+        background: white;
+        border-radius: 12px;
+        display: none;
+        flex-direction: column;
+        z-index: 1001;
+        border: 1px solid #ccc;
+    }
+
+    .chatbot-header {
+        background-color: #007bff;
+        color: white;
+        padding: 10px;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .chatbot-body {
+        padding: 10px;
+        max-height: 200px;
+        overflow-y: auto;
+        font-size: 14px;
+    }
+
+    #chatbot-form {
+        display: flex;
+        border-top: 1px solid #eee;
+    }
+
+    #chatbot-input {
+        border: none;
+        padding: 10px;
+        width: 100%;
+        border-bottom-left-radius: 12px;
+        border-bottom-right-radius: 12px;
+        outline: none;
+    }
+
+    .bot-msg,
+    .user-msg {
+        margin-bottom: 8px;
+        padding: 6px 10px;
+        border-radius: 10px;
+        max-width: 85%;
+    }
+
+    .bot-msg {
+        background-color: #f1f1f1;
+        align-self: flex-start;
+    }
+
+    .user-msg {
+        background-color: #007bff;
+        color: white;
+        align-self: flex-end;
+        text-align: right;
+    }
+</style>
+
 <body>
     <header class="mainHeader">
         <div class="container-fluid">
@@ -53,10 +135,57 @@
     <main>
         @yield('content')
     </main>
+
+    <div id="chatbot-toggle" class="chatbot-icon" title="Chat with us">
+        💬
+    </div>
+
+    <!-- Chatbot Container -->
+    <div id="chatbot-box" class="chatbot-box shadow-lg">
+        <div class="chatbot-header">
+            <strong>🤖 Chatbot</strong>
+            <span id="close-chatbot" style="cursor: pointer;">&times;</span>
+        </div>
+        <div class="chatbot-body" id="chatbot-body">
+            <div class="bot-msg">Hi there! Ask me anything. 😊</div>
+        </div>
+        <form id="chatbot-form">
+            <input type="text" id="chatbot-input" placeholder="Type your message..." autocomplete="off" />
+        </form>
+    </div>
     @livewireScripts
 
-    <script src="https://code.highcharts.com/modules/wordcloud.js"></script>
+    <script>
+        document.getElementById('chatbot-toggle').addEventListener('click', function() {
+            document.getElementById('chatbot-box').style.display = 'flex';
+        });
 
+        document.getElementById('close-chatbot').addEventListener('click', function() {
+            document.getElementById('chatbot-box').style.display = 'none';
+        });
+
+        document.getElementById('chatbot-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const input = document.getElementById('chatbot-input');
+            const msg = input.value.trim();
+            if (msg !== '') {
+                const userMsg = document.createElement('div');
+                userMsg.className = 'user-msg';
+                userMsg.innerText = msg;
+                document.getElementById('chatbot-body').appendChild(userMsg);
+
+                // Simple dummy reply
+                const botMsg = document.createElement('div');
+                botMsg.className = 'bot-msg';
+                botMsg.innerText = '🤖 You said: ' + msg;
+                document.getElementById('chatbot-body').appendChild(botMsg);
+
+                document.getElementById('chatbot-body').scrollTop = document.getElementById('chatbot-body')
+                    .scrollHeight;
+                input.value = '';
+            }
+        });
+    </script>
     @stack('scripts')
 
 </body>

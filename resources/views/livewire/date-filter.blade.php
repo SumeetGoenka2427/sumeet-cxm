@@ -3,11 +3,13 @@
         <div>
             <select wire:change="updateSelectedSurvey($event.target.value)" class="form-select" style="font-size:14px">
                 <option value="">Select Survey</option>
-                @foreach ($surveys as $survey)
+                {{-- @foreach ($surveys as $survey)
                     <option value="{{ $survey['id'] }}" @selected($selectedSurvey == $survey['id'])>
                         {{ $survey['name'] }}
                     </option>
-                @endforeach
+                @endforeach --}}
+                <option value="Site Survey">Site Survey</option>
+                <option value="Site Survey Scheduling">Site Survey Scheduling</option>
             </select>
         </div>
     @endif

@@ -4,7 +4,7 @@
             <div class="d-flex align-items-center gap-2">
                 <span id="greeting"></span>
             </div>
-            <livewire:date-filter :filters="['survey', 'month', 'year']" />
+            <livewire:date-filter :filters="['survey', 'month', 'year','dateRange']" />
         </div>
         <div class="container-fluid">
 

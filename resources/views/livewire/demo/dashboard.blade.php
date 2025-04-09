@@ -60,6 +60,12 @@
     </style>
 
     <div class="dashboardMain">
+        <div class="profileHeader">
+            <div class="d-flex align-items-center gap-2">
+                <span id="greeting"></span>
+            </div>
+            <livewire:date-filter :filters="['survey', 'month', 'year','dateRange']" />
+        </div>
         <div class="container-fluid">
             <div class="cardBox mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
