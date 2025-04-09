@@ -13,18 +13,21 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middleware('guest');
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 
 Route::get('survey-list', [CreateSurveyController::class, 'surveyList'])->name('surveyList');
 Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])->name('create-survey');
 Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');
 
-Route::get('demo-dashboard', [DemoController::class, 'index'])->name('demo.dashboard');
-Route::get('summary-dashboard', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
-Route::get('sentiment-chart', [DemoController::class, 'sentimentChart'])->name('sentiment.chart');
-
 Route::middleware(['auth'])->group(function () {
+
+
+    Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
+    Route::get('state-wise-analysis', [DemoController::class, 'index'])->name('demo.dashboard');
+    Route::get('sentiment-chart', [DemoController::class, 'sentimentChart'])->name('sentiment.chart');
+
+
     Route::get('new-dashboard', [NewDashboardController::class, 'dashboard'])->name('new-dashboard');
     Route::get('month-onps', [NewDashboardController::class, 'monthOnps'])->name('monthOnps');
     Route::get('onboarding-nps', [NewDashboardController::class, 'onboardingNps'])->name('onboardingNps');

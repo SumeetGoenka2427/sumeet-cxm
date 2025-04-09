@@ -126,9 +126,12 @@
                 </li>
             </ul>
 
-            <button type="button" class="logoutBtn"><img src="{{ asset('dashboard-img/logoutIocn.svg') }}"
-                    alt={{ route('new-dashboard') }} width="20"> Log Out
-            </button>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="logoutBtn mt-4">
+                    <img src="{{ asset('dashboard-img/logoutIocn.svg') }}" alt="Log Out" width="20"> Log Out
+                </button>
+            </form>
         </div>
     </div>
 
