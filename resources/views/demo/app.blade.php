@@ -117,7 +117,6 @@
                 <li class="{{ request()->routeIs('summary.dashboard') ? 'current' : '' }}">
                     <a href="{{ route('summary.dashboard') }}">Dashboard</a>
                 </li>
-
                 <li class="{{ request()->routeIs('demo.dashboard') ? 'current' : '' }}">
                     <a href="{{ route('demo.dashboard') }}">State Wise NPS </a>
                 </li>
