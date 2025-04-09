@@ -80,7 +80,7 @@
                         </div>
                     </div>
                     <div class="col-md-7 px-md-2">
-                        <div class="table-responsive tableDiv border rounded-3 p-3 h-100">
+                        <div class="table-responsive tableDiv h-100">
                             <table class="table table-hover">
                                 <thead>
                                     <tr>
@@ -122,7 +122,7 @@
                         </div>
                     </div>
                     <div class="col-md-7 px-md-2">
-                        <div class="table-responsive tableDiv border rounded-3 p-3 h-100">
+                        <div class="table-responsive tableDiv h-100">
                             <table class="table table-hover">
                                 <thead>
                                     <tr>
@@ -165,7 +165,7 @@
                         </div>
                     </div>
                     <div class="col-md-7 px-md-2">
-                        <div class="table-responsive tableDiv border rounded-3 p-3 h-100">
+                        <div class="table-responsive tableDiv h-100">
                             <table class="table table-hover">
                                 <thead>
                                     <tr>
@@ -207,7 +207,7 @@
                         </div>
                     </div>
                     <div class="col-md-7 px-md-2">
-                        <div class="table-responsive tableDiv border rounded-3 p-3 h-100">
+                        <div class="table-responsive tableDiv h-100">
                             <table class="table table-hover">
                                 <thead>
                                     <tr>

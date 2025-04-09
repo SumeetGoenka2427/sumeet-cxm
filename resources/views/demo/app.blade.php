@@ -124,6 +124,9 @@
                 <li class="{{ request()->routeIs('sentiment.chart') ? 'current' : '' }}">
                     <a href="{{ route('sentiment.chart') }}">Category & Sentiment</a>
                 </li>
+                <li class="{{ request()->routeIs('demo.crosstab') ? 'current' : '' }}">
+                    <a href="{{ route('demo.crosstab') }}">Crosstab</a>
+                </li>
             </ul>
 
             <form method="POST" action="{{ route('logout') }}">

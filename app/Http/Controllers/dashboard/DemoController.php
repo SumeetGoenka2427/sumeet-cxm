@@ -19,4 +19,8 @@ class DemoController extends Controller
     {
         return view('demo.summary-dashboard');
     }
+    public function crosstab()
+    {
+        return view('demo.crosstab');
+    }
 }
