@@ -22,13 +22,18 @@
 <!-- Chatbot Styles -->
 <style>
     .chatbot-icon {
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         position: fixed;
         bottom: 20px;
         right: 20px;
-        background-color: #007bff;
+        background-color: #ffffff;
         color: white;
         font-size: 26px;
-        padding: 12px 16px;
+        padding: 10px 10px;
         border-radius: 50%;
         cursor: pointer;
         z-index: 1000;
@@ -39,17 +44,18 @@
         position: fixed;
         bottom: 80px;
         right: 20px;
-        width: 300px;
+        width: 650px;
         background: white;
-        border-radius: 12px;
+        border-radius: 5px;
         display: none;
         flex-direction: column;
         z-index: 1001;
-        border: 1px solid #ccc;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
     }
 
     .chatbot-header {
-        background-color: #007bff;
+        /* background-color: #007bff; */
         color: white;
         padding: 10px;
         border-top-left-radius: 12px;
@@ -83,9 +89,9 @@
     .bot-msg,
     .user-msg {
         margin-bottom: 8px;
-        padding: 6px 10px;
-        border-radius: 10px;
-        max-width: 85%;
+        padding: 10px 10px;
+        border-radius: 20px;
+        max-width: 100%;
     }
 
     .bot-msg {
@@ -98,6 +104,24 @@
         color: white;
         align-self: flex-end;
         text-align: right;
+    }
+
+    .chatbot-header span {
+        cursor: pointer;
+        background-color: #004182;
+        width: 25px;
+        height: 25px;
+        font-size: 11px;
+        display: flex;
+        border-radius: 50%;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .chatbot-header strong {
+        font-size: 16px;
+        font-weight: 500;
+        color: #000
     }
 </style>
 
@@ -118,10 +142,13 @@
                     <a href="{{ route('summary.dashboard') }}">Dashboard</a>
                 </li>
                 <li class="{{ request()->routeIs('demo.dashboard') ? 'current' : '' }}">
-                    <a href="{{ route('demo.dashboard') }}">State Wise NPS </a>
+                    <a href="{{ route('demo.dashboard') }}">Geographical Drilldown </a>
                 </li>
                 <li class="{{ request()->routeIs('sentiment.chart') ? 'current' : '' }}">
                     <a href="{{ route('sentiment.chart') }}">Category & Sentiment</a>
+                </li>
+                <li class="{{ request()->routeIs('demo.nps.search') ? 'current' : '' }}">
+                    <a href="{{ route('demo.nps.search') }}">NPS Search</a>
                 </li>
                 <li class="{{ request()->routeIs('demo.crosstab') ? 'current' : '' }}">
                     <a href="{{ route('demo.crosstab') }}">Crosstab</a>
@@ -142,25 +169,32 @@
     </main>
 
     <div id="chatbot-toggle" class="chatbot-icon" title="Chat with us">
-        💬
+        <lottie-player src="{{ asset('dashboard-img/ai-chatbot.json') }}" background="transparent" speed="1"
+            style="width: 80px; height: 80px;" loop autoplay></lottie-player>
     </div>
 
     <!-- Chatbot Container -->
     <div id="chatbot-box" class="chatbot-box shadow-lg">
         <div class="chatbot-header">
-            <strong>🤖 Chatbot</strong>
-            <span id="close-chatbot" style="cursor: pointer;">&times;</span>
+            <strong> Chatbot</strong>
+            <span id="close-chatbot" style="cursor: pointer;"><i class="bi bi-x-lg"></i></span>
         </div>
         <div class="chatbot-body" id="chatbot-body">
-            <div class="bot-msg">Hi there! Ask me anything. 😊</div>
+            <div class="bot-msg">Hi there! Ask me anything.</div>
         </div>
         <form id="chatbot-form">
             <input type="text" id="chatbot-input" placeholder="Type your message..." autocomplete="off" />
         </form>
+        <!-- Livewire Insight Selector Component -->
+        <div id="livewire-question-box" style="display: none; padding: 10px;">
+            @livewire('demo.insight-selector')
+        </div>
     </div>
     @livewireScripts
-
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
     <script>
+        let firstMessage = true;
+
         document.getElementById('chatbot-toggle').addEventListener('click', function() {
             document.getElementById('chatbot-box').style.display = 'flex';
         });
@@ -173,24 +207,35 @@
             e.preventDefault();
             const input = document.getElementById('chatbot-input');
             const msg = input.value.trim();
+
             if (msg !== '') {
                 const userMsg = document.createElement('div');
                 userMsg.className = 'user-msg';
                 userMsg.innerText = msg;
                 document.getElementById('chatbot-body').appendChild(userMsg);
 
-                // Simple dummy reply
                 const botMsg = document.createElement('div');
                 botMsg.className = 'bot-msg';
-                botMsg.innerText = '🤖 You said: ' + msg;
-                document.getElementById('chatbot-body').appendChild(botMsg);
 
+                if (firstMessage) {
+                    botMsg.innerText =
+                        'This is a demo module and will be available in the future. For demo, please choose from the questions listed below.';
+                    document.getElementById('livewire-question-box').style.display = 'block';
+                    firstMessage = false;
+                } else {
+                    botMsg.innerText =
+                        'This demo chatbot is currently limited. Please use the question list below.';
+                }
+
+                document.getElementById('chatbot-body').appendChild(botMsg);
                 document.getElementById('chatbot-body').scrollTop = document.getElementById('chatbot-body')
                     .scrollHeight;
                 input.value = '';
             }
         });
     </script>
+
+
     @stack('scripts')
 
 </body>

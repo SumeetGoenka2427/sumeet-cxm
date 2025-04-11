@@ -70,7 +70,7 @@
                                         <td class="border p-1 font-medium">{{ $rowKey }}</td>
                                         @foreach ($allColumns as $colKey)
                                             <td class="border p-1 text-center">
-                                                {{ $cols[$colKey] ?? 0 }}
+                                                {{ $cols[$colKey] ?? '-' }}
                                             </td>
                                         @endforeach
                                     </tr>
@@ -79,9 +79,6 @@
                         </table>
                     </div>
                 @endif
-
-
-
             </div>
         </div>
     </div>

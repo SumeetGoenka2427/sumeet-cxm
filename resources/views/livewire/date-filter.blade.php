@@ -32,7 +32,7 @@
         <div>
             <select wire:change="updateSelectedYear($event.target.value)" class="form-select" style="font-size:14px">
                 <option value="">Select Year</option>
-                @foreach (range(now()->year - 5, now()->year) as $year)
+                @foreach (range(now()->year - 2, now()->year) as $year)
                     <option value="{{ $year }}" @selected($selectedYear == $year)>
                         {{ $year }}
                     </option>

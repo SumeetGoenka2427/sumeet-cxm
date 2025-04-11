@@ -280,7 +280,7 @@
                 data: {
                     labels: categories,
                     datasets: [{
-                            label: 'Sentiment (-5 to 5)',
+                            label: 'Sentiment Score',
                             data: sentimentData,
                             backgroundColor: 'rgba(54, 162, 235, 0.2)',
                             borderColor: 'rgba(54, 162, 235, 1)',
@@ -288,7 +288,7 @@
                             pointBackgroundColor: 'rgba(54, 162, 235, 1)'
                         },
                         {
-                            label: 'NPS (-100 to 100)',
+                            label: 'NPS Score',
                             data: npsData,
                             backgroundColor: 'rgba(255, 99, 132, 0.2)',
                             borderColor: 'rgba(255, 99, 132, 1)',

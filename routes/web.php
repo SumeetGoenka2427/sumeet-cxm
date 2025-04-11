@@ -27,6 +27,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('state-wise-analysis', [DemoController::class, 'index'])->name('demo.dashboard');
     Route::get('sentiment-chart', [DemoController::class, 'sentimentChart'])->name('sentiment.chart');
     Route::get('crosstab-analysis', [DemoController::class, 'crosstab'])->name('demo.crosstab');
+    Route::get('insight-selector', [DemoController::class, 'insightSelector'])->name('demo.insight');
+    Route::get('nps-search', [DemoController::class, 'npsSearch'])->name('demo.nps.search');
 
 
     Route::get('new-dashboard', [NewDashboardController::class, 'dashboard'])->name('new-dashboard');
