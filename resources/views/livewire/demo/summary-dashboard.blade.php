@@ -4,7 +4,7 @@
             <div class="d-flex align-items-center gap-2">
                 <span id="greeting"></span>
             </div>
-            <livewire:date-filter :filters="['survey', 'month', 'year','dateRange']" />
+            <livewire:date-filter :filters="['survey', 'month', 'year', 'dateRange']" />
         </div>
         <div class="container-fluid">
 
@@ -71,7 +71,7 @@
 
             <div class="cardBox mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="fs-6 fw-bold m-0">Survey-wise NPS</h3>
+                    <h3 class="fs-6 fw-bold m-0">Journey Wise NPS</h3>
                 </div>
                 <div class="row px-md-1 mb-4">
                     <div class="col-md-5 px-md-2">
@@ -81,7 +81,7 @@
                     </div>
                     <div class="col-md-7 px-md-2">
                         <div class="table-responsive tableDiv h-100">
-                            <table class="table table-hover">
+                            <table class="table">
                                 <thead>
                                     <tr>
                                         <th>Survey</th>
@@ -123,7 +123,7 @@
                     </div>
                     <div class="col-md-7 px-md-2">
                         <div class="table-responsive tableDiv h-100">
-                            <table class="table table-hover">
+                            <table class="table">
                                 <thead>
                                     <tr>
                                         <th>State</th>
@@ -143,7 +143,6 @@
                                             <td class="text-center">{{ $row['promoters'] }}</td>
                                             <td class="text-center">{{ $row['passives'] }}</td>
                                             <td class="text-center">{{ $row['detractors'] }}</td>
-
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -166,7 +165,7 @@
                     </div>
                     <div class="col-md-7 px-md-2">
                         <div class="table-responsive tableDiv h-100">
-                            <table class="table table-hover">
+                            <table class="table">
                                 <thead>
                                     <tr>
                                         <th>Lead Source</th>
@@ -208,7 +207,7 @@
                     </div>
                     <div class="col-md-7 px-md-2">
                         <div class="table-responsive tableDiv h-100">
-                            <table class="table table-hover">
+                            <table class="table">
                                 <thead>
                                     <tr>
                                         <th>Description</th>
@@ -347,7 +346,7 @@
 
     makeChart(
         'survey-nps-chart',
-        'Survey-wise NPS',
+        'Journey Wise NPS',
         surveyNps.map(r => r.parameter),
         surveyNps.map(r => r.nps),
         surveyNps.map(r => r.responses)
@@ -386,6 +385,8 @@
         },
     });
 
+    const totalResponses = stateNps.reduce((sum, row) => sum + row.responses, 0);
+
     Highcharts.chart('state-nps-chart', {
         chart: {
             type: 'pie',
@@ -402,30 +403,36 @@
             enabled: false
         },
         tooltip: {
-            pointFormat: '{series.name}: <b>{point.y} NPS</b>'
+            pointFormat: '<b>{point.name}</b><br>NPS: <b>{point.nps}</b><br>Responses: <b>{point.percentage:.1f}%</b>'
         },
         accessibility: {
             point: {
-                valueSuffix: ' NPS'
+                valueSuffix: '%'
             }
         },
         plotOptions: {
             pie: {
-                innerSize: 80, // donut style
+                innerSize: 80,
                 depth: 45,
                 allowPointSelect: true,
                 cursor: 'pointer',
                 dataLabels: {
                     enabled: true,
-                    format: '<b>{point.name}</b>: {point.y}'
+                    format: `
+                    <b>{point.name}</b><br>
+                    NPS: <b>{point.nps}</b><br>
+                    Responses: <b>{point.responses}</b>
+                `
                 }
             }
         },
         series: [{
-            name: 'NPS',
+            name: 'Response Share',
             data: stateNps.map(row => ({
                 name: row.parameter,
-                y: row.nps
+                y: (row.responses / totalResponses) * 100,
+                responses: row.responses,
+                nps: row.nps
             }))
         }]
     });

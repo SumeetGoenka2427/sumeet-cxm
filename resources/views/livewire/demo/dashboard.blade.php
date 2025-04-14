@@ -64,7 +64,7 @@
             <div class="d-flex align-items-center gap-2">
                 <span id="greeting"></span>
             </div>
-            <livewire:date-filter :filters="['survey', 'month', 'year','dateRange']" />
+            <livewire:date-filter :filters="['survey','year','dateRange']" />
         </div>
         <div class="container-fluid">
             <div class="cardBox mb-3">

@@ -29,6 +29,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('crosstab-analysis', [DemoController::class, 'crosstab'])->name('demo.crosstab');
     Route::get('insight-selector', [DemoController::class, 'insightSelector'])->name('demo.insight');
     Route::get('nps-search', [DemoController::class, 'npsSearch'])->name('demo.nps.search');
+    Route::get('social-media-tabs', [DemoController::class, 'socialMediaTabs'])->name('demo.social.media.tabs');
 
 
     Route::get('new-dashboard', [NewDashboardController::class, 'dashboard'])->name('new-dashboard');

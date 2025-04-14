@@ -31,8 +31,14 @@ class DemoController extends Controller
     {
         return view('demo.insight-selector');
     }
+
     public function npsSearch()
     {
         return view('demo.nps-search');
+    }
+
+    public function socialMediaTabs()
+    {
+        return view('demo.social-media-tabs');
     }
 }
