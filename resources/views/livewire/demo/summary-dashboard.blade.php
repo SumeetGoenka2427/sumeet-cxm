@@ -1,4 +1,17 @@
 <div>
+    <style>
+        .bordered-table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .bordered-table th,
+        .bordered-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+        }
+    </style>
     <div class="dashboardMain">
         <div class="profileHeader">
             <div class="d-flex align-items-center gap-2">
@@ -71,37 +84,37 @@
                 </div>
                 <div class="px-md-2">
                     <div class="table-responsive tableDiv h-100">
-                        <table class="table">
+                        <table class="table bordered-table">
                             <thead>
                                 <tr>
-                                    <th class="text-center">Audience</th>
-                                    <th class="text-center">Surveys Triggered</th>
-                                    <th class="text-center">Responses</th>
-                                    <th class="text-center">Response %</th>
-                                    <th class="text-center">NPS</th>
+                                    <th class="text-center border">Audience</th>
+                                    <th class="text-center border">Surveys Triggered</th>
+                                    <th class="text-center border">Responses</th>
+                                    <th class="text-center border">Response %</th>
+                                    <th class="text-center border">NPS</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="text-center">Customer</td>
-                                    <td class="text-center">1156</td>
-                                    <td class="text-center">73</td>
-                                    <td class="text-center">6%</td>
-                                    <td class="text-center">63</td>
+                                    <td class="text-center border">Customer</td>
+                                    <td class="text-center border">1156</td>
+                                    <td class="text-center border">73</td>
+                                    <td class="text-center border">6%</td>
+                                    <td class="text-center border">63</td>
                                 </tr>
                                 <tr>
-                                    <td class="text-center">Painter</td>
-                                    <td class="text-center">358</td>
-                                    <td class="text-center">40</td>
-                                    <td class="text-center">11%</td>
-                                    <td class="text-center">82</td>
+                                    <td class="text-center border">Painter</td>
+                                    <td class="text-center border">358</td>
+                                    <td class="text-center border">40</td>
+                                    <td class="text-center border">11%</td>
+                                    <td class="text-center border">82</td>
                                 </tr>
                                 <tr>
-                                    <td class="text-center">Service Partner</td>
-                                    <td class="text-center">56</td>
-                                    <td class="text-center">7</td>
-                                    <td class="text-center">13%</td>
-                                    <td class="text-center">86</td>
+                                    <td class="text-center border">Service Partner</td>
+                                    <td class="text-center border">56</td>
+                                    <td class="text-center border">7</td>
+                                    <td class="text-center border">13%</td>
+                                    <td class="text-center border">86</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -133,49 +146,49 @@
                 </ul>
                 <div class="px-md-2">
                     <div class="table-responsive tableDiv h-100">
-                        <table class="table">
+                        <table class="table bordered-table">
                             <thead class="table-dark">
                                 <tr>
-                                    <th class="text-center">Month</th>
-                                    <th class="text-center">Surveys Triggered</th>
-                                    <th class="text-center">Responses</th>
-                                    <th class="text-center">Response %</th>
-                                    <th class="text-center">NPS</th>
-                                    <th class="text-center">Promoters </th>
-                                    <th class="text-center">Passives </th>
-                                    <th class="text-center">Detractors </th>
+                                    <th class="text-center border">Month</th>
+                                    <th class="text-center border">Surveys Triggered</th>
+                                    <th class="text-center border">Responses</th>
+                                    <th class="text-center border">Response %</th>
+                                    <th class="text-center border">NPS</th>
+                                    <th class="text-center border">Promoters </th>
+                                    <th class="text-center border">Passives </th>
+                                    <th class="text-center border">Detractors </th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="text-center">JAN</td>
-                                    <td class="text-center">451</td>
-                                    <td class="text-center">29</td>
-                                    <td class="text-center">6%</td>
-                                    <td class="text-center">55</td>
-                                    <td class="text-center">76%</td>
-                                    <td class="text-center">3%</td>
-                                    <td class="text-center">21%</td>
+                                    <td class="text-center border">JAN</td>
+                                    <td class="text-center border">451</td>
+                                    <td class="text-center border">29</td>
+                                    <td class="text-center border">6%</td>
+                                    <td class="text-center border">55</td>
+                                    <td class="text-center border">76%</td>
+                                    <td class="text-center border">3%</td>
+                                    <td class="text-center border">21%</td>
                                 </tr>
                                 <tr>
-                                    <td class="text-center">FEB</td>
-                                    <td class="text-center">281</td>
-                                    <td class="text-center">18</td>
-                                    <td class="text-center">6%</td>
-                                    <td class="text-center">56</td>
-                                    <td class="text-center">72%</td>
-                                    <td class="text-center">11%</td>
-                                    <td class="text-center">17%</td>
+                                    <td class="text-center border">FEB</td>
+                                    <td class="text-center border">281</td>
+                                    <td class="text-center border">18</td>
+                                    <td class="text-center border">6%</td>
+                                    <td class="text-center border">56</td>
+                                    <td class="text-center border">72%</td>
+                                    <td class="text-center border">11%</td>
+                                    <td class="text-center border">17%</td>
                                 </tr>
                                 <tr>
-                                    <td class="text-center">MAR</td>
-                                    <td class="text-center">424</td>
-                                    <td class="text-center">26</td>
-                                    <td class="text-center">6%</td>
-                                    <td class="text-center">77</td>
-                                    <td class="text-center">88%</td>
-                                    <td class="text-center">0%</td>
-                                    <td class="text-center">12%</td>
+                                    <td class="text-center border">MAR</td>
+                                    <td class="text-center border">424</td>
+                                    <td class="text-center border">26</td>
+                                    <td class="text-center border">6%</td>
+                                    <td class="text-center border">77</td>
+                                    <td class="text-center border">88%</td>
+                                    <td class="text-center border">0%</td>
+                                    <td class="text-center border">12%</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -203,89 +216,89 @@
                 <div class="tab-content mt-3" id="journeyTabContent">
                     <div class="tab-pane fade show active" id="journeyTableContent" role="tabpanel">
                         <div class="table-responsive tableDiv h-100">
-                            <table class="table">
+                            <table class="table bordered-table">
                                 <thead class="table-dark">
                                     <tr>
-                                        <th class="text-center">Stage</th>
-                                        <th class="text-center">Surveys Triggered</th>
-                                        <th class="text-center">Responses</th>
-                                        <th class="text-center">Response %</th>
-                                        <th class="text-center">NPS</th>
-                                        <th class="text-center">Promoters</th>
-                                        <th class="text-center">Passives</th>
-                                        <th class="text-center">Detractors</th>
+                                        <th class="text-center border">Stage</th>
+                                        <th class="text-center border">Surveys Triggered</th>
+                                        <th class="text-center border">Responses</th>
+                                        <th class="text-center border">Response %</th>
+                                        <th class="text-center border">NPS</th>
+                                        <th class="text-center border">Promoters</th>
+                                        <th class="text-center border">Passives</th>
+                                        <th class="text-center border">Detractors</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="text-center">Lead Generation</td>
-                                        <td class="text-center">362</td>
-                                        <td class="text-center">25</td>
-                                        <td class="text-center">7%</td>
-                                        <td class="text-center">52</td>
-                                        <td class="text-center">76%</td>
-                                        <td class="text-center">0%</td>
-                                        <td class="text-center">24%</td>
+                                        <td class="text-center border">Lead Generation</td>
+                                        <td class="text-center border">362</td>
+                                        <td class="text-center border">25</td>
+                                        <td class="text-center border">7%</td>
+                                        <td class="text-center border">52</td>
+                                        <td class="text-center border">76%</td>
+                                        <td class="text-center border">0%</td>
+                                        <td class="text-center border">24%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center">Site Survey Scheduling</td>
-                                        <td class="text-center">337</td>
-                                        <td class="text-center">20</td>
-                                        <td class="text-center">6%</td>
-                                        <td class="text-center">65</td>
-                                        <td class="text-center">80%</td>
-                                        <td class="text-center">5%</td>
-                                        <td class="text-center">15%</td>
+                                        <td class="text-center border">Site Survey Scheduling</td>
+                                        <td class="text-center border">337</td>
+                                        <td class="text-center border">20</td>
+                                        <td class="text-center border">6%</td>
+                                        <td class="text-center border">65</td>
+                                        <td class="text-center border">80%</td>
+                                        <td class="text-center border">5%</td>
+                                        <td class="text-center border">15%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center">Site Survey</td>
-                                        <td class="text-center">303</td>
-                                        <td class="text-center">14</td>
-                                        <td class="text-center">5%</td>
-                                        <td class="text-center">50</td>
-                                        <td class="text-center">71%</td>
-                                        <td class="text-center">7%</td>
-                                        <td class="text-center">21%</td>
+                                        <td class="text-center border">Site Survey</td>
+                                        <td class="text-center border">303</td>
+                                        <td class="text-center border">14</td>
+                                        <td class="text-center border">5%</td>
+                                        <td class="text-center border">50</td>
+                                        <td class="text-center border">71%</td>
+                                        <td class="text-center border">7%</td>
+                                        <td class="text-center border">21%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center">Estimation & Conversion</td>
-                                        <td class="text-center">120</td>
-                                        <td class="text-center">7</td>
-                                        <td class="text-center">6%</td>
-                                        <td class="text-center">100</td>
-                                        <td class="text-center">100%</td>
-                                        <td class="text-center">0%</td>
-                                        <td class="text-center">0%</td>
+                                        <td class="text-center border">Estimation & Conversion</td>
+                                        <td class="text-center border">120</td>
+                                        <td class="text-center border">7</td>
+                                        <td class="text-center border">6%</td>
+                                        <td class="text-center border">100</td>
+                                        <td class="text-center border">100%</td>
+                                        <td class="text-center border">0%</td>
+                                        <td class="text-center border">0%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center">Quotation & Payment</td>
-                                        <td class="text-center">15</td>
-                                        <td class="text-center">2</td>
-                                        <td class="text-center">13%</td>
-                                        <td class="text-center">100</td>
-                                        <td class="text-center">100%</td>
-                                        <td class="text-center">0%</td>
-                                        <td class="text-center">0%</td>
+                                        <td class="text-center border">Quotation & Payment</td>
+                                        <td class="text-center border">15</td>
+                                        <td class="text-center border">2</td>
+                                        <td class="text-center border">13%</td>
+                                        <td class="text-center border">100</td>
+                                        <td class="text-center border">100%</td>
+                                        <td class="text-center border">0%</td>
+                                        <td class="text-center border">0%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center">Colour Consultation</td>
-                                        <td class="text-center">4</td>
-                                        <td class="text-center">2</td>
-                                        <td class="text-center">50%</td>
-                                        <td class="text-center">100</td>
-                                        <td class="text-center">100%</td>
-                                        <td class="text-center">0%</td>
-                                        <td class="text-center">0%</td>
+                                        <td class="text-center border">Colour Consultation</td>
+                                        <td class="text-center border">4</td>
+                                        <td class="text-center border">2</td>
+                                        <td class="text-center border">50%</td>
+                                        <td class="text-center border">100</td>
+                                        <td class="text-center border">100%</td>
+                                        <td class="text-center border">0%</td>
+                                        <td class="text-center border">0%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center">Site Execution</td>
-                                        <td class="text-center">15</td>
-                                        <td class="text-center">3</td>
-                                        <td class="text-center">20%</td>
-                                        <td class="text-center">67</td>
-                                        <td class="text-center">67%</td>
-                                        <td class="text-center">33%</td>
-                                        <td class="text-center">0%</td>
+                                        <td class="text-center border">Site Execution</td>
+                                        <td class="text-center border">15</td>
+                                        <td class="text-center border">3</td>
+                                        <td class="text-center border">20%</td>
+                                        <td class="text-center border">67</td>
+                                        <td class="text-center border">67%</td>
+                                        <td class="text-center border">33%</td>
+                                        <td class="text-center border">0%</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -319,97 +332,97 @@
 
                     <div class="tab-pane fade show active" id="tableTabContent" role="tabpanel">
                         <div class="table-responsive tableDiv h-100">
-                            <table class="table">
+                            <table class="table bordered-table">
                                 <thead class="table-dark">
                                     <tr>
-                                        <th class="text-center">State</th>
-                                        <th class="text-center">Responses</th>
-                                        <th class="text-center">NPS</th>
-                                        <th class="text-center">Promoters </th>
-                                        <th class="text-center">Passives </th>
-                                        <th class="text-center">Detractors </th>
+                                        <th class="text-center border">State</th>
+                                        <th class="text-center border">Responses</th>
+                                        <th class="text-center border">NPS</th>
+                                        <th class="text-center border">Promoters </th>
+                                        <th class="text-center border">Passives </th>
+                                        <th class="text-center border">Detractors </th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="text-center">Maharashtra</td>
-                                        <td class="text-center">17</td>
-                                        <td class="text-center">76</td>
-                                        <td class="text-center">82%</td>
-                                        <td class="text-center">12%</td>
-                                        <td class="text-center">6%</td>
+                                        <td class="text-center border">Maharashtra</td>
+                                        <td class="text-center border">17</td>
+                                        <td class="text-center border">76</td>
+                                        <td class="text-center border">82%</td>
+                                        <td class="text-center border">12%</td>
+                                        <td class="text-center border">6%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center">Karnataka</td>
-                                        <td class="text-center">14</td>
-                                        <td class="text-center">79</td>
-                                        <td class="text-center">86%</td>
-                                        <td class="text-center">7%</td>
-                                        <td class="text-center">7%</td>
+                                        <td class="text-center border">Karnataka</td>
+                                        <td class="text-center border">14</td>
+                                        <td class="text-center border">79</td>
+                                        <td class="text-center border">86%</td>
+                                        <td class="text-center border">7%</td>
+                                        <td class="text-center border">7%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center">Delhi</td>
-                                        <td class="text-center">13</td>
-                                        <td class="text-center">54</td>
-                                        <td class="text-center">77%</td>
-                                        <td class="text-center">0%</td>
-                                        <td class="text-center">23%</td>
+                                        <td class="text-center border">Delhi</td>
+                                        <td class="text-center border">13</td>
+                                        <td class="text-center border">54</td>
+                                        <td class="text-center border">77%</td>
+                                        <td class="text-center border">0%</td>
+                                        <td class="text-center border">23%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center">Telangana</td>
-                                        <td class="text-center">8</td>
-                                        <td class="text-center">25</td>
-                                        <td class="text-center">62%</td>
-                                        <td class="text-center">0%</td>
-                                        <td class="text-center">37%</td>
+                                        <td class="text-center border">Telangana</td>
+                                        <td class="text-center border">8</td>
+                                        <td class="text-center border">25</td>
+                                        <td class="text-center border">62%</td>
+                                        <td class="text-center border">0%</td>
+                                        <td class="text-center border">37%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center">Gujarat</td>
-                                        <td class="text-center">8</td>
-                                        <td class="text-center">50</td>
-                                        <td class="text-center">75%</td>
-                                        <td class="text-center">0%</td>
-                                        <td class="text-center">25%</td>
+                                        <td class="text-center border">Gujarat</td>
+                                        <td class="text-center border">8</td>
+                                        <td class="text-center border">50</td>
+                                        <td class="text-center border">75%</td>
+                                        <td class="text-center border">0%</td>
+                                        <td class="text-center border">25%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center">Tamil Nadu</td>
-                                        <td class="text-center">5</td>
-                                        <td class="text-center">100</td>
-                                        <td class="text-center">100%</td>
-                                        <td class="text-center">0%</td>
-                                        <td class="text-center">0%</td>
+                                        <td class="text-center border">Tamil Nadu</td>
+                                        <td class="text-center border">5</td>
+                                        <td class="text-center border">100</td>
+                                        <td class="text-center border">100%</td>
+                                        <td class="text-center border">0%</td>
+                                        <td class="text-center border">0%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center">Uttar Pradesh</td>
-                                        <td class="text-center">5</td>
-                                        <td class="text-center">60</td>
-                                        <td class="text-center">80%</td>
-                                        <td class="text-center">0%</td>
-                                        <td class="text-center">20%</td>
+                                        <td class="text-center border">Uttar Pradesh</td>
+                                        <td class="text-center border">5</td>
+                                        <td class="text-center border">60</td>
+                                        <td class="text-center border">80%</td>
+                                        <td class="text-center border">0%</td>
+                                        <td class="text-center border">20%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center">Rajasthan</td>
-                                        <td class="text-center">2</td>
-                                        <td class="text-center">100</td>
-                                        <td class="text-center">100%</td>
-                                        <td class="text-center">0%</td>
-                                        <td class="text-center">0%</td>
+                                        <td class="text-center border">Rajasthan</td>
+                                        <td class="text-center border">2</td>
+                                        <td class="text-center border">100</td>
+                                        <td class="text-center border">100%</td>
+                                        <td class="text-center border">0%</td>
+                                        <td class="text-center border">0%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center">West Bengal</td>
-                                        <td class="text-center">1</td>
-                                        <td class="text-center">-100</td>
-                                        <td class="text-center">0%</td>
-                                        <td class="text-center">0%</td>
-                                        <td class="text-center">100%</td>
+                                        <td class="text-center border">West Bengal</td>
+                                        <td class="text-center border">1</td>
+                                        <td class="text-center border">-100</td>
+                                        <td class="text-center border">0%</td>
+                                        <td class="text-center border">0%</td>
+                                        <td class="text-center border">100%</td>
                                     </tr>
                                     <tr class="fw-bold">
-                                        <td class="text-center">Grand Total</td>
-                                        <td class="text-center">73</td>
-                                        <td class="text-center">63</td>
-                                        <td class="text-center">{{ round((58 / 73) * 100, 0) }}%</td>
-                                        <td class="text-center">{{ round((3 / 73) * 100, 0) }}%</td>
-                                        <td class="text-center">{{ round((12 / 73) * 100, 0) }}%</td>
+                                        <td class="text-center border">Grand Total</td>
+                                        <td class="text-center border">73</td>
+                                        <td class="text-center border">63</td>
+                                        <td class="text-center border">{{ round((58 / 73) * 100, 0) }}%</td>
+                                        <td class="text-center border">{{ round((3 / 73) * 100, 0) }}%</td>
+                                        <td class="text-center border">{{ round((12 / 73) * 100, 0) }}%</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -449,18 +462,18 @@
                     <table class="table table-bordered table-sm" id="attributeTable">
                         <thead>
                             <tr>
-                                <th class="text-center">Stages</th>
-                                <th class="text-center">Attribute</th>
-                                <th class="text-center">Count</th>
-                                <th class="text-center">NPS</th>
-                                <th class="text-center">Promoters </th>
-                                <th class="text-center">Passives </th>
-                                <th class="text-center">Detractors </th>
+                                <th class="text-center border">Stages</th>
+                                <th class="text-center border">Attribute</th>
+                                <th class="text-center border">Count</th>
+                                <th class="text-center border">NPS</th>
+                                <th class="text-center border">Promoters </th>
+                                <th class="text-center border">Passives </th>
+                                <th class="text-center border">Detractors </th>
                             </tr>
                         </thead>
                         <tbody id="attributeTableBody">
                             <tr>
-                                <td colspan="6" class="text-center">Select a stage to view data</td>
+                                <td colspan="6" class="text-center border">Select a stage to view data</td>
                             </tr>
                         </tbody>
                     </table>
@@ -486,7 +499,7 @@
                 <div id="feedbackText" class="mt-4 p-3 border rounded bg-light" style="display: none;">
                     <h5>Consumer Voices</h5>
                     <div class="table-responsive tableDiv h-100">
-                        <table class="table">
+                        <table class="table bordered-table">
                             <thead>
                                 <tr>
                                     <th>S.No.</th>
@@ -512,7 +525,7 @@
 <script src="https://code.highcharts.com/modules/accessibility.js"></script>
 <script src="https://code.highcharts.com/modules/wordcloud.js"></script>
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
         const journeys = [
             'Lead Generation',
             'Site Survey Scheduling',
@@ -701,20 +714,20 @@
         tbody.innerHTML = '';
 
         if (data.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="6" class="text-center">No data available</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center border">No data available</td></tr>`;
             return;
         }
 
         data.forEach(row => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td class="text-center">${stage}</td>
-                <td class="text-center">${row[0]}</td>
-                <td class="text-center">${row[1] || ''}</td>
-                <td class="text-center">${row[2] || ''}</td>
-                <td class="text-center">${row[3] || ''}%</td>
-                <td class="text-center">${row[4] || ''}%</td>
-                <td class="text-center">${row[5] || ''}%</td>
+                <td class="text-center border">${stage}</td>
+                <td class="text-center border">${row[0]}</td>
+                <td class="text-center border">${row[1] || ''}</td>
+                <td class="text-center border">${row[2] || ''}</td>
+                <td class="text-center border">${row[3] || ''}%</td>
+                <td class="text-center border">${row[4] || ''}%</td>
+                <td class="text-center border">${row[5] || ''}%</td>
             `;
             tbody.appendChild(tr);
         });
