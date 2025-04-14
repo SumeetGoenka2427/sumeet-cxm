@@ -62,30 +62,30 @@
                         <table class="table">
                             <thead>
                                 <tr>
-                                    <th>Audience</th>
+                                    <th class="text-center">Audience</th>
                                     <th class="text-center">Surveys Triggered</th>
                                     <th class="text-center">Responses</th>
                                     <th class="text-center">Response %</th>
-                                    <th class="text-center">Score</th>
+                                    <th class="text-center">NPS</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Customer</td>
+                                    <td class="text-center">Customer</td>
                                     <td class="text-center">1156</td>
                                     <td class="text-center">73</td>
                                     <td class="text-center">6%</td>
                                     <td class="text-center">63</td>
                                 </tr>
                                 <tr>
-                                    <td>Painter</td>
+                                    <td class="text-center">Painter</td>
                                     <td class="text-center">358</td>
                                     <td class="text-center">40</td>
                                     <td class="text-center">11%</td>
                                     <td class="text-center">82</td>
                                 </tr>
                                 <tr>
-                                    <td>Service Partner</td>
+                                    <td class="text-center">Service Partner</td>
                                     <td class="text-center">56</td>
                                     <td class="text-center">7</td>
                                     <td class="text-center">13%</td>
@@ -93,6 +93,63 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cardBox mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="fs-6 fw-bold m-0">Month Wise Summary</h3>
+                </div>
+                <div class="px-md-2">
+                    <div class="table-responsive tableDiv h-100">
+                        <table class="table">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th class="text-center">Month</th>
+                                    <th class="text-center">Surveys Triggered</th>
+                                    <th class="text-center">Responses</th>
+                                    <th class="text-center">Response %</th>
+                                    <th class="text-center">NPS</th>
+                                    <th class="text-center">Promoters </th>
+                                    <th class="text-center">Passives </th>
+                                    <th class="text-center">Detractors </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-center">JAN</td>
+                                    <td class="text-center">451</td>
+                                    <td class="text-center">29</td>
+                                    <td class="text-center">6%</td>
+                                    <td class="text-center">55</td>
+                                    <td class="text-center">76%</td>
+                                    <td class="text-center">3%</td>
+                                    <td class="text-center">21%</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">FEB</td>
+                                    <td class="text-center">281</td>
+                                    <td class="text-center">18</td>
+                                    <td class="text-center">6%</td>
+                                    <td class="text-center">56</td>
+                                    <td class="text-center">72%</td>
+                                    <td class="text-center">11%</td>
+                                    <td class="text-center">17%</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">MAR</td>
+                                    <td class="text-center">424</td>
+                                    <td class="text-center">26</td>
+                                    <td class="text-center">6%</td>
+                                    <td class="text-center">77</td>
+                                    <td class="text-center">88%</td>
+                                    <td class="text-center">0%</td>
+                                    <td class="text-center">12%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
                     </div>
                 </div>
             </div>
@@ -110,19 +167,19 @@
                     <table class="table">
                         <thead>
                             <tr>
-                                <th>Stage</th>
+                                <th class="text-center">Stage</th>
                                 <th class="text-center">Surveys Triggered</th>
                                 <th class="text-center">Responses</th>
                                 <th class="text-center">Response %</th>
-                                <th class="text-center">NPS Score</th>
-                                <th class="text-center">Promoters %</th>
-                                <th class="text-center">Passives %</th>
-                                <th class="text-center">Detractors %</th>
+                                <th class="text-center">NPS</th>
+                                <th class="text-center">Promoters </th>
+                                <th class="text-center">Passives </th>
+                                <th class="text-center">Detractors </th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Lead Generation</td>
+                                <td class="text-center">Lead Generation</td>
                                 <td class="text-center">362</td>
                                 <td class="text-center">25</td>
                                 <td class="text-center">7%</td>
@@ -132,7 +189,7 @@
                                 <td class="text-center">24%</td>
                             </tr>
                             <tr>
-                                <td>Site Survey Scheduling</td>
+                                <td class="text-center">Site Survey Scheduling</td>
                                 <td class="text-center">337</td>
                                 <td class="text-center">20</td>
                                 <td class="text-center">6%</td>
@@ -142,7 +199,7 @@
                                 <td class="text-center">15%</td>
                             </tr>
                             <tr>
-                                <td>Site Survey</td>
+                                <td class="text-center">Site Survey</td>
                                 <td class="text-center">303</td>
                                 <td class="text-center">14</td>
                                 <td class="text-center">5%</td>
@@ -152,7 +209,7 @@
                                 <td class="text-center">21%</td>
                             </tr>
                             <tr>
-                                <td>Estimation & Conversion</td>
+                                <td class="text-center">Estimation & Conversion</td>
                                 <td class="text-center">120</td>
                                 <td class="text-center">7</td>
                                 <td class="text-center">6%</td>
@@ -162,7 +219,7 @@
                                 <td class="text-center">0%</td>
                             </tr>
                             <tr>
-                                <td>Quotation & Payment</td>
+                                <td class="text-center">Quotation & Payment</td>
                                 <td class="text-center">15</td>
                                 <td class="text-center">2</td>
                                 <td class="text-center">13%</td>
@@ -172,7 +229,7 @@
                                 <td class="text-center">0%</td>
                             </tr>
                             <tr>
-                                <td>Colour Consultation</td>
+                                <td class="text-center">Colour Consultation</td>
                                 <td class="text-center">4</td>
                                 <td class="text-center">2</td>
                                 <td class="text-center">50%</td>
@@ -182,7 +239,7 @@
                                 <td class="text-center">0%</td>
                             </tr>
                             <tr>
-                                <td>Site Execution</td>
+                                <td class="text-center">Site Execution</td>
                                 <td class="text-center">15</td>
                                 <td class="text-center">3</td>
                                 <td class="text-center">20%</td>
@@ -202,10 +259,108 @@
 
             <div class="cardBox mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="fs-6 fw-bold m-0">Trend Chart</h3>
+                    <h3 class="fs-6 fw-bold m-0">State Wise Breakdown</h3>
                 </div>
-                <div id="npsTrendChart" style="height: 400px;"></div>
+
+                <div class="table-responsive tableDiv h-100">
+                    <table class="table">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="text-center">State</th>
+                                <th class="text-center">Responses</th>
+                                <th class="text-center">NPS</th>
+                                <th class="text-center">Promoters </th>
+                                <th class="text-center">Passives </th>
+                                <th class="text-center">Detractors </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center">Maharashtra</td>
+                                <td class="text-center">17</td>
+                                <td class="text-center">76</td>
+                                <td class="text-center">82%</td>
+                                <td class="text-center">12%</td>
+                                <td class="text-center">6%</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">Karnataka</td>
+                                <td class="text-center">14</td>
+                                <td class="text-center">79</td>
+                                <td class="text-center">86%</td>
+                                <td class="text-center">7%</td>
+                                <td class="text-center">7%</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">Delhi</td>
+                                <td class="text-center">13</td>
+                                <td class="text-center">54</td>
+                                <td class="text-center">77%</td>
+                                <td class="text-center">0%</td>
+                                <td class="text-center">23%</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">Telangana</td>
+                                <td class="text-center">8</td>
+                                <td class="text-center">25</td>
+                                <td class="text-center">62%</td>
+                                <td class="text-center">0%</td>
+                                <td class="text-center">37%</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">Gujarat</td>
+                                <td class="text-center">8</td>
+                                <td class="text-center">50</td>
+                                <td class="text-center">75%</td>
+                                <td class="text-center">0%</td>
+                                <td class="text-center">25%</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">Tamil Nadu</td>
+                                <td class="text-center">5</td>
+                                <td class="text-center">100</td>
+                                <td class="text-center">100%</td>
+                                <td class="text-center">0%</td>
+                                <td class="text-center">0%</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">Uttar Pradesh</td>
+                                <td class="text-center">5</td>
+                                <td class="text-center">60</td>
+                                <td class="text-center">80%</td>
+                                <td class="text-center">0%</td>
+                                <td class="text-center">20%</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">Rajasthan</td>
+                                <td class="text-center">2</td>
+                                <td class="text-center">100</td>
+                                <td class="text-center">100%</td>
+                                <td class="text-center">0%</td>
+                                <td class="text-center">0%</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">West Bengal</td>
+                                <td class="text-center">1</td>
+                                <td class="text-center">-100</td>
+                                <td class="text-center">0%</td>
+                                <td class="text-center">0%</td>
+                                <td class="text-center">100%</td>
+                            </tr>
+                            <tr class="fw-bold">
+                                <td class="text-center">Grand Total</td>
+                                <td class="text-center">73</td>
+                                <td class="text-center">63</td>
+                                <td class="text-center">{{ round((58 / 73) * 100, 0) }}%</td>
+                                <td class="text-center">{{ round((3 / 73) * 100, 0) }}%</td>
+                                <td class="text-center">{{ round((12 / 73) * 100, 0) }}%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
             </div>
+
 
             <div class="cardBox mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -237,9 +392,9 @@
                                 <th class="text-center">Attribute</th>
                                 <th class="text-center">Count</th>
                                 <th class="text-center">NPS</th>
-                                <th class="text-center">Promoters</th>
-                                <th class="text-center">Passive</th>
-                                <th class="text-center">Detractors</th>
+                                <th class="text-center">Promoters </th>
+                                <th class="text-center">Passives </th>
+                                <th class="text-center">Detractors </th>
                             </tr>
                         </thead>
                         <tbody id="attributeTableBody">
@@ -382,69 +537,7 @@
         });
     }
 </script>
-<script>
-    Highcharts.chart('npsTrendChart', {
-        chart: {
-            type: 'spline'
-        },
-        title: {
-            text: '3-Month NPS Trend by Journey'
-        },
-        xAxis: {
-            categories: ['Jan-25', 'Feb-25', 'Mar-25']
-        },
-        yAxis: {
-            title: {
-                text: 'NPS Score'
-            },
-            max: 100,
-            min: 0
-        },
-        tooltip: {
-            shared: true,
-            valueSuffix: ' NPS'
-        },
-        plotOptions: {
-            line: {
-                dataLabels: {
-                    enabled: true
-                },
-                marker: {
-                    enabled: true
-                }
-            }
-        },
-        series: [{
-                name: 'Lead Generation',
-                data: [33, 60, 75]
-            },
-            {
-                name: 'Site Survey Scheduling',
-                data: [56, 80, 67]
-            },
-            {
-                name: 'Site Survey',
-                data: [100, 0, 67]
-            },
-            {
-                name: 'Estimation & Conversion',
-                data: [100, 100, 100]
-            },
-            {
-                name: 'Quotation & Payment',
-                data: [100, 100, 0]
-            },
-            {
-                name: 'Colour Consultation',
-                data: [0, 0, 100]
-            },
-            {
-                name: 'Site Execution',
-                data: [0, 100, 100]
-            }
-        ]
-    });
-</script>
+
 
 <script>
     const sampleData = {
@@ -504,8 +597,8 @@
         data.forEach(row => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td>${stage}</td>
-                <td>${row[0]}</td>
+                <td class="text-center">${stage}</td>
+                <td class="text-center">${row[0]}</td>
                 <td class="text-center">${row[1] || ''}</td>
                 <td class="text-center">${row[2] || ''}</td>
                 <td class="text-center">${row[3] || ''}%</td>
