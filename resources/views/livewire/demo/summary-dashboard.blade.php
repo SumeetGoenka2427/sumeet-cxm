@@ -427,15 +427,17 @@
                 <!-- Feedback Table -->
                 <div id="feedbackText" class="mt-4 p-3 border rounded bg-light" style="display: none;">
                     <h5>Consumer Voices</h5>
-                    <table class="table table-sm table-bordered">
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Feedback</th>
-                            </tr>
-                        </thead>
-                        <tbody id="feedbackTable"></tbody>
-                    </table>
+                    <div class="table-responsive tableDiv h-100">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Feedback</th>
+                                </tr>
+                            </thead>
+                            <tbody id="feedbackTable"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
