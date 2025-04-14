@@ -56,7 +56,7 @@
     </main>
 
     @livewireScripts
-    <x-livewire-alert::scripts />
+    {{-- <!-- <x-livewire-alert::scripts /> --> --}}
     @livewireChartsScripts
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
