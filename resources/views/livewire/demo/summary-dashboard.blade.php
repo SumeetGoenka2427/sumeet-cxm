@@ -23,7 +23,7 @@
             <div class="cardBox mb-3">
                 <div class="row mb-3  px-md-1 scrollSection" id="summarySection">
                     <div class="col-md-3 px-md-2">
-                        <div class="cardBox countResponase h-100">
+                        <div class="cardBox countResponase h-100 ">
                             <p>Data Triggered</p>
                             <div class="row">
                                 <div class="col-6">
@@ -113,6 +113,24 @@
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h3 class="fs-6 fw-bold m-0">Month Wise Summary</h3>
                 </div>
+
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-3" id="summaryTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="customer-tab" data-bs-toggle="tab"
+                            data-bs-target="#customer" type="button" role="tab" aria-controls="customer"
+                            aria-selected="true">Customer</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="painter-tab" data-bs-toggle="tab" data-bs-target="#painter"
+                            type="button" role="tab" aria-controls="painter" aria-selected="false">Painter</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="partner-tab" data-bs-toggle="tab" data-bs-target="#partner"
+                            type="button" role="tab" aria-controls="partner" aria-selected="false">Service
+                            Partner</button>
+                    </li>
+                </ul>
                 <div class="px-md-2">
                     <div class="table-responsive tableDiv h-100">
                         <table class="table">
@@ -178,7 +196,7 @@
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="journey-chart-tab" data-bs-toggle="tab"
-                            data-bs-target="#journeyChartContent" type="button" role="tab">NPS Chart</button>
+                            data-bs-target="#journeyChartContent" type="button" role="tab">Chart</button>
                     </li>
                 </ul>
 
@@ -275,7 +293,7 @@
                     </div>
 
                     <div class="tab-pane fade" id="journeyChartContent" role="tabpanel">
-                        <div id="npsChart" style="height: 300px;"></div>
+                        <div id="journeyNpsChart" style="height: 400px;"></div>
                     </div>
                 </div>
             </div>
@@ -293,7 +311,7 @@
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="chart-tab" data-bs-toggle="tab"
-                            data-bs-target="#chartTabContent" type="button" role="tab">NPS Chart</button>
+                            data-bs-target="#chartTabContent" type="button" role="tab">Chart</button>
                     </li>
                 </ul>
 
@@ -494,82 +512,73 @@
 <script src="https://code.highcharts.com/modules/accessibility.js"></script>
 <script src="https://code.highcharts.com/modules/wordcloud.js"></script>
 <script>
-    function renderChart() {
-        Highcharts.chart('npsChart', {
+    document.addEventListener('DOMContentLoaded', function () {
+        const journeys = [
+            'Lead Generation',
+            'Site Survey Scheduling',
+            'Site Survey',
+            'Estimation & Conversion',
+            'Quotation & Payment',
+            'Colour Consultation',
+            'Site Execution'
+        ];
+
+        const npsValues = [52, 65, 50, 100, 100, 100, 67];
+
+        const coloredData = npsValues.map(value => {
+            let color = '#28a745'; // green
+
+            if (value < 0) {
+                color = '#dc3545'; // red
+            } else if (value < 50) {
+                color = '#ffc107'; // amber
+            }
+
+            return {
+                y: value,
+                color
+            };
+        });
+
+        Highcharts.chart('journeyNpsChart', {
             chart: {
                 type: 'column'
             },
             title: {
-                text: 'Journey Wise Breakdown'
+                text: 'Journey Wise NPS'
+            },
+            credits: {
+                enabled: false
             },
             xAxis: {
-                categories: [
-                    'Lead Generation',
-                    'Site Survey Scheduling',
-                    'Site Survey',
-                    'Estimation & Conversion',
-                    'Quotation & Payment',
-                    'Colour Consultation',
-                    'Site Execution'
-                ],
+                categories: journeys,
                 crosshair: true
             },
-            yAxis: [{
-                min: 0,
+            yAxis: {
+                min: -100,
                 max: 100,
                 title: {
-                    text: 'Promoter / Passive / Detractor %'
-                },
-                stackLabels: {
-                    enabled: true
+                    text: 'NPS Score'
                 }
-            }],
+            },
             tooltip: {
-                shared: true,
-                pointFormat: '{series.name}: <b>{point.y}%</b><br/>'
+                valueSuffix: ''
             },
             plotOptions: {
                 column: {
-                    stacking: 'normal',
                     dataLabels: {
                         enabled: true,
-                        format: '{point.y}%',
-                        color: 'white'
+                        style: {
+                            fontWeight: 'bold'
+                        }
                     }
                 }
             },
             series: [{
-                name: 'Detractors',
-                data: [24, 15, 21, 0, 0, 0, 0],
-                color: '#e74c3c'
-            }, {
-                name: 'Passives',
-                data: [0, 5, 7, 0, 0, 0, 33],
-                color: '#f1c40f'
-            }, {
-                name: 'Promoters',
-                data: [76, 80, 71, 100, 100, 100, 67],
-                color: '#2ecc71'
-            }, {
-                type: 'spline',
-                name: 'NPS Score',
-                data: [52, 65, 50, 100, 100, 100, 67],
-                marker: {
-                    lineWidth: 2,
-                    lineColor: '#3498db',
-                    fillColor: 'white'
-                },
-                color: '#3498db'
+                name: 'NPS',
+                data: coloredData
             }]
         });
-    }
-
-    // Bootstrap tab shown event
-    document.addEventListener('DOMContentLoaded', function() {
-        document.querySelector('button[data-bs-target="#journeyChartContent"]').addEventListener('shown.bs.tab',
-            function() {
-                renderChart();
-            });
     });
 </script>
 
@@ -603,6 +612,9 @@
             },
             title: {
                 text: 'NPS by State'
+            },
+            credits: {
+                enabled: false
             },
             xAxis: {
                 categories: states,
@@ -733,6 +745,9 @@
             }],
             title: {
                 text: ''
+            },
+            credits: {
+                enabled: false
             }
         });
     }

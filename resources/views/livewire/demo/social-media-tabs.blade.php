@@ -4,7 +4,7 @@
             <div class="d-flex align-items-center gap-2">
                 <span id="greeting"></span>
             </div>
-            <livewire:date-filter :filters="['survey','year', 'dateRange']" />
+            <livewire:date-filter :filters="['survey', 'year', 'dateRange']" />
         </div>
         <div class="container-fluid">
 
@@ -16,36 +16,37 @@
                     <table class="table">
                         <thead class="bg-gray-100">
                             <tr>
-                                <th class="border px-4 py-2">Platform</th>
-                                <th class="border px-4 py-2">Sentiment Score</th>
-                                <th class="border px-4 py-2">Positive</th>
-                                <th class="border px-4 py-2">Neutral</th>
-                                <th class="border px-4 py-2">Negative</th>
-                                <th class="border px-4 py-2">Total</th>
+                                <th class="text-center">Platform</th>
+                                <th class="text-center">Sentiment Score</th>
+                                <th class="text-center">Positive</th>
+                                <th class="text-center">Neutral</th>
+                                <th class="text-center">Negative</th>
+                                <th class="text-center">Total</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($platformSummaryScores as $platform => $summary)
                                 <tr>
-                                    <td class="border px-4 py-2 text-primary " style="text-decoration: underline; cursor: pointer;"
+                                    <td class="text-center text-primary "
+                                        style="text-decoration: underline; cursor: pointer;"
                                         wire:click="selectPlatform('{{ $platform }}')">
                                         {{ $platform }}
                                     </td>
 
-                                    <td class="border px-4 py-2 font-semibold">{{ $summary['score'] }}</td>
-                                    <td class="border px-4 py-2">{{ $summary['positive'] }}</td>
-                                    <td class="border px-4 py-2">{{ $summary['neutral'] }}</td>
-                                    <td class="border px-4 py-2">{{ $summary['negative'] }}</td>
-                                    <td class="border px-4 py-2">{{ $summary['total'] }}</td>
+                                    <td class="text-center font-semibold">{{ $summary['score'] }}</td>
+                                    <td class="text-center">{{ $summary['positive'] }}</td>
+                                    <td class="text-center">{{ $summary['neutral'] }}</td>
+                                    <td class="text-center">{{ $summary['negative'] }}</td>
+                                    <td class="text-center">{{ $summary['total'] }}</td>
                                 </tr>
                             @endforeach
                             <tr>
-                                <td class="border px-4 py-2 font-semibold">Overall</td>
-                                <td class="border px-4 py-2 font-semibold">{{ $overallSummary['score'] }}</td>
-                                <td class="border px-4 py-2">{{ $overallSummary['positive'] }}</td>
-                                <td class="border px-4 py-2">{{ $overallSummary['neutral'] }}</td>
-                                <td class="border px-4 py-2">{{ $overallSummary['negative'] }}</td>
-                                <td class="border px-4 py-2">{{ $overallSummary['total'] }}</td>
+                                <td class="text-center font-semibold">Overall</td>
+                                <td class="text-center font-semibold">{{ $overallSummary['score'] }}</td>
+                                <td class="text-center">{{ $overallSummary['positive'] }}</td>
+                                <td class="text-center">{{ $overallSummary['neutral'] }}</td>
+                                <td class="text-center">{{ $overallSummary['negative'] }}</td>
+                                <td class="text-center">{{ $overallSummary['total'] }}</td>
                             </tr>
                         </tbody>
                         </tbody>
@@ -54,29 +55,29 @@
             </div>
 
             @if ($selectedPlatform)
-            <div class="cardBox mb-3 border-0 p-2">
+                <div class="cardBox mb-3 border-0 p-2">
                     <h4 class="fs-6 fw-bold mb-3">Category-wise Sentiment Score ({{ $selectedPlatform }})</h4>
                     <div class="table-responsive tableDiv p-1 border-0">
                         <table class="table">
                             <thead class="bg-gray-100">
                                 <tr>
-                                    <th class="border px-4 py-2">Category</th>
-                                    <th class="border px-4 py-2">Sentiment Score</th>
-                                    <th class="border px-4 py-2">Positive</th>
-                                    <th class="border px-4 py-2">Neutral</th>
-                                    <th class="border px-4 py-2">Negative</th>
-                                    <th class="border px-4 py-2">Total</th>
+                                    <th class="text-center">Category</th>
+                                    <th class="text-center">Sentiment Score</th>
+                                    <th class="text-center">Positive</th>
+                                    <th class="text-center">Neutral</th>
+                                    <th class="text-center">Negative</th>
+                                    <th class="text-center">Total</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($sentimentScores as $item)
                                     <tr>
-                                        <td class="border px-4 py-2">{{ $item['category'] }}</td>
-                                        <td class="border px-4 py-2 font-semibold">{{ $item['score'] }}</td>
-                                        <td class="border px-4 py-2">{{ $item['positive'] }}</td>
-                                        <td class="border px-4 py-2">{{ $item['neutral'] }}</td>
-                                        <td class="border px-4 py-2">{{ $item['negative'] }}</td>
-                                        <td class="border px-4 py-2">{{ $item['total'] }}</td>
+                                        <td class="text-center">{{ $item['category'] }}</td>
+                                        <td class="text-center font-semibold">{{ $item['score'] }}</td>
+                                        <td class="text-center">{{ $item['positive'] }}</td>
+                                        <td class="text-center">{{ $item['neutral'] }}</td>
+                                        <td class="text-center">{{ $item['negative'] }}</td>
+                                        <td class="text-center">{{ $item['total'] }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -86,6 +87,19 @@
             @endif
 
 
+            <div class="cardBox mb-3 border-0 p-2">
+                <div class="alert alert-info mt-4" role="alert">
+                    <h5 class="mb-2 fw-bold">Note: Sentiment Analysis</h5>
+                    <p class="mb-1">Sentiment analysis is a method of determining the emotional tone or attitude expressed
+                        in a piece of text, typically categorizing it as <strong>positive</strong>,
+                        <strong>negative</strong>, or <strong>neutral</strong>.</p>
+                    <ul class="mb-1">
+                        <li><strong>Formula:</strong> (% Positive Feedback - % Negative Feedback) × 5</li>
+                        <li><strong>Scale:</strong> Always ranges between <strong>-5 to +5</strong></li>
+                    </ul>
+                </div>
+            </div>
         </div>
+
     </div>
 </div>
