@@ -20,6 +20,7 @@ class SummaryDashboard extends Component
     public $promoterWords = [];
     public $passiveWords = [];
     public $detractorWords = [];
+    public $feedbacks = [];
 
     public function mount()
     {
@@ -31,6 +32,7 @@ class SummaryDashboard extends Component
         // $leads = collect($rows)->map(fn($row) => array_combine($headers, $row))->filter();
 
         $this->wordCloudData = $this->wordCloud();
+        $this->feedbacks = $this->marqeeText();
 
         $this->promoterWords = $this->wordCloudData['promoter'];
         $this->passiveWords = $this->wordCloudData['passive'];
@@ -102,6 +104,44 @@ class SummaryDashboard extends Component
 
         return $npsData;
     }
+
+    public function marqeeText()
+    {
+        $feedbackWithScores = [
+            ['score' => 10, 'text' => "Its was pretty quick & easy"],
+            ['score' => 1, 'text' => "My pin code is not reflecting, had to enter another pin code"],
+            ['score' => 10, 'text' => "Birla Opus is really fast in service, barely 15 min I put a request on website and I got a call for fixing an appointment for site survey. The representative visited today itself. Great going!"],
+            ['score' => 10, 'text' => "Excellent website"],
+            ['score' => 10, 'text' => "Super fast"],
+            ['score' => 1, 'text' => "I had registered yesterday and still havent received any call"],
+            ['score' => 1, 'text' => "I didn’t get the OTP"],
+            ['score' => 10, 'text' => "The executive was very polite & understanding"],
+            ['score' => 1, 'text' => "I wanted a late evening time slot but was told that last slot is at 5:00 pm"],
+            ['score' => 9, 'text' => "I didn’t get any call, have been waiting for over 6 hours"],
+            ['score' => 10, 'text' => "Ajay was very helpful and gave all the info I needed"],
+            ['score' => 1, 'text' => "Earliest slot available was tomorrow"],
+            ['score' => 10, 'text' => "Very good service .. Responsive"],
+            ['score' => 9, 'text' => "Berger measured our house and told us the paintable area was 900."],
+            ['score' => 10, 'text' => "Opus executive was very helpful and explained everything in detail"],
+            ['score' => 1, 'text' => "We had to wait for 2 hours after the scheduled time, whats the point of taking an appointment"],
+            ['score' => 1, 'text' => "We were on our way and requested Ashish to wait for 15 min, but he denied and said will have to reschedule the visit"],
+            ['score' => 10, 'text' => "Its was really quick, instantly after the call ended"],
+            ['score' => 9, 'text' => "The costing received is almost 25% expensive than Berger"],
+            ['score' => 9, 'text' => "Why should I pay advance even before the work starts?"],
+            ['score' => 10, 'text' => "Quick & easy"],
+            ['score' => 10, 'text' => "Pretty detailed"],
+            ['score' => 10, 'text' => "Shaynaya was very informative and addressed all my queries"],
+            ['score' => 10, 'text' => "Love the exercise, it was fun choosing the colours"],
+            ['score' => 9, 'text' => "Excellent work by the painters, better than what we had imagined"],
+            ['score' => 10, 'text' => "The project was delivered well within time committed .. Kudos to Team Birla Opus"],
+        ];
+
+        shuffle($feedbackWithScores);
+        $selected = array_slice($feedbackWithScores, 0, 7);
+
+        return $selected;
+    }
+
     public function wordCloud()
     {
         // Sample feedback with scores
