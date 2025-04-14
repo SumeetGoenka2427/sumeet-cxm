@@ -224,7 +224,9 @@
 
                 if (firstMessage) {
                     botMsg.innerText =
-                        'This is a demo module and will be available in the future. For demo, please choose from the questions listed below.';
+                        'Hey there, this is a demo module. Please choose from questions below to test me.\n' +
+                        'Please note,In a live environment you would be able to ask anything and will be able to generate live reports/analysis from your available data set.';
+
                     document.getElementById('livewire-question-box').style.display = 'block';
                     firstMessage = false;
                 } else {
