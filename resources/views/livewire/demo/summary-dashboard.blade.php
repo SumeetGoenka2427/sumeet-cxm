@@ -251,6 +251,39 @@
                 </div>
             </div>
 
+            <div class="cardBox mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="fs-6 fw-bold m-0">Customer Feedback Word Cloud</h3>
+                </div>
+
+                <!-- Tabs -->
+                <ul class="nav nav-tabs" id="wordCloudTabs" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active" data-type="promoter">Positive Feedback</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-type="detractor">Negative Feedback</button>
+                    </li>
+                </ul>
+
+                <!-- Word Cloud -->
+                <div id="wordCloudContainer" style="height: 400px;"></div>
+
+                <!-- Feedback Table -->
+                <div id="feedbackText" class="mt-4 p-3 border rounded bg-light" style="display: none;">
+                    <h5>Consumer Voices</h5>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Feedback</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feedbackTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
         </div>
     </div>
 </div>
@@ -423,38 +456,38 @@
             ["Avalability of information on site", "5", "60", "80", "0", "20"],
         ],
         "Site Survey Scheduling": [
-            ["Response time post registration", "9", "67", "78", "11","11"],
-            ["Professionalism of CCE", "4", "100", "100", "0","0"],
+            ["Response time post registration", "9", "67", "78", "11", "11"],
+            ["Professionalism of CCE", "4", "100", "100", "0", "0"],
             ["Availability of survey slots", "4", "0", "50", "0", "50"],
-            ["Information shared for survey", "2", "100", "100", "0","0"],
-            ["Others", "1", "100", "100", "0","0"],
+            ["Information shared for survey", "2", "100", "100", "0", "0"],
+            ["Others", "1", "100", "100", "0", "0"],
         ],
         "Site Survey": [
-            ["Accuracy of measurements", "3", "100","100", "0","0"],
-            ["Explanation of Site Survey process", "1", "100","100", "0","0"],
-            ["Punctuality of Site Surveyor", "4", "50","75", "0","25"],
-            ["Professionalism of Site Surveyor", "5", "40","60", "20","20"],
-            ["Others", "1", "-100","0", "0","100"],
+            ["Accuracy of measurements", "3", "100", "100", "0", "0"],
+            ["Explanation of Site Survey process", "1", "100", "100", "0", "0"],
+            ["Punctuality of Site Surveyor", "4", "50", "75", "0", "25"],
+            ["Professionalism of Site Surveyor", "5", "40", "60", "20", "20"],
+            ["Others", "1", "-100", "0", "0", "100"],
         ],
         "Estimation & conversion": [
-            ["Ease of understanding of estimate", "1", "100","100", "0","0"],
-            ["Response time for receipt of estimate", "2", "100","100", "0","0"],
-            ["Accuracy of information & calculation", "2", "100","100", "0","0"],
-            ["Pricing","1", "100","100", "0","0"],
-            ["Payment Terms","1", "100","100", "0","0"],
+            ["Ease of understanding of estimate", "1", "100", "100", "0", "0"],
+            ["Response time for receipt of estimate", "2", "100", "100", "0", "0"],
+            ["Accuracy of information & calculation", "2", "100", "100", "0", "0"],
+            ["Pricing", "1", "100", "100", "0", "0"],
+            ["Payment Terms", "1", "100", "100", "0", "0"],
         ],
         "Quotation & Payment": [
-            ["Clarity of information in quotation","1", "100","100", "0","0"],
-            ["Ease of processing payment","1", "100","100", "0","0"],
+            ["Clarity of information in quotation", "1", "100", "100", "0", "0"],
+            ["Ease of processing payment", "1", "100", "100", "0", "0"],
         ],
         "Colour Consultation": [
-            ["Quiz / exercise done to choose the Colour", "1", "100","100", "0","0"],
-            ["Options of colours & designs offered", "1", "100","100", "0","0"],
+            ["Quiz / exercise done to choose the Colour", "1", "100", "100", "0", "0"],
+            ["Options of colours & designs offered", "1", "100", "100", "0", "0"],
         ],
         "Site Execution": [
-            ["Project delivery as per commitment", "1", "100","100", "0","0"],
-            ["Quality of painting job", "1", "100","100", "0","0"],
-            ["Flexibility for additional jobs", "1", "0","0", "100","0"],
+            ["Project delivery as per commitment", "1", "100", "100", "0", "0"],
+            ["Quality of painting job", "1", "100", "100", "0", "0"],
+            ["Flexibility for additional jobs", "1", "0", "0", "100", "0"],
         ]
     };
 
@@ -483,6 +516,60 @@
         });
     }
 </script>
+
+<script>
+    const promoterData = @json($promoterWords);
+    const passiveData = @json($passiveWords);
+    const detractorData = @json($detractorWords);
+
+    function renderWordCloud(type) {
+        let data = [];
+        if (type === 'promoter') data = promoterData;
+        else if (type === 'passive') data = passiveData;
+        else data = detractorData;
+
+        Highcharts.chart('wordCloudContainer', {
+            series: [{
+                type: 'wordcloud',
+                data: data.map(word => ({
+                    name: word.name,
+                    weight: word.weight,
+                    events: {
+                        click: () => showRemarks(word.sentences)
+                    }
+                })),
+            }],
+            title: {
+                text: ''
+            }
+        });
+    }
+
+    function showRemarks(sentences) {
+        const table = document.getElementById('feedbackTable');
+        table.innerHTML = '';
+        sentences.forEach((text, i) => {
+            const row = `<tr><td>${i + 1}</td><td>${text}</td></tr>`;
+            table.innerHTML += row;
+        });
+        document.getElementById('feedbackText').style.display = 'block';
+    }
+
+    // Tab click events
+    document.querySelectorAll('#wordCloudTabs button').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('#wordCloudTabs .nav-link').forEach(b => b.classList.remove(
+                'active'));
+            this.classList.add('active');
+            renderWordCloud(this.dataset.type);
+            document.getElementById('feedbackText').style.display = 'none';
+        });
+    });
+
+    // Initial load
+    renderWordCloud('promoter');
+</script>
+
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
