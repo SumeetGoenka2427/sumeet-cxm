@@ -305,6 +305,12 @@
                 </div>
             </div>
 
+            <div class="cardBox mb-3 border-0 p-2">
+                <div class="alert alert-info mt-4" role="alert">
+                    Drill down will give you further breakup of data and issues within attributes (starting from zonal level till last mile)
+                </div>
+            </div>
+
 
         </div>
     </div>

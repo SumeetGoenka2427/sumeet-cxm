@@ -24,12 +24,13 @@
 <!-- Chatbot Styles -->
 <style>
     .chatbot-icon {
-        width: 80px;
-        height: 80px;
+        width: 90px;
+        height: 90px;
         display: flex;
         align-items: center;
         justify-content: center;
         position: fixed;
+        flex-direction: column;
         bottom: 20px;
         right: 20px;
         background-color: #ffffff;
@@ -131,7 +132,8 @@
     <header class="mainHeader">
         <div class="container-fluid">
             <figure class="mb-0">
-                <img src="{{ asset('dashboard-img/birla-opus-logo.svg') }}" alt="" style="width: 90px; height: auto;">
+                <img src="{{ asset('dashboard-img/birla-opus-logo.svg') }}" alt=""
+                    style="width: 90px; height: auto;">
             </figure>
         </div>
 
@@ -174,9 +176,14 @@
         @yield('content')
     </main>
 
-    <div id="chatbot-toggle" class="chatbot-icon" title="Chat with us">
+    <div id="chatbot-toggle" class="chatbot-icon text-center" title="Chat with us">
         <lottie-player src="{{ asset('dashboard-img/ai-chatbot.json') }}" background="transparent" speed="1"
-            style="width: 80px; height: 80px;" loop autoplay></lottie-player>
+            style="width: 60px; height: 60px;" loop autoplay>
+        </lottie-player>
+
+        <span style="font-weight: 700; color: #f47320; font-size: 13px; display: block;">
+            Q<b style="font-weight: 700;color: #344b9d">Dex</b>
+        </span>
     </div>
 
     <!-- Chatbot Container -->
@@ -186,7 +193,7 @@
             <span id="close-chatbot" style="cursor: pointer;"><i class="bi bi-x-lg"></i></span>
         </div>
         <div class="chatbot-body" id="chatbot-body">
-            <div class="bot-msg">Hi there! Ask me anything.</div>
+            <div class="bot-msg">Hey! I’m QDex, your AI expert. How can I help you today?</div>
         </div>
         <form id="chatbot-form">
             <input type="text" id="chatbot-input" placeholder="Type your message..." autocomplete="off" />

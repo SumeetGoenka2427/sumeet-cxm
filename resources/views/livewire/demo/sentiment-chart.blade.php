@@ -4,7 +4,7 @@
             <div class="d-flex align-items-center gap-2">
                 <span id="greeting"></span>
             </div>
-            <livewire:date-filter :filters="['survey', 'year','dateRange']" />
+            <livewire:date-filter :filters="['survey', 'year', 'dateRange']" />
         </div>
         <div class="container-fluid">
 
@@ -19,6 +19,11 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="alert alert-info mt-4" role="alert">
+                    Categories and sentiments basis the customer free text can be analyzed including % of each segment
+                </div>
+
             </div>
 
             <div class="cardBox mb-3">

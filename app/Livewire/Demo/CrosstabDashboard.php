@@ -22,7 +22,13 @@ class CrosstabDashboard extends Component
 
         $this->headers = array_map('trim', $rows[0]);
         $this->data = collect(array_slice($rows, 1))->map(function ($row) use ($rows) {
-            return array_combine($rows[0], $row);
+            $item = array_combine($rows[0], $row);
+
+            if (isset($item['Created Date']) && is_numeric($item['Created Date'])) {
+                $item['Created Date'] = \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($item['Created Date'])->format('Y-m-d');
+            }
+
+            return $item;
         })->filter(function ($item) {
             return isset($item['NPS Rating']) && is_numeric($item['NPS Rating']);
         });

@@ -38,7 +38,12 @@
         </div>
     @endif
 
-
+    <div>
+        <a href="{{ asset('excel/demo-data.xlsx') }}"
+            class="btn btn-success d-flex align-items-center justify-content-center" download title="Download Responses">
+            <i class="fas fa-arrow-down" style="color: white;"></i>
+        </a>
+    </div>
 
     <!-- Date Range Filter -->
     @if (in_array('dateRange', $filters))
