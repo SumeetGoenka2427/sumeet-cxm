@@ -83,7 +83,7 @@
 
             <div class="cardBox mb-3 border-0 p-2">
                 <div class="alert alert-info mt-4" role="alert">
-                    Use cross tab just like an excel pivot and do analysis
+                Use cross tab just like an excel pivot and do analysis
                 </div>
             </div>
 

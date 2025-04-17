@@ -132,8 +132,10 @@
     <header class="mainHeader">
         <div class="container-fluid">
             <figure class="mb-0">
-                <img src="{{ asset('dashboard-img/birla-opus-logo.svg') }}" alt=""
+                <img src="{{ asset('dashboard-img/logo.svg') }}" alt=""
                     style="width: 90px; height: auto;">
+                {{-- <img src="{{ asset('dashboard-img/birla-opus-logo.svg') }}" alt=""
+                    style="width: 90px; height: auto;"> --}}
             </figure>
         </div>
 
