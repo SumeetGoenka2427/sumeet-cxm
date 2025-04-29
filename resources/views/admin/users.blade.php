@@ -1,4 +1,4 @@
-@extends('layouts.new-app')
+@extends('demo.app')
 @section('content')
     <div class="dashboardMainNew">
         <div class="content-wrapper">

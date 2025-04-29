@@ -129,12 +129,13 @@
 
 
         let hs = polygonTemplate.states.create("hover");
-        hs.properties.fill = am4core.color("#0066FF"); //Blue
+        hs.properties.fill = am4core.color("#0066FF");
 
         function getHeatmapColor(nps) {
-            if (nps >= 60) return "rgba(0, 128, 0, 0.8)"; // Green
-            if (nps >= 45) return "rgba(255, 165, 0, 0.8)"; // Amber
-            return "rgba(255, 0, 0, 0.8)"; // Red
+            if (nps >= 70) return "rgba(0, 128, 0, 0.8)";
+            if (nps >= 60) return "rgba(178, 222, 39, 1)";
+            if (nps >= 50) return "rgba(255, 165, 0, 0.8)";
+            return "rgba(255, 0, 0, 0.8)";
         }
     </script>
 </div>

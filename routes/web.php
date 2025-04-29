@@ -30,6 +30,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('insight-selector', [DemoController::class, 'insightSelector'])->name('demo.insight');
     Route::get('nps-search', [DemoController::class, 'npsSearch'])->name('demo.nps.search');
     Route::get('social-media-tabs', [DemoController::class, 'socialMediaTabs'])->name('demo.social.media.tabs');
+    Route::get('state-nps', [NewDashboardController::class, 'regionNps'])->name('regionNps');
+    Route::get('user-list', [UserController::class, 'userList'])->name('user.list');
 
 
     Route::get('new-dashboard', [NewDashboardController::class, 'dashboard'])->name('new-dashboard');
@@ -40,7 +42,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('performance-rsm', [NewDashboardController::class, 'performanceRsm'])->name('performanceRsm');
     Route::get('performance-zsm', [NewDashboardController::class, 'performanceZsm'])->name('performanceZsm');
     Route::get('product-wise-nps', [NewDashboardController::class, 'productWiseNps'])->name('productWiseNps');
-    Route::get('state-nps', [NewDashboardController::class, 'regionNps'])->name('regionNps');
+
     Route::get('city-wise/{state}', [NewDashboardController::class, 'cityWiseData'])->name('cityWiseData');
     Route::get('benchmarking', [NewDashboardController::class, 'benchChart'])->name('benchChart');
     Route::get('trend-chart', [NewDashboardController::class, 'trendChart'])->name('trendChart');

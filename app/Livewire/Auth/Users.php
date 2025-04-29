@@ -10,7 +10,7 @@ use Exception;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Component;
 use Livewire\Attributes\Validate;
-use Jantinnerezo\LivewireAlert\LivewireAlert;
+// use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\WithPagination;
 
 class Users extends Component
@@ -30,7 +30,7 @@ class Users extends Component
     public $permissions;
     public $user;
 
-    use LivewireAlert, WithPagination;
+    use WithPagination;
 
     protected $paginationTheme = 'bootstrap';
 
