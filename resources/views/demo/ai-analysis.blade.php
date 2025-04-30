@@ -3,7 +3,7 @@
 @endphp
 
 {{-- Intro Modal --}}
-<div class="modal fade insightsModal show" id="exampleModal" style="display: block; background: rgba(0, 0, 0, 0.5);">
+<div class="modal fade insightsModal" id="exampleModal" style="display: block; background: rgba(0, 0, 0, 0.5);">
     <div class="modal-dialog">
         <div class="modal-content">
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -12,8 +12,8 @@
                 <h2>Access Insights on your Performance</h2>
                 <p>{{ $questions['question_1']['question'] ?? 'Your performance summary is ready.' }}</p>
                 <div class="d-flex flex-column justify-content-center align-items-center">
-                    <a href="#chatStart" id="startReviewBtn" class="btn-primary text-center">Yes, Let's Review</a>
-                    <a href="" class="notNow">Not Now</a>
+                    <a id="startReviewBtn" class="btn-primary text-center">Yes, Let's Review</a>
+                    <a class="notNow">Not Now</a>
                 </div>
             </div>
         </div>
@@ -104,7 +104,7 @@
                     @endfor
                 </ul>
                 <textarea class="form-control" placeholder="Add Feedback"></textarea>
-                <button type="button" class="btn-primary mt-4 w-75">Submit</button>
+                <button type="button" class="btn-primary mt-4 w-75 feedback-submit">Submit</button>
             </div>
         </div>
     </div>
@@ -123,40 +123,40 @@
 </style>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        if (!localStorage.getItem('show_review_modal')) {
-            const modal = document.getElementById('exampleModal');
-            if (modal) {
-                modal.style.display = 'block';
-                modal.classList.add('show');
-            }
-        }
+    // document.addEventListener('DOMContentLoaded', function() {
+    //     if (!localStorage.getItem('show_review_modal')) {
+    //         var modal = document.getElementById('exampleModal');
+    //         if (modal) {
+    //             modal.style.display = 'block';
+    //             modal.classList.add('show');
+    //         }
+    //     }
 
-        document.getElementById('startReviewBtn').addEventListener('click', function(e) {
-            e.preventDefault();
+    //     document.getElementById('startReviewBtn').addEventListener('click', function(e) {
+    //         e.preventDefault();
 
-            const modal = document.getElementById('exampleModal');
-            if (modal) {
-                modal.style.display = 'none';
-                modal.classList.remove('show');
-                modal.classList.add('fade');
-                document.body.classList.remove('modal-open');
-                document.querySelector('.modal-backdrop')?.remove();
-            }
+    //         const modal = document.getElementById('exampleModal');
+    //         if (modal) {
+    //             modal.style.display = 'none';
+    //             modal.classList.remove('show');
+    //             modal.classList.add('fade');
+    //             document.body.classList.remove('modal-open');
+    //             document.querySelector('.modal-backdrop')?.remove();
+    //         }
 
-            const chatSection = document.getElementById('chatStart');
-            if (chatSection) {
-                chatSection.style.display = 'block';
-                chatSection.classList.add('show');
-            }
-            if (chatSection) {
-                chatSection.scrollIntoView({
-                    behavior: 'smooth'
-                });
-            }
-            localStorage.setItem('show_review_modal', 'true');
-        });
-    });
+    //         const chatSection = document.getElementById('chatStart');
+    //         if (chatSection) {
+    //             chatSection.style.display = 'block';
+    //             chatSection.classList.add('show');
+    //         }
+    //         if (chatSection) {
+    //             chatSection.scrollIntoView({
+    //                 behavior: 'smooth'
+    //             });
+    //         }
+    //         localStorage.setItem('show_review_modal', 'true');
+    //     });
+    // });
 
     document.querySelectorAll('.btn-next-step').forEach(button => {
         button.addEventListener('click', function(e) {
@@ -181,54 +181,81 @@
             } else {
                 currentStepEl.parentNode.appendChild(userResponse);
                 const modal = new bootstrap.Modal(document.getElementById('experienceModal'));
-                modal.show();
+                // modal.show();
             }
         });
     });
 
-    document.querySelectorAll('.btn-skip-step').forEach(button => {
-        button.addEventListener('click', function(e) {
-            e.preventDefault();
+    // document.querySelectorAll('.btn-skip-step').forEach(button => {
+    //     button.addEventListener('click', function(e) {
+    //         e.preventDefault();
 
-            const currentStepEl = this.closest('.chat-step');
-            const currentStep = parseInt(currentStepEl.getAttribute('data-step'));
-            const nextStepEl = document.querySelector(`.chat-step[data-step="${currentStep + 1}"]`);
+    //         const currentStepEl = this.closest('.chat-step');
+    //         const currentStep = parseInt(currentStepEl.getAttribute('data-step'));
+    //         const nextStepEl = document.querySelector(`.chat-step[data-step="${currentStep + 1}"]`);
 
-            const userResponse = document.createElement('div');
-            userResponse.className = 'msgOut d-flex justify-content-end';
-            userResponse.innerHTML = '<span class="badge text-bg-secondary">No, Thanks</span>';
-            currentStepEl.parentNode.appendChild(userResponse);
+    //         const userResponse = document.createElement('div');
+    //         userResponse.className = 'msgOut d-flex justify-content-end';
+    //         userResponse.innerHTML = '<span class="badge text-bg-secondary">No, Thanks</span>';
+    //         currentStepEl.parentNode.appendChild(userResponse);
 
-            const chatSection = document.getElementById('chatStart');
-            if (chatSection) {
-                chatSection.style.display = 'none';
-            }
+    //         const chatSection = document.getElementById('chatStart');
+    //         if (chatSection) {
+    //             chatSection.style.display = 'none';
+    //         }
 
-            const experienceModal = document.getElementById('experienceModal');
-            if (experienceModal) {
-                const modal = new bootstrap.Modal(experienceModal);
-                modal.show();
+    //         const experienceModal = document.getElementById('experienceModal');
+    //         if (experienceModal) {
+    //             const modal = new bootstrap.Modal(experienceModal);
+    //             modal.show();
 
 
-                experienceModal.addEventListener('hidden.bs.modal', function() {
-                    if (chatSection) {
-                        chatSection.style.display = 'none';
-                    }
-                });
-            }
-        });
-    });
+    //             experienceModal.addEventListener('hidden.bs.modal', function() {
+    //                 if (chatSection) {
+    //                     chatSection.style.display = 'none';
+    //                 }
+    //             });
+    //         }
+    //     });
+    // });
 </script>
 <script>
-    document.querySelectorAll('.btn-close').forEach(button => {
-        button.addEventListener('click', function() {
-            const modal = this.closest('.modal');
-            if (modal) {
-                modal.style.display = 'none';
-                document.querySelector('.modal-backdrop')?.remove();
-                document.body.style.overflow = 'auto';
-                document.body.style.paddingRight = '0';
-            }
+    // document.querySelectorAll('.btn-close').forEach(button => {
+    //     button.addEventListener('click', function() {
+    //         const modal = this.closest('.modal');
+    //         if (modal) {
+    //             modal.style.display = 'none';
+    //             document.querySelector('.modal-backdrop')?.remove();
+    //             document.body.style.overflow = 'auto';
+    //             document.body.style.paddingRight = '0';
+    //         }
+    //     });
+    // });
+    $(() => {
+        if (!localStorage.getItem('modal_presented')) {
+            $('#exampleModal').modal('show');
+        }
+
+        $('.notNow').on('click', function(e) {
+            $('#exampleModal').modal('hide');
+            localStorage.setItem('modal_presented', 0);
+        });
+
+        $('#startReviewBtn').on('click', function(e) {
+            e.preventDefault();
+            $('#exampleModal').modal('hide');
+            $('#chatStart').fadeIn();
+            localStorage.setItem('modal_presented', 0);
+        });
+
+        $(document).on('click',".feedback-submit", function(){
+            $('#experienceModal').modal('hide');
+        });
+
+        $(document).on('click',".btn-skip-step", function(){
+            $('#chatStart').fadeOut();
+            $('#experienceModal').modal('show');
+            localStorage.setItem('modal_presented', 1);
         });
     });
 </script>
