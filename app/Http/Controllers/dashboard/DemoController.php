@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Models\Feedback;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Http;
@@ -71,5 +72,19 @@ class DemoController extends Controller
             ]);
             return null;
         }
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'rating' => 'required|integer|min:1|max:5',
+            'feedback' => 'nullable|string|max:1000',
+        ]);
+
+        $validated['user_id'] = auth()->id();
+
+        Feedback::create($validated);
+
+        return response()->json(['message' => 'Feedback submitted successfully.']);
     }
 }

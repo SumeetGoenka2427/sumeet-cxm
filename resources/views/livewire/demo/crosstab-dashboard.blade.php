@@ -58,16 +58,16 @@
                         <table class="table table-hover">
                             <thead class="bg-gray-100">
                                 <tr>
-                                    <th class="border p-1">{{ $rowField }}</th>
+                                    <th class="border p-1 text-center">{{ $rowField }}</th>
                                     @foreach ($allColumns as $colKey)
-                                        <th class="border p-1">{{ $colKey }}</th>
+                                        <th class="border p-1 text-center">{{ $colKey }}</th>
                                     @endforeach
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($crosstab as $rowKey => $cols)
                                     <tr>
-                                        <td class="border p-1 font-medium">{{ $rowKey }}</td>
+                                        <td class="border p-1 font-medium text-center">{{ $rowKey }}</td>
                                         @foreach ($allColumns as $colKey)
                                             <td class="border p-1 text-center">
                                                 {{ $cols[$colKey] ?? '-' }}

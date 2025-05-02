@@ -32,6 +32,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('social-media-tabs', [DemoController::class, 'socialMediaTabs'])->name('demo.social.media.tabs');
     Route::get('state-nps', [NewDashboardController::class, 'regionNps'])->name('regionNps');
     Route::get('user-list', [UserController::class, 'userList'])->name('user.list');
+    Route::post('submit-feedback', [DemoController::class, 'store']);
 
 
     Route::get('new-dashboard', [NewDashboardController::class, 'dashboard'])->name('new-dashboard');
