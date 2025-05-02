@@ -3,7 +3,7 @@
 @endphp
 
 {{-- Intro Modal --}}
-<div class="modal fade insightsModal" id="exampleModal" style="display: block; background: rgba(0, 0, 0, 0.5);">
+<div class="modal fade insightsModal" id="exampleModal">
     <div class="modal-dialog">
         <div class="modal-content">
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
