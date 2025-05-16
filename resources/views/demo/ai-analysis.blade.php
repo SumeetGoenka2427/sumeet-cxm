@@ -4,15 +4,22 @@
 
 {{-- Intro Modal --}}
 <div class="modal fade insightsModal" id="exampleModal">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            <div class="modal-body text-center">
-                <figure><img src="{{ asset('dashboard-img/cxm-logo.png') }}" alt=""></figure>
-                <h2>Access Insights on your Performance</h2>
-                <p>{{ $questions['question_1']['question'] ?? 'Your performance summary is ready.' }}</p>
+            <div class="modal-body text-center position-relative">
+                <figure class="position-absolute top-0 mt-3 left-0"><img src="{{ asset('dashboard-img/logo.png') }}"
+                        width="65"></figure>
+                <lottie-player src="{{ asset('dashboard-img//ai-robot-chatbot.json') }}" background="transparent"
+                    speed="1" style="width: 220px; height:220px;margin: -90px auto 20px;" loop
+                    autoplay></lottie-player>
+                <h2 class="m-0 mt-4">Hey! </h2>
+                <h2 class="m-0">Genie has as update for you.</h2>
+                <p class="mt-2 text-center">
+                    {{ $questions['question_1']['question'] ?? 'Your performance summary is ready.' }}</p>
                 <div class="d-flex flex-column justify-content-center align-items-center">
-                    <a id="startReviewBtn" href="#" class="btn-primary text-center" style="cursor: pointer;">Yes,
+                    <a id="startReviewBtn" href="#" class="btn-primary text-center  rounded-2 w-75 d-block"
+                        style="cursor: pointer;">Yes,
                         Let's Review</a>
                     <a class="notNow" style="cursor: pointer;">Not Now</a>
                 </div>
@@ -114,7 +121,6 @@
     </div>
 </div>
 
-
 <style>
     .chat-step {
         opacity: 0;
@@ -151,7 +157,6 @@
             } else {
                 currentStepEl.parentNode.appendChild(userResponse);
                 const modal = new bootstrap.Modal(document.getElementById('experienceModal'));
-                // modal.show();
             }
         });
     });
