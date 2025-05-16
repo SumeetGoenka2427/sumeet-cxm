@@ -18,7 +18,8 @@
                 <p class="mt-2 text-center">
                     {{ $questions['question_1']['question'] ?? 'Your performance summary is ready.' }}</p>
                 <div class="d-flex flex-column justify-content-center align-items-center">
-                    <a id="startReviewBtn" href="#" class="btn-primary text-center  rounded-2 w-75 d-block" style="cursor: pointer;">Yes,
+                    <a id="startReviewBtn" href="#" class="btn-primary text-center  rounded-2 w-75 d-block"
+                        style="cursor: pointer;">Yes,
                         Let's Review</a>
                     <a class="notNow" style="cursor: pointer;">Not Now</a>
                 </div>
@@ -69,8 +70,7 @@
                             @endif
 
                             @if ($loop->last)
-                                <strong class="mt-4 d-block fw-semibold">All relevant details for this topic have
-                                    been
+                                <strong class="mt-4 d-block fw-semibold">All relevant details for this topic have been
                                     covered.</strong>
                                 <div class="d-flex align-items-center gap-2 mt-3">
                                     <a href="#experienceModal" data-bs-toggle="modal" class="btn btn-info">Rate your
@@ -157,7 +157,6 @@
             } else {
                 currentStepEl.parentNode.appendChild(userResponse);
                 const modal = new bootstrap.Modal(document.getElementById('experienceModal'));
-                // modal.show();
             }
         });
     });
