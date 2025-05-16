@@ -77,7 +77,7 @@
 
     <main>
         @yield('content')
-        @include('demo.ai-analysis')
+        {{-- @include('demo.ai-analysis') --}}
     </main>
 
 
