@@ -198,20 +198,32 @@ class CreateSurvey extends Component
         $this->questions[$index]['columns'] = array_values($this->questions[$index]['columns']);
     }
 
-
     public function saveSurvey()
     {
         foreach ($this->questions as $q) {
-            $question = Question::create([
-                'survey_id' =>  $this->surveyId,
-                'type' => $q['type'],
-                'question' => $q['question_text'],
-                'scale' => $q['rating_scale'] ?? null,
-                'design' => $q['rating_design'] ?? null,
-                'slug' => Str::uuid(),
-            ]);
+            $question = isset($q['id']) ? Question::find($q['id']) : null;
+
+            if ($question) {
+                $question->update([
+                    'type' => $q['type'],
+                    'question' => $q['question_text'],
+                    'scale' => $q['rating_scale'] ?? null,
+                    'design' => $q['rating_design'] ?? null,
+                ]);
+            } else {
+                $question = Question::create([
+                    'survey_id' => $this->surveyId,
+                    'type' => $q['type'],
+                    'question' => $q['question_text'],
+                    'scale' => $q['rating_scale'] ?? null,
+                    'design' => $q['rating_design'] ?? null,
+                    'slug' => Str::uuid(),
+                ]);
+            }
 
             if (in_array($q['type'], ['mcq', 'radio'])) {
+                $existingOptions = $question->options()->pluck('id', 'option')->toArray();
+
                 foreach ($q['options'] as $option) {
                     $imagePath = null;
 
@@ -219,15 +231,47 @@ class CreateSurvey extends Component
                         $imagePath = $option['image']->store('survey-options', 'public');
                     }
 
+                    if (isset($existingOptions[$option['text']])) {
+                        Option::where('id', $existingOptions[$option['text']])->update([
+                            'image' => $imagePath,
+                        ]);
+                        unset($existingOptions[$option['text']]);
+                    } else {
+                        Option::create([
+                            'question_id' => $question->id,
+                            'option' => $option['text'] ?? '',
+                            'image' => $imagePath,
+                        ]);
+                    }
+                }
+
+                if (!empty($existingOptions)) {
+                    Option::whereIn('id', array_values($existingOptions))->delete();
+                }
+            }
+
+            if ($q['type'] === 'matrix') {
+                $question->options()->whereIn('option_type', ['row', 'column'])->delete();
+
+                foreach ($q['rows'] as $row) {
                     Option::create([
                         'question_id' => $question->id,
-                        'option' => $option['text'] ?? '',
-                        'image' => $imagePath,
+                        'option' => $row,
+                        'option_type' => 'row',
+                    ]);
+                }
+
+                foreach ($q['columns'] as $col) {
+                    Option::create([
+                        'question_id' => $question->id,
+                        'option' => $col,
+                        'option_type' => 'column',
                     ]);
                 }
             }
         }
 
+        // Save survey appearance settings
         Survey::where('id', $this->surveyId)->update([
             'font' => $this->font,
             'text_color' => $this->fontColor,
@@ -237,6 +281,7 @@ class CreateSurvey extends Component
         session()->flash('message', 'Survey questions saved successfully!');
         $this->reset();
     }
+
 
     public function render()
     {

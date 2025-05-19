@@ -18,7 +18,8 @@
                     }
                 @endphp
                 <button type="button"
-                    style="padding: 0.5rem 1rem; border-radius: 0.5rem; transition: background 0.2s; background: {{ $color }}; color: white; border: none; cursor: pointer;">
+                    style="padding: 0.5rem 1rem; border-radius: 0.5rem; transition: all 0.2s ease-in-out; background: {{ $color }}; color: white; border: none; cursor: pointer;"
+                    onclick="enlargeBtn(this)">
                     {{ $score }}
                 </button>
             @endforeach
@@ -36,7 +37,8 @@
                         default => '😍',
                     };
                 @endphp
-                <button type="button" style="font-size: 2rem; background: none; border: none; cursor: pointer;">
+                <button type="button" style="font-size: 2rem; background: none; border: none; cursor: pointer;"
+                    onclick="enlargeEmoji(this)">
                     {{ $smiley }}
                 </button>
             @endforeach
@@ -54,10 +56,43 @@
                         default => '🔥',
                     };
                 @endphp
-                <button type="button" style="font-size: 2rem; background: none; border: none; cursor: pointer;">
+                <button type="button" style="font-size: 2rem; background: none; border: none; cursor: pointer;"
+                    onclick="enlargeEmoji(this)">
                     {{ $emoji }}
                 </button>
             @endforeach
         @endif
     </div>
+    <script>
+        function enlargeEmoji(button) {
+            const buttons = button.parentNode.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.style.fontSize = '2rem';
+            });
+            button.style.fontSize = '3rem';
+            Livewire.dispatch('ratingSelected', {
+                rating: button.textContent.trim()
+            });
+        }
+    </script>
+    <script>
+        function enlargeBtn(clickedBtn) {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.style.transform = 'scale(1)';
+                btn.style.fontSize = '0.5rem';
+            });
+
+            clickedBtn.style.transform = 'scale(1.3)';
+            clickedBtn.style.fontSize = '1.25rem';
+
+            const score = Array.from(clickedBtn.parentNode.children).indexOf(clickedBtn);
+
+            Livewire.dispatch('ratingSelected', {
+                rating: score
+            });
+        }
+    </script>
+
+
 </div>
