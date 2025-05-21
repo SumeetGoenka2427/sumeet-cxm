@@ -20,6 +20,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
     <link href="{{ asset('dashboard-css/ai-style.css') }}" rel="stylesheet">
+    <link href="{{ asset('dashboard-css/ai-style-2.css') }}" rel="stylesheet">
     @livewireStyles
 </head>
 
@@ -64,6 +65,9 @@
                 <li class="{{ request()->routeIs('user') ? 'current' : '' }}">
                     <a href="{{ route('user') }}">User Management</a>
                 </li>
+                <li class="{{ request()->routeIs('ai.index') ? 'current' : '' }}">
+                    <a href="{{ route('ai.index') }}">Ai Analyzer</a>
+                </li>
             </ul>
 
             <form method="POST" action="{{ route('logout') }}">
@@ -77,7 +81,7 @@
 
     <main>
         @yield('content')
-        {{-- @include('demo.ai-analysis') --}}
+        @include('demo.ai-analysis')
     </main>
 
 
