@@ -9,6 +9,7 @@ class SentimentChart extends Component
 {
     public $loadPolarData = [];
     public $overallSentimentData = [];
+    public $sankeyData = [];
 
     public function mount()
     {
@@ -21,6 +22,7 @@ class SentimentChart extends Component
 
         $this->loadPolarData = $this->loadPolarData($leads);
         $this->overallSentimentData = $this->calculateOverallSentiment($leads);
+        $this->sankeyData = $this->generateSankeyData($leads);
     }
 
     public function loadPolarData($leads)
@@ -93,6 +95,42 @@ class SentimentChart extends Component
             'neutral_percent' => round(100 - $posPercent - $negPercent, 1)
         ];
     }
+
+    public function generateSankeyData($leads)
+    {
+        $sankeyLinks = [];
+
+        foreach ($leads as $lead) {
+            $journey = $lead['Journey'] ?? 'Unknown';
+            $nps = $lead['NPS Rating'] ?? 'Unknown';
+            $category = $lead['Free Text Category'] ?? 'Unknown';
+            $sentiment = $lead['Sentiments'] ?? 'Unknown';
+
+            // Updated sequence: Journey → NPS → Category → Sentiment
+            $steps = [
+                [$journey, $nps],
+                [$nps, $category],
+                [$category, $sentiment],
+            ];
+
+            foreach ($steps as [$source, $target]) {
+                $key = $source . '|' . $target;
+
+                if (!isset($sankeyLinks[$key])) {
+                    $sankeyLinks[$key] = [
+                        'source' => $source,
+                        'target' => $target,
+                        'value' => 0,
+                    ];
+                }
+
+                $sankeyLinks[$key]['value'] += 1;
+            }
+        }
+
+        return array_values($sankeyLinks);
+    }
+
 
     public function render()
     {

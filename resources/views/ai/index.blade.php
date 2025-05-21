@@ -7,7 +7,7 @@
             <div class="chat-header bg-white p-3 d-flex align-items-center border-bottom">
                 <div class="chatbot-icon mr-2">
                 </div>
-                <h5 class="mb-0">QDex Assistant</h5>
+                <h5 class="mb-0">QDex AI</h5>
             </div>
 
             <!-- Chat messages area -->
