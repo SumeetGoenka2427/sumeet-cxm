@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\dashboard\CrosstabController;
 use App\Http\Controllers\dashboard\DemoController;
@@ -19,9 +20,9 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 Route::get('survey-list', [CreateSurveyController::class, 'surveyList'])->name('surveyList');
 Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])->name('create-survey');
 Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');
+Route::post('/chat/query', [AiController::class, 'handleQuery'])->name('chat.query');
 
 Route::middleware(['auth'])->group(function () {
-
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
     Route::get('state-wise-analysis', [DemoController::class, 'index'])->name('demo.dashboard');
@@ -79,6 +80,10 @@ Route::middleware(['auth'])->group(function () {
     // Profile Routes
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+
+    Route::get('ai-analyzer', [AiController::class, 'index'])->name('ai.index');
+    Route::get('ai-chat', [AiController::class, 'chat2'])->name('ai.chat2');
+    Route::get('ai-new-chat', [AiController::class, 'newChat'])->name('ai.new-chat');
 
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

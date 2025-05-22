@@ -177,6 +177,9 @@
                 <li class="{{ request()->routeIs('user') ? 'current' : '' }}">
                     <a href="{{ route('user') }}">User Management</a>
                 </li>
+                <li class="{{ request()->routeIs('user') ? 'current' : '' }}">
+                    <a href="{{ route('user') }}">Ai</a>
+                </li>
             </ul>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf

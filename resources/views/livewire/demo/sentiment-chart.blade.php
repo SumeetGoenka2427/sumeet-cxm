@@ -51,6 +51,7 @@
                     </div>
                 </div>
             </div>
+
             <div class="cardBox mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h3 class="fs-6 fw-bold m-0">Sentiment vs NPS Analysis by Category (Spider Web Chart)</h3>
@@ -65,6 +66,20 @@
                     </div>
                 </div>
             </div>
+
+            <div class="cardBox mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="fs-6 fw-bold m-0">Sentiment vs NPS Analysis by Category (Sankey Chart)</h3>
+                </div>
+                <div class="row px-md-1 mb-4">
+                    <div class="col-md-12 px-md-2">
+                        <div class="border rounded-3 p-3">
+                            <div id="sankeyContainer" style="width: 800px; height: 500px; margin: 0 auto;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -77,6 +92,7 @@
     <script src="https://code.highcharts.com/modules/accessibility.js"></script>
     <script src="https://code.highcharts.com/modules/wordcloud.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.highcharts.com/modules/sankey.js"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -437,5 +453,39 @@
             });
         });
     </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sankeyData = @json($sankeyData);
+
+            Highcharts.chart('sankeyContainer', {
+                title: {
+                    text: 'Journey → NPS → Category → Sentiment'
+                },
+                chart: {
+                    height: 600
+                },
+                series: [{
+                    keys: ['from', 'to', 'weight'],
+                    data: sankeyData.map(link => [link.source, link.target, link.value]),
+                    type: 'sankey',
+                    name: 'Lead Flow',
+                    nodes: [{
+                            id: 'Positive',
+                            color: '#28a745' // Green
+                        },
+                        {
+                            id: 'Neutral',
+                            color: '#ffc107' // Yellow/Beige
+                        },
+                        {
+                            id: 'Negative',
+                            color: '#dc3545' // Red
+                        }
+                    ]
+                }]
+            });
+        });
+    </script>
+
 
 </div>
