@@ -74,7 +74,7 @@
                 <div class="row px-md-1 mb-4">
                     <div class="col-md-12 px-md-2">
                         <div class="border rounded-3 p-3">
-                            <div id="sankeyContainer" style="width: 900px; height: 600px; margin: 0 auto;"></div>
+                            <div id="sankeyContainer" style="width: 800px; height: 500px; margin: 0 auto;"></div>
                         </div>
                     </div>
                 </div>
