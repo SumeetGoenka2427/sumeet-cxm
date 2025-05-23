@@ -85,101 +85,25 @@
     </main>
 
     <!-- AI Chat Floating Button -->
-    @if(!request()->routeIs('ai.index'))
-<div class="ai-chat-container">
-    <div class="ai-chat-float" onclick="window.location.href='{{ route('ai.index') }}'">
-        <div class="ai-chat-bubble">
-            <lottie-player src="{{ asset('dashboard-img/ai-robot-chatbot.json') }}" background="transparent" speed="1"
-                style="width: 60px; height: 60px;" loop autoplay>
-            </lottie-player>
+    @if (!request()->routeIs('ai.index'))
+        <div class="ai-chat-container">
+            <div class="ai-chat-float" onclick="window.location.href='{{ route('ai.index') }}'">
+                <div class="ai-chat-bubble">
+                    <lottie-player src="{{ asset('dashboard-img/ai-robot-chatbot.json') }}" background="transparent"
+                        speed="1" style="width: 60px; height: 60px;" loop autoplay>
+                    </lottie-player>
+                </div>
+                <div class=2oj043trl78[9]ai-chat-tooltip">
+                    <div class="ai-chat-heading">QDex AI</div>
+                    <div class="ai-chat-subtext">Ask me anything</div>
+                </div>
+            </div>
         </div>
-        <div class="ai-chat-tooltip">
-            <div class="ai-chat-heading">QDex AI</div>
-            <div class="ai-chat-subtext">Ask me anything</div>
-        </div>
-    </div>
-</div>
-@endif
+    @endif
 
-<style>
-    .ai-chat-container {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        z-index: 1000;
-    }
+    <style>
 
-    .ai-chat-float {
-        display: flex;
-        align-items: center;
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
-
-    .ai-chat-bubble {
-        width: 80px;
-        height: 80px;
-        background: #FFA50020; /* Light orange with transparency */
-        border: 2px solid #FFA50040; /* Slightly darker orange border */
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        box-shadow: 0 4px 12px rgba(255, 165, 0, 0.2);
-        transition: all 0.3s ease;
-    }
-
-    .ai-chat-float:hover .ai-chat-bubble {
-        transform: scale(1.1);
-        box-shadow: 0 6px 16px rgba(255, 165, 0, 0.3);
-        background: #FFA50030;
-    }
-
-    .ai-chat-tooltip {
-        position: absolute;
-        right: 100px;
-        background: white;
-        color: #333;
-        padding: 12px 16px;
-        border-radius: 12px;
-        font-size: 14px;
-        visibility: hidden;
-        opacity: 0;
-        transition: all 0.3s ease;
-        white-space: nowrap;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        min-width: 140px;
-    }
-
-    .ai-chat-heading {
-        font-weight: 700;
-        color: #FF8C00; /* Darker orange for heading */
-        margin-bottom: 4px;
-        font-size: 15px;
-    }
-
-    .ai-chat-subtext {
-        font-size: 13px;
-        color: #666;
-    }
-
-    .ai-chat-float:hover .ai-chat-tooltip {
-        visibility: visible;
-        opacity: 1;
-        right: 90px;
-    }
-
-    .ai-chat-tooltip:after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 100%;
-        margin-top: -5px;
-        border-width: 5px;
-        border-style: solid;
-        border-color: transparent transparent transparent white;
-    }
-</style>
+    </style>
 
     @livewireScripts
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>

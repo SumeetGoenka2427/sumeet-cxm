@@ -33,13 +33,24 @@ class AiController extends Controller
         $query = $request->input('query');
 
         try {
-            $response = Http::withHeaders([
-                'Content-Type' => 'application/json',
-                'Accept' => 'application/json'
-            ])->withBody(
-                json_encode(['query' => $query]),
-                'application/json'
-            )->post('https://kms.qdegrees.com:5001/api/query');
+            $response = Http::timeout(500)
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                    'Accept' => 'application/json'
+                ])
+                ->withBody(
+                    json_encode(['query' => $query]),
+                    'application/json'
+                )
+                ->post('https://kms.qdegrees.com:5001/api/query');
+
+            if ($response->failed()) {
+                Log::error('Chat API Error', [
+                    'status' => $response->status(),
+                    'body' => $response->body(),
+                    'query' => $query
+                ]);
+            }
 
             if ($response->successful()) {
                 return $response->json();
