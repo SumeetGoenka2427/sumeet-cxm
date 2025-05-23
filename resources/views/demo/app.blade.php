@@ -81,7 +81,7 @@
 
     <main>
         @yield('content')
-        {{-- @include('demo.ai-analysis') --}}
+        @include('demo.ai-analysis')
     </main>
 
     <!-- AI Chat Floating Button -->
