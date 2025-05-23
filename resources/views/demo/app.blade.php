@@ -93,7 +93,7 @@
                         speed="1" style="width: 60px; height: 60px;" loop autoplay>
                     </lottie-player>
                 </div>
-                <div class=2oj043trl78[9]ai-chat-tooltip">
+                <div class="ai-chat-tooltip">
                     <div class="ai-chat-heading">QDex AI</div>
                     <div class="ai-chat-subtext">Ask me anything</div>
                 </div>
