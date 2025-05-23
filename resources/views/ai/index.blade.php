@@ -25,6 +25,18 @@
                     <!-- Quick suggestion chips -->
                     <div class="suggestions d-flex flex-wrap justify-content-center gap-2 mt-3">
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            What are the top-performing branches based on response volume and sentiment?
+                        </button>
+                        <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            How does response count vary by location for detractors vs promoters?
+                        </button>
+                        <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            Which service centers have the highest negative sentiment in feedback?
+                        </button>
+                        <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            Are there any patterns in NPS based on customer account numbers?
+                        </button>
+                        <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
                             NPS By Region
                         </button>
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
