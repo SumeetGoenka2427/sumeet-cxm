@@ -10,6 +10,8 @@ class SentimentChart extends Component
     public $loadPolarData = [];
     public $overallSentimentData = [];
     public $sankeyData = [];
+    public $alluvialData = [];
+    public $heatmapData = [];
 
     public function mount()
     {
@@ -23,6 +25,8 @@ class SentimentChart extends Component
         $this->loadPolarData = $this->loadPolarData($leads);
         $this->overallSentimentData = $this->calculateOverallSentiment($leads);
         $this->sankeyData = $this->generateSankeyData($leads);
+        $this->alluvialData = $this->generateZoneToNpsAlluvialData($leads);
+        $this->heatmapData = $this->generateHeatmapData($leads);
     }
 
     public function loadPolarData($leads)
@@ -106,7 +110,6 @@ class SentimentChart extends Component
             $category = $lead['Free Text Category'] ?? 'Unknown';
             $sentiment = $lead['Sentiments'] ?? 'Unknown';
 
-            // Updated sequence: Journey → NPS → Category → Sentiment
             $steps = [
                 [$journey, $nps],
                 [$nps, $category],
@@ -131,6 +134,95 @@ class SentimentChart extends Component
         return array_values($sankeyLinks);
     }
 
+    public function generateZoneToNpsAlluvialData($leads)
+    {
+        $links = [];
+        $nodes = [];
+        $nodeIndex = [];
+
+        foreach ($leads as $lead) {
+            $zone = trim($lead['Zone'] ?? 'Unknown');
+            $state = trim($lead['Lead State'] ?? 'Unknown');
+            $source = trim($lead['Lead Source'] ?? 'Unknown');
+            $nps = strtoupper(trim($lead['Response Type'] ?? 'Unknown')); // PROMOTER / PASSIVE / DETRACTOR
+
+            // New flow path
+            $flow = [$zone, $state, $source, $nps];
+
+            for ($i = 0; $i < count($flow) - 1; $i++) {
+                $sourceNode = $flow[$i];
+                $targetNode = $flow[$i + 1];
+
+                // Assign node index if new
+                foreach ([$sourceNode, $targetNode] as $node) {
+                    if (!isset($nodeIndex[$node])) {
+                        $nodeIndex[$node] = count($nodes);
+                        $nodes[] = $node;
+                    }
+                }
+
+                $key = $sourceNode . '|' . $targetNode;
+                if (!isset($links[$key])) {
+                    $links[$key] = [
+                        'source' => $nodeIndex[$sourceNode],
+                        'target' => $nodeIndex[$targetNode],
+                        'value' => 0,
+                    ];
+                }
+
+                $links[$key]['value'] += 1;
+            }
+        }
+
+        return [
+            'nodes' => $nodes,
+            'links' => array_values($links),
+        ];
+    }
+
+    public function generateHeatmapData($leads)
+    {
+        $dataMatrix = [];
+        $leadSources = [];
+        $sentiments = [];
+
+        foreach ($leads as $lead) {
+            $source = trim($lead['Lead Source'] ?? 'Unknown');
+            $sentiment = ucfirst(strtolower(trim($lead['Sentiments'] ?? 'Unknown'))); // Normalize
+
+            if (!isset($dataMatrix[$sentiment])) {
+                $dataMatrix[$sentiment] = [];
+            }
+
+            if (!isset($dataMatrix[$sentiment][$source])) {
+                $dataMatrix[$sentiment][$source] = 0;
+            }
+
+            $dataMatrix[$sentiment][$source] += 1;
+
+            $leadSources[$source] = true;
+            $sentiments[$sentiment] = true;
+        }
+
+        $leadSources = array_keys($leadSources);
+        $sentiments = array_keys($sentiments);
+
+        // Generate z-values for heatmap
+        $z = [];
+        foreach ($sentiments as $sentiment) {
+            $row = [];
+            foreach ($leadSources as $source) {
+                $row[] = $dataMatrix[$sentiment][$source] ?? 0;
+            }
+            $z[] = $row;
+        }
+
+        return [
+            'x' => $leadSources,
+            'y' => $sentiments,
+            'z' => $z
+        ];
+    }
 
     public function render()
     {

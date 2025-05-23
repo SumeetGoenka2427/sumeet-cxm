@@ -80,6 +80,32 @@
                 </div>
             </div>
 
+            <div class="cardBox mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="fs-6 fw-bold m-0">Zone → State → Lead Source → NPS Rating (Alluvial Chart)</h3>
+                </div>
+                <div class="row px-md-1 mb-4">
+                    <div class="col-md-12 px-md-2">
+                        <div class="border rounded-3 p-3">
+                            <div id="alluvialChart2" style="width: 900px; height: 500px; margin: 0 auto;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{-- <div class="cardBox mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="fs-6 fw-bold m-0">Lead Source vs Sentiment Heatmap</h3>
+                </div>
+                <div class="row px-md-1 mb-4">
+                    <div class="col-md-12 px-md-2">
+                        <div class="border rounded-3 p-3">
+                            <div id="heatmapChart" style="width: 900px; height: 500px; margin: 0 auto;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div> --}}
+
         </div>
     </div>
 
@@ -93,6 +119,8 @@
     <script src="https://code.highcharts.com/modules/wordcloud.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://code.highcharts.com/modules/sankey.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -456,13 +484,12 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const sankeyData = @json($sankeyData);
-
             Highcharts.chart('sankeyContainer', {
                 title: {
-                    text: 'Journey → NPS → Category → Sentiment'
+                    text: 'Sankey: Journey → NPS → Category → Sentiment'
                 },
                 chart: {
-                    height: 600
+                    height: 500
                 },
                 series: [{
                     keys: ['from', 'to', 'weight'],
@@ -471,15 +498,15 @@
                     name: 'Lead Flow',
                     nodes: [{
                             id: 'Positive',
-                            color: '#28a745' // Green
+                            color: '#28a745'
                         },
                         {
                             id: 'Neutral',
-                            color: '#ffc107' // Yellow/Beige
+                            color: '#ffc107'
                         },
                         {
                             id: 'Negative',
-                            color: '#dc3545' // Red
+                            color: '#dc3545'
                         }
                     ]
                 }]
@@ -487,5 +514,65 @@
         });
     </script>
 
+    <!-- Alluvial Chart Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const data2 = @json($alluvialData);
+            const plotlyData2 = {
+                type: "sankey",
+                orientation: "h",
+                node: {
+                    pad: 15,
+                    thickness: 20,
+                    line: {
+                        color: "black",
+                        width: 0.5
+                    },
+                    label: data2.nodes
+                },
+                link: {
+                    source: data2.links.map(link => link.source),
+                    target: data2.links.map(link => link.target),
+                    value: data2.links.map(link => link.value)
+                }
+            };
+
+            const layout2 = {
+                title: "Zone to NPS Alluvial Flow",
+                font: {
+                    size: 12
+                }
+            };
+
+            Plotly.newPlot('alluvialChart2', [plotlyData2], layout2);
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const heatmapData = @json($heatmapData); // controller must pass this
+
+            const trace = {
+                x: heatmapData.x,
+                y: heatmapData.y,
+                z: heatmapData.z,
+                type: 'heatmap',
+                colorscale: 'YlOrRd',
+                hoverongaps: false
+            };
+
+            const layout = {
+                title: 'Sentiment by Lead Source',
+                xaxis: {
+                    title: 'Lead Source'
+                },
+                yaxis: {
+                    title: 'Sentiments'
+                }
+            };
+
+            Plotly.newPlot('heatmapChart', [trace], layout);
+        });
+    </script>
 
 </div>
