@@ -13,7 +13,7 @@
             <!-- Chat messages area -->
             <div class="chat-box border" id="chatBox">
                 <!-- Welcome message -->
-                <div class="welcome-message text-center p-4">
+                <div class="welcome-message text-center">
                     <div class="welcome-icon mb-3">
                         <lottie-player src="{{ asset('dashboard-img/ai-robot-chatbot.json') }}" background="transparent"
                             speed="1" style="width: 80px; height: 80px; margin: auto" loop autoplay>
@@ -25,16 +25,16 @@
                     <!-- Quick suggestion chips -->
                     <div class="suggestions d-flex flex-wrap justify-content-center gap-2 mt-3">
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
-                            What are the top-performing branches based on response volume and sentiment?
+                            What are the top-performing branches based on response count?
                         </button>
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
-                            How does response count vary by location for detractors vs promoters?
+                            Top 5 branch with lowest nps score with response count ?
                         </button>
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
-                            Which service centers have the highest negative sentiment in feedback?
+                            Top 5 negative feedback ?
                         </button>
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
-                            Are there any patterns in NPS based on customer account numbers?
+                            Complaints trend by branch over last 7 days ?
                         </button>
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
                             NPS By Region
@@ -47,6 +47,9 @@
                         </button>
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
                             Bottom 10 Service centers by NPS
+                        </button>
+                        <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            Most common words in negative feedback ?
                         </button>
                     </div>
                 </div>
