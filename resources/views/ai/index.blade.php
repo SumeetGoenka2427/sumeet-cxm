@@ -342,7 +342,7 @@
                         // Add suggestions if available
                         if (response.suggestions && response.suggestions.length > 0) {
                             let suggestionsHtml =
-                                '<div class="mt-3"><p class="small text-muted">You might ask:</p><div class="d-flex flex-wrap gap-2">';
+                                '<div class="mt-3"><p class="small text-muted">You may also ask:</p><div class="d-flex flex-wrap gap-2">';
                             response.suggestions.forEach(suggestion => {
                                 suggestionsHtml +=
                                     `<button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">${suggestion}</button>`;
