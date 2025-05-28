@@ -22,6 +22,8 @@ Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])
 Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');
 Route::post('/chat/query', [AiController::class, 'handleQuery'])->name('chat.query');
 
+Route::get('demo-ai-analyzer', [AiController::class, 'demo'])->name('ai.demo');
+
 Route::middleware(['auth'])->group(function () {
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
