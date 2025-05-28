@@ -1,7 +1,7 @@
 body {
     font-family: "Poppins", sans-serif;
     font-size: 14px;
-    background: #F4F7FC;
+    background: #f4f7fc;
 }
 
 ul {
@@ -16,7 +16,7 @@ li {
 a {
     text-decoration: none;
 }
-img{
+img {
     max-width: 100%;
 }
 ::-webkit-scrollbar {
@@ -32,8 +32,8 @@ img{
 }
 
 .btn-primary {
-    background: #EF6826 !important;
-    border: 1px solid #EF6826 !important;
+    background: #ef6826 !important;
+    border: 1px solid #ef6826 !important;
     border-radius: 3px;
     padding: 10px 30px;
     color: #fff !important;
@@ -42,8 +42,7 @@ img{
 
 .btn-primary:hover {
     background: #fff !important;
-    color: #EF6826 !important;
-
+    color: #ef6826 !important;
 }
 
 .fs-7 {
@@ -66,19 +65,17 @@ select {
 }
 
 .cardBox {
-    background: #FFFFFF;
-    box-shadow: 0px 0px 6px #7A8E9C36;
+    background: #ffffff;
+    box-shadow: 0px 0px 6px #7a8e9c36;
     border-radius: 10px;
     padding: 13px;
 }
 
-
 .mainDiv {
-    background: #F4F7FC;
+    background: #f4f7fc;
     padding-top: 67px;
     padding-bottom: 0;
 }
-
 
 header.headerMain {
     position: fixed;
@@ -87,13 +84,12 @@ header.headerMain {
     width: 100%;
     z-index: 999;
     box-shadow: 0px 3px 2px #00000013;
-    background: #FFFFFF;
+    background: #ffffff;
 }
 
 .logoDiv {
     margin-right: 50px;
 }
-
 
 .headeRight {
     margin-left: auto;
@@ -103,7 +99,7 @@ header.headerMain {
 .headProfile {
     margin-right: 15px;
     padding-right: 15px;
-    border-right: 1px solid #D8D8D8;
+    border-right: 1px solid #d8d8d8;
 }
 
 .headProfile figure {
@@ -121,17 +117,15 @@ header.headerMain {
 }
 
 .logoutBtn {
-    background: rgba(244, 115, 33, .1);
+    background: rgba(244, 115, 33, 0.1);
     display: block;
     padding: 7px 15px;
-    color: #F47321;
+    color: #f47321;
     border-radius: 7px;
     font-weight: 500;
     text-align: center;
     min-width: 110px;
 }
-
-
 
 .addList {
     display: flex;
@@ -141,14 +135,14 @@ header.headerMain {
     margin: -10px;
 }
 
-.addList>li {
+.addList > li {
     padding: 10px;
     width: 33.33%;
 }
 
 .addedprompts {
-    background: #FFFFFF;
-    box-shadow: 0px 0px 6px #0000000D;
+    background: #ffffff;
+    box-shadow: 0px 0px 6px #0000000d;
     border-radius: 10px;
     padding: 15px;
     color: #000;
@@ -176,7 +170,7 @@ header.headerMain {
 }
 
 .newChatLeft p {
-    color: #818E94;
+    color: #818e94;
 }
 
 .newChatLeft {
@@ -185,15 +179,15 @@ header.headerMain {
     position: relative;
 }
 
-.maintxt{
-    height:calc(100vh - 167px);
+.maintxt {
+    height: calc(100vh - 167px);
     overflow: hidden;
     overflow-y: auto;
     padding: 60px 100px;
 }
 .chatRightside {
     width: 300px;
-    background: #FDFDFD;
+    background: #fdfdfd;
     padding: 10px;
     height: calc(100vh - 67px);
 }
@@ -255,7 +249,7 @@ header.headerMain {
 
 .chatRightside h3 {
     font-size: 14px;
-    background: #DCEAFB;
+    background: #dceafb;
     border-radius: 7px;
     padding: 14px 15px;
     font-weight: 600;
@@ -265,27 +259,27 @@ header.headerMain {
     font-size: 12px;
     font-weight: 500;
 }
-.recentList{
+.recentList {
     max-height: calc(50vh - 120px);
     overflow: hidden;
     overflow-y: auto;
 }
-.recentList>li {
+.recentList > li {
     display: block;
     margin: 5px;
 }
 
-.recentList>li>a {
+.recentList > li > a {
     display: block;
     color: #000;
     font-size: 13px;
-    background: #F6F6F6;
+    background: #f6f6f6;
     padding: 10px 15px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.entertxt{
+.entertxt {
     position: absolute;
     bottom: 20px;
     left: 0;
@@ -296,24 +290,24 @@ header.headerMain {
 .entertxt .form-control {
     height: 100px;
     border: 1px solid #cecece;
-    border-bottom: 3px solid #F47321;
+    border-bottom: 3px solid #f47321;
     font-size: 13px;
     border-radius: 7px 7px 0 0;
     resize: none;
 }
-.entertxt .sendBtn{
+.entertxt .sendBtn {
     position: absolute;
     bottom: 10px;
     right: 10px;
     top: auto;
-    opacity: .3;
+    opacity: 0.3;
 }
 
-.queryGroup p{
+.queryGroup p {
     font-size: 13px;
     color: #000000;
 }
-.queryGroup h3{
+.queryGroup h3 {
     font-size: 16px;
     font-weight: 700;
 }
@@ -322,14 +316,14 @@ header.headerMain {
     min-width: 40px;
     height: 40px;
     border-radius: 100px;
-    background: #D5DBED;
+    background: #d5dbed;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
 }
-.queryOut .profile{
-    background: #FFE5D3;
+.queryOut .profile {
+    background: #ffe5d3;
 }
 .profile img {
     width: 20px;
@@ -345,7 +339,7 @@ header.headerMain {
 
 .queryIn strong {
     font-size: 13px;
-    color: #0092E4;
+    color: #0092e4;
     display: block;
     margin-bottom: 5px;
 }
@@ -356,23 +350,20 @@ header.headerMain {
     border-radius: 4px;
     min-width: 280px;
 }
-.queryTxt h4{
+.queryTxt h4 {
     font-size: 13px;
     font-weight: 600;
     margin: 0;
 }
 
-
 .queryOut {
-   
     text-align: right;
-    
 }
-.queryOut ul li{
+.queryOut ul li {
     display: block;
     margin-bottom: 6px;
 }
-.queryOut ul li a{
+.queryOut ul li a {
     display: inline-block;
     font-size: 12px;
     color: #000;
@@ -402,7 +393,6 @@ header.headerMain {
 .queryTxt .table {
     border-radius: 4px;
     border: 1px solid #ccc;
-
 }
 
 .queryTxt .table thead tr th {
@@ -432,71 +422,251 @@ header.headerMain {
 
 .customerQuery textarea.form-control {
     height: 100px;
-    background: #EFEFEF;
+    background: #efefef;
     font-size: 13px;
     font-weight: 500;
     resize: none;
     box-shadow: none;
     border: 1px solid #dee2e6 !important;
-
 }
-.newChatBtn{
+.newChatBtn {
     position: absolute;
     top: 0px;
     right: 0px;
     padding: 10px 15px;
-    background: #F4F7FC;
+    background: #f4f7fc;
     width: 100%;
     text-align: right;
 }
-.newChatBtn .btnChat{
-    background: #354C9E;
+.newChatBtn .btnChat {
+    background: #354c9e;
     border-radius: 4px;
     font-size: 13px;
     color: #fff;
     display: inline-block;
     padding: 8px 15px;
-
 }
 
-.promptsModal .modal-dialog{
+.promptsModal .modal-dialog {
     max-width: 700px;
 }
-.btn-close{
+.btn-close {
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
 }
-.allList{
+.allList {
     max-height: 400px;
     overflow: hidden;
     overflow-y: auto;
-    padding:  0 5px;
+    padding: 0 5px;
 }
-.allList > li{
+.allList > li {
     display: block;
     margin-bottom: 10px;
 }
-.allList > li > a{
+.allList > li > a {
     display: flex;
     align-items: center;
     gap: 14px;
     border: 1px solid #d0d0d0;
-    padding:14px 20px;
+    padding: 14px 20px;
     color: #000;
     border-radius: 4px;
 }
-.allList > li > a span{
+.allList > li > a span {
     font-size: 30px;
-    font-weight:500;
+    font-weight: 500;
     min-width: 40px;
     text-align: center;
 }
-.allList > li > a p{
+.allList > li > a p {
     margin: 0;
 }
 @media (min-width: 1200px) {
     .mainchat .container {
         max-width: 800px;
     }
+}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.chat-box {
+    overflow-y: auto;
+    padding: 16px;
+    background: #f7f7f8;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 230px);
+    overflow: hidden;
+    overflow-y: auto;
+}
+
+.message {
+    max-width: 85%;
+    margin-bottom: 16px;
+    line-height: 1.5;
+    position: relative;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: #248bf5;
+    color: white;
+    border-radius: 18px 18px 0 18px;
+    padding: 12px 16px;
+}
+
+.bot-message {
+    align-self: flex-start;
+    background: #e5e5ea;
+    color: #000;
+    border-radius: 18px 18px 18px 0;
+    padding: 12px 16px;
+}
+
+.welcome-message {
+    margin: auto;
+    max-width: 600px;
+}
+
+.suggestion-chip {
+    transition: all 0.2s;
+}
+
+.suggestion-chip:hover {
+    background: #248bf5;
+    color: white;
+}
+
+.chat-input {
+    position: relative;
+}
+
+#chatBox::-webkit-scrollbar {
+    width: 8px;
+}
+
+#chatBox::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+#chatBox::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+#chatBox::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Data tables styling */
+.dataframe {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.9em;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dataframe th,
+.dataframe td {
+    padding: 12px 15px;
+    border: 1px solid #dddfe1;
+    text-align: left;
+}
+
+.dataframe th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+}
+
+.dataframe tr:nth-child(even) {
+    background-color: #fbfcfd;
+}
+
+.dataframe tr:hover {
+    background-color: #f1f3f5;
+}
+
+/* Loading animation */
+.typing-indicator {
+    display: flex;
+    padding: 12px 16px;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    margin: 0 2px;
+    background-color: #8e8e8e;
+    border-radius: 50%;
+    opacity: 0;
+    animation: typing-animation 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing-animation {
+    0% {
+        opacity: 0.2;
+        transform: translateY(0);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+
+    100% {
+        opacity: 0.2;
+        transform: translateY(0);
+    }
+}
+
+/* Markdown-like formatting */
+.bot-message pre {
+    background: #f6f8fa;
+    padding: 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: "Courier New", monospace;
+    font-size: 0.9em;
+    margin: 8px 0;
+}
+
+.bot-message code {
+    background: #f6f8fa;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-family: "Courier New", monospace;
+    font-size: 0.9em;
+}
+
+.bot-message strong {
+    font-weight: 600;
+}
+
+.chat-box .bot-message {
+    width: 70%;
 }
