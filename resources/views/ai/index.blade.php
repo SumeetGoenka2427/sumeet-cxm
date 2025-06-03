@@ -3,6 +3,7 @@
 @section('content')
     <div class="dashboardMain mainDiv">
         <div class="chat-container">
+
             <div class="chat-header bg-white p-3 d-flex align-items-center border-bottom">
                 <div class="chatbot-icon mr-2">
                 </div>
@@ -24,28 +25,25 @@
                             What are the top-performing branches based on response count?
                         </button>
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
-                            Top 5 branch with lowest nps score with response count ?
+                            What are the top 5 negative feedback comments?
                         </button>
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
-                            Top 5 negative feedback ?
+                            What is the complaint trend by branch over the last 7 days?
                         </button>
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
-                            Complaints trend by branch over last 7 days ?
+                            What is the NPS by region?
                         </button>
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
-                            NPS By Region
+                            What is the NPS by city?
                         </button>
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
-                            NPS By City
+                            What are the top 10 branches by NPS?
                         </button>
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
-                            Top 10 Branch by NPS
+                            What are the bottom 10 service centers by NPS?
                         </button>
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
-                            Bottom 10 Service centers by NPS
-                        </button>
-                        <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
-                            Most common words in negative feedback ?
+                            What are the most common words in negative feedback?
                         </button>
                     </div>
                 </div>
@@ -70,11 +68,13 @@
                     CXM Assistant can make mistakes. Consider checking important information.
                 </div>
             </div>
+
         </div>
     </div>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.0/lottie.min.js"></script>
 
     <script>
         $(document).ready(function() {
@@ -96,14 +96,24 @@
 
             function showTypingIndicator() {
                 const typingDiv = $(`
-                    <div class="message bot-message typing-indicator">
-                        <div class="typing-dot"></div>
-                        <div class="typing-dot"></div>
-                        <div class="typing-dot"></div>
+                    <div class="message bot-message typing-indicator" style="display: flex; flex-direction: column; align-items: center;">
+                        <div class="typing-text" style="margin-bottom: 8px; font-style: italic; color: #666;">
+                            Please wait, analyzing your response...
+                        </div>
+                        <div class="lottie-container" style="width: 120px; height: 50px;"></div>
                     </div>
                 `);
                 $('#chatBox').append(typingDiv);
                 scrollToBottom();
+
+                lottie.loadAnimation({
+                    container: typingDiv.find('.lottie-container')[0],
+                    renderer: 'svg',
+                    loop: true,
+                    autoplay: true,
+                    path: 'https://assets10.lottiefiles.com/packages/lf20_qp1q7mct.json'
+                });
+
                 return typingDiv;
             }
 
