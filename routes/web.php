@@ -37,7 +37,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('user-list', [UserController::class, 'userList'])->name('user.list');
     Route::post('submit-feedback', [DemoController::class, 'store']);
 
-
     Route::get('new-dashboard', [NewDashboardController::class, 'dashboard'])->name('new-dashboard');
     Route::get('month-onps', [NewDashboardController::class, 'monthOnps'])->name('monthOnps');
     Route::get('onboarding-nps', [NewDashboardController::class, 'onboardingNps'])->name('onboardingNps');
