@@ -23,6 +23,7 @@ Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview
 Route::post('/chat/query', [AiController::class, 'handleQuery'])->name('chat.query');
 
 Route::get('demo-ai-analyzer', [AiController::class, 'demo'])->name('ai.demo');
+Route::get('ai-analyzer-demo', [AiController::class, 'demoAi'])->name('ai.demoAi');
 
 Route::middleware(['auth'])->group(function () {
 
