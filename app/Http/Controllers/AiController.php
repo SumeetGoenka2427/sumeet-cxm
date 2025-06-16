@@ -19,6 +19,11 @@ class AiController extends Controller
         return view('ai.demo');
     }
 
+    public function demoAi()
+    {
+        return view('ai.demo-ai');
+    }
+
     public function newChat()
     {
         return view('ai.new-chat');
