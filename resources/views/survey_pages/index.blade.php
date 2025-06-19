@@ -8,19 +8,19 @@
                     <img src="{{ asset('survey/images/Birla-opus-logo.png') }}" width="165" class="logoHeader">
                 </div>
 
-                <form class="formFill" action="{{ route('survey.start') }}" method="POST">
+                <form class="formFill page_1_form" action="{{ route('survey.start') }}" method="POST">
                     @csrf
 
                     <div class="mb-3">
                         <label class="form-label">Mobile Number</label>
-                        <input type="text" name="mobile" class="form-control" placeholder="Enter mobile number"
+                        <input type="tel" pattern="^(\+91[\-\s]?)?[0]?(91)?[789]\d{9}$" name="mobile" class="form-control phone_input" placeholder="Enter mobile number"
                             required>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Profile of the customer</label>
                         <input type="text" id="profileText" class="form-control selectDesn" placeholder="Select Profile"
-                            data-bs-target="#selctProfile" data-bs-toggle="modal" readonly required>
+                            data-bs-target="#selctProfile" data-bs-toggle="modal" readonly>
                         <input type="hidden" name="profile" id="profileValue" required>
                     </div>
 
@@ -33,7 +33,7 @@
                     </div>
 
                     <div class="pt-3">
-                        <button type="submit" class="btn btn-primary w-100">Start Survey</button>
+                        <button type="submit" class="btn btn-primary w-100 start_survey_cta">Start Survey</button>
                     </div>
                 </form>
 
@@ -112,6 +112,50 @@
                 document.getElementById('purposeValue').value = label;
                 const modal = bootstrap.Modal.getInstance(document.getElementById('perposeVisit'));
                 modal.hide();
+            });
+        });
+        $(function(){
+            $('.start_survey_cta').click(function(e){
+                e.preventDefault();
+                let breakStop = false;
+
+                let phone = $('.phone_input').val();
+                let regex = /^(\+91[\-\s]?)?[0]?(91)?[789]\d{9}$/;
+                if(!regex.test(phone)){
+                    $('.phone_input').focus();
+                    $.toast({
+                        heading: 'Validation Failed.',
+                        text: 'Please enter the correct phone number.',
+                        showHideTransition: 'fade',
+                        position: 'top-right',
+                        icon: 'warning'
+                    });
+                    breakStop = true;
+                } else if($('#profileValue').val() == ""){
+                    $('#selctProfile').modal('show');
+                    $.toast({
+                        heading: 'Validation Failed.',
+                        text: 'Please choose Profile.',
+                        showHideTransition: 'fade',
+                        position: 'top-right',
+                        icon: 'warning'
+                    });
+                    breakStop = true;
+                } else if($('#purposeValue').val() == ""){
+                    $('#perposeVisit').modal('show');
+                    $.toast({
+                        heading: 'Validation Failed.',
+                        text: 'Please choose Purpose of visit.',
+                        showHideTransition: 'fade',
+                        position: 'top-right',
+                        icon: 'warning'
+                    });
+                    breakStop = true;
+                }
+                
+                if(!breakStop){
+                    $('.page_1_form').submit();
+                }
             });
         });
     </script>
