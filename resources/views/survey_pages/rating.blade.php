@@ -196,6 +196,8 @@
                             alert("Something went wrong");
                         }
                     });
+            }, {
+                once: true
             });
         });
     </script>

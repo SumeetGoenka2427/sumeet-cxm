@@ -42,10 +42,16 @@ class SurveyController extends Controller
     {
         $decodedId = base64_decode($request->survey_entry_id);
 
-        $response = SurveyResponse::updateOrCreate(
-            ['survey_entry_id' => $decodedId],
-            ['score' => $request->score]
-        );
+        $response = SurveyResponse::where('survey_entry_id', $decodedId)->first();
+
+        if ($response) {
+            $response->update(['score' => $request->score]);
+        } else {
+            $response = SurveyResponse::create([
+                'survey_entry_id' => $decodedId,
+                'score' => $request->score
+            ]);
+        }
 
         return response()->json([
             'success' => true,
@@ -60,15 +66,14 @@ class SurveyController extends Controller
 
     public function storeCategory(Request $request)
     {
-        return $request;
         $decodedId = base64_decode($request->survey_entry_id);
         $response = new SurveyResponse();
         $response->where('survey_entry_id', $decodedId)->update([
-            'q_2_1' => $request->category_one,
+            'q_2_1' => $request->category_options,
             'q_2_2' => $request->store_options,
             'q_2_3' => $request->location_accessibility,
             'q_2_4' => $request->exterior_storefront,
-            'q_2_5' => $request->service_customer,
+            'q_2_5' => $request->service_options,
             'q_2_6' => $request->consultation_quality,
             'q_2_7' => $request->session_experience,
             'created_at' => now(),

@@ -255,7 +255,7 @@
                             </li>
                             <li>
                                 <div class="cstmCheckbox">
-                                    <input type="checkbox" id="CategoryCheck06" class="othersCheckbox" name="store_options[]"
+                                    <input type="checkbox" id="CategoryCheck06" class="othersCheckbox"
                                         data-target="othersInput3">
                                     <label for="CategoryCheck06">Others (Pls specify)</label>
                                 </div>
@@ -281,7 +281,7 @@
             $('.save_survey').click(function(e){
                 e.preventDefault();
                 let breakStop = false;
-    
+
                 if($('#categoryOneInput').val() == ""){
                     $('#categoryOne').modal('show');
                     $.toast({
@@ -331,7 +331,7 @@
                         position: 'top-right',
                         icon: 'warning'
                     });
-                    breakStop = true; 
+                    breakStop = true;
                 }  else if($('.consultation_quality').val() == ""){
                     $.toast({
                         heading: 'Validation Failed.',
