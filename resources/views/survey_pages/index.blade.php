@@ -13,8 +13,8 @@
 
                     <div class="mb-3">
                         <label class="form-label">Mobile Number</label>
-                        <input type="tel" pattern="^(\+91[\-\s]?)?[0]?(91)?[789]\d{9}$" name="mobile" class="form-control phone_input" placeholder="Enter mobile number"
-                            required>
+                        <input type="tel" pattern="^(\+91[\-\s]?)?[0]?(91)?[789]\d{9}$" name="mobile"
+                            class="form-control phone_input" placeholder="Enter mobile number" required>
                     </div>
 
                     <div class="mb-3">
@@ -35,9 +35,8 @@
                     <div class="pt-3">
                         <button type="submit" class="btn btn-primary w-100 start_survey_cta">Start Survey</button>
                     </div>
+
                 </form>
-
-
             </div>
         </div>
     </div>
@@ -57,8 +56,6 @@
                                 for="profileSlect2"><span>Contractor</span></label></li>
                         <li><input type="radio" name="radio" id="profileSlect3"><label
                                 for="profileSlect3"><span>Painter</span></label></li>
-                        <li><input type="radio" name="radio" id="profileSlect4"><label
-                                for="profileSlect4"><span>Consumer</span></label></li>
                         <li><input type="radio" name="radio" id="profileSlect5"><label
                                 for="profileSlect5"><span>Architecture</span></label></li>
                         <li><input type="radio" name="radio" id="profileSlect6"><label
@@ -79,21 +76,54 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <ul class="selectRadio mx-4">
-                        <li><input type="radio" name="radio" id="profileSlect01"><label
-                                for="profileSlect01"><span>Purchase planned immediately</span></label></li>
-                        <li><input type="radio" name="radio" id="profileSlect02"><label
-                                for="profileSlect02"><span>Purchase later</span></label></li>
-                        <li><input type="radio" name="radio" id="profileSlect03"><label
-                                for="profileSlect03"><span>Painter</span></label></li>
-                        <li><input type="radio" name="radio" id="profileSlect04"><label
-                                for="profileSlect04"><span>Consumer</span></label></li>
+                    <ul class="selectRadio mx-4" id="purposeOptions">
+                        <!-- Consumer only -->
+                        <li class="consumer-only"><input type="radio" name="visitPurpose" id="purpose1"><label
+                                for="purpose1"><span>Purchase planned immediately</span></label></li>
+                        <li class="consumer-only"><input type="radio" name="visitPurpose" id="purpose2"><label
+                                for="purpose2"><span>Purchase later</span></label></li>
+                        <li class="consumer-only"><input type="radio" name="visitPurpose" id="purpose3"><label
+                                for="purpose3"><span>Store Walkthrough</span></label></li>
 
+                        <!-- Non-consumer -->
+                        <li class="non-consumer"><input type="radio" name="visitPurpose" id="purpose4"><label
+                                for="purpose4"><span>Purchase planned immediately</span></label></li>
+                        <li class="non-consumer"><input type="radio" name="visitPurpose" id="purpose5"><label
+                                for="purpose5"><span>Purchase later</span></label></li>
+                        <li class="non-consumer"><input type="radio" name="visitPurpose" id="purpose6"><label
+                                for="purpose6"><span>Store Walkthrough</span></label></li>
+                        <li class="non-consumer"><input type="radio" name="visitPurpose" id="purpose7"><label
+                                for="purpose7"><span>Client Consultation</span></label></li>
+                        <li class="non-consumer"><input type="radio" name="visitPurpose" id="purpose8"><label
+                                for="purpose8"><span>Work Independent</span></label></li>
                     </ul>
+
                 </div>
             </div>
         </div>
     </div>
+
+    <script>
+        $(document).ready(function() {
+            let selectedProfile = "";
+
+            $('#selctProfile input[type="radio"]').on('change', function() {
+                selectedProfile = $(this).next('label').text().trim();
+
+                $('#selctProfile').modal('hide');
+                $('#perposeVisit').modal('show');
+
+                if (selectedProfile === 'Consumer') {
+                    $('.consumer-only').show();
+                    $('.non-consumer').hide();
+                } else {
+                    $('.consumer-only').hide();
+                    $('.non-consumer').show();
+                }
+            });
+        });
+    </script>
+
     <script>
         document.querySelectorAll('#selctProfile input[type="radio"]').forEach((input) => {
             input.addEventListener('change', function() {
@@ -114,14 +144,14 @@
                 modal.hide();
             });
         });
-        $(function(){
-            $('.start_survey_cta').click(function(e){
+        $(function() {
+            $('.start_survey_cta').click(function(e) {
                 e.preventDefault();
                 let breakStop = false;
 
                 let phone = $('.phone_input').val();
                 let regex = /^(\+91[\-\s]?)?[0]?(91)?[789]\d{9}$/;
-                if(!regex.test(phone)){
+                if (!regex.test(phone)) {
                     $('.phone_input').focus();
                     $.toast({
                         heading: 'Validation Failed.',
@@ -131,7 +161,7 @@
                         icon: 'warning'
                     });
                     breakStop = true;
-                } else if($('#profileValue').val() == ""){
+                } else if ($('#profileValue').val() == "") {
                     $('#selctProfile').modal('show');
                     $.toast({
                         heading: 'Validation Failed.',
@@ -141,7 +171,7 @@
                         icon: 'warning'
                     });
                     breakStop = true;
-                } else if($('#purposeValue').val() == ""){
+                } else if ($('#purposeValue').val() == "") {
                     $('#perposeVisit').modal('show');
                     $.toast({
                         heading: 'Validation Failed.',
@@ -152,8 +182,8 @@
                     });
                     breakStop = true;
                 }
-                
-                if(!breakStop){
+
+                if (!breakStop) {
                     $('.page_1_form').submit();
                 }
             });
