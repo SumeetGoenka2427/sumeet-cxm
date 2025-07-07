@@ -43,7 +43,10 @@
                             What are the bottom 10 service centers by NPS?
                         </button>
                         <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
-                            What are the most common words in negative feedback?
+                            What are the most common negative feedback?
+                        </button>
+                        <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            What are the most common positive feedback?
                         </button>
                     </div>
                 </div>

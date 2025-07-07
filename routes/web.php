@@ -7,6 +7,7 @@ use App\Http\Controllers\dashboard\DemoController;
 use App\Http\Controllers\dashboard\NewDashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Survey\CreateSurveyController;
+use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -90,3 +91,16 @@ Route::middleware(['auth'])->group(function () {
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
+
+//Survey Routes
+Route::get('take-survey', [SurveyController::class, 'index'])->name('survey.index');
+Route::post('/start-survey', [SurveyController::class, 'startSurvey'])->name('survey.start');
+Route::get('/survey/rating/{survey_entry_id}', [SurveyController::class, 'showRatingPage'])->name('survey.rating');
+
+Route::post('/survey/save-rating', [SurveyController::class, 'saveRating'])->name('survey.saveRating');
+
+Route::get('/survey/category/{survey_entry_id}', [SurveyController::class, 'showCategoryPage'])->name('survey.showCategoryPage');
+Route::post('/survey/category/store', [SurveyController::class, 'storeCategory'])->name('store.category');
+Route::get('/survey/feedback/{survey_entry_id}', [SurveyController::class, 'feedback'])->name('survey.feedback');
+Route::post('/survey/feedback-submit', [SurveyController::class, 'storeFeedback'])->name('survey.feedback.submit');
+Route::get('/survey/thank-you', [SurveyController::class, 'thankYou'])->name('survey.thankYou');

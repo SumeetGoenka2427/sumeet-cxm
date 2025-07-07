@@ -52,8 +52,7 @@ class DemoController extends Controller
 
     public function getNpsAnalysisData()
     {
-        // $url = 'http://183.87.222.2:5000/run_sequence';
-        $url = 'http://183.87.222.3:5000/run_sequence';
+        $url = "https://surveycxm.qdegrees.com/run_sequence";
 
         try {
             $response = Http::timeout(10)->post($url);
