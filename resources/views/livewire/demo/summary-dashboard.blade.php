@@ -96,26 +96,26 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="text-center border">Customer</td>
+                                    <td class="text-center border">Online</td>
                                     <td class="text-center border">1156</td>
                                     <td class="text-center border">73</td>
                                     <td class="text-center border">6%</td>
                                     <td class="text-center border">63</td>
                                 </tr>
                                 <tr>
-                                    <td class="text-center border">Painter</td>
+                                    <td class="text-center border">Offline</td>
                                     <td class="text-center border">358</td>
                                     <td class="text-center border">40</td>
                                     <td class="text-center border">11%</td>
                                     <td class="text-center border">82</td>
                                 </tr>
-                                <tr>
+                                {{-- <tr>
                                     <td class="text-center border">Service Partner</td>
                                     <td class="text-center border">56</td>
                                     <td class="text-center border">7</td>
                                     <td class="text-center border">13%</td>
                                     <td class="text-center border">86</td>
-                                </tr>
+                                </tr> --}}
                             </tbody>
                         </table>
                     </div>
@@ -136,12 +136,11 @@
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="painter-tab" data-bs-toggle="tab" data-bs-target="#painter"
-                            type="button" role="tab" aria-controls="painter" aria-selected="false">Painter</button>
+                            type="button" role="tab" aria-controls="painter" aria-selected="false">Online</button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="partner-tab" data-bs-toggle="tab" data-bs-target="#partner"
-                            type="button" role="tab" aria-controls="partner" aria-selected="false">Service
-                            Partner</button>
+                            type="button" role="tab" aria-controls="partner" aria-selected="false">Offline</button>
                     </li>
                 </ul>
                 <div class="px-md-2">
@@ -231,7 +230,7 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="text-center border">Lead Generation</td>
+                                        <td class="text-center border">Walkin : First Visit</td>
                                         <td class="text-center border">362</td>
                                         <td class="text-center border">25</td>
                                         <td class="text-center border">7%</td>
@@ -241,7 +240,7 @@
                                         <td class="text-center border">24%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Site Survey Scheduling</td>
+                                        <td class="text-center border">Ordering Experience</td>
                                         <td class="text-center border">337</td>
                                         <td class="text-center border">20</td>
                                         <td class="text-center border">6%</td>
@@ -251,7 +250,7 @@
                                         <td class="text-center border">15%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Site Survey</td>
+                                        <td class="text-center border">Service Interaction</td>
                                         <td class="text-center border">303</td>
                                         <td class="text-center border">14</td>
                                         <td class="text-center border">5%</td>
@@ -261,7 +260,7 @@
                                         <td class="text-center border">21%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Estimation & Conversion</td>
+                                        <td class="text-center border">Food & Beverage Quality</td>
                                         <td class="text-center border">120</td>
                                         <td class="text-center border">7</td>
                                         <td class="text-center border">6%</td>
@@ -271,7 +270,7 @@
                                         <td class="text-center border">0%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Quotation & Payment</td>
+                                        <td class="text-center border">Billing & Payment</td>
                                         <td class="text-center border">15</td>
                                         <td class="text-center border">2</td>
                                         <td class="text-center border">13%</td>
@@ -281,7 +280,7 @@
                                         <td class="text-center border">0%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Colour Consultation</td>
+                                        <td class="text-center border">Ambience & Seating</td>
                                         <td class="text-center border">4</td>
                                         <td class="text-center border">2</td>
                                         <td class="text-center border">50%</td>
@@ -291,7 +290,7 @@
                                         <td class="text-center border">0%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Site Execution</td>
+                                        <td class="text-center border">Post-Visit Feedback</td>
                                         <td class="text-center border">15</td>
                                         <td class="text-center border">3</td>
                                         <td class="text-center border">20%</td>
@@ -438,47 +437,48 @@
 
             <div class="cardBox mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="fs-6 fw-bold m-0">Stages-Attribute wise Breakdown</h3>
+                    <h3 class="fs-6 fw-bold m-0">Stages - Attribute Wise Breakdown</h3>
                 </div>
 
                 <div class="mb-3">
-                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Lead generation')">Lead
-                        generation</button>
+                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('First Visit')">First
+                        Visit</button>
                     <button class="btn btn-outline-primary btn-sm me-2"
-                        onclick="showStage('Site Survey Scheduling')">Site Survey Scheduling</button>
-                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Site Survey')">Site
-                        Survey</button>
+                        onclick="showStage('Ordering Process')">Ordering Process</button>
+                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Food & Beverage')">Food &
+                        Beverage</button>
+                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Service & Staff')">Service
+                        & Staff</button>
                     <button class="btn btn-outline-primary btn-sm me-2"
-                        onclick="showStage('Estimation & conversion')">Estimation & conversion</button>
+                        onclick="showStage('Billing & Payment')">Billing & Payment</button>
                     <button class="btn btn-outline-primary btn-sm me-2"
-                        onclick="showStage('Quotation & Payment')">Quotation & Payment</button>
-                    <button class="btn btn-outline-primary btn-sm me-2"
-                        onclick="showStage('Colour Consultation')">Colour Consultation</button>
-                    <button class="btn btn-outline-primary btn-sm" onclick="showStage('Site Execution')">Site
-                        Execution</button>
+                        onclick="showStage('Ambience')">Ambience</button>
+                    <button class="btn btn-outline-primary btn-sm"
+                        onclick="showStage('Post-Visit Feedback')">Post-Visit Feedback</button>
                 </div>
 
                 <div class="table-responsive tableDiv h-100">
                     <table class="table table-bordered table-sm" id="attributeTable">
                         <thead>
                             <tr>
-                                <th class="text-center border">Stages</th>
+                                <th class="text-center border">Stage</th>
                                 <th class="text-center border">Attribute</th>
                                 <th class="text-center border">Count</th>
                                 <th class="text-center border">NPS</th>
-                                <th class="text-center border">Promoters </th>
-                                <th class="text-center border">Passives </th>
-                                <th class="text-center border">Detractors </th>
+                                <th class="text-center border">Promoters</th>
+                                <th class="text-center border">Passives</th>
+                                <th class="text-center border">Detractors</th>
                             </tr>
                         </thead>
                         <tbody id="attributeTableBody">
                             <tr>
-                                <td colspan="6" class="text-center border">Select a stage to view data</td>
+                                <td colspan="7" class="text-center border">Select a stage to view data</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
+
 
             <div class="cardBox mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -662,49 +662,48 @@
 </script>
 
 
-
 <script>
     const sampleData = {
-        "Lead generation": [
-            ["Ease & speed of registration", "14", "71", "86", "0", "14"],
-            ["Searviceable area", "2", "-100", "0", "0", "100"],
-            ["Communication for lead generation", "2", "0", "50", "0", "50"],
-            ["Others", "2", "100", "100", "0", "0"],
-            ["Avalability of information on site", "5", "60", "80", "0", "20"],
+        "First Visit": [
+            ["Ease of locating the cafe", "14", "71", "86", "0", "14"],
+            ["Cleanliness of entrance", "2", "90", "100", "0", "0"],
+            ["Initial greeting by staff", "2", "80", "90", "10", "0"],
+            ["Availability of seating", "2", "100", "100", "0", "0"],
+            ["Overall first impression", "5", "60", "80", "0", "20"],
         ],
-        "Site Survey Scheduling": [
-            ["Response time post registration", "9", "67", "78", "11", "11"],
-            ["Professionalism of CCE", "4", "100", "100", "0", "0"],
-            ["Availability of survey slots", "4", "0", "50", "0", "50"],
-            ["Information shared for survey", "2", "100", "100", "0", "0"],
-            ["Others", "1", "100", "100", "0", "0"],
+        "Ordering Process": [
+            ["Clarity of menu items", "9", "67", "78", "11", "11"],
+            ["Speed of order taking", "4", "100", "100", "0", "0"],
+            ["Helpfulness of staff in ordering", "4", "90", "90", "10", "0"],
+            ["Availability of popular dishes", "2", "50", "70", "0", "30"],
+            ["Ease of customization (e.g., spice level)", "1", "100", "100", "0", "0"],
         ],
-        "Site Survey": [
-            ["Accuracy of measurements", "3", "100", "100", "0", "0"],
-            ["Explanation of Site Survey process", "1", "100", "100", "0", "0"],
-            ["Punctuality of Site Surveyor", "4", "50", "75", "0", "25"],
-            ["Professionalism of Site Surveyor", "5", "40", "60", "20", "20"],
-            ["Others", "1", "-100", "0", "0", "100"],
+        "Food & Beverage": [
+            ["Taste of food", "3", "100", "100", "0", "0"],
+            ["Authenticity of South Indian dishes", "1", "100", "100", "0", "0"],
+            ["Temperature and freshness", "4", "75", "85", "0", "15"],
+            ["Presentation of dishes", "5", "80", "90", "10", "0"],
+            ["Variety of beverages", "1", "70", "80", "10", "10"],
         ],
-        "Estimation & conversion": [
-            ["Ease of understanding of estimate", "1", "100", "100", "0", "0"],
-            ["Response time for receipt of estimate", "2", "100", "100", "0", "0"],
-            ["Accuracy of information & calculation", "2", "100", "100", "0", "0"],
-            ["Pricing", "1", "100", "100", "0", "0"],
-            ["Payment Terms", "1", "100", "100", "0", "0"],
+        "Service & Staff": [
+            ["Responsiveness of staff", "1", "100", "100", "0", "0"],
+            ["Friendliness & courtesy", "2", "100", "100", "0", "0"],
+            ["Timeliness of service", "2", "100", "100", "0", "0"],
+            ["Staff knowledge of menu", "1", "100", "100", "0", "0"],
+            ["Problem resolution (if any)", "1", "100", "100", "0", "0"],
         ],
-        "Quotation & Payment": [
-            ["Clarity of information in quotation", "1", "100", "100", "0", "0"],
-            ["Ease of processing payment", "1", "100", "100", "0", "0"],
+        "Billing & Payment": [
+            ["Accuracy of bill", "1", "100", "100", "0", "0"],
+            ["Availability of payment methods", "1", "100", "100", "0", "0"],
         ],
-        "Colour Consultation": [
-            ["Quiz / exercise done to choose the Colour", "1", "100", "100", "0", "0"],
-            ["Options of colours & designs offered", "1", "100", "100", "0", "0"],
+        "Ambience": [
+            ["Cleanliness of seating area", "1", "100", "100", "0", "0"],
+            ["Noise levels", "1", "100", "100", "0", "0"],
         ],
-        "Site Execution": [
-            ["Project delivery as per commitment", "1", "100", "100", "0", "0"],
-            ["Quality of painting job", "1", "100", "100", "0", "0"],
-            ["Flexibility for additional jobs", "1", "0", "0", "100", "0"],
+        "Post-Visit Feedback": [
+            ["Follow-up messages or offers", "1", "100", "100", "0", "0"],
+            ["Likelihood to return", "1", "100", "100", "0", "0"],
+            ["Ease of giving feedback", "1", "0", "0", "100", "0"],
         ]
     };
 
@@ -714,7 +713,7 @@
         tbody.innerHTML = '';
 
         if (data.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="6" class="text-center border">No data available</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="7" class="text-center border">No data available</td></tr>`;
             return;
         }
 
@@ -733,6 +732,8 @@
         });
     }
 </script>
+
+
 
 <script>
     const promoterData = @json($promoterWords);
