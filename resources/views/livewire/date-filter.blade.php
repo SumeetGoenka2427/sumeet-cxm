@@ -3,13 +3,13 @@
         <div>
             <select wire:change="updateSelectedSurvey($event.target.value)" class="form-select" style="font-size:14px">
                 <option value="">Select Survey</option>
-                <option value="first_visit">First Visit Experience</option>
-                <option value="ordering_process">Ordering Process</option>
-                <option value="food_quality">Food & Beverage Quality</option>
-                <option value="service_staff">Service & Staff</option>
-                <option value="billing_payment">Billing & Payment</option>
-                <option value="ambience">Ambience & Cleanliness</option>
-                <option value="post_visit_feedback">Post-Visit Feedback</option>
+                <option value="account_opening">Account Opening Experience</option>
+                <option value="loan_services">Loan Services</option>
+                <option value="net_banking">Net Banking Usability</option>
+                <option value="mobile_app">Mobile App Experience</option>
+                <option value="customer_support">Customer Support</option>
+                <option value="atm_experience">ATM Experience</option>
+                <option value="feedback">General Feedback</option>
             </select>
         </div>
     @endif

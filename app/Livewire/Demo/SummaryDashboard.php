@@ -108,34 +108,29 @@ class SummaryDashboard extends Component
     public function marqeeText()
     {
         $feedbackWithScores = [
-            ['score' => 10, 'text' => "It was pretty quick and easy to place my order."],
-            ['score' => 1, 'text' => "My location wasn’t recognized on the delivery app, had to enter a nearby area."],
-            ['score' => 10, 'text' => "Super fast service — I ordered and the food was at my table in minutes. Impressive!"],
-            ['score' => 10, 'text' => "Excellent online ordering interface, very user-friendly."],
-            ['score' => 10, 'text' => "Food came out really quick and was steaming hot!"],
-            ['score' => 1, 'text' => "I visited yesterday and no one attended me for a long time."],
-            ['score' => 1, 'text' => "Didn’t receive the OTP for confirming my reservation."],
-            ['score' => 10, 'text' => "The staff was very polite and understanding of my dietary needs."],
-            ['score' => 1, 'text' => "Wanted a 9 PM dinner reservation, but they shut early at 8:30 PM."],
-            ['score' => 9, 'text' => "I didn’t get any response after placing an order online for over 6 hours."],
-            ['score' => 10, 'text' => "Ajay was excellent — helped me pick the right thali combo."],
-            ['score' => 1, 'text' => "Earliest table was only available next day — quite frustrating."],
-            ['score' => 10, 'text' => "Responsive staff and quick service. Very satisfied!"],
-            ['score' => 9, 'text' => "Another cafe gave more food at the same price."],
-            ['score' => 10, 'text' => "The server explained everything on the menu — very helpful."],
-            ['score' => 1, 'text' => "We waited over 2 hours even after our scheduled table booking."],
-            ['score' => 1, 'text' => "We were just 15 mins late but they refused to hold our table."],
-            ['score' => 10, 'text' => "Really quick service — got my food instantly after I placed the order."],
-            ['score' => 9, 'text' => "A bit pricier compared to similar South Indian cafes nearby."],
-            ['score' => 9, 'text' => "Why do I need to pay in advance for just reserving a table?"],
-            ['score' => 10, 'text' => "Fast and easy ordering experience."],
-            ['score' => 10, 'text' => "Menu was clear and food details were nicely explained."],
-            ['score' => 10, 'text' => "Shaynaya, our server, was very informative and helpful throughout."],
-            ['score' => 10, 'text' => "Loved the interactive menu — choosing items was fun!"],
-            ['score' => 9, 'text' => "The chefs did an excellent job — way beyond expectations."],
-            ['score' => 10, 'text' => "The entire dining experience was timely and professional. Kudos to the team!"],
+            ['score' => 10, 'text' => "Opened my savings account in just 10 minutes. Great efficiency!"],
+            ['score' => 1,  'text' => "Couldn't access net banking for days, no proper help received."],
+            ['score' => 10, 'text' => "Loan approval was seamless and completely digital. Impressed!"],
+            ['score' => 10, 'text' => "Mobile app is intuitive and works without lag."],
+            ['score' => 10, 'text' => "Customer care resolved my complaint on first call."],
+            ['score' => 1,  'text' => "ATM near my branch is always out of cash."],
+            ['score' => 1,  'text' => "Had to visit the branch 3 times just to update KYC."],
+            ['score' => 10, 'text' => "Bank manager personally helped with loan queries. Appreciated!"],
+            ['score' => 9,  'text' => "Took some time to reach support but service was good."],
+            ['score' => 1,  'text' => "Online fund transfer failed multiple times today."],
+            ['score' => 10, 'text' => "Very easy to block and reissue ATM card online."],
+            ['score' => 10, 'text' => "Super fast UPI setup and instant payments."],
+            ['score' => 10, 'text' => "Staff at the branch were polite and knowledgeable."],
+            ['score' => 9,  'text' => "Loan documentation took longer than expected."],
+            ['score' => 10, 'text' => "Net banking has improved a lot lately."],
+            ['score' => 1,  'text' => "Account was frozen without notice due to system error."],
+            ['score' => 1,  'text' => "Cash deposit machine was not working on two visits."],
+            ['score' => 10, 'text' => "Re-issued debit card arrived in 3 days — excellent turnaround!"],
+            ['score' => 9,  'text' => "SMS alerts are useful, but a bit too frequent."],
+            ['score' => 10, 'text' => "Loan tracking on the app is a great feature!"],
+            ['score' => 9,  'text' => "Branch staff was courteous and explained charges clearly."],
+            ['score' => 1,  'text' => "Still waiting for account statement request after 4 days."],
         ];
-
 
         shuffle($feedbackWithScores);
         $selected = array_slice($feedbackWithScores, 0, 7);
@@ -145,36 +140,23 @@ class SummaryDashboard extends Component
 
     public function wordCloud()
     {
-        // Sample feedback with scores
         $feedbackWithScores = [
-            ['text' => "Service was quick and ordering was very smooth", 'customer' => 'Cust 47', 'state' => 'Uttar Pradesh', 'score' => 10],
-            ['text' => "My table wasn't cleaned properly when I arrived", 'customer' => 'Cust 259', 'state' => 'Telangana', 'score' => 1],
-            ['text' => "Loved how quickly I got my filter coffee and dosa! Great staff too.", 'customer' => 'Cust 351', 'state' => 'Telangana', 'score' => 10],
-            ['text' => "Website was easy to navigate for advance table booking", 'customer' => 'Cust 368', 'state' => 'Maharashtra', 'score' => 10],
-            ['text' => "Food arrived super fast, piping hot!", 'customer' => 'Cust 372', 'state' => 'Delhi', 'score' => 9],
-            ['text' => "I waited over 30 mins and no one came to take the order", 'customer' => 'Cust 379', 'state' => 'Delhi', 'score' => 1],
-            ['text' => "Didn't receive OTP for online order confirmation", 'customer' => 'Cust 458', 'state' => 'Maharashtra', 'score' => 3],
-            ['text' => "The waiter was very polite and helped me choose the right dishes", 'customer' => 'Cust 587', 'state' => 'Telangana', 'score' => 10],
-            ['text' => "I wanted a late dinner slot, but the kitchen closed by 9 PM", 'customer' => 'Cust 728', 'state' => 'Telangana', 'score' => 6],
-            ['text' => "Placed an order online, but didn’t get any confirmation call", 'customer' => 'Cust 730', 'state' => 'Gujarat', 'score' => 4],
-            ['text' => "Ravi, the server, was extremely helpful and gave great suggestions", 'customer' => 'Cust 778', 'state' => 'Karnataka', 'score' => 10],
-            ['text' => "They told me the earliest dine-in slot is next day, I was disappointed", 'customer' => 'Cust 822', 'state' => 'West Bengal', 'score' => 2],
-            ['text' => "Very responsive staff. Loved the hospitality!", 'customer' => 'Cust 913', 'state' => 'Delhi', 'score' => 10],
-            ['text' => "They suggested the perfect dishes for my family. Really thoughtful!", 'customer' => 'Cust 1008', 'state' => 'Delhi', 'score' => 10],
-            ['text' => "The staff explained all the ingredients very clearly. Felt cared for.", 'customer' => 'Cust 1031', 'state' => 'Rajasthan', 'score' => 9],
-            ['text' => "Had to wait 20 mins even after reserving a table. Frustrating!", 'customer' => 'Cust 1044', 'state' => 'Gujarat', 'score' => 3],
-            ['text' => "We asked the waiter to hold the table for 10 mins, but he declined", 'customer' => 'Cust 1126', 'state' => 'Telangana', 'score' => 4],
-            ['text' => "Great experience — from taking the order to serving — all very quick", 'customer' => 'Cust 1129', 'state' => 'Tamil Nadu', 'score' => 10],
-            ['text' => "Food is great but pricing is higher than similar cafes nearby", 'customer' => 'Cust 1138', 'state' => 'Maharashtra', 'score' => 6],
-            ['text' => "Not comfortable paying in advance for a dine-in reservation", 'customer' => 'Cust 1141', 'state' => 'Maharashtra', 'score' => 5],
-            ['text' => "Ordering was very easy and staff was helpful", 'customer' => 'Cust 1143', 'state' => 'Maharashtra', 'score' => 9],
-            ['text' => "Well-prepared and flavorful food", 'customer' => 'Cust 1154', 'state' => 'Maharashtra', 'score' => 10],
-            ['text' => "Shreya, the server, was super friendly and guided me well", 'customer' => null, 'state' => 'Karnataka', 'score' => 10],
-            ['text' => "Loved the food selection game to choose my meal — fun experience", 'customer' => null, 'state' => 'Tamil Nadu', 'score' => 9],
-            ['text' => "The chefs did an amazing job — food was authentic and delicious", 'customer' => null, 'state' => 'Maharashtra', 'score' => 10],
-            ['text' => "We finished dinner 15 minutes early, and staff even packed leftovers nicely", 'customer' => null, 'state' => 'Karnataka', 'score' => 10],
+            ['text' => "Account opening was super fast and paperless", 'customer' => 'Cust 104', 'state' => 'Delhi', 'score' => 10],
+            ['text' => "Customer care put me on hold for 20 minutes", 'customer' => 'Cust 205', 'state' => 'Maharashtra', 'score' => 1],
+            ['text' => "The mobile app is smooth and user-friendly", 'customer' => 'Cust 312', 'state' => 'Karnataka', 'score' => 10],
+            ['text' => "ATM near my home is always out of service", 'customer' => 'Cust 406', 'state' => 'Tamil Nadu', 'score' => 2],
+            ['text' => "Loan disbursement was very quick", 'customer' => 'Cust 478', 'state' => 'Gujarat', 'score' => 9],
+            ['text' => "I couldn’t reset my password — kept getting errors", 'customer' => 'Cust 531', 'state' => 'Punjab', 'score' => 1],
+            ['text' => "Branch executive was polite and gave proper information", 'customer' => 'Cust 589', 'state' => 'Kerala', 'score' => 10],
+            ['text' => "Net banking blocked my login even after correct credentials", 'customer' => 'Cust 634', 'state' => 'West Bengal', 'score' => 3],
+            ['text' => "Good experience overall, staff was welcoming", 'customer' => 'Cust 703', 'state' => 'Rajasthan', 'score' => 9],
+            ['text' => "Mobile notifications are very prompt", 'customer' => 'Cust 745', 'state' => 'Haryana', 'score' => 10],
+            ['text' => "Unable to generate account statement on portal", 'customer' => 'Cust 804', 'state' => 'Uttar Pradesh', 'score' => 4],
+            ['text' => "Staff helped me close my loan early without charges", 'customer' => 'Cust 879', 'state' => 'Odisha', 'score' => 10],
+            ['text' => "App is nice but could use dark mode", 'customer' => 'Cust 902', 'state' => 'Bihar', 'score' => 8],
+            ['text' => "Had to submit documents twice for credit card", 'customer' => 'Cust 938', 'state' => 'Assam', 'score' => 5],
+            ['text' => "Call center was quick and helpful", 'customer' => 'Cust 997', 'state' => 'Chhattisgarh', 'score' => 10],
         ];
-
 
         $groups = [
             'promoter' => [],
@@ -182,7 +164,6 @@ class SummaryDashboard extends Component
             'detractor' => [],
         ];
 
-        // Categorize feedback
         foreach ($feedbackWithScores as $entry) {
             $score = $entry['score'];
             $text = $entry['text'];
@@ -234,8 +215,6 @@ class SummaryDashboard extends Component
 
         return $result;
     }
-
-
 
     public function generateWordCloud($leads)
     {

@@ -80,42 +80,42 @@
 
             <div class="cardBox mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="fs-6 fw-bold m-0">Audience Wise Summary</h3>
+                    <h3 class="fs-6 fw-bold m-0">Channel Performance Summary</h3>
                 </div>
                 <div class="px-md-2">
                     <div class="table-responsive tableDiv h-100">
                         <table class="table bordered-table">
                             <thead>
                                 <tr>
-                                    <th class="text-center border">Audience</th>
+                                    <th class="text-center border">Channel</th>
                                     <th class="text-center border">Surveys Triggered</th>
                                     <th class="text-center border">Responses</th>
-                                    <th class="text-center border">Response %</th>
+                                    <th class="text-center border">Response Rate</th>
                                     <th class="text-center border">NPS</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="text-center border">Online</td>
-                                    <td class="text-center border">1156</td>
-                                    <td class="text-center border">73</td>
+                                    <td class="text-center border">Mobile Banking App</td>
+                                    <td class="text-center border">860</td>
+                                    <td class="text-center border">52</td>
                                     <td class="text-center border">6%</td>
-                                    <td class="text-center border">63</td>
+                                    <td class="text-center border">61</td>
                                 </tr>
                                 <tr>
-                                    <td class="text-center border">Offline</td>
-                                    <td class="text-center border">358</td>
-                                    <td class="text-center border">40</td>
-                                    <td class="text-center border">11%</td>
-                                    <td class="text-center border">82</td>
+                                    <td class="text-center border">Branch Visits</td>
+                                    <td class="text-center border">490</td>
+                                    <td class="text-center border">60</td>
+                                    <td class="text-center border">12%</td>
+                                    <td class="text-center border">84</td>
                                 </tr>
-                                {{-- <tr>
-                                    <td class="text-center border">Service Partner</td>
-                                    <td class="text-center border">56</td>
-                                    <td class="text-center border">7</td>
-                                    <td class="text-center border">13%</td>
-                                    <td class="text-center border">86</td>
-                                </tr> --}}
+                                <tr>
+                                    <td class="text-center border">Net Banking</td>
+                                    <td class="text-center border">164</td>
+                                    <td class="text-center border">9</td>
+                                    <td class="text-center border">5%</td>
+                                    <td class="text-center border">71</td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -127,74 +127,188 @@
                     <h3 class="fs-6 fw-bold m-0">Month Wise Summary</h3>
                 </div>
 
-                <!-- Tabs -->
+                {{-- Bank-relevant tabs --}}
                 <ul class="nav nav-tabs mb-3" id="summaryTabs" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="customer-tab" data-bs-toggle="tab"
-                            data-bs-target="#customer" type="button" role="tab" aria-controls="customer"
-                            aria-selected="true">Customer</button>
+                        <button class="nav-link active" id="retail-tab" data-bs-toggle="tab" data-bs-target="#retail"
+                            type="button" role="tab" aria-controls="retail" aria-selected="true">Retail
+                            Banking</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="painter-tab" data-bs-toggle="tab" data-bs-target="#painter"
-                            type="button" role="tab" aria-controls="painter" aria-selected="false">Online</button>
+                        <button class="nav-link" id="corporate-tab" data-bs-toggle="tab" data-bs-target="#corporate"
+                            type="button" role="tab" aria-controls="corporate" aria-selected="false">Corporate
+                            Banking</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="partner-tab" data-bs-toggle="tab" data-bs-target="#partner"
-                            type="button" role="tab" aria-controls="partner" aria-selected="false">Offline</button>
+                        <button class="nav-link" id="loan-tab" data-bs-toggle="tab" data-bs-target="#loan"
+                            type="button" role="tab" aria-controls="loan" aria-selected="false">Loan
+                            Services</button>
                     </li>
                 </ul>
-                <div class="px-md-2">
-                    <div class="table-responsive tableDiv h-100">
-                        <table class="table bordered-table">
-                            <thead class="table-dark">
-                                <tr>
-                                    <th class="text-center border">Month</th>
-                                    <th class="text-center border">Surveys Triggered</th>
-                                    <th class="text-center border">Responses</th>
-                                    <th class="text-center border">Response %</th>
-                                    <th class="text-center border">NPS</th>
-                                    <th class="text-center border">Promoters </th>
-                                    <th class="text-center border">Passives </th>
-                                    <th class="text-center border">Detractors </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="text-center border">JAN</td>
-                                    <td class="text-center border">451</td>
-                                    <td class="text-center border">29</td>
-                                    <td class="text-center border">6%</td>
-                                    <td class="text-center border">55</td>
-                                    <td class="text-center border">76%</td>
-                                    <td class="text-center border">3%</td>
-                                    <td class="text-center border">21%</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center border">FEB</td>
-                                    <td class="text-center border">281</td>
-                                    <td class="text-center border">18</td>
-                                    <td class="text-center border">6%</td>
-                                    <td class="text-center border">56</td>
-                                    <td class="text-center border">72%</td>
-                                    <td class="text-center border">11%</td>
-                                    <td class="text-center border">17%</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center border">MAR</td>
-                                    <td class="text-center border">424</td>
-                                    <td class="text-center border">26</td>
-                                    <td class="text-center border">6%</td>
-                                    <td class="text-center border">77</td>
-                                    <td class="text-center border">88%</td>
-                                    <td class="text-center border">0%</td>
-                                    <td class="text-center border">12%</td>
-                                </tr>
-                            </tbody>
-                        </table>
 
+                <div class="tab-content" id="summaryTabsContent">
+
+                    <div class="tab-pane fade show active" id="retail" role="tabpanel" aria-labelledby="retail-tab">
+                        <div class="px-md-2">
+                            <div class="table-responsive tableDiv h-100">
+                                <table class="table bordered-table">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th class="text-center border">Month</th>
+                                            <th class="text-center border">Surveys Triggered</th>
+                                            <th class="text-center border">Responses</th>
+                                            <th class="text-center border">Response %</th>
+                                            <th class="text-center border">NPS</th>
+                                            <th class="text-center border">Promoters</th>
+                                            <th class="text-center border">Passives</th>
+                                            <th class="text-center border">Detractors</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-center border">JAN</td>
+                                            <td class="text-center border">451</td>
+                                            <td class="text-center border">29</td>
+                                            <td class="text-center border">6%</td>
+                                            <td class="text-center border">55</td>
+                                            <td class="text-center border">76%</td>
+                                            <td class="text-center border">3%</td>
+                                            <td class="text-center border">21%</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center border">FEB</td>
+                                            <td class="text-center border">281</td>
+                                            <td class="text-center border">18</td>
+                                            <td class="text-center border">6%</td>
+                                            <td class="text-center border">56</td>
+                                            <td class="text-center border">72%</td>
+                                            <td class="text-center border">11%</td>
+                                            <td class="text-center border">17%</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center border">MAR</td>
+                                            <td class="text-center border">424</td>
+                                            <td class="text-center border">26</td>
+                                            <td class="text-center border">6%</td>
+                                            <td class="text-center border">77</td>
+                                            <td class="text-center border">88%</td>
+                                            <td class="text-center border">0%</td>
+                                            <td class="text-center border">12%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="corporate" role="tabpanel" aria-labelledby="corporate-tab">
+                        <div class="px-md-2">
+                            <div class="table-responsive tableDiv h-100">
+                                <table class="table bordered-table">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th class="text-center border">Month</th>
+                                            <th class="text-center border">Surveys Triggered</th>
+                                            <th class="text-center border">Responses</th>
+                                            <th class="text-center border">Response %</th>
+                                            <th class="text-center border">NPS</th>
+                                            <th class="text-center border">Promoters</th>
+                                            <th class="text-center border">Passives</th>
+                                            <th class="text-center border">Detractors</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-center border">JAN</td>
+                                            <td class="text-center border">220</td>
+                                            <td class="text-center border">14</td>
+                                            <td class="text-center border">6%</td>
+                                            <td class="text-center border">68</td>
+                                            <td class="text-center border">80%</td>
+                                            <td class="text-center border">5%</td>
+                                            <td class="text-center border">15%</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center border">FEB</td>
+                                            <td class="text-center border">180</td>
+                                            <td class="text-center border">12</td>
+                                            <td class="text-center border">7%</td>
+                                            <td class="text-center border">70</td>
+                                            <td class="text-center border">82%</td>
+                                            <td class="text-center border">6%</td>
+                                            <td class="text-center border">12%</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center border">MAR</td>
+                                            <td class="text-center border">210</td>
+                                            <td class="text-center border">15</td>
+                                            <td class="text-center border">7%</td>
+                                            <td class="text-center border">74</td>
+                                            <td class="text-center border">85%</td>
+                                            <td class="text-center border">4%</td>
+                                            <td class="text-center border">11%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="loan" role="tabpanel" aria-labelledby="loan-tab">
+                        <div class="px-md-2">
+                            <div class="table-responsive tableDiv h-100">
+                                <table class="table bordered-table">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th class="text-center border">Month</th>
+                                            <th class="text-center border">Surveys Triggered</th>
+                                            <th class="text-center border">Responses</th>
+                                            <th class="text-center border">Response %</th>
+                                            <th class="text-center border">NPS</th>
+                                            <th class="text-center border">Promoters</th>
+                                            <th class="text-center border">Passives</th>
+                                            <th class="text-center border">Detractors</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-center border">JAN</td>
+                                            <td class="text-center border">150</td>
+                                            <td class="text-center border">10</td>
+                                            <td class="text-center border">7%</td>
+                                            <td class="text-center border">60</td>
+                                            <td class="text-center border">70%</td>
+                                            <td class="text-center border">8%</td>
+                                            <td class="text-center border">22%</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center border">FEB</td>
+                                            <td class="text-center border">130</td>
+                                            <td class="text-center border">9</td>
+                                            <td class="text-center border">7%</td>
+                                            <td class="text-center border">62</td>
+                                            <td class="text-center border">75%</td>
+                                            <td class="text-center border">6%</td>
+                                            <td class="text-center border">19%</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center border">MAR</td>
+                                            <td class="text-center border">140</td>
+                                            <td class="text-center border">10</td>
+                                            <td class="text-center border">7%</td>
+                                            <td class="text-center border">65</td>
+                                            <td class="text-center border">78%</td>
+                                            <td class="text-center border">5%</td>
+                                            <td class="text-center border">17%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
+
 
             <div class="cardBox mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -218,7 +332,7 @@
                             <table class="table bordered-table">
                                 <thead class="table-dark">
                                     <tr>
-                                        <th class="text-center border">Stage</th>
+                                        <th class="text-center border">Journey</th>
                                         <th class="text-center border">Surveys Triggered</th>
                                         <th class="text-center border">Responses</th>
                                         <th class="text-center border">Response %</th>
@@ -230,76 +344,77 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="text-center border">Walkin : First Visit</td>
-                                        <td class="text-center border">362</td>
-                                        <td class="text-center border">25</td>
+                                        <td class="text-center border">Account Opening Experience</td>
+                                        <td class="text-center border">520</td>
+                                        <td class="text-center border">35</td>
                                         <td class="text-center border">7%</td>
-                                        <td class="text-center border">52</td>
-                                        <td class="text-center border">76%</td>
-                                        <td class="text-center border">0%</td>
-                                        <td class="text-center border">24%</td>
+                                        <td class="text-center border">64</td>
+                                        <td class="text-center border">78%</td>
+                                        <td class="text-center border">5%</td>
+                                        <td class="text-center border">17%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Ordering Experience</td>
-                                        <td class="text-center border">337</td>
-                                        <td class="text-center border">20</td>
+                                        <td class="text-center border">Loan Services</td>
+                                        <td class="text-center border">410</td>
+                                        <td class="text-center border">29</td>
+                                        <td class="text-center border">7%</td>
+                                        <td class="text-center border">70</td>
+                                        <td class="text-center border">82%</td>
                                         <td class="text-center border">6%</td>
-                                        <td class="text-center border">65</td>
-                                        <td class="text-center border">80%</td>
-                                        <td class="text-center border">5%</td>
+                                        <td class="text-center border">12%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center border">Net Banking Usability</td>
+                                        <td class="text-center border">370</td>
+                                        <td class="text-center border">21</td>
+                                        <td class="text-center border">6%</td>
+                                        <td class="text-center border">61</td>
+                                        <td class="text-center border">74%</td>
+                                        <td class="text-center border">9%</td>
+                                        <td class="text-center border">17%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center border">Mobile App Experience</td>
+                                        <td class="text-center border">390</td>
+                                        <td class="text-center border">27</td>
+                                        <td class="text-center border">7%</td>
+                                        <td class="text-center border">69</td>
+                                        <td class="text-center border">79%</td>
+                                        <td class="text-center border">6%</td>
                                         <td class="text-center border">15%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Service Interaction</td>
-                                        <td class="text-center border">303</td>
-                                        <td class="text-center border">14</td>
-                                        <td class="text-center border">5%</td>
-                                        <td class="text-center border">50</td>
-                                        <td class="text-center border">71%</td>
+                                        <td class="text-center border">Customer Support</td>
+                                        <td class="text-center border">305</td>
+                                        <td class="text-center border">20</td>
                                         <td class="text-center border">7%</td>
-                                        <td class="text-center border">21%</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-center border">Food & Beverage Quality</td>
-                                        <td class="text-center border">120</td>
-                                        <td class="text-center border">7</td>
-                                        <td class="text-center border">6%</td>
-                                        <td class="text-center border">100</td>
-                                        <td class="text-center border">100%</td>
-                                        <td class="text-center border">0%</td>
-                                        <td class="text-center border">0%</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-center border">Billing & Payment</td>
-                                        <td class="text-center border">15</td>
-                                        <td class="text-center border">2</td>
-                                        <td class="text-center border">13%</td>
-                                        <td class="text-center border">100</td>
-                                        <td class="text-center border">100%</td>
-                                        <td class="text-center border">0%</td>
-                                        <td class="text-center border">0%</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-center border">Ambience & Seating</td>
-                                        <td class="text-center border">4</td>
-                                        <td class="text-center border">2</td>
-                                        <td class="text-center border">50%</td>
-                                        <td class="text-center border">100</td>
-                                        <td class="text-center border">100%</td>
-                                        <td class="text-center border">0%</td>
-                                        <td class="text-center border">0%</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-center border">Post-Visit Feedback</td>
-                                        <td class="text-center border">15</td>
-                                        <td class="text-center border">3</td>
+                                        <td class="text-center border">58</td>
+                                        <td class="text-center border">70%</td>
+                                        <td class="text-center border">10%</td>
                                         <td class="text-center border">20%</td>
-                                        <td class="text-center border">67</td>
-                                        <td class="text-center border">67%</td>
-                                        <td class="text-center border">33%</td>
-                                        <td class="text-center border">0%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center border">ATM Experience</td>
+                                        <td class="text-center border">180</td>
+                                        <td class="text-center border">13</td>
+                                        <td class="text-center border">7%</td>
+                                        <td class="text-center border">72</td>
+                                        <td class="text-center border">83%</td>
+                                        <td class="text-center border">4%</td>
+                                        <td class="text-center border">13%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center border">General Feedback</td>
+                                        <td class="text-center border">250</td>
+                                        <td class="text-center border">16</td>
+                                        <td class="text-center border">6%</td>
+                                        <td class="text-center border">65</td>
+                                        <td class="text-center border">76%</td>
+                                        <td class="text-center border">7%</td>
+                                        <td class="text-center border">17%</td>
                                     </tr>
                                 </tbody>
+
                             </table>
                         </div>
                     </div>
@@ -434,51 +549,50 @@
                 </div>
             </div>
 
-
             <div class="cardBox mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="fs-6 fw-bold m-0">Stages - Attribute Wise Breakdown</h3>
+                    <h3 class="fs-6 fw-bold m-0">Customer Journey - Banking Touchpoint Analysis</h3>
                 </div>
 
                 <div class="mb-3">
-                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('First Visit')">First
-                        Visit</button>
+                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Account Opening')">Account
+                        Opening</button>
+                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Digital Banking')">Digital
+                        Banking</button>
+                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Branch Services')">Branch
+                        Services</button>
                     <button class="btn btn-outline-primary btn-sm me-2"
-                        onclick="showStage('Ordering Process')">Ordering Process</button>
-                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Food & Beverage')">Food &
-                        Beverage</button>
-                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Service & Staff')">Service
-                        & Staff</button>
+                        onclick="showStage('Customer Support')">Customer Support</button>
+                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Loan Process')">Loan
+                        Process</button>
                     <button class="btn btn-outline-primary btn-sm me-2"
-                        onclick="showStage('Billing & Payment')">Billing & Payment</button>
-                    <button class="btn btn-outline-primary btn-sm me-2"
-                        onclick="showStage('Ambience')">Ambience</button>
+                        onclick="showStage('Investment Services')">Investment Services</button>
                     <button class="btn btn-outline-primary btn-sm"
-                        onclick="showStage('Post-Visit Feedback')">Post-Visit Feedback</button>
+                        onclick="showStage('Feedback & Resolution')">Feedback & Resolution</button>
                 </div>
 
                 <div class="table-responsive tableDiv h-100">
                     <table class="table table-bordered table-sm" id="attributeTable">
                         <thead>
                             <tr>
-                                <th class="text-center border">Stage</th>
-                                <th class="text-center border">Attribute</th>
-                                <th class="text-center border">Count</th>
-                                <th class="text-center border">NPS</th>
-                                <th class="text-center border">Promoters</th>
-                                <th class="text-center border">Passives</th>
-                                <th class="text-center border">Detractors</th>
+                                <th class="text-center border">Customer Touchpoint</th>
+                                <th class="text-center border">Key Attribute</th>
+                                <th class="text-center border">Feedback Volume</th>
+                                <th class="text-center border">NPS Score</th>
+                                <th class="text-center border">Promoters %</th>
+                                <th class="text-center border">Neutral %</th>
+                                <th class="text-center border">Detractors %</th>
                             </tr>
                         </thead>
                         <tbody id="attributeTableBody">
                             <tr>
-                                <td colspan="7" class="text-center border">Select a stage to view data</td>
+                                <td colspan="7" class="text-center border">Select a banking touchpoint to view
+                                    customer experience metrics</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
-
 
             <div class="cardBox mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -524,72 +638,48 @@
 <script src="https://code.highcharts.com/modules/export-data.js"></script>
 <script src="https://code.highcharts.com/modules/accessibility.js"></script>
 <script src="https://code.highcharts.com/modules/wordcloud.js"></script>
+
+
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const journeys = [
-            'Lead Generation',
-            'Site Survey Scheduling',
-            'Site Survey',
-            'Estimation & Conversion',
-            'Quotation & Payment',
-            'Colour Consultation',
-            'Site Execution'
-        ];
-
-        const npsValues = [52, 65, 50, 100, 100, 100, 67];
-
-        const coloredData = npsValues.map(value => {
-            let color = '#28a745'; // green
-
-            if (value < 0) {
-                color = '#dc3545'; // red
-            } else if (value < 50) {
-                color = '#ffc107'; // amber
-            }
-
-            return {
-                y: value,
-                color
-            };
-        });
-
+    document.addEventListener("DOMContentLoaded", function() {
         Highcharts.chart('journeyNpsChart', {
             chart: {
                 type: 'column'
             },
             title: {
-                text: 'Journey Wise NPS'
-            },
-            credits: {
-                enabled: false
+                text: 'Journey Wise Breakdown'
             },
             xAxis: {
-                categories: journeys,
+                categories: [
+                    'Account Opening',
+                    'Loan Services',
+                    'Net Banking',
+                    'Mobile App',
+                    'Customer Support',
+                    'ATM Experience',
+                    'General Feedback'
+                ],
                 crosshair: true
             },
             yAxis: {
-                min: -100,
+                min: 0,
                 max: 100,
                 title: {
                     text: 'NPS Score'
                 }
             },
             tooltip: {
-                valueSuffix: ''
-            },
-            plotOptions: {
-                column: {
-                    dataLabels: {
-                        enabled: true,
-                        style: {
-                            fontWeight: 'bold'
-                        }
-                    }
-                }
+                headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                pointFormat: '<tr><td style="color:{series.color};padding:0">NPS: </td>' +
+                    '<td style="padding:0"><b>{point.y}</b></td></tr>',
+                footerFormat: '</table>',
+                shared: true,
+                useHTML: true
             },
             series: [{
                 name: 'NPS',
-                data: coloredData
+                data: [64, 70, 61, 69, 58, 72, 65],
+                color: '#198754'
             }]
         });
     });
@@ -660,60 +750,67 @@
         });
     });
 </script>
-
-
 <script>
-    const sampleData = {
-        "First Visit": [
-            ["Ease of locating the cafe", "14", "71", "86", "0", "14"],
-            ["Cleanliness of entrance", "2", "90", "100", "0", "0"],
-            ["Initial greeting by staff", "2", "80", "90", "10", "0"],
-            ["Availability of seating", "2", "100", "100", "0", "0"],
-            ["Overall first impression", "5", "60", "80", "0", "20"],
+    const bankingSampleData = {
+        "Account Opening": [
+            ["Ease of documentation process", "45", "78", "82", "12", "6"],
+            ["Speed of account activation", "32", "85", "88", "9", "3"],
+            ["Clarity of fee structure", "28", "72", "75", "18", "7"],
+            ["Staff assistance quality", "19", "89", "92", "5", "3"],
+            ["Digital onboarding experience", "37", "65", "70", "20", "10"],
         ],
-        "Ordering Process": [
-            ["Clarity of menu items", "9", "67", "78", "11", "11"],
-            ["Speed of order taking", "4", "100", "100", "0", "0"],
-            ["Helpfulness of staff in ordering", "4", "90", "90", "10", "0"],
-            ["Availability of popular dishes", "2", "50", "70", "0", "30"],
-            ["Ease of customization (e.g., spice level)", "1", "100", "100", "0", "0"],
+        "Digital Banking": [
+            ["Mobile app usability", "112", "81", "85", "10", "5"],
+            ["Online transaction success rate", "87", "92", "94", "4", "2"],
+            ["Security features satisfaction", "64", "88", "90", "7", "3"],
+            ["Digital customer support", "42", "68", "72", "18", "10"],
+            ["Feature availability compared to competitors", "39", "75", "78", "15", "7"],
         ],
-        "Food & Beverage": [
-            ["Taste of food", "3", "100", "100", "0", "0"],
-            ["Authenticity of South Indian dishes", "1", "100", "100", "0", "0"],
-            ["Temperature and freshness", "4", "75", "85", "0", "15"],
-            ["Presentation of dishes", "5", "80", "90", "10", "0"],
-            ["Variety of beverages", "1", "70", "80", "10", "10"],
+        "Branch Services": [
+            ["Wait time for service", "76", "65", "70", "18", "12"],
+            ["Teller service quality", "58", "82", "85", "10", "5"],
+            ["Branch cleanliness and ambiance", "34", "90", "92", "6", "2"],
+            ["Availability of self-service kiosks", "29", "78", "80", "15", "5"],
+            ["Weekend service availability", "41", "62", "68", "20", "12"],
         ],
-        "Service & Staff": [
-            ["Responsiveness of staff", "1", "100", "100", "0", "0"],
-            ["Friendliness & courtesy", "2", "100", "100", "0", "0"],
-            ["Timeliness of service", "2", "100", "100", "0", "0"],
-            ["Staff knowledge of menu", "1", "100", "100", "0", "0"],
-            ["Problem resolution (if any)", "1", "100", "100", "0", "0"],
+        "Customer Support": [
+            ["Call center response time", "93", "72", "75", "15", "10"],
+            ["First-call resolution rate", "67", "85", "88", "8", "4"],
+            ["Complaint resolution satisfaction", "54", "78", "80", "12", "8"],
+            ["Knowledge of support staff", "48", "82", "85", "10", "5"],
+            ["Multi-channel support consistency", "39", "70", "73", "17", "10"],
         ],
-        "Billing & Payment": [
-            ["Accuracy of bill", "1", "100", "100", "0", "0"],
-            ["Availability of payment methods", "1", "100", "100", "0", "0"],
+        "Loan Process": [
+            ["Clarity of loan terms", "37", "80", "83", "12", "5"],
+            ["Approval timeline satisfaction", "29", "75", "78", "15", "7"],
+            ["Documentation requirements clarity", "34", "72", "75", "18", "7"],
+            ["Communication during process", "28", "85", "88", "8", "4"],
+            ["Interest rate competitiveness", "41", "68", "72", "18", "10"],
         ],
-        "Ambience": [
-            ["Cleanliness of seating area", "1", "100", "100", "0", "0"],
-            ["Noise levels", "1", "100", "100", "0", "0"],
+        "Investment Services": [
+            ["Advisor knowledge quality", "23", "88", "90", "7", "3"],
+            ["Product recommendation suitability", "19", "82", "85", "10", "5"],
+            ["Performance reporting clarity", "17", "78", "80", "15", "5"],
+            ["Fee structure transparency", "24", "72", "75", "18", "7"],
+            ["Digital access to investment accounts", "31", "85", "88", "8", "4"],
         ],
-        "Post-Visit Feedback": [
-            ["Follow-up messages or offers", "1", "100", "100", "0", "0"],
-            ["Likelihood to return", "1", "100", "100", "0", "0"],
-            ["Ease of giving feedback", "1", "0", "0", "100", "0"],
+        "Feedback & Resolution": [
+            ["Ease of providing feedback", "28", "82", "85", "10", "5"],
+            ["Resolution timeliness", "19", "78", "80", "15", "5"],
+            ["Follow-up communication", "15", "75", "78", "15", "7"],
+            ["Satisfaction with resolution", "23", "85", "88", "8", "4"],
+            ["Implementation of feedback", "17", "70", "73", "17", "10"],
         ]
     };
 
     function showStage(stage) {
-        const data = sampleData[stage] || [];
+        const data = bankingSampleData[stage] || [];
         const tbody = document.getElementById('attributeTableBody');
         tbody.innerHTML = '';
 
         if (data.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="7" class="text-center border">No data available</td></tr>`;
+            tbody.innerHTML =
+                `<tr><td colspan="7" class="text-center border">No data available for selected banking touchpoint</td></tr>`;
             return;
         }
 
@@ -722,19 +819,16 @@
             tr.innerHTML = `
                 <td class="text-center border">${stage}</td>
                 <td class="text-center border">${row[0]}</td>
-                <td class="text-center border">${row[1] || ''}</td>
-                <td class="text-center border">${row[2] || ''}</td>
-                <td class="text-center border">${row[3] || ''}%</td>
-                <td class="text-center border">${row[4] || ''}%</td>
-                <td class="text-center border">${row[5] || ''}%</td>
+                <td class="text-center border">${row[1]}</td>
+                <td class="text-center border">${row[2]}</td>
+                <td class="text-center border">${row[3]}%</td>
+                <td class="text-center border">${row[4]}%</td>
+                <td class="text-center border">${row[5]}%</td>
             `;
             tbody.appendChild(tr);
         });
     }
 </script>
-
-
-
 <script>
     const promoterData = @json($promoterWords);
     const passiveData = @json($passiveWords);
