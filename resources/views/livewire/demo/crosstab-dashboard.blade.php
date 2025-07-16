@@ -81,9 +81,13 @@
                 @endif
             </div>
 
-            <div class="cardBox mb-3 border-0 p-2">
-                <div class="alert alert-info mt-4" role="alert">
-                    Use cross tab just like an excel pivot and do analysis
+            <div class="container mt-4">
+                <div class="d-flex align-items-center p-3 rounded shadow-sm mt-4"
+                    style="background-color: #fbe9ea; border-left: 5px solid #b41f2e;">
+                    <i class="bi bi-grid-3x3-gap-fill fs-5 me-3" style="color: #b41f2e;"></i>
+                    <div class="text-dark" style="font-size: 14px; line-height: 1.5;">
+                        <strong>Cross Tab:</strong> use it just like an Excel pivot to perform deeper analysis.
+                    </div>
                 </div>
             </div>
 

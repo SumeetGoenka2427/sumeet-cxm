@@ -195,13 +195,19 @@
                 </div>
             </div>
 
-            <!-- Info Message -->
-            <div class="cardBox mb-3 border-0 p-2">
-                <div class="alert alert-info mt-4" role="alert">
-                    Drill down provides further breakdown of feedback data at journey and touchpoint levels for deeper
-                    insight.
+            <div class="container mt-4">
+                <div class="d-flex align-items-center p-3 rounded shadow-sm"
+                    style="background-color: #fbe9ea; border-left: 5px solid #b41f2e;">
+                    <i class="bi bi-info-circle-fill fs-5 me-3" style="color: #b41f2e;"></i>
+                    <div class="text-dark" style="font-size: 14px; line-height: 1.5;">
+                        <strong>Drill down:</strong> provides further breakdown of feedback data at journey and
+                        touchpoint levels for deeper insight.
+                    </div>
                 </div>
             </div>
+
+
+
         </div>
     </div>
 

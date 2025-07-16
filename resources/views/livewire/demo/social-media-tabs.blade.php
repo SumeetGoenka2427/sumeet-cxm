@@ -87,19 +87,26 @@
             @endif
 
 
-            <div class="cardBox mb-3 border-0 p-2">
-                <div class="alert alert-info mt-4" role="alert">
-                    <h5 class="mb-2 fw-bold">Note: Sentiment Analysis</h5>
-                    <p class="mb-1">Sentiment analysis is a method of determining the emotional tone or attitude expressed
+            <div class="container mt-4">
+                <div class="p-3 rounded shadow-sm mt-4"
+                    style="background-color: #fbe9ea; border-left: 5px solid #b41f2e;">
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="bi bi-emoji-smile fs-5 me-2" style="color: #b41f2e;"></i>
+                        <h6 class="fw-bold mb-0" style="color: #b41f2e;">Note: Sentiment Analysis</h6>
+                    </div>
+                    <p class="mb-2" style="font-size: 14px;">
+                        Sentiment analysis is a method of determining the emotional tone or attitude expressed
                         in a piece of text, typically categorizing it as <strong>positive</strong>,
-                        <strong>negative</strong>, or <strong>neutral</strong>.</p>
-                    <ul class="mb-1">
-                        <li><strong>Formula:</strong> (% Positive Feedback - % Negative Feedback) × 5</li>
-                        <li><strong>Scale:</strong> Always ranges between <strong>-5 to +5</strong></li>
+                        <strong>negative</strong>, or <strong>neutral</strong>.
+                    </p>
+                    <ul class="mb-0 ps-3" style="font-size: 14px;">
+                        <li><strong>Formula:</strong> (% Positive Feedback − % Negative Feedback) × 5</li>
+                        <li><strong>Scale:</strong> Always ranges between <strong>−5 to +5</strong></li>
                     </ul>
                 </div>
             </div>
-            
+
+
         </div>
 
     </div>
