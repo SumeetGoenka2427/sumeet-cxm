@@ -37,7 +37,7 @@
                                 <th class="border px-4 py-2">City</th>
                                 <th class="border px-4 py-2">Source</th>
                                 <th class="border px-4 py-2">Status</th>
-                                <th class="border px-4 py-2">Project</th>
+                                <th class="border px-4 py-2">Branch</th>
                                 <th class="border px-4 py-2">NPS Rating</th>
                             </tr>
                         </thead>
@@ -49,7 +49,7 @@
                                     <td class="border px-4 py-2">{{ $row['Lead City'] }}</td>
                                     <td class="border px-4 py-2">{{ $row['Lead Source'] }}</td>
                                     <td class="border px-4 py-2">{{ $row['Lead Status'] }}</td>
-                                    <td class="border px-4 py-2">{{ $row['Project Description'] }}</td>
+                                    <td class="border px-4 py-2">{{ $row['Branch Name'] }}</td>
                                     <td class="border px-4 py-2">{{ $row['NPS Rating'] }}</td>
                                 </tr>
                             @empty
@@ -71,7 +71,7 @@
             </div>
 
             <div class="cardBox mb-3 border-0 p-2">
-                <div class="alert alert-info mt-4" role="alert">
+                <div class="alert alert-info mt-4" role="alert">    
                     Search customer feedback using available meta field
                 </div>
             </div>

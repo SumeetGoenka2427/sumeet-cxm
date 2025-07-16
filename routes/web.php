@@ -35,6 +35,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('insight-selector', [DemoController::class, 'insightSelector'])->name('demo.insight');
     Route::get('nps-search', [DemoController::class, 'npsSearch'])->name('demo.nps.search');
     Route::get('social-media-tabs', [DemoController::class, 'socialMediaTabs'])->name('demo.social.media.tabs');
+    Route::get('quadrant-analysis', [DemoController::class, 'quadrant'])->name('demo.quadrant');
     Route::get('state-nps', [NewDashboardController::class, 'regionNps'])->name('regionNps');
     Route::get('user-list', [UserController::class, 'userList'])->name('user.list');
     Route::post('submit-feedback', [DemoController::class, 'store']);

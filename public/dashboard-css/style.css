@@ -52,7 +52,7 @@ img {
     font-size: 14px;
     color: #fff;
     min-width: 90px;
-    background: #004182;
+    background: #b41f2e;
     border-radius: 4px;
     display: flex;
     align-items: center;
@@ -88,8 +88,8 @@ img {
 
 .mainHeader {
     padding: 15px 0;
-    background: #d1e9f1;
-    border-bottom: 8px solid #004182;
+    background: #ffffff; /* White background for contrast */
+    border-bottom: 8px solid #b41f2e; /* IDFC FIRST red bottom border */
     position: fixed;
     top: 0;
     left: 0;
@@ -166,7 +166,7 @@ img {
 }
 
 .sideBarMenu ul li.active:after {
-    background: #004182;
+    background: #b41f2e;
 }
 
 .sideBarMenu ul li:last-child:after {
@@ -182,7 +182,7 @@ img {
     width: 10px;
     height: 10px;
     border-radius: 100px;
-    background: #004182;
+    background: #b41f2e;
     outline: 3px solid #fff;
     z-index: 1;
     transition: 0.4s all;
@@ -190,13 +190,13 @@ img {
 
 .sideBarMenu ul li.current:before,
 .sideBarMenu ul li.active:before {
-    background: #004182;
+    background: #b41f2e;
 }
 
 .sideBarMenu ul li a:hover,
 .sideBarMenu ul li.current a,
 .sideBarMenu ul li.active a {
-    color: #004182;
+    color: #b41f2e;
     font-weight: 700;
 }
 
@@ -375,7 +375,7 @@ img {
     justify-content: space-between;
     width: 100%;
     border: none;
-    background: #004182;
+    background: #b41f2e;
     border-radius: 4px;
     font-size: 13px;
     color: #fff;
@@ -397,7 +397,7 @@ img {
     font-size: 13px;
     font-weight: 600;
     color: #fff;
-    background: #004182;
+    background: #b41f2e;
     padding: 10px 12px;
     vertical-align: middle;
     border: none;
@@ -801,7 +801,7 @@ img {
 .custom-input {
     width: 100%; /* Full width */
     padding: 0.5rem; /* Padding for the input */
-    border: 1px solid #E5E7EB; /* Light gray border */
+    border: 1px solid #e5e7eb; /* Light gray border */
     border-radius: 0.375rem; /* Rounded corners */
     transition: all 0.2s ease-in-out; /* Smooth transition for all properties */
 }
@@ -809,7 +809,7 @@ img {
 /* Focus state styling */
 .custom-input:focus {
     outline: none; /* Remove the default focus outline */
-    border-color: #3B82F6; /* Blue border color */
+    border-color: #3b82f6; /* Blue border color */
     box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4); /* Blue focus ring */
 }
 

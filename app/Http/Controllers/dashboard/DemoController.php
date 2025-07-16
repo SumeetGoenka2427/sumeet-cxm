@@ -50,6 +50,11 @@ class DemoController extends Controller
         return view('demo.ai-analysis');
     }
 
+    public function quadrant()
+    {
+        return view('demo.quadrant');
+    }
+
     public function getNpsAnalysisData()
     {
         $url = "https://surveycxm.qdegrees.com/run_sequence";

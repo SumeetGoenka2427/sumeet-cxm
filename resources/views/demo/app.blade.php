@@ -40,7 +40,6 @@
 
     <div class="sideBar">
         <div class="sideBarMenu">
-            <h3>DASHBOARD CONTENTS</h3>
             <ul class="mt-3">
                 <li class="{{ request()->routeIs('summary.dashboard') ? 'current' : '' }}">
                     <a href="{{ route('summary.dashboard') }}">Dashboard</a>
@@ -59,6 +58,9 @@
                 </li>
                 <li class="{{ request()->routeIs('demo.crosstab') ? 'current' : '' }}">
                     <a href="{{ route('demo.crosstab') }}">Crosstab</a>
+                </li>
+                <li class="{{ request()->routeIs('demo.quadrant') ? 'current' : '' }}">
+                    <a href="{{ route('demo.quadrant') }}">Quadrant</a>
                 </li>
                 <li class="{{ request()->routeIs('demo.social.media.tabs') ? 'current' : '' }}">
                     <a href="{{ route('demo.social.media.tabs') }}">Social Media VOC</a>

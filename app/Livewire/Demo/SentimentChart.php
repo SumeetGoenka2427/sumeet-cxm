@@ -21,7 +21,6 @@ class SentimentChart extends Component
         $rows = array_slice($data, 1);
 
         $leads = collect($rows)->map(fn($row) => array_combine($headers, $row))->filter();
-
         $this->loadPolarData = $this->loadPolarData($leads);
         $this->overallSentimentData = $this->calculateOverallSentiment($leads);
         $this->sankeyData = $this->generateSankeyData($leads);
