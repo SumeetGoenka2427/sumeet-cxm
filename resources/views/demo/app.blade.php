@@ -42,34 +42,34 @@
         <div class="sideBarMenu">
             <ul class="mt-3">
                 <li class="{{ request()->routeIs('summary.dashboard') ? 'current' : '' }}">
-                    <a href="{{ route('summary.dashboard') }}" wire:navigate >Dashboard</a>
+                    <a href="{{ route('summary.dashboard') }}" wire:navigate>Dashboard</a>
                 </li>
                 <li class="{{ request()->routeIs('demo.dashboard') ? 'current' : '' }}">
-                    <a href="{{ route('demo.dashboard') }}" wire:navigate >Geographical Drilldown </a>
+                    <a href="{{ route('demo.dashboard') }}" wire:navigate>Geographical Drilldown </a>
                 </li>
                 <li class="{{ request()->routeIs('sentiment.chart') ? 'current' : '' }}">
                     <a href="{{ route('sentiment.chart') }}">Category & Sentiment</a>
                 </li>
                 <li class="{{ request()->routeIs('demo.nps.search') ? 'current' : '' }}">
-                    <a href="{{ route('demo.nps.search') }}" wire:navigate >NPS Search</a>
+                    <a href="{{ route('demo.nps.search') }}" wire:navigate>NPS Search</a>
                 </li>
                 <li class="{{ request()->routeIs('regionNps') ? 'current' : '' }}">
-                    <a href="{{ route('regionNps') }}" wire:navigate >State Wise NPS </a>
+                    <a href="{{ route('regionNps') }}">State Wise NPS </a>
                 </li>
                 <li class="{{ request()->routeIs('demo.crosstab') ? 'current' : '' }}">
-                    <a href="{{ route('demo.crosstab') }}" wire:navigate >Crosstab</a>
+                    <a href="{{ route('demo.crosstab') }}" wire:navigate>Crosstab</a>
                 </li>
                 <li class="{{ request()->routeIs('demo.quadrant') ? 'current' : '' }}">
-                    <a href="{{ route('demo.quadrant') }}" >Quadrant</a>
+                    <a href="{{ route('demo.quadrant') }}">Quadrant</a>
                 </li>
                 <li class="{{ request()->routeIs('demo.social.media.tabs') ? 'current' : '' }}">
-                    <a href="{{ route('demo.social.media.tabs') }}" wire:navigate >Social Media VOC</a>
+                    <a href="{{ route('demo.social.media.tabs') }}" wire:navigate>Social Media VOC</a>
                 </li>
                 <li class="{{ request()->routeIs('user') ? 'current' : '' }}">
-                    <a href="{{ route('user') }}" wire:navigate >User Management</a>
+                    <a href="{{ route('user') }}" wire:navigate>User Management</a>
                 </li>
                 <li class="{{ request()->routeIs('ai.index') ? 'current' : '' }}">
-                    <a href="{{ route('ai.index') }}" wire:navigate >Ai Analyzer</a>
+                    <a href="{{ route('ai.index') }}" wire:navigate>Ai Analyzer</a>
                 </li>
             </ul>
 
@@ -85,13 +85,13 @@
     <main>
         @yield('content')
 
-        @php
+        {{--  @php
             $questions = getNpsAnalysisData();
-        @endphp
+        @endphp  --}}
 
-        @if (is_array($questions) || is_object($questions))
+        {{--  @if (is_array($questions) || is_object($questions))
             @include('demo.ai-analysis')
-        @endif
+        @endif  --}}
 
 
     </main>

@@ -22,15 +22,32 @@
 
         <marquee behavior="scroll" direction="left" scrollamount="5">
             @foreach ($feedbacks as $feedback)
-                <span
-                    class="mx-3 fw-semibold
-                    @if ($feedback['score'] <= 6) text-danger
-                    @elseif($feedback['score'] >= 9) text-success
-                    @else text-secondary @endif">
+                <span style="cursor:pointer;" wire:click='showFeedback(@json([$feedback['text'], $feedback['score']]))'
+                    class="mx-3 fw-semibold 
+                @if ($feedback['score'] <= 6) text-danger
+                @elseif($feedback['score'] >= 9) text-success
+                @else text-secondary @endif">
                     "{{ $feedback['text'] }}"
                 </span>
             @endforeach
         </marquee>
+        <div class="modal fade @if ($showModal) show d-block @endif" tabindex="-1" role="dialog"
+            @if ($showModal) style="background: rgba(0,0,0,0.5);" @endif>
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header" style="background-color: #b41f2e; color: #fff;">
+                        <h5 class="modal-title">Feedback Details</h5>
+                        <button type="button" class="btn-close" wire:click="closeModal"></button>
+                    </div>
+                    <div class="modal-body">
+                        {{ $selectedFeedback }} and <strong>Score:</strong>{{ $selectedScore }}
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" wire:click="closeModal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div class="container-fluid">
 
             <div class="cardBox mb-3">
@@ -148,7 +165,8 @@
 
                 <div class="tab-content" id="summaryTabsContent">
 
-                    <div class="tab-pane fade show active" id="retail" role="tabpanel" aria-labelledby="retail-tab">
+                    <div class="tab-pane fade show active" id="retail" role="tabpanel"
+                        aria-labelledby="retail-tab">
                         <div class="px-md-2">
                             <div class="table-responsive tableDiv h-100">
                                 <table class="table bordered-table">
@@ -562,13 +580,15 @@
                     <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Branch Services')">Branch
                         Services</button>
                     <button class="btn btn-outline-primary btn-sm me-2"
-                        onclick="showStage('Customer Support')">Customer Support</button>
+                        onclick="showStage('Customer Support')">Customer
+                        Support</button>
                     <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Loan Process')">Loan
                         Process</button>
                     <button class="btn btn-outline-primary btn-sm me-2"
                         onclick="showStage('Investment Services')">Investment Services</button>
                     <button class="btn btn-outline-primary btn-sm"
-                        onclick="showStage('Feedback & Resolution')">Feedback & Resolution</button>
+                        onclick="showStage('Feedback & Resolution')">Feedback &
+                        Resolution</button>
                 </div>
 
                 <div class="table-responsive tableDiv h-100">

@@ -21,7 +21,9 @@ class SummaryDashboard extends Component
     public $passiveWords = [];
     public $detractorWords = [];
     public $feedbacks = [];
-
+    public $selectedFeedback = '';
+    public $selectedScore = '';
+    public $showModal = false;
     public function mount()
     {
         // $filePath = storage_path('app/public/excel/demo-data.xlsx');
@@ -46,7 +48,17 @@ class SummaryDashboard extends Component
         // $this->wordCloud = $this->generateWordCloud($leads);
         // $this->sentimentScores = $leads->groupBy('Sentiments')->map(fn($g) => $g->count())->toArray();
     }
-
+    public function showFeedback($data)
+    {
+        [$text, $score] = $data; 
+        $this->selectedFeedback = $text;
+        $this->selectedScore = $score;
+        $this->showModal = true;
+    }
+    public function closeModal()
+    {
+        $this->showModal = false;
+    }
     public function calculateNps($leads, $groupBy)
     {
         return $leads->groupBy($groupBy)->map(function ($group, $key) use ($groupBy) {

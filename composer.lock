@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "df5a523c0925dd79b512c3fc58d36f72",
+    "content-hash": "b92cddfd1d2c2c135647dd51a02da405",
     "packages": [
         {
             "name": "asantibanez/livewire-charts",
@@ -1339,16 +1339,16 @@
         },
         {
             "name": "jantinnerezo/livewire-alert",
-            "version": "4.0.5",
+            "version": "v4.0.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jantinnerezo/livewire-alert.git",
-                "reference": "4bab76cba849da2f783c82103edb37165e646897"
+                "reference": "5e0eeeb5eeec6429fc49eb66ecf1e6898b7e25c6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jantinnerezo/livewire-alert/zipball/4bab76cba849da2f783c82103edb37165e646897",
-                "reference": "4bab76cba849da2f783c82103edb37165e646897",
+                "url": "https://api.github.com/repos/jantinnerezo/livewire-alert/zipball/5e0eeeb5eeec6429fc49eb66ecf1e6898b7e25c6",
+                "reference": "5e0eeeb5eeec6429fc49eb66ecf1e6898b7e25c6",
                 "shasum": ""
             },
             "require": {
@@ -1397,9 +1397,9 @@
             ],
             "support": {
                 "issues": "https://github.com/jantinnerezo/livewire-alert/issues",
-                "source": "https://github.com/jantinnerezo/livewire-alert/tree/4.0.5"
+                "source": "https://github.com/jantinnerezo/livewire-alert/tree/v4.0.6"
             },
-            "time": "2025-04-21T10:09:52+00:00"
+            "time": "2025-07-13T10:49:59+00:00"
         },
         {
             "name": "laravel/framework",
@@ -9829,5 +9829,5 @@
         "php": "^8.2"
     },
     "platform-dev": [],
-    "plugin-api-version": "2.3.0"
+    "plugin-api-version": "2.6.0"
 }
