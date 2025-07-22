@@ -11,6 +11,11 @@ class SurveyPreview extends Component
     public int $survey_id;
     public $survey;
     public array $questions = [];
+    public int $currentQuestionIndex = 0;
+    public array $answers = [];
+    public $receivedRating;
+
+    protected $listeners = ['ratingSelected'];
 
     public function mount($surveyId)
     {
@@ -25,16 +30,61 @@ class SurveyPreview extends Component
             ->with('options')
             ->get()
             ->map(function ($question) {
-                return [
+                $formatted = [
                     'id' => $question->id,
                     'type' => $question->type,
                     'scale' => $question->scale,
                     'question_text' => $question->question,
-                    'options' => $question->options->pluck('option')->toArray(),
+                    'design' => $question->design,
                     'selected' => null,
                 ];
+                if ($question->type === 'matrix') {
+                    $formatted['rows'] = $question->options->where('option_type', 'row')->pluck('option')->toArray();
+                    $formatted['columns'] = $question->options->where('option_type', 'column')->pluck('option')->toArray();
+                } else {
+                    $formatted['options'] = $question->options->pluck('option')->toArray();
+                }
+                return $formatted;
             })
             ->toArray();
+    }
+
+    public function nextQuestion()
+    {
+        $current = $this->questions[$this->currentQuestionIndex];
+        $answered = false;
+
+        if (in_array($current['type'], ['text', 'input'])) {
+            $answered = !empty($current['text'] ?? $current['selected'] ?? null);
+        } elseif (in_array($current['type'], ['radio', 'rating', 'nps'])) {
+            if ($current['type'] === 'nps') {
+                $answered = !is_null($this->receivedRating);
+            }
+            else {
+                $answered = !is_null($current['selected'] ?? null);
+            }
+        } elseif ($current['type'] === 'mcq') {
+            $this->currentQuestionIndex++;
+            $answered = is_array($current['selected'] ?? null) && count($current['selected']) > 0;
+        }
+
+        if ($answered) {
+            $this->answers[$this->currentQuestionIndex] = $current;
+            if ($this->currentQuestionIndex < count($this->questions) - 1) {
+                $this->currentQuestionIndex++;
+            }
+        } else {
+        }
+    }
+
+    public function ratingSelected($rating)
+    {
+        $this->receivedRating = $rating;
+    }
+
+    public function submitSurvey()
+    {
+        dd($this->answers);
     }
 
     public function render()

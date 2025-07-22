@@ -9,10 +9,12 @@ class NpsQuestion extends Component
     public $index;
     public $ratingScale;
     public $reverseRating = false;
+    public $selectedRating = null;
 
     protected $listeners = [
         'updateNPSScale',
         'updateNPSReverseRating',
+        'updateSelectedRating'
     ];
 
     public function mount($ratingScale, $index)

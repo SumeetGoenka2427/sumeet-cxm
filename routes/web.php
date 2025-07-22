@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\AiController;
+use App\Http\Controllers\AI\AIController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\dashboard\CrosstabController;
 use App\Http\Controllers\dashboard\DemoController;
@@ -88,4 +88,11 @@ Route::middleware(['auth'])->group(function () {
 
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // AI section
+    Route::prefix('ai')->group(function () {
+        Route::get('/', [AIController::class, 'index'])->name('ai.index');
+        Route::get('/new-chat', [AIController::class, 'newChat'])->name('ai.new-chat');
+        Route::get('/next-chat', [AIController::class, 'nextChat'])->name('ai.next-chat');
+    });
 });

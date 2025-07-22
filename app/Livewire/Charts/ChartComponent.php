@@ -105,8 +105,6 @@ class ChartComponent extends Component
         return '#FF0000';
     }
 
-
-
     private function getTreeMapChart()
     {
         $treeMapChart = (new TreeMapChartModel())

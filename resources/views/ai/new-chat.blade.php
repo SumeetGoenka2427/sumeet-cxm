@@ -1,5 +1,5 @@
 @extends('demo.app')
-
+@extends('layouts.ai')
 @section('content')
     <div class="mainDiv">
         <div class="contentDiv d-flex flex-wrap">
