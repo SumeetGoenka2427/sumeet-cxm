@@ -1,3 +1,4 @@
+@extends('demo.app')
 @extends('layouts.ai')
 @section('content')
     <div class="mainDiv">
@@ -9,7 +10,7 @@
                     <ul class="addList">
                         <li>
                             <a href="chat2.html" class="addedprompts">
-                                <h3><img src="images/icon.svg" alt=""> Show me the result</h3>
+                                <h3><img src="{{ asset('dashboard-img/icon.svg') }}" alt=""> Show me the result</h3>
                                 <p>Lorem Ipsum simply dummy text for typesetting industry. lorem ipsum is officially
                                     demo
                                 </p>
@@ -17,7 +18,7 @@
                         </li>
                         <li>
                             <a href="chat2.html" class="addedprompts">
-                                <h3><img src="images/icon.svg" alt=""> Show me the result</h3>
+                                <h3><img src="{{ asset('dashboard-img/icon.svg') }}" alt=""> Show me the result</h3>
                                 <p>Lorem Ipsum simply dummy text for typesetting industry. lorem ipsum is officially
                                     demo
                                 </p>
@@ -25,7 +26,7 @@
                         </li>
                         <li>
                             <a href="chat2.html" class="addedprompts">
-                                <h3><img src="images/icon.svg" alt=""> Show me the result</h3>
+                                <h3><img src="{{ asset('dashboard-img/icon.svg') }}" alt=""> Show me the result</h3>
                                 <p>Lorem Ipsum simply dummy text for typesetting industry. lorem ipsum is officially
                                     demo
                                 </p>
@@ -33,7 +34,7 @@
                         </li>
                         <li>
                             <a href="" class="addedprompts">
-                                <h3><img src="images/icon.svg" alt=""> Show me the result</h3>
+                                <h3><img src="{{ asset('dashboard-img/icon.svg') }}" alt=""> Show me the result</h3>
                                 <p>Lorem Ipsum simply dummy text for typesetting industry. lorem ipsum is officially
                                     demo
                                 </p>
@@ -41,7 +42,7 @@
                         </li>
                         <li>
                             <a href="" class="addedprompts">
-                                <h3><img src="images/icon.svg" alt=""> Show me the result</h3>
+                                <h3><img src="{{ asset('dashboard-img/icon.svg') }}" alt=""> Show me the result</h3>
                                 <p>Lorem Ipsum simply dummy text for typesetting industry. lorem ipsum is officially
                                     demo
                                 </p>
@@ -49,7 +50,7 @@
                         </li>
                         <li>
                             <a href="" class="addedprompts">
-                                <h3><img src="images/icon.svg" alt=""> Show me the result</h3>
+                                <h3><img src="{{ asset('dashboard-img/icon.svg') }}" alt=""> Show me the result</h3>
                                 <p>Lorem Ipsum simply dummy text for typesetting industry. lorem ipsum is officially
                                     demo
                                 </p>
@@ -61,7 +62,7 @@
                     <div class="position-relative">
                         <textarea class="form-control" placeholder="Ask me anything..."></textarea>
                         <button type="button" class="sendBtn" data-bs-toggle="modal" data-bs-target="#demoModal"><img
-                                src="images/send-icon.svg" alt="" width="16"></button>
+                                src="{{ asset('dashboard-img/send-icon.svg') }}" alt="" width="16"></button>
                     </div>
                 </div>
             </div>

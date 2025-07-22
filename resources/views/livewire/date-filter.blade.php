@@ -1,22 +1,25 @@
 <div class="d-flex align-items-center gap-3">
     @if (in_array('survey', $filters))
         <div>
-            <select wire:change="updateSelectedSurvey($event.target.value)" class="form-select">
+            <select wire:change="updateSelectedSurvey($event.target.value)" class="form-select" style="font-size:14px">
                 <option value="">Select Survey</option>
-                @foreach ($surveys as $survey)
-                    <option value="{{ $survey['id'] }}" @selected($selectedSurvey == $survey['id'])>
-                        {{ $survey['name'] }}
-                    </option>
-                @endforeach
+                <option value="">Lead generation</option>
+                <option value="">Site Survey Scheduling</option>
+                <option value="">Site Survey</option>
+                <option value="">Estimation & conversion</option>
+                <option value="">Quotation & Payment</option>
+                <option value="">Colour Consultation</option>
+                <option value="">Site Execution</option>
+
             </select>
         </div>
     @endif
 
     @if (in_array('month', $filters))
         <div>
-            <select wire:change="updateSelectedMonth($event.target.value)" class="form-select">
+            <select wire:change="updateSelectedMonth($event.target.value)" class="form-select" style="font-size:14px">
                 <option value="">Select Month</option>
-                @for ($month = 1; $month <= 12; $month++)
+                @for ($month = 1; $month <= 3; $month++)
                     @php $paddedMonth = str_pad($month, 2, '0', STR_PAD_LEFT); @endphp
                     <option value="{{ $paddedMonth }}" @selected($selectedMonth == $paddedMonth)>
                         {{ \Carbon\Carbon::create()->month($month)->format('F') }}
@@ -28,18 +31,19 @@
 
     @if (in_array('year', $filters))
         <div>
-            <select wire:change="updateSelectedYear($event.target.value)" class="form-select">
+            <select wire:change="updateSelectedYear($event.target.value)" class="form-select" style="font-size:14px">
                 <option value="">Select Year</option>
-                @foreach (range(now()->year - 5, now()->year) as $year)
-                    <option value="{{ $year }}" @selected($selectedYear == $year)>
-                        {{ $year }}
-                    </option>
-                @endforeach
+                <option value="2025">2025</option>
             </select>
         </div>
     @endif
 
-
+    <div>
+        <a href="{{ asset('excel/demo-data.xlsx') }}"
+            class="btn btn-success d-flex align-items-center justify-content-center" download title="Download Responses">
+            <i class="fas fa-arrow-down" style="color: white;"></i>
+        </a>
+    </div>
 
     <!-- Date Range Filter -->
     @if (in_array('dateRange', $filters))

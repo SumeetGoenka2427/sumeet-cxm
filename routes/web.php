@@ -3,6 +3,7 @@
 use App\Http\Controllers\AI\AIController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\dashboard\CrosstabController;
+use App\Http\Controllers\dashboard\DemoController;
 use App\Http\Controllers\dashboard\NewDashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Survey\CreateSurveyController;
@@ -13,14 +14,29 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middleware('guest');
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 
 Route::get('survey-list', [CreateSurveyController::class, 'surveyList'])->name('surveyList');
 Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])->name('create-survey');
 Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');
+Route::post('/chat/query', [AiController::class, 'handleQuery'])->name('chat.query');
+
+Route::get('demo-ai-analyzer', [AiController::class, 'demo'])->name('ai.demo');
 
 Route::middleware(['auth'])->group(function () {
+
+    Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
+    Route::get('state-wise-analysis', [DemoController::class, 'index'])->name('demo.dashboard');
+    Route::get('sentiment-chart', [DemoController::class, 'sentimentChart'])->name('sentiment.chart');
+    Route::get('crosstab-analysis', [DemoController::class, 'crosstab'])->name('demo.crosstab');
+    Route::get('insight-selector', [DemoController::class, 'insightSelector'])->name('demo.insight');
+    Route::get('nps-search', [DemoController::class, 'npsSearch'])->name('demo.nps.search');
+    Route::get('social-media-tabs', [DemoController::class, 'socialMediaTabs'])->name('demo.social.media.tabs');
+    Route::get('state-nps', [NewDashboardController::class, 'regionNps'])->name('regionNps');
+    Route::get('user-list', [UserController::class, 'userList'])->name('user.list');
+    Route::post('submit-feedback', [DemoController::class, 'store']);
+
     Route::get('new-dashboard', [NewDashboardController::class, 'dashboard'])->name('new-dashboard');
     Route::get('month-onps', [NewDashboardController::class, 'monthOnps'])->name('monthOnps');
     Route::get('onboarding-nps', [NewDashboardController::class, 'onboardingNps'])->name('onboardingNps');
@@ -29,7 +45,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('performance-rsm', [NewDashboardController::class, 'performanceRsm'])->name('performanceRsm');
     Route::get('performance-zsm', [NewDashboardController::class, 'performanceZsm'])->name('performanceZsm');
     Route::get('product-wise-nps', [NewDashboardController::class, 'productWiseNps'])->name('productWiseNps');
-    Route::get('state-nps', [NewDashboardController::class, 'regionNps'])->name('regionNps');
+
     Route::get('city-wise/{state}', [NewDashboardController::class, 'cityWiseData'])->name('cityWiseData');
     Route::get('benchmarking', [NewDashboardController::class, 'benchChart'])->name('benchChart');
     Route::get('trend-chart', [NewDashboardController::class, 'trendChart'])->name('trendChart');
@@ -65,6 +81,10 @@ Route::middleware(['auth'])->group(function () {
     // Profile Routes
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+
+    Route::get('ai-analyzer', [AiController::class, 'index'])->name('ai.index');
+    Route::get('ai-chat', [AiController::class, 'chat2'])->name('ai.chat2');
+    Route::get('ai-new-chat', [AiController::class, 'newChat'])->name('ai.new-chat');
 
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

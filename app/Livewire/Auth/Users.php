@@ -30,7 +30,7 @@ class Users extends Component
     public $permissions;
     public $user;
 
-    use  WithPagination;
+    use WithPagination;
 
     protected $paginationTheme = 'bootstrap';
 

@@ -1,0 +1,92 @@
+<div>
+    <div class="dashboardMain">
+        <div class="profileHeader">
+            <div class="d-flex align-items-center gap-2">
+                <span id="greeting"></span>
+            </div>
+            <livewire:date-filter :filters="['survey', 'year', 'dateRange']" />
+        </div>
+        <div class="container-fluid">
+
+            <div class="cardBox mb-3">
+
+                <div class="d-flex justify-content-between space-x-4 mb-4">
+                    <div class="d-flex gap-3">
+                        <div>
+                            <label>Row Field</label>
+                            <select wire:model="rowField" class="border p-1">
+                                @foreach ($headers as $header)
+                                    <option value="{{ trim($header) }}">{{ $header }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label>Column Field</label>
+                            <select wire:model="columnField" class="border p-1">
+                                @foreach ($headers as $header)
+                                    <option value="{{ trim($header) }}">{{ $header }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label>Metric</label>
+                            <select wire:model="metricType" class="border p-1">
+                                <option value="NPS">NPS</option>
+                                <option value="Count">Count</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="self-end">
+                        <button wire:click="generateCrosstab" class="btn btn-primary">
+                            Generate Table
+                        </button>
+                    </div>
+                </div>
+
+                @if ($crosstab)
+                    <div class="table-responsive tableDiv">
+                        @php
+                            $allColumns = collect($crosstab)
+                                ->flatMap(function ($cols) {
+                                    return array_keys($cols);
+                                })
+                                ->unique()
+                                ->sort()
+                                ->values();
+                        @endphp
+
+                        <table class="table table-hover">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="border p-1 text-center">{{ $rowField }}</th>
+                                    @foreach ($allColumns as $colKey)
+                                        <th class="border p-1 text-center">{{ $colKey }}</th>
+                                    @endforeach
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($crosstab as $rowKey => $cols)
+                                    <tr>
+                                        <td class="border p-1 font-medium text-center">{{ $rowKey }}</td>
+                                        @foreach ($allColumns as $colKey)
+                                            <td class="border p-1 text-center">
+                                                {{ $cols[$colKey] ?? '-' }}
+                                            </td>
+                                        @endforeach
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @endif
+            </div>
+
+            <div class="cardBox mb-3 border-0 p-2">
+                <div class="alert alert-info mt-4" role="alert">
+                    Use cross tab just like an excel pivot and do analysis
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

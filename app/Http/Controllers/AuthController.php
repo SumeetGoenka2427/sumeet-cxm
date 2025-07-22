@@ -9,6 +9,16 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
+        if (Auth::check()) {
+            $user = Auth::user();
+
+            if (in_array($user->id, [1, 2])) {
+                return redirect()->route('summary.dashboard');
+            }
+
+            return redirect()->route('new-dashboard');
+        }
+
         return view('auth.login');
     }
 
@@ -22,12 +32,17 @@ class AuthController extends Controller
         $remember = $request->has('remember');
 
         if (Auth::attempt($credentials, $remember)) {
+            $user = Auth::user();
+
+            if (in_array($user->id, [1, 2])) {
+                return redirect()->route('summary.dashboard');
+            }
+
             return redirect()->route('new-dashboard');
         }
 
         return back()->with('error', 'Invalid login credentials');
     }
-
 
     public function logout()
     {

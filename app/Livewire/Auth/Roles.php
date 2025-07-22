@@ -7,7 +7,7 @@ use App\Models\UserRole;
 use Exception;
 use Livewire\Component;
 use Livewire\Attributes\Validate;
-use Jantinnerezo\LivewireAlert\LivewireAlert;
+// use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\WithPagination;
 
 class Roles extends Component
@@ -20,7 +20,7 @@ class Roles extends Component
     public $permissions;
     public $id;
 
-    use LivewireAlert, WithPagination;
+    use WithPagination;
 
     protected $paginationTheme = 'bootstrap';
 
