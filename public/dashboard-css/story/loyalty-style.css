@@ -39,7 +39,7 @@ a {
 .heading {
   font-size: 22px;
   font-weight: 600;
-  color: #F47321;
+  color: #004182;
 
 }
 
@@ -57,7 +57,7 @@ a {
   padding: 13px 30px;
   border: 1px solid #fff;
   color: #fff;
-  background-color: #F47321;
+  background-color: #004182;
   border-radius: 5px;
   /* letter-spacing: 1.5px; */
   font-weight: 400;
@@ -150,7 +150,7 @@ body {
 
   font-size: 22px;
   font-weight: 600;
-  color: #F47321;
+  color: #004182;
   border-bottom: 2px solid #354C9E;
 }
 
@@ -162,7 +162,7 @@ body {
   font-weight: 500;
   font-size: 22px;
   font-weight: 600;
-  color: #f47321;
+  color: #004182;
 }
 
 .Input-p span {}
@@ -171,7 +171,7 @@ body {
   padding: 13px 30px;
   border: 1px solid #fff;
   color: #fff;
-  background-color: #F47321;
+  background-color: #004182;
   border-radius: 5px;
   /* letter-spacing: 1.5px; */
   font-weight: 400;
@@ -181,7 +181,7 @@ body {
   padding: 13px 30px;
   border: 1px solid #fff;
   color: #fff;
-  background-color: #f47321;
+  background-color: #004182;
   border-radius: 5px;
   /* letter-spacing: 1.5px; */
   font-weight: 400;
@@ -246,14 +246,14 @@ body {
 .heading {
   font-size: 24px;
   font-weight: 600;
-  color: #F47321;
+  color: #004182;
   border-bottom: 2px solid #354C9E;
 }
 
 .heading-1 {
   font-size: 24px;
   font-weight: 600;
-  color: #F47321;
+  color: #004182;
 }
 
 .text-gr-clr {
@@ -279,7 +279,7 @@ body {
   padding: 13px 30px;
   border: 1px solid #fff;
   color: #fff;
-  background-color: #F47321;
+  background-color: #004182;
   border-radius: 5px;
   /* letter-spacing: 1.5px; */
   font-weight: 400;
@@ -304,7 +304,7 @@ body {
 }
 
 .lists-cls li.active {
-  color: #f47321;
+  color: #004182;
 }
 
 .sub-list {
@@ -314,7 +314,7 @@ body {
 .heading {
   font-size: 22px;
   font-weight: 600;
-  color: #f47321;
+  color: #004182;
 }
 
 .pra-head {
@@ -356,7 +356,7 @@ body {
 }
 
 .lists-cls li.active {
-  color: #f47321;
+  color: #004182;
 }
 
 .sub-list {
@@ -366,7 +366,7 @@ body {
 .heading {
   font-size: 22px;
   font-weight: 600;
-  color: #f47321;
+  color: #004182;
 }
 
 .pra-head {
@@ -646,7 +646,7 @@ body {
 .heading {
   font-size: 22px;
   font-weight: 600;
-  color: #f47321;
+  color: #004182;
   border-bottom: 2px solid #354c9e;
 }
 
@@ -664,7 +664,7 @@ body {
   padding: 13px 30px;
   border: 1px solid #fff;
   color: #fff;
-  background-color: #f47321;
+  background-color: #004182;
   border-radius: 5px;
   /* letter-spacing: 1.5px; */
   font-weight: 400;
@@ -729,14 +729,14 @@ body {
 .heading {
   font-size: 24px;
   font-weight: 600;
-  color: #f47321;
+  color: #004182;
   border-bottom: 2px solid #354c9e;
 }
 
 .heading-1 {
   font-size: 24px;
   font-weight: 600;
-  color: #f47321;
+  color: #004182;
   /* border-bottom: 2px solid #354C9E; */
 }
 
@@ -762,7 +762,7 @@ body {
   padding: 13px 30px;
   border: 1px solid #fff;
   color: #fff;
-  background-color: #f47321;
+  background-color: #004182;
   border-radius: 5px;
   /* letter-spacing: 1.5px; */
   font-weight: 400;
@@ -849,7 +849,7 @@ body {
   top: 3px;
   right: 3px;
   background-color: #dfdfdf;
-  color: #f47321;
+  color: #004182;
   border-radius: 30px;
   padding: 4px 4px 2px;
   min-width: 20px;
@@ -931,7 +931,7 @@ body {
 }
 
 .dropdown a:hover {
-  color: #f47321;
+  color: #004182;
 }
 
 .showDropdown {
@@ -1050,7 +1050,7 @@ body {
 }
 
 .welcome-text h3 {
-  color: #f47321;
+  color: #004182;
   font-size: 26px;
   font-weight: 600;
 }
@@ -1063,7 +1063,7 @@ body {
 .mainBtn {
   padding: 8px 15px;
   color: #fff !important;
-  background-color: #f47321;
+  background-color: #004182;
   min-width: 140px;
   border-radius: 4px;
   display: inline-block;
@@ -1082,7 +1082,7 @@ a {
 .btnFilter {
   background-color: #fff;
   border-radius: 3px;
-  color: #f47321 !important;
+  color: #004182 !important;
   width: 35px;
   flex-shrink: 0;
   height: 35px;
@@ -1125,7 +1125,7 @@ a {
 .menu_top_link a:hover,
 .menu_top_link a.active {
   color: #fff !important;
-  background-color: #f47321;
+  background-color: #004182;
 }
 
 /* .menu_top_link a:hover img:first-child, .menu_top_link a.active img:first-child{
@@ -1137,7 +1137,7 @@ a {
      */
 
 .modal-title {
-  color: #F47321;
+  color: #004182;
   font-size: 16px;
 }
 
@@ -1181,7 +1181,7 @@ a {
 
 .filterDrpSec a:hover,
 .filterDrpSec a.active {
-  color: #f47321;
+  color: #004182;
 }
 
 /* Create a custom checkbox */
@@ -1244,12 +1244,12 @@ a {
 
 /* On mouse-over, add a grey background color */
 .custLbl:hover input~.checkmarkRadio {
-  border-color: #f47321;
+  border-color: #004182;
 }
 
 /* When the radio button is checked, add a blue background */
 .custLbl input:checked~.checkmarkRadio {
-  border-color: #f47321;
+  border-color: #004182;
 }
 
 /* Create the indicator (the dot/circle - hidden when not checked) */
@@ -1271,7 +1271,7 @@ a {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #f47321;
+  background: #004182;
 }
 
 /*--------*/
@@ -1346,7 +1346,7 @@ a {
 }
 
 .table-view table th {
-  color: #F47321;
+  color: #004182;
   font-weight: 500;
   font-size: 14px;
 }
@@ -1380,7 +1380,7 @@ a {
 }
 
 .palyicons a:nth-child(2):hover {
-  color: #F47321;
+  color: #004182;
 }
 
 .palyicons a:nth-child(3):hover {
@@ -1393,7 +1393,7 @@ a {
 }
 
 .tablIcon a:hover {
-  color: #F47321;
+  color: #004182;
 }
 
 .clrnder-row {
@@ -1439,7 +1439,7 @@ a {
 
 .SurvyTypeBox h5 {
   font-size: 16px;
-  color: #f47321;
+  color: #004182;
 }
 
 .SurvyTypeBox p {
@@ -1466,7 +1466,7 @@ a {
 }
 
 .orngmus {
-  background-color: #F47321;
+  background-color: #004182;
 }
 
 .mainBtnDshbord {
@@ -1500,8 +1500,8 @@ a {
 
 .mainBtn2 {
   padding: 8px 15px;
-  color: #F47321 !important;
-  border: 1px solid #f47321;
+  color: #004182 !important;
+  border: 1px solid #004182;
   min-width: 140px;
   border-radius: 4px;
   display: inline-block;
@@ -1523,7 +1523,7 @@ a {
 }
 
 .mainBtn2:hover {
-  background-color: #f47321;
+  background-color: #004182;
   color: #fff !important;
 }
 
@@ -1545,7 +1545,7 @@ a {
 }
 
 .tabStart.active h4 {
-  color: #f47321;
+  color: #004182;
 }
 
 .tabStart.active span {
@@ -1596,7 +1596,7 @@ a {
 .startSurvyRow h3 {
   font-size: 18px;
   text-align: center;
-  color: #F47321;
+  color: #004182;
 }
 
 /*--clnr design---*/
@@ -1730,7 +1730,7 @@ a {
   background: #D8D8D8;
   font-size: 16px;
   font-weight: 600;
-  color: #f47321;
+  color: #004182;
 }
 
 .calendSec .calendar-month .arrow-btn:hover {
@@ -1871,7 +1871,7 @@ a {
   justify-content: center;
   align-items: center;
   border-radius: 2px;
-  background-color: #f47321;
+  background-color: #004182;
   color: #fff;
   width: 25px;
   height: 25px;
@@ -1968,7 +1968,7 @@ a {
 }
 
 .switch input:checked+.slider {
-  background-color: #f47321;
+  background-color: #004182;
 }
 
 
@@ -2116,7 +2116,7 @@ a {
 }
 
 .custom-select .f-dropdown ul li.active a {
-  background: #f473211a;
+  background: #0041821a;
 }
 
 .custom-select .f-dropdown ul li:first-child a {
@@ -2293,7 +2293,7 @@ a {
 
 .iconBoxSelect a:hover .imgIconBox,
 .iconBoxSelect a.active .imgIconBox {
-  background-color: #f47321;
+  background-color: #004182;
 }
 
 .quationModal .modal-title {
@@ -2463,7 +2463,7 @@ a {
 .choiceText {
   font-size: 15px;
   text-decoration: underline;
-  color: #f47321;
+  color: #004182;
   font-weight: 500;
 }
 
@@ -2772,7 +2772,7 @@ a {
 }
 
 .innerCount:hover {
-  color: #f47321;
+  color: #004182;
 }
 
 .blueCount img {
@@ -2840,7 +2840,7 @@ a {
 .uploadMediaSec .nav-tabs .nav-link:hover {
   color: #000;
   border: none;
-  border-bottom: 3px solid #f47321;
+  border-bottom: 3px solid #004182;
 }
 
 .dotedeInput h5 {
@@ -3225,7 +3225,7 @@ font-size: 10px !important;
   padding: 0px 15px;
 }
 #deleteForm .mainBtn{
-  background-color: #f47321 !important;
+  background-color: #004182 !important;
 }
 .Questions-language-man h6{
   font-size: 12px !important;
@@ -3606,7 +3606,7 @@ font-size: 12px !important;
 }
 
 .mainFilterBtn:hover {
-  background-color: #f47321;
+  background-color: #004182;
 }
 
 .filterBtnBox {
@@ -4033,7 +4033,7 @@ font-size: 12px !important;
 
 .reportFixedMenu a.active,
 .reportFixedMenu a:hover {
-  color: #f47321;
+  color: #004182;
   background-image: none;
 }
 
@@ -4242,7 +4242,7 @@ font-size: 12px !important;
 }
 
 .dropdown-selects .option.selected {
-  color: #f47321;
+  color: #004182;
 }
 
 .dropdown-selects .option.selected:focus {
@@ -4302,7 +4302,7 @@ font-size: 12px !important;
 }
 
 .plnTopBox h6:last-child {
-  color: #F47321;
+  color: #004182;
 }
 
 .plnBoxsec ul p {
@@ -4385,7 +4385,7 @@ font-size: 12px !important;
 }
 
 .mainBtnDefalut:hover {
-  background-color: #F47321;
+  background-color: #004182;
 }
 
 .tableEditRole .custLbl .checkmark {
@@ -4466,7 +4466,7 @@ font-size: 12px !important;
   border-radius: 4px;
   overflow: hidden;
   padding: 10px 10px;
-  border-left: 3px solid #F47321;
+  border-left: 3px solid #004182;
   min-width: 130px;
   font-size: 18px;
   margin-right: 5px;
@@ -5290,8 +5290,8 @@ align-items: flex-start;
 
 .ntun-mn {
   padding: 8px 14px;
-  border: 1px solid #f47321;
-  color: #f47321;
+  border: 1px solid #004182;
+  color: #004182;
   border-radius: 3px;
   transition: all 0.3s;
   font-size: 13px;
@@ -5300,8 +5300,8 @@ align-items: flex-start;
 
 .ntun-mns.sche {
   padding: 8px 32px;
-  border: 1px solid #f47321;
-  color: #f47321;
+  border: 1px solid #004182;
+  color: #004182;
   border-radius: 3px;
   transition: all 0.3s;
   font-size: 13px;
@@ -5311,20 +5311,20 @@ align-items: flex-start;
 .ntun-mn:hover {
   padding: 8px 14px;
   color: #fff;
-  background-color: #f47321;
+  background-color: #004182;
   font-weight: 400;
   text-decoration: none;
   font-size: 13px;
 }
 
 .ntun-mn.bg-nones {
-  background-color: #f47321;
+  background-color: #004182;
   color: #fff;
   padding: 8px 14px;
 }
 
 .ntun-mn.bg-nones:hover {
-  color: #f47321;
+  color: #004182;
   background-color: #ffffff00;
   font-weight: 400;
   text-decoration: none;
@@ -5333,7 +5333,7 @@ align-items: flex-start;
 
 .ntun-mn.bg-nonese {
   color: #ffffff;
-  background-color: #f47321;
+  background-color: #004182;
   font-weight: 400;
   text-decoration: none;
   font-size: 13px;
@@ -5386,7 +5386,7 @@ align-items: flex-start;
 
 /* When the checkbox is checked, add a blue background */
 .select-bx-man .check-box-language input:checked~.checkmark {
-  background-color: #f47321;
+  background-color: #004182;
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
@@ -5436,7 +5436,7 @@ align-items: flex-start;
 }
 
 .org-clr {
-  color: #f47321;
+  color: #004182;
 }
 
 /* .viewOptionUL .option-bx span {
@@ -5447,12 +5447,12 @@ align-items: flex-start;
 /* Create survey Design css */
 
 .form-check-input.org:checked {
-  background-color: #f47321;
-  border-color: #f47321;
+  background-color: #004182;
+  border-color: #004182;
 }
 
 .design-filter-header .form-check-input.org:checked {
-  color: #f47321 !important;
+  color: #004182 !important;
 }
 
 .form-switch .form-check-input {
@@ -5499,7 +5499,7 @@ align-items: flex-start;
 
 .nav-pills .nav-link.active,
 .nav-pills .show>.nav-link {
-  border: 1px solid #f47321;
+  border: 1px solid #004182;
   background-color: #fff;
 }
 
@@ -5517,7 +5517,7 @@ align-items: flex-start;
 }
 
 .form-check-input.org:checked .design-filter-header {
-  color: #f47321 !important;
+  color: #004182 !important;
 }
 
 .Email-2-share.nav-pills .nav-link.active,
@@ -5898,7 +5898,7 @@ align-items: flex-start;
   display: none;
 }
 .org-bg-clr {
-  background-color: #F47321;
+  background-color: #004182;
 }
 
 
@@ -5911,7 +5911,7 @@ align-items: flex-start;
 }
 
 .border-orange-top {
-  border: 2px solid #F47321;
+  border: 2px solid #004182;
 }
 
 .grays-clr {
@@ -6112,7 +6112,7 @@ align-items: flex-start;
 
 /* When the radio button is checked, add a blue background */
 .Like-thumb input:checked~.checkmarksen {
-  background-color: #F47321;
+  background-color: #004182;
   border-radius: 2px;
 }
 
@@ -6283,7 +6283,7 @@ align-items: flex-start;
 }
 
 .sub-head {
-  color: #F47321;
+  color: #004182;
   font-size: 20px;
 }
 
@@ -6294,7 +6294,7 @@ align-items: flex-start;
 
 .btn-card-button {
   width: 150px;
-  background-color: #f47321;
+  background-color: #004182;
   color: white;
   padding: 10px;
   font-size: 14px;
@@ -6302,7 +6302,7 @@ align-items: flex-start;
 }
 
 .btn-card-button:hover {
-  background-color: #f47321;
+  background-color: #004182;
   color: white;
 }
 .card-dection {
@@ -6350,7 +6350,7 @@ align-items: flex-start;
 
 }
 
-/* .progress::after {content: "%"; color: #F47321; font-weight: 500; z-index: 1; margin-top: 23px;} */
+/* .progress::after {content: "%"; color: #004182; font-weight: 500; z-index: 1; margin-top: 23px;} */
 
 .progress .title {
   position: relative;
@@ -6374,7 +6374,7 @@ align-items: flex-start;
   position: absolute;
   top: 0;
   left: 0;
-  border: 8px solid #f47321;
+  border: 8px solid #004182;
   border-radius: 100px 0px 0px 100px;
   border-right: 0;
   transform-origin: right;
@@ -6477,7 +6477,7 @@ align-items: flex-start;
 
 .tbs-all .tabs-al-cloud .nav-link.active,
 .nav-pills.clouds>.nav-link {
-  background-color: #f47321;
+  background-color: #004182;
   border: 0;
   color: #fff;
 
@@ -6804,7 +6804,7 @@ canvas#horizontalBarChartCanvas {
   background-color: #f5f5f5;
 }
 .border-clr {
-  border-color: #f47321;
+  border-color: #004182;
 }
 
 .nav-pills.setings-tab .nav-link.active,
@@ -6839,7 +6839,7 @@ canvas#horizontalBarChartCanvas {
 }
 
 .upload-img {
-  border: 1px solid #f47321;
+  border: 1px solid #004182;
   padding: 7px 14px;
   border-radius: 3px;
 }
@@ -6905,7 +6905,7 @@ canvas#horizontalBarChartCanvas {
   width: 0;
   height: 100%;
   border-radius: 30px;
-  background: #f47321;
+  background: #004182;
   transition: 3s;
 }
 .file_uploading .processing_bar {
@@ -6939,7 +6939,7 @@ canvas#horizontalBarChartCanvas {
 .file_uploaded {
   margin-top: 0;
   width: 50px;
-  background: #f47321;
+  background: #004182;
   height: 50px;
 }
 .uploaded_file_view {
@@ -6964,8 +6964,8 @@ canvas#horizontalBarChartCanvas {
   float: none;
 }
 .form-check-input.org:checked {
-  background-color: #f47321;
-  border-color: #f47321;
+  background-color: #004182;
+  border-color: #004182;
 }
 .form-switch .form-check-input {
   width: 3em;
@@ -6973,21 +6973,21 @@ canvas#horizontalBarChartCanvas {
 }
 .ntun-mn {
   padding: 8px 14px;
-  border: 1px solid #f47321;
-  color: #f47321;
+  border: 1px solid #004182;
+  color: #004182;
   border-radius: 3px;
   transition: all 0.3s;
 }
 .ntun-mn:hover {
   padding: 8px 14px;
   color: #fff;
-  background-color: #f47321;
+  background-color: #004182;
   font-weight: 400;
   text-decoration: none;
   font-size: 13px;
 }
 .ntun-mn.bg-non:hover {
-  color: #f47321;
+  color: #004182;
   background-color: #ffffff00;
 
   /* letter-spacing: 1.5px; */
@@ -7029,8 +7029,8 @@ td {
   background: #9a9898;
 }
 .form-check-input.inporg:checked {
-  background-color: #f47321;
-  border-color: #f47321;
+  background-color: #004182;
+  border-color: #004182;
 }
 .form-check-input.inporg {
   width: 1.4em;
@@ -7077,8 +7077,8 @@ td {
 }
 .mainBtn.bg_nones {
   padding: 8px 15px;
-  border: 1px solid #F47321;
-  color: #F47321 !important;
+  border: 1px solid #004182;
+  color: #004182 !important;
   background-color: #ffffff;
   border-radius: 5px;
   font-weight: 400;
@@ -7114,19 +7114,19 @@ td {
 }
 .Assestes_btn {
   padding: 8px 22px;
-  border: 1px solid #F47321;
-  color: #F47321;
+  border: 1px solid #004182;
+  color: #004182;
   border-radius: 3px;
   font-size: 14px;
   background-color: transparent;
 }
 .Assestes_btns {
   padding: 8px 22px;
-  border: 1px solid #F47321;
+  border: 1px solid #004182;
   color: #fff;
   border-radius: 3px;
   font-size: 14px;
-  background-color: #F47321;
+  background-color: #004182;
 }
 /* Modal checkbox css */
 .check_bx .form-check {
@@ -7135,8 +7135,8 @@ td {
   justify-content: center;
 }
 .check_bx .form-check-input:checked {
-  background-color: #F47321;
-  border-color: #F47321;
+  background-color: #004182;
+  border-color: #004182;
 }
 .check_bx .form-check-input[type=checkbox] {
   border-radius: 0px;
@@ -7153,8 +7153,8 @@ td {
   border-radius: 0px;
 }
 .check_bx_sche .form-check-input:checked {
-  background-color: #F47321;
-  border-color: #F47321;
+  background-color: #004182;
+  border-color: #004182;
 }
 /* Modal checkbox css close */
 .user_end {
@@ -7258,7 +7258,7 @@ td {
   font-weight: 500;
 }
 .backText {
-  color: #f47321;
+  color: #004182;
   font-weight: 400;
   font-size: 16px;
 }
@@ -7271,7 +7271,7 @@ td {
 }
 .imgBoxComp h4 {
   font-size: 36px;
-  color: #f47321;
+  color: #004182;
 }
 .bgSimple {
   border-radius: 5px;
@@ -7284,7 +7284,7 @@ td {
   margin-left: 20px;
 }
 .noti:hover {
-  color: #F47321 !important;
+  color: #004182 !important;
 }
 .noti {
   color: #818E94 !important;
@@ -7369,14 +7369,14 @@ td {
   position: absolute;
   left: 10px;
   right: 10px;
-  color: #F47321;
+  color: #004182;
   top: 10px;
   bottom: 10px;
   transition: transform 0.2s ease;
 }
 
 .progress-circle:after {
-  background-color: #F47321;
+  background-color: #004182;
   border-radius: 50%;
   content: '';
   display: inline-block;
@@ -7388,399 +7388,399 @@ td {
 */
 
 .progress-circle[data-progress="2"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(97.2deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(97.2deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="3"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(100.8deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(100.8deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="4"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(104.4deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(104.4deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="5"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(108deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(108deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="6"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(111.6deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(111.6deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="7"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(115.2deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(115.2deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="8"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(118.8deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(118.8deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="9"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(122.4deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(122.4deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="10"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(126deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(126deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="11"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(129.6deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(129.6deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="12"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(133.2deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(133.2deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="13"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(136.8deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(136.8deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="14"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(140.4deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(140.4deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="15"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(144deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(144deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="16"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(147.6deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(147.6deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="17"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(151.2deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(151.2deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="18"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(154.8deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(154.8deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="19"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(158.4deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(158.4deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="20"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(162deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(162deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="21"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(165.60000000000002deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(165.60000000000002deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="22"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(169.2deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(169.2deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="23"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(172.8deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(172.8deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="24"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(176.4deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(176.4deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="25"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(180deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(180deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="26"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(183.60000000000002deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(183.60000000000002deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="27"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(187.2deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(187.2deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="28"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(190.8deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(190.8deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="29"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(194.4deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(194.4deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="30"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(198deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(198deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="31"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(201.60000000000002deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(201.60000000000002deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="32"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(205.2deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(205.2deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="33"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(208.8deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(208.8deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="34"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(212.4deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(212.4deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="35"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(216deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(216deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="36"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(219.6deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(219.6deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="37"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(223.20000000000002deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(223.20000000000002deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="38"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(226.8deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(226.8deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="39"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(230.4deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(230.4deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="40"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(234deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(234deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="41"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(237.6deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(237.6deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="42"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(241.20000000000002deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(241.20000000000002deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="43"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(244.8deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(244.8deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="44"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(248.4deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(248.4deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="45"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(252deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(252deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="46"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(255.6deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(255.6deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="47"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(259.20000000000005deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(259.20000000000005deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="48"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(262.8deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(262.8deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="49"]:after {
-  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(266.4deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #ddd 50%, transparent 50%, transparent), linear-gradient(266.4deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="50"]:after {
-  background-image: linear-gradient(-90deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-90deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="51"]:after {
-  background-image: linear-gradient(-86.4deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-86.4deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="52"]:after {
-  background-image: linear-gradient(-82.8deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-82.8deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="53"]:after {
-  background-image: linear-gradient(-79.2deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-79.2deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="54"]:after {
-  background-image: linear-gradient(-75.6deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-75.6deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="55"]:after {
-  background-image: linear-gradient(-72deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-72deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="56"]:after {
-  background-image: linear-gradient(-68.4deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-68.4deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="57"]:after {
-  background-image: linear-gradient(-64.8deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-64.8deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="58"]:after {
-  background-image: linear-gradient(-61.2deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-61.2deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="59"]:after {
-  background-image: linear-gradient(-57.6deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-57.6deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="60"]:after {
-  background-image: linear-gradient(-54deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-54deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="61"]:after {
-  background-image: linear-gradient(-50.4deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-50.4deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="62"]:after {
-  background-image: linear-gradient(-46.8deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-46.8deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="63"]:after {
-  background-image: linear-gradient(-43.199999999999996deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-43.199999999999996deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="64"]:after {
-  background-image: linear-gradient(-39.6deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-39.6deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="65"]:after {
-  background-image: linear-gradient(-36deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-36deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="66"]:after {
-  background-image: linear-gradient(-32.4deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-32.4deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="67"]:after {
-  background-image: linear-gradient(-28.799999999999997deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-28.799999999999997deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="68"]:after {
-  background-image: linear-gradient(-25.200000000000003deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-25.200000000000003deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="69"]:after {
-  background-image: linear-gradient(-21.599999999999994deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-21.599999999999994deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="70"]:after {
-  background-image: linear-gradient(-18deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-18deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="71"]:after {
-  background-image: linear-gradient(-14.399999999999991deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-14.399999999999991deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="72"]:after {
-  background-image: linear-gradient(-10.799999999999997deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-10.799999999999997deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="73"]:after {
-  background-image: linear-gradient(-7.200000000000003deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-7.200000000000003deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="74"]:after {
-  background-image: linear-gradient(-3.599999999999994deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(-3.599999999999994deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="75"]:after {
-  background-image: linear-gradient(0deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(0deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="76"]:after {
-  background-image: linear-gradient(3.600000000000009deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(3.600000000000009deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="77"]:after {
-  background-image: linear-gradient(7.200000000000003deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(7.200000000000003deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="78"]:after {
-  background-image: linear-gradient(10.799999999999997deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(10.799999999999997deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="79"]:after {
-  background-image: linear-gradient(14.400000000000006deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(14.400000000000006deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="80"]:after {
-  background-image: linear-gradient(18deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(18deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="81"]:after {
-  background-image: linear-gradient(21.60000000000001deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(21.60000000000001deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="82"]:after {
-  background-image: linear-gradient(25.200000000000003deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(25.200000000000003deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="83"]:after {
-  background-image: linear-gradient(28.799999999999997deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(28.799999999999997deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="84"]:after {
-  background-image: linear-gradient(32.400000000000006deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(32.400000000000006deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="85"]:after {
-  background-image: linear-gradient(36deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(36deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="86"]:after {
-  background-image: linear-gradient(39.599999999999994deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(39.599999999999994deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="87"]:after {
-  background-image: linear-gradient(43.20000000000002deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(43.20000000000002deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="88"]:after {
-  background-image: linear-gradient(46.80000000000001deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(46.80000000000001deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="89"]:after {
-  background-image: linear-gradient(50.400000000000006deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(50.400000000000006deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="90"]:after {
-  background-image: linear-gradient(54deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(54deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="91"]:after {
-  background-image: linear-gradient(57.599999999999994deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(57.599999999999994deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="92"]:after {
-  background-image: linear-gradient(61.20000000000002deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(61.20000000000002deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="93"]:after {
-  background-image: linear-gradient(64.80000000000001deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(64.80000000000001deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="94"]:after {
-  background-image: linear-gradient(68.4deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(68.4deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="95"]:after {
-  background-image: linear-gradient(72deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(72deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="96"]:after {
-  background-image: linear-gradient(75.6deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(75.6deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="97"]:after {
-  background-image: linear-gradient(79.20000000000002deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(79.20000000000002deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="98"]:after {
-  background-image: linear-gradient(82.80000000000001deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(82.80000000000001deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="99"]:after {
-  background-image: linear-gradient(86.4deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(86.4deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 .progress-circle[data-progress="100"]:after {
-  background-image: linear-gradient(90deg, #F47321 50%, transparent 50%, transparent), linear-gradient(270deg, #F47321 50%, #ddd 50%, #ddd);
+  background-image: linear-gradient(90deg, #004182 50%, transparent 50%, transparent), linear-gradient(270deg, #004182 50%, #ddd 50%, #ddd);
 }
 
 /* rerporrt progress bar round*/
@@ -8001,7 +8001,7 @@ padding-top: 8px !important;
   color: #354C9E;
 }
 .palyicons a.active:nth-child(2){
-  color: #F47321;
+  color: #004182;
 
 }
 .palyicons a.active:nth-child(3) {

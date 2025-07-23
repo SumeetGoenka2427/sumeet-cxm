@@ -81,7 +81,12 @@
                      </li>
                  </ul>
              </li>
-
+             <li class="{{ request()->routeIs('user') ? 'current' : '' }}">
+                 <a href="{{ route('user') }}" wire:navigate>User Management</a>
+             </li>
+             <li class="{{ request()->routeIs('ai.index') ? 'current' : '' }}">
+                 <a href="{{ route('ai.index') }}" wire:navigate>Ai Analyzer</a>
+             </li>
              <li class="{{ request()->routeIs('demo.social.media.tabs') ? 'current' : '' }}">
                  <a href="{{ route('demo.social.media.tabs') }}">Social Media VOC</a>
              </li>
