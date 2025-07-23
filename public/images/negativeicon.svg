@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18" height="18" viewBox="0 0 18 18">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Path_18439" data-name="Path 18439" d="M0-47.5H2.757v3.386H0Z" transform="translate(0 47.5)"/>
+    </clipPath>
+  </defs>
+  <g id="sad" transform="translate(-0.367 -0.367)">
+    <circle id="Ellipse_588" data-name="Ellipse 588" cx="9" cy="9" r="9" transform="translate(0.367 0.367)" fill="#f23e4a"/>
+    <path id="Path_18435" data-name="Path 18435" d="M108.344,211.706a5.475,5.475,0,0,1,5.38,4.043.633.633,0,0,1-.371.791.583.583,0,0,1-.747-.393,4.507,4.507,0,0,0-7.087-2.235,4.62,4.62,0,0,0-1.434,2.228.584.584,0,0,1-.742.4.633.633,0,0,1-.38-.786,5.867,5.867,0,0,1,1.828-2.827A5.4,5.4,0,0,1,108.344,211.706Z" transform="translate(-98.977 -201.785)"/>
+    <circle id="Ellipse_589" data-name="Ellipse 589" cx="1.174" cy="1.174" r="1.174" transform="translate(4.203 5.615)"/>
+    <circle id="Ellipse_590" data-name="Ellipse 590" cx="1.174" cy="1.174" r="1.174" transform="translate(12.184 5.615)"/>
+    <g id="d202c9e031775dc91e3775de245bf9e2" transform="translate(13.105 7.674)" clip-path="url(#clip-path)">
+      <path id="Path_18438" data-name="Path 18438" d="M-25.171-19.361l-.74-1.486-.685,1.476a1.2,1.2,0,0,0-.006,1.056.758.758,0,0,0,1.147.344,1.141,1.141,0,0,0,.284-1.39" transform="translate(27.3 21.034)" fill="#5dadec"/>
+    </g>
+  </g>
+</svg>

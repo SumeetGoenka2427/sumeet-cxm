@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="192.814" height="192.333" viewBox="0 0 192.814 192.333">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_4752" data-name="Rectangle 4752" width="29.002" height="21.331"/>
+    </clipPath>
+  </defs>
+  <g id="Group_25808" data-name="Group 25808" transform="translate(-887.628 -879.049)">
+    <g id="Group_25796" data-name="Group 25796" transform="matrix(-0.899, 0.438, -0.438, -0.899, 1080.441, 953.774)">
+      <path id="Path_18200" data-name="Path 18200" d="M147.463,0,0,83.139,155.378,16.1Z" transform="translate(0 0)" fill="#656d78"/>
+      <path id="Path_18201" data-name="Path 18201" d="M151.421,0,0,75.088,155.38,8.052Z" transform="translate(0 8.052)" fill="#494e57"/>
+    </g>
+    <path id="Path_18230" data-name="Path 18230" d="M92.454,158.775a61.895,61.895,0,1,0,61.893-62.166,62.03,62.03,0,0,0-61.893,62.166" transform="translate(795.174 850.441)" fill="#d9d9d9"/>
+    <path id="Path_18231" data-name="Path 18231" d="M92.454,145.47a61.895,61.895,0,1,0,123.788,0Z" transform="translate(795.174 863.746)" fill="#bdbdbd"/>
+    <path id="Path_18232" data-name="Path 18232" d="M99.851,156.761a52.525,52.525,0,1,0,52.525-52.756,52.639,52.639,0,0,0-52.525,52.756" transform="translate(797.146 852.456)" fill="#ffb700"/>
+    <g id="Group_25797" data-name="Group 25797" transform="translate(935.379 998.049)" style="mix-blend-mode: multiply;isolation: isolate">
+      <g id="Group_25432" data-name="Group 25432" transform="translate(0)">
+        <g id="Group_25431" data-name="Group 25431" clip-path="url(#clip-path)">
+          <path id="Path_18202" data-name="Path 18202" d="M62.743,45.833a4.683,4.683,0,1,0,4.683-4.7,4.693,4.693,0,0,0-4.683,4.7" transform="translate(-43.108 -41.129)"/>
+          <path id="Path_18203" data-name="Path 18203" d="M78.244,45.833a4.683,4.683,0,1,0,4.683-4.7,4.693,4.693,0,0,0-4.683,4.7" transform="translate(-78.244 -41.129)"/>
+          <path id="Path_18204" data-name="Path 18204" d="M64.473,59.312a1.488,1.488,0,0,0,.793-.23,22.588,22.588,0,0,1,23.83,0,1.5,1.5,0,0,0,1.591-2.539,25.616,25.616,0,0,0-27.01,0,1.5,1.5,0,0,0,.8,2.77" transform="translate(-62.681 -37.98)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -47,7 +47,7 @@ class AiController extends Controller
                     json_encode(['query' => $query]),
                     'application/json'
                 )
-                ->post('https://kms.qdegrees.com:5001/api/query');
+                ->post('https://cxm.qdegrees.com/api/query');
 
             if ($response->failed()) {
                 Log::error('Chat API Error', [

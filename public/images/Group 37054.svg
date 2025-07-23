@@ -1,0 +1,485 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="575" height="347" viewBox="0 0 575 347">
+  <defs>
+    <filter id="Rectangle_5369" x="-1" y="0" width="575" height="346" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-opacity="0.102"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Rectangle_5368" x="0" y="0" width="575" height="347" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-2"/>
+      <feFlood flood-opacity="0.102"/>
+      <feComposite operator="in" in2="blur-2"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <clipPath id="clip-path">
+      <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#Rectangle_5369)">
+        <rect id="Rectangle_5369-2" data-name="Rectangle 5369" width="557" height="328" rx="10" fill="#fff"/>
+      </g>
+    </clipPath>
+  </defs>
+  <g id="Group_37054" data-name="Group 37054" transform="translate(-1315 -1712)">
+    <g transform="matrix(1, 0, 0, 1, 1315, 1712)" filter="url(#Rectangle_5368)">
+      <rect id="Rectangle_5368-2" data-name="Rectangle 5368" width="557" height="329" rx="10" transform="translate(7 9)" fill="#fff"/>
+    </g>
+    <g id="Mask_Group_9" data-name="Mask Group 9" transform="translate(1321 1721)" clip-path="url(#clip-path)">
+      <g id="_7476158_3646942" data-name="7476158_3646942" transform="translate(0.041 -98.133)">
+        <g id="BACKGROUND" transform="translate(0 96.693)">
+          <rect id="Rectangle_5364" data-name="Rectangle 5364" width="560.124" height="442.574" transform="translate(0 0)" fill="#b5dbea"/>
+        </g>
+        <g id="OBJECTS">
+          <g id="Group_37049" data-name="Group 37049" transform="translate(0)">
+            <g id="Group_37048" data-name="Group 37048">
+              <g id="Group_36880" data-name="Group 36880" transform="translate(261.337 296.352)">
+                <path id="Path_19449" data-name="Path 19449" d="M348.168,309.457S346.525,340,333.5,339.232s-58.756-27.919-58.756-27.919l-39.42,36.358-4.962-3.941s34.558-46.136,38.158-50.457,66.431,11.082,66.431,11.082Z" transform="translate(-221.395 -292.508)" fill="#012758"/>
+                <path id="Path_19450" data-name="Path 19450" d="M395.377,365.613a17.975,17.975,0,0,1-2.266,3.144c-.642.422-3.056-1.762-3.179-2.235a3.333,3.333,0,0,1,.088-1.282s-3.746-1.193-8.192-5.633c-2.581-2.578,8.733,1.895,8.733,1.895Z" transform="translate(-381.446 -310.45)" fill="#012758"/>
+              </g>
+              <g id="Group_36960" data-name="Group 36960" transform="translate(0 20.411)">
+                <rect id="Rectangle_5365" data-name="Rectangle 5365" width="93.48" height="91.29" transform="translate(93.674 38.643)" fill="none" stroke="#ddeef6" stroke-width="1"/>
+                <rect id="Rectangle_5366" data-name="Rectangle 5366" width="125.477" height="59.078" transform="translate(28.009 78.78)" fill="#ddeef6"/>
+                <path id="Path_19451" data-name="Path 19451" d="M635.768,371.414s-9.284-12.157-29.784-7.294c0,0-25.554-35.5-80.092-19.936,0,0-22.082-54.406-96.574-37.323,0,0-8.78-28.322-45.759-22.487,0,0-3.725-19.451-27.4-18.235,0,0,10.11-57.864-57.466-68.805v174.08Z" transform="translate(-298.691 30.884)" fill="#c5e5ef"/>
+                <path id="Path_19453" data-name="Path 19453" d="M328.166,77.595a10.079,10.079,0,0,0-12.048-1.659s-5.983-9.318-18.76-5.686c0,0-10.674-17.057-29.11-18.32s-31.7,12-31.7,12-13.544-4.7-20.943,5.488c0,0-7.278-1.895-10.795,3.317,0,0-17.264-7.225-31.01,4.856H328.166Z" transform="translate(102.188 -34.441)" fill="#ddeef6"/>
+                <path id="Path_19454" data-name="Path 19454" d="M368.655,138.932s6.712-5.069,12.137-2.362c0,0,4.854-6.963,14.378-4.255,0,0,7.782-11.572,21.525-12.513s23.628,8.947,23.628,8.947,10.1-3.5,15.611,4.091c0,0,5.425-1.413,8.047,2.472,0,0,12.869-5.386,23.115,3.62H368.655Z" transform="translate(-202.273 -27.647)" fill="#ddeef6"/>
+                <path id="Path_19455" data-name="Path 19455" d="M669,383.314s-22.655-17.505-56.017-9.239c0,0-5.975-10.637-18.859-6.625,0,0,2.8-18.9-17.987-28.386-20.5-9.35-34.606,1.7-34.606,1.7s-1.93-17.809-21.909-16.715c0,0-3.734-26.076-33.8-24.434,0,0-2.8-14.284-15.747-16.472,0,0,2.739-41.835-40.083-41.835v142Z" transform="translate(-429.999 18.983)" fill="#ddeef6"/>
+                <g id="Group_36908" data-name="Group 36908" transform="translate(395.237)">
+                  <g id="Group_36883" data-name="Group 36883">
+                    <g id="Group_36882" data-name="Group 36882">
+                      <g id="Group_36881" data-name="Group 36881">
+                        <path id="Path_19456" data-name="Path 19456" d="M212.482,34.933l5.673,5.009v1.939l-3.935-3.474-3.935-3.474,3.935-3.475,3.935-3.474v1.939Z" transform="translate(-210.285 -27.984)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36886" data-name="Group 36886" transform="translate(7.588)">
+                    <g id="Group_36885" data-name="Group 36885">
+                      <g id="Group_36884" data-name="Group 36884">
+                        <path id="Path_19457" data-name="Path 19457" d="M202.323,34.933,208,39.942v1.939l-3.935-3.474-3.935-3.474,3.935-3.475L208,27.984v1.939Z" transform="translate(-200.126 -27.984)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36889" data-name="Group 36889" transform="translate(15.175)">
+                    <g id="Group_36888" data-name="Group 36888">
+                      <g id="Group_36887" data-name="Group 36887">
+                        <path id="Path_19458" data-name="Path 19458" d="M192.164,34.933l5.673,5.009v1.939L193.9,38.407l-3.935-3.474,3.935-3.475,3.935-3.474v1.939Z" transform="translate(-189.967 -27.984)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36892" data-name="Group 36892" transform="translate(22.763)">
+                    <g id="Group_36891" data-name="Group 36891">
+                      <g id="Group_36890" data-name="Group 36890">
+                        <path id="Path_19459" data-name="Path 19459" d="M182.005,34.933l5.673,5.009v1.939l-3.935-3.474-3.935-3.474,3.935-3.475,3.935-3.474v1.939Z" transform="translate(-179.808 -27.984)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36895" data-name="Group 36895" transform="translate(30.351)">
+                    <g id="Group_36894" data-name="Group 36894">
+                      <g id="Group_36893" data-name="Group 36893">
+                        <path id="Path_19460" data-name="Path 19460" d="M171.846,34.933l5.673,5.009v1.939l-3.935-3.474-3.935-3.474,3.935-3.475,3.935-3.474v1.939Z" transform="translate(-169.649 -27.984)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36898" data-name="Group 36898" transform="translate(37.938)">
+                    <g id="Group_36897" data-name="Group 36897">
+                      <g id="Group_36896" data-name="Group 36896">
+                        <path id="Path_19461" data-name="Path 19461" d="M161.687,34.933l5.673,5.009v1.939l-3.935-3.474-3.935-3.474,3.935-3.475,3.935-3.474v1.939Z" transform="translate(-159.49 -27.984)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36901" data-name="Group 36901" transform="translate(45.526)">
+                    <g id="Group_36900" data-name="Group 36900">
+                      <g id="Group_36899" data-name="Group 36899">
+                        <path id="Path_19462" data-name="Path 19462" d="M151.528,34.933l5.673,5.009v1.939l-3.935-3.474-3.935-3.474,3.935-3.475,3.935-3.474v1.939Z" transform="translate(-149.331 -27.984)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36904" data-name="Group 36904" transform="translate(53.113)">
+                    <g id="Group_36903" data-name="Group 36903">
+                      <g id="Group_36902" data-name="Group 36902">
+                        <path id="Path_19463" data-name="Path 19463" d="M141.369,34.933l5.673,5.009v1.939l-3.935-3.474-3.935-3.474,3.935-3.475,3.935-3.474v1.939Z" transform="translate(-139.172 -27.984)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36907" data-name="Group 36907" transform="translate(60.701)">
+                    <g id="Group_36906" data-name="Group 36906">
+                      <g id="Group_36905" data-name="Group 36905">
+                        <path id="Path_19464" data-name="Path 19464" d="M131.21,34.933l5.673,5.009v1.939l-3.935-3.474-3.935-3.474,3.935-3.475,3.935-3.474v1.939Z" transform="translate(-129.013 -27.984)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                <g id="Group_36936" data-name="Group 36936" transform="translate(352.297 374.087)">
+                  <g id="Group_36911" data-name="Group 36911">
+                    <g id="Group_36910" data-name="Group 36910">
+                      <g id="Group_36909" data-name="Group 36909">
+                        <path id="Path_19465" data-name="Path 19465" d="M269.975,404.272l5.673,5.009v1.94l-3.935-3.475-3.935-3.474,3.935-3.475,3.935-3.474v1.94Z" transform="translate(-267.778 -397.323)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36914" data-name="Group 36914" transform="translate(7.587)">
+                    <g id="Group_36913" data-name="Group 36913">
+                      <g id="Group_36912" data-name="Group 36912">
+                        <path id="Path_19466" data-name="Path 19466" d="M259.816,404.272l5.673,5.009v1.94l-3.935-3.475-3.935-3.474,3.935-3.475,3.935-3.474v1.94Z" transform="translate(-257.619 -397.323)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36917" data-name="Group 36917" transform="translate(15.174)">
+                    <g id="Group_36916" data-name="Group 36916">
+                      <g id="Group_36915" data-name="Group 36915">
+                        <path id="Path_19467" data-name="Path 19467" d="M249.657,404.272l5.673,5.009v1.94l-3.935-3.475-3.935-3.474L251.4,400.8l3.935-3.474v1.94Z" transform="translate(-247.46 -397.323)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36920" data-name="Group 36920" transform="translate(22.762)">
+                    <g id="Group_36919" data-name="Group 36919">
+                      <g id="Group_36918" data-name="Group 36918">
+                        <path id="Path_19468" data-name="Path 19468" d="M239.5,404.272l5.673,5.009v1.94l-3.935-3.475-3.935-3.474,3.935-3.475,3.935-3.474v1.94Z" transform="translate(-237.301 -397.323)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36923" data-name="Group 36923" transform="translate(30.35)">
+                    <g id="Group_36922" data-name="Group 36922">
+                      <g id="Group_36921" data-name="Group 36921">
+                        <path id="Path_19469" data-name="Path 19469" d="M229.339,404.272l5.673,5.009v1.94l-3.935-3.475-3.935-3.474,3.935-3.475,3.935-3.474v1.94Z" transform="translate(-227.142 -397.323)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36926" data-name="Group 36926" transform="translate(37.937)">
+                    <g id="Group_36925" data-name="Group 36925">
+                      <g id="Group_36924" data-name="Group 36924">
+                        <path id="Path_19470" data-name="Path 19470" d="M219.18,404.272l5.673,5.009v1.94l-3.935-3.475-3.935-3.474,3.935-3.475,3.935-3.474v1.94Z" transform="translate(-216.983 -397.323)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36929" data-name="Group 36929" transform="translate(45.525)">
+                    <g id="Group_36928" data-name="Group 36928">
+                      <g id="Group_36927" data-name="Group 36927">
+                        <path id="Path_19471" data-name="Path 19471" d="M209.021,404.272l5.673,5.009v1.94l-3.935-3.475-3.935-3.474,3.935-3.475,3.935-3.474v1.94Z" transform="translate(-206.824 -397.323)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36932" data-name="Group 36932" transform="translate(53.113)">
+                    <g id="Group_36931" data-name="Group 36931">
+                      <g id="Group_36930" data-name="Group 36930">
+                        <path id="Path_19472" data-name="Path 19472" d="M198.862,404.272l5.673,5.009v1.94l-3.935-3.475-3.935-3.474L200.6,400.8l3.935-3.474v1.94Z" transform="translate(-196.665 -397.323)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36935" data-name="Group 36935" transform="translate(60.7)">
+                    <g id="Group_36934" data-name="Group 36934">
+                      <g id="Group_36933" data-name="Group 36933">
+                        <path id="Path_19473" data-name="Path 19473" d="M188.7,404.272l5.673,5.009v1.94l-3.935-3.475-3.935-3.474,3.935-3.475,3.935-3.474v1.94Z" transform="translate(-186.506 -397.323)" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                <g id="Group_36959" data-name="Group 36959" transform="translate(132.869)">
+                  <g id="Group_36947" data-name="Group 36947">
+                    <g id="Group_36938" data-name="Group 36938" transform="translate(58.413)">
+                      <g id="Group_36937" data-name="Group 36937">
+                        <ellipse id="Ellipse_561" data-name="Ellipse 561" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                    <g id="Group_36940" data-name="Group 36940" transform="translate(43.809)">
+                      <g id="Group_36939" data-name="Group 36939">
+                        <ellipse id="Ellipse_562" data-name="Ellipse 562" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                    <g id="Group_36942" data-name="Group 36942" transform="translate(29.206)">
+                      <g id="Group_36941" data-name="Group 36941">
+                        <ellipse id="Ellipse_563" data-name="Ellipse 563" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                    <g id="Group_36944" data-name="Group 36944" transform="translate(14.603)">
+                      <g id="Group_36943" data-name="Group 36943">
+                        <ellipse id="Ellipse_564" data-name="Ellipse 564" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                    <g id="Group_36946" data-name="Group 36946">
+                      <g id="Group_36945" data-name="Group 36945">
+                        <ellipse id="Ellipse_565" data-name="Ellipse 565" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="Group_36958" data-name="Group 36958" transform="translate(0 14.21)">
+                    <g id="Group_36949" data-name="Group 36949" transform="translate(58.413)">
+                      <g id="Group_36948" data-name="Group 36948">
+                        <ellipse id="Ellipse_566" data-name="Ellipse 566" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                    <g id="Group_36951" data-name="Group 36951" transform="translate(43.809)">
+                      <g id="Group_36950" data-name="Group 36950">
+                        <ellipse id="Ellipse_567" data-name="Ellipse 567" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                    <g id="Group_36953" data-name="Group 36953" transform="translate(29.206)">
+                      <g id="Group_36952" data-name="Group 36952">
+                        <ellipse id="Ellipse_568" data-name="Ellipse 568" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                    <g id="Group_36955" data-name="Group 36955" transform="translate(14.603)">
+                      <g id="Group_36954" data-name="Group 36954">
+                        <ellipse id="Ellipse_569" data-name="Ellipse 569" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                    <g id="Group_36957" data-name="Group 36957">
+                      <g id="Group_36956" data-name="Group 36956">
+                        <ellipse id="Ellipse_570" data-name="Ellipse 570" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                <ellipse id="Ellipse_571" data-name="Ellipse 571" cx="21.451" cy="20.949" rx="21.451" ry="20.949" transform="translate(247.22 89.158)" fill="none" stroke="#ddeef6" stroke-width="1"/>
+                <ellipse id="Ellipse_572" data-name="Ellipse 572" cx="12.747" cy="12.448" rx="12.747" ry="12.448" transform="translate(223.889 138.609)" fill="#ddeef6"/>
+              </g>
+              <path id="Path_19474" data-name="Path 19474" d="M483.962,75.893C472.488,115.7,455.643,150.2,433.9,178.439c-44.034,57.177-108.048,88.252-181.187,88.25q-5.447,0-10.969-.23c-56.09-2.355-100,16.986-130.537,57.471-22.823,30.252-29.619,62.009-29.684,62.325l.037-.187L41.111,371.791c.353-1.791,8.972-44.346,38.741-85.088,17.289-23.661,38.253-42.172,62.309-55.014,29.344-15.666,63.281-22.816,100.887-21.236,38.384,1.608,110.441-5.64,161.74-72.25C431.573,103.422,448.816,57.1,456.327,0h42.35A461.943,461.943,0,0,1,483.962,75.893Z" transform="translate(30.784)" fill="#fff"/>
+              <path id="Path_19475" data-name="Path 19475" d="M569.258,331.056l49.693,1.99a124.079,124.079,0,0,0-15.653,22.22L581.053,358.1Z" transform="translate(-483.956 -5.441)" fill="#fff"/>
+              <path id="Path_19476" data-name="Path 19476" d="M387.833,262.876,405.07,252.85l3.528,8.984-.014.78Q397.909,262.359,387.833,262.876Z" transform="translate(-138.1 -7.601)" fill="#fff"/>
+              <path id="Path_19477" data-name="Path 19477" d="M295.963,202.735l.012,0,2.449,12.351,5.989,22.124-.739,5.724q-10.157,2.075-20.693,3.471Z" transform="translate(44.397 -0.313)" fill="#fff"/>
+              <path id="Path_19478" data-name="Path 19478" d="M261.54,185.291l-.56,1.915-4.2,10.587.093,10.979-1.335,12.076-4.761,3.556-20.791,5.653-9.234-6.312,31.422-40.932c.327-.145.654-.3.981-.444Z" transform="translate(133.751 0.423)" fill="#fff"/>
+              <path id="Path_19479" data-name="Path 19479" d="M560,412.737l40.535-29.12L641.073,354.5l-46.091-19.723-46.091-19.723,5.555,48.843Z" transform="translate(-490.867 19.438)" fill="#fff"/>
+              <g id="Group_36963" data-name="Group 36963" transform="translate(266.873 195.746)">
+                <g id="Group_36962" data-name="Group 36962" transform="translate(110.99)">
+                  <g id="Group_36961" data-name="Group 36961">
+                    <path id="Path_19480" data-name="Path 19480" d="M205.525,203.267c-2.077-1.562-2-2.538-2-2.538-.161-.628,1.043-1.449,1.043-1.449a1.343,1.343,0,0,0,.745-1.212c.125-.975.648-.972.648-.972.29-.036.286-.2.286-.2-.432-.655-.057-1.009-.057-1.009l.775-.557c.626-.476.418-.823.418-.823-1-1-.329-1.629-.329-1.629.315-.391,3.688-1.324,3.688-1.324,1.663-.526,1.5-1.959,2.009-2.567a9.694,9.694,0,0,1,7.3-3.617,14.985,14.985,0,0,1,2.79.053l0,.012c1.123.112,5.62.891,9.448,6.244,0,0,3.959,5.515-.884,11.7a17.179,17.179,0,0,0-9.342,3.817S212.5,210.2,205.525,203.267Z" transform="translate(-203.514 -177.448)" fill="#ddeef6"/>
+                    <path id="Path_19481" data-name="Path 19481" d="M208.67,195.155s1.814-2.161,3.33-1.9,2.047,2.364.621,3.846a4.843,4.843,0,0,1-4.125,1.768s-.822,4.558,1.481,6.867c0,0,10.831-.578,13.853-6.878s-2.452-10.393-2.452-10.393,4.968-6.907-8.641-12.6c-5.174-2.166-10.3-1.97-11.25,2.684,0,0-2.131,6.845,9.958,9.984C211.446,188.524,206.381,191.407,208.67,195.155Z" transform="translate(-192.818 -174.524)" fill="#005191"/>
+                  </g>
+                  <path id="Path_19482" data-name="Path 19482" d="M226.385,207.894l3.233,14.993-9.819.578L218.762,211.7Z" transform="translate(-210.705 -183.555)" fill="#ddeef6"/>
+                  <path id="Path_19483" data-name="Path 19483" d="M229.992,215.989c-4.215.07-9.151-2.26-9.151-2.26h0l3.991-.759,3.657-3.953Z" transform="translate(-212.632 -183.859)" fill="#b1d3dd"/>
+                  <path id="Path_19484" data-name="Path 19484" d="M220.418,198.29l.418-.3a1.261,1.261,0,0,0,.134-.134,5.347,5.347,0,0,1,3.089,2.1c1.707,1.96.19,4.883.19,4.883s3.291,3.243,5.749,1.137,1.137-6.62,3.3-9.309,4.029-.969,4.029-.969-4.268,1.932-4.09,5.04l-.173,3.709s.17,6.8-7.471,5.532c-8.285-2.635-8.194-6.59-8.194-6.59a.941.941,0,0,1,.3-.77l0-.005c.021-.026.045-.047.067-.071.051-.057.1-.109.152-.16s.075-.071.114-.106.057-.055.083-.077h0c.182-.155.33-.261.33-.261a1.286,1.286,0,0,0,.731-1.115,8.7,8.7,0,0,0,1.022.593c1.175.592,1.579-.761,1.668-1.146C222.01,199.363,221.065,198.658,220.418,198.29Z" transform="translate(-217.382 -180.108)" fill="#005191"/>
+                </g>
+                <path id="Path_19485" data-name="Path 19485" d="M229.947,294.217l-25.639-14.2s2.706-35.55,1.235-49.681l4.682-5.638,29.862,1.915S245.076,252.591,229.947,294.217Z" transform="translate(-100.177 -188.103)" fill="#005191"/>
+                <path id="Path_19486" data-name="Path 19486" d="M239.715,245.284c.378.5,7.447,3.034,7.447,3.034l-12,8.392c.095-3.281.151-6.537.149-9.589C237.23,246.079,239.5,245,239.715,245.284Z" transform="translate(-129.509 -193.66)" fill="#012758"/>
+                <path id="Path_19487" data-name="Path 19487" d="M343.263,298.108s-10.48,45.094-37.245,24.608c-11.515-8.813-33.8-54.641-33.8-54.641l-54.2-1.614-.642-6.214s56.8-8.483,62.477-9.042,36.6,35.987,36.6,35.987Z" transform="translate(-212.331 -195.273)" fill="#005191"/>
+                <path id="Path_19488" data-name="Path 19488" d="M390.757,266.869a18.788,18.788,0,0,1-3.855.784c-.763-.12-1-3.326-.758-3.753a3.46,3.46,0,0,1,.961-.877s-1.9-3.37-2.041-9.579c-.082-3.6,5.051,7.21,5.051,7.21Z" transform="translate(-385.063 -195.682)" fill="#012758"/>
+                <path id="Path_19489" data-name="Path 19489" d="M217.383,300.545l26.8,10.917a49.046,49.046,0,0,1-1.283,5.02Z" transform="translate(-113.252 -208.627)" fill="#012758"/>
+                <path id="Path_19490" data-name="Path 19490" d="M333.708,273.084l-1.866-3.375L312.5,272.452Z" transform="translate(-273.816 -200.283)" fill="#012758"/>
+              </g>
+              <path id="Path_19491" data-name="Path 19491" d="M291.454,205.221s.515-7.976-1-9.351-5.809.758-7.036,1.98,1.138,9.376,1.138,9.376Z" transform="translate(57.211 -5.611)" fill="#ddeef6"/>
+              <path id="Path_19492" data-name="Path 19492" d="M290.3,216.67l-1.09-8.458-8.235.868.612,9.893Z" transform="translate(60.013 -6.143)" fill="#1874b2"/>
+              <path id="Path_19493" data-name="Path 19493" d="M271.957,221.739s-18.272,9.314-22.419,10.5l-3.448-18.484-10.928.372s1.859,30.084,5.5,32.541c1.849,1.247,29.527-3.327,38.9-6.869Z" transform="translate(104.964 -2.391)" fill="#005191"/>
+              <path id="Path_19494" data-name="Path 19494" d="M282.26,203.128s2.276-2.859,1.692-4.475-2.7-.155-2.7-.155l-.435,1.8Z" transform="translate(66.38 -6.657)" fill="#ddeef6"/>
+              <g id="Group_36968" data-name="Group 36968" transform="translate(406.783 240.378)">
+                <path id="Path_19495" data-name="Path 19495" d="M152.068,293.063s.832,6.3,2.62,7.315,4.85-.168,5.774-1.622-2.111-9.124-2.111-9.124Z" transform="translate(-120.831 -244.188)" fill="#ddeef6"/>
+                <path id="Path_19496" data-name="Path 19496" d="M153.627,282.606l2.959,8.02,7.841-2.608-2.815-9.522Z" transform="translate(-125.786 -241.175)" fill="#1874b2"/>
+                <path id="Path_19497" data-name="Path 19497" d="M160.883,298.022s-1.58,3.276-.648,4.729,2.672-.427,2.672-.427l.022-1.846Z" transform="translate(-129.003 -246.459)" fill="#ddeef6"/>
+                <path id="Path_19498" data-name="Path 19498" d="M153.109,227.328s23.051,11.309,27.8,14.155c3.311,1.985,11.232,28.531,11.232,28.531l-10.663,3.069s-9.129-19.669-8.983-20.3-19.36-8.187-19.36-8.187Z" transform="translate(-153.109 -227.328)" fill="#005191"/>
+                <g id="Group_36967" data-name="Group 36967" transform="translate(12.417 49.52)">
+                  <g id="Group_36966" data-name="Group 36966">
+                    <g id="Group_36964" data-name="Group 36964" transform="translate(0 2.463)">
+                      <path id="Path_19499" data-name="Path 19499" d="M111.708,310.591l46.93-11.911a2.623,2.623,0,0,1,3.191,1.831l6.831,25.669a2.551,2.551,0,0,1-1.875,3.117l-46.93,11.911a2.623,2.623,0,0,1-3.191-1.831l-6.831-25.669A2.551,2.551,0,0,1,111.708,310.591Z" transform="translate(-109.748 -298.597)" fill="#005191"/>
+                    </g>
+                    <path id="Path_19500" data-name="Path 19500" d="M119.332,310.591l46.93-11.911a2.623,2.623,0,0,1,3.191,1.831l1.221,4.589a2.623,2.623,0,0,0-3.191-1.831l-46.93,11.911a2.551,2.551,0,0,0-1.875,3.117l-1.221-4.589A2.551,2.551,0,0,1,119.332,310.591Z" transform="translate(-117.373 -296.135)" fill="#1874b2"/>
+                    <g id="Group_36965" data-name="Group 36965" transform="translate(13.938)">
+                      <path id="Path_19501" data-name="Path 19501" d="M159.82,303.519l-1.138-4.273a1.558,1.558,0,0,0-1.9-1.088l-12.622,3.2a1.516,1.516,0,0,0-1.114,1.851l1.138,4.273-2.656.674-1.382-5.191a3.247,3.247,0,0,1,2.383-3.962l14.5-3.68a3.339,3.339,0,0,1,4.057,2.327l1.382,5.191Z" transform="translate(-140.044 -295.221)" fill="#eaa707"/>
+                    </g>
+                  </g>
+                </g>
+                <path id="Path_19502" data-name="Path 19502" d="M159.055,301.169s.362-2.384-.689-2.589-5.839,1.136-6.355,1.613.559,3.187,1.684,3.184S159.013,302.471,159.055,301.169Z" transform="translate(-119.168 -246.604)" fill="#ddeef6"/>
+              </g>
+              <path id="Path_19503" data-name="Path 19503" d="M191.528,246.063l9.66,7.738h0c-4.056-1.65-8.278-3.3-9.814-3.9C191.462,248.139,191.515,247.574,191.528,246.063Z" transform="translate(216.043 -7.821)" fill="#012758"/>
+              <path id="Path_19504" data-name="Path 19504" d="M230.322,225.533l-.436-2.567H218.178v1.789Z" transform="translate(166.889 -7.934)" fill="#1874b2"/>
+              <ellipse id="Ellipse_573" data-name="Ellipse 573" cx="38.175" cy="37.28" rx="38.175" ry="37.28" transform="translate(353.172 153.273)" fill="none" stroke="#ddeef6" stroke-width="1"/>
+              <g id="Group_36991" data-name="Group 36991" transform="translate(463.444 120.988)">
+                <g id="Group_36979" data-name="Group 36979">
+                  <g id="Group_36970" data-name="Group 36970" transform="translate(58.413)">
+                    <g id="Group_36969" data-name="Group 36969">
+                      <ellipse id="Ellipse_574" data-name="Ellipse 574" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_36972" data-name="Group 36972" transform="translate(43.81)">
+                    <g id="Group_36971" data-name="Group 36971">
+                      <ellipse id="Ellipse_575" data-name="Ellipse 575" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_36974" data-name="Group 36974" transform="translate(29.207)">
+                    <g id="Group_36973" data-name="Group 36973">
+                      <ellipse id="Ellipse_576" data-name="Ellipse 576" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_36976" data-name="Group 36976" transform="translate(14.603)">
+                    <g id="Group_36975" data-name="Group 36975">
+                      <ellipse id="Ellipse_577" data-name="Ellipse 577" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_36978" data-name="Group 36978">
+                    <g id="Group_36977" data-name="Group 36977">
+                      <ellipse id="Ellipse_578" data-name="Ellipse 578" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                </g>
+                <g id="Group_36990" data-name="Group 36990" transform="translate(0 14.21)">
+                  <g id="Group_36981" data-name="Group 36981" transform="translate(58.413)">
+                    <g id="Group_36980" data-name="Group 36980">
+                      <ellipse id="Ellipse_579" data-name="Ellipse 579" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_36983" data-name="Group 36983" transform="translate(43.81)">
+                    <g id="Group_36982" data-name="Group 36982">
+                      <ellipse id="Ellipse_580" data-name="Ellipse 580" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_36985" data-name="Group 36985" transform="translate(29.207)">
+                    <g id="Group_36984" data-name="Group 36984">
+                      <ellipse id="Ellipse_581" data-name="Ellipse 581" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_36987" data-name="Group 36987" transform="translate(14.603)">
+                    <g id="Group_36986" data-name="Group 36986">
+                      <ellipse id="Ellipse_582" data-name="Ellipse 582" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_36989" data-name="Group 36989">
+                    <g id="Group_36988" data-name="Group 36988">
+                      <ellipse id="Ellipse_583" data-name="Ellipse 583" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+              <g id="Group_37047" data-name="Group 37047" transform="translate(463.444 287.215)">
+                <g id="Group_37002" data-name="Group 37002">
+                  <g id="Group_36993" data-name="Group 36993" transform="translate(58.413)">
+                    <g id="Group_36992" data-name="Group 36992">
+                      <ellipse id="Ellipse_584" data-name="Ellipse 584" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_36995" data-name="Group 36995" transform="translate(43.81)">
+                    <g id="Group_36994" data-name="Group 36994">
+                      <ellipse id="Ellipse_585" data-name="Ellipse 585" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_36997" data-name="Group 36997" transform="translate(29.207)">
+                    <g id="Group_36996" data-name="Group 36996">
+                      <ellipse id="Ellipse_586" data-name="Ellipse 586" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_36999" data-name="Group 36999" transform="translate(14.603)">
+                    <g id="Group_36998" data-name="Group 36998">
+                      <ellipse id="Ellipse_587" data-name="Ellipse 587" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37001" data-name="Group 37001">
+                    <g id="Group_37000" data-name="Group 37000">
+                      <ellipse id="Ellipse_588" data-name="Ellipse 588" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                </g>
+                <g id="Group_37013" data-name="Group 37013" transform="translate(0 14.21)">
+                  <g id="Group_37004" data-name="Group 37004" transform="translate(58.413)">
+                    <g id="Group_37003" data-name="Group 37003">
+                      <ellipse id="Ellipse_589" data-name="Ellipse 589" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37006" data-name="Group 37006" transform="translate(43.81)">
+                    <g id="Group_37005" data-name="Group 37005">
+                      <ellipse id="Ellipse_590" data-name="Ellipse 590" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37008" data-name="Group 37008" transform="translate(29.207)">
+                    <g id="Group_37007" data-name="Group 37007">
+                      <ellipse id="Ellipse_591" data-name="Ellipse 591" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37010" data-name="Group 37010" transform="translate(14.603)">
+                    <g id="Group_37009" data-name="Group 37009">
+                      <ellipse id="Ellipse_592" data-name="Ellipse 592" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37012" data-name="Group 37012">
+                    <g id="Group_37011" data-name="Group 37011">
+                      <ellipse id="Ellipse_593" data-name="Ellipse 593" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                </g>
+                <g id="Group_37024" data-name="Group 37024" transform="translate(0 91.752)">
+                  <g id="Group_37015" data-name="Group 37015" transform="translate(58.413)">
+                    <g id="Group_37014" data-name="Group 37014">
+                      <ellipse id="Ellipse_594" data-name="Ellipse 594" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37017" data-name="Group 37017" transform="translate(43.81)">
+                    <g id="Group_37016" data-name="Group 37016">
+                      <ellipse id="Ellipse_595" data-name="Ellipse 595" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37019" data-name="Group 37019" transform="translate(29.207)">
+                    <g id="Group_37018" data-name="Group 37018">
+                      <ellipse id="Ellipse_596" data-name="Ellipse 596" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37021" data-name="Group 37021" transform="translate(14.603)">
+                    <g id="Group_37020" data-name="Group 37020">
+                      <ellipse id="Ellipse_597" data-name="Ellipse 597" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37023" data-name="Group 37023">
+                    <g id="Group_37022" data-name="Group 37022">
+                      <ellipse id="Ellipse_598" data-name="Ellipse 598" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                </g>
+                <g id="Group_37035" data-name="Group 37035" transform="translate(0 105.962)">
+                  <g id="Group_37026" data-name="Group 37026" transform="translate(58.413)">
+                    <g id="Group_37025" data-name="Group 37025">
+                      <ellipse id="Ellipse_599" data-name="Ellipse 599" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37028" data-name="Group 37028" transform="translate(43.81)">
+                    <g id="Group_37027" data-name="Group 37027">
+                      <ellipse id="Ellipse_600" data-name="Ellipse 600" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37030" data-name="Group 37030" transform="translate(29.207)">
+                    <g id="Group_37029" data-name="Group 37029">
+                      <ellipse id="Ellipse_601" data-name="Ellipse 601" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37032" data-name="Group 37032" transform="translate(14.603)">
+                    <g id="Group_37031" data-name="Group 37031">
+                      <ellipse id="Ellipse_602" data-name="Ellipse 602" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37034" data-name="Group 37034">
+                    <g id="Group_37033" data-name="Group 37033">
+                      <ellipse id="Ellipse_603" data-name="Ellipse 603" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                </g>
+                <g id="Group_37046" data-name="Group 37046" transform="translate(0 120.172)">
+                  <g id="Group_37037" data-name="Group 37037" transform="translate(58.413)">
+                    <g id="Group_37036" data-name="Group 37036">
+                      <ellipse id="Ellipse_604" data-name="Ellipse 604" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37039" data-name="Group 37039" transform="translate(43.81)">
+                    <g id="Group_37038" data-name="Group 37038">
+                      <ellipse id="Ellipse_605" data-name="Ellipse 605" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37041" data-name="Group 37041" transform="translate(29.207)">
+                    <g id="Group_37040" data-name="Group 37040">
+                      <ellipse id="Ellipse_606" data-name="Ellipse 606" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37043" data-name="Group 37043" transform="translate(14.603)">
+                    <g id="Group_37042" data-name="Group 37042">
+                      <ellipse id="Ellipse_607" data-name="Ellipse 607" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                  <g id="Group_37045" data-name="Group 37045">
+                    <g id="Group_37044" data-name="Group 37044">
+                      <ellipse id="Ellipse_608" data-name="Ellipse 608" cx="1.353" cy="1.322" rx="1.353" ry="1.322" fill="#ddeef6"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <path id="Path_19505" data-name="Path 19505" d="M45.891,215.612s4.455-3.365,8.056-1.567a8.658,8.658,0,0,1,9.543-2.824s5.165-7.68,14.286-8.306,15.682,5.939,15.682,5.939,6.7-2.325,10.362,2.716c0,0,3.6-.938,5.341,1.641,0,0,8.541-3.575,15.343,2.4H45.891Z" transform="translate(390.406 61.506)" fill="#ddeef6"/>
+            <path id="Path_19506" data-name="Path 19506" d="M568.8,309.682s-6.449-4.871-11.66-2.269c0,0-4.664-6.689-13.813-4.087,0,0-7.476-11.117-20.679-12.022s-22.7,8.6-22.7,8.6-9.7-3.365-15,3.931c0,0-5.212-1.357-7.731,2.375,0,0-12.363-5.174-22.208,3.478H568.8Z" transform="translate(-317.631 78.041)" fill="#ddeef6"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <path id="Path_19507" data-name="Path 19507" d="M9.982,0H547.018A9.991,9.991,0,0,1,557,10V319a9.991,9.991,0,0,1-9.982,10H9.982A9.991,9.991,0,0,1,0,319V10A9.991,9.991,0,0,1,9.982,0Z" transform="translate(1322 1721)" fill="#00407e" opacity="0.69"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 43 43">
+  <g id="Group_41361" data-name="Group 41361" transform="translate(-2152.709 -215.019)">
+    <g id="Rectangle_228" data-name="Rectangle 228" transform="translate(2152.709 215.019)" fill="#171e82" stroke="#171e82" stroke-width="1">
+      <rect width="43" height="43" rx="21" stroke="none"/>
+      <rect x="0.5" y="0.5" width="42" height="42" rx="20.5" fill="none"/>
+    </g>
+    <g id="Icon_feather-download" data-name="Icon feather-download" transform="translate(2165.709 228.018)">
+      <path id="Path_1126" data-name="Path 1126" d="M20.788,22.5v3.619a1.81,1.81,0,0,1-1.81,1.81H6.31a1.81,1.81,0,0,1-1.81-1.81V22.5" transform="translate(-4.5 -11.642)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      <path id="Path_1127" data-name="Path 1127" d="M10.5,15l4.524,4.524L19.549,15" transform="translate(-6.881 -8.666)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      <path id="Path_1128" data-name="Path 1128" d="M18,15.358V4.5" transform="translate(-9.856 -4.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

@@ -19,6 +19,9 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
 
     <link href="{{ asset('dashboard-css/ai-style.css') }}" rel="stylesheet">
     <link href="{{ asset('dashboard-css/ai-style-2.css') }}" rel="stylesheet">
@@ -31,58 +34,18 @@
         <div class="container-fluid">
             <figure class="mb-0">
                 <img src="{{ asset('dashboard-img/logo.svg') }}" alt="" style="width: 90px; height: auto;">
-                {{-- <img src="{{ asset('dashboard-img/birla-opus-logo.svg') }}" alt=""
-                    style="width: 90px; height: auto;"> --}}
             </figure>
         </div>
 
     </header>
 
-    <div class="sideBar">
-        <div class="sideBarMenu">
-            <h3>DASHBOARD CONTENTS</h3>
-            <ul class="mt-3">
-                <li class="{{ request()->routeIs('summary.dashboard') ? 'current' : '' }}">
-                    <a href="{{ route('summary.dashboard') }}">Dashboard</a>
-                </li>
-                <li class="{{ request()->routeIs('demo.dashboard') ? 'current' : '' }}">
-                    <a href="{{ route('demo.dashboard') }}">Geographical Drilldown </a>
-                </li>
-                <li class="{{ request()->routeIs('sentiment.chart') ? 'current' : '' }}">
-                    <a href="{{ route('sentiment.chart') }}">Category & Sentiment</a>
-                </li>
-                <li class="{{ request()->routeIs('demo.nps.search') ? 'current' : '' }}">
-                    <a href="{{ route('demo.nps.search') }}">NPS Search</a>
-                </li>
-                <li class="{{ request()->routeIs('regionNps') ? 'current' : '' }}">
-                    <a href="{{ route('regionNps') }}">State Wise NPS </a>
-                </li>
-                <li class="{{ request()->routeIs('demo.crosstab') ? 'current' : '' }}">
-                    <a href="{{ route('demo.crosstab') }}">Crosstab</a>
-                </li>
-                <li class="{{ request()->routeIs('demo.social.media.tabs') ? 'current' : '' }}">
-                    <a href="{{ route('demo.social.media.tabs') }}">Social Media VOC</a>
-                </li>
-                <li class="{{ request()->routeIs('user') ? 'current' : '' }}">
-                    <a href="{{ route('user') }}">User Management</a>
-                </li>
-                <li class="{{ request()->routeIs('ai.index') ? 'current' : '' }}">
-                    <a href="{{ route('ai.index') }}">Ai Analyzer</a>
-                </li>
-            </ul>
 
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="logoutBtn mt-4">
-                    <img src="{{ asset('dashboard-img/logoutIocn.svg') }}" alt="Log Out" width="20"> Log Out
-                </button>
-            </form>
-        </div>
-    </div>
+    @include('demo.sidebar')
+
 
     <main>
         @yield('content')
-        @include('demo.ai-analysis')
+        {{-- @include('demo.ai-analysis') --}}
     </main>
 
     <!-- AI Chat Floating Button -->

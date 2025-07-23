@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="192.813" height="192.332" viewBox="0 0 192.813 192.332">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_4754" data-name="Rectangle 4754" width="35.639" height="28.764"/>
+    </clipPath>
+  </defs>
+  <g id="Group_25806" data-name="Group 25806" transform="translate(-482.896 -879.049)">
+    <g id="Group_25790" data-name="Group 25790" transform="matrix(0.899, 0.438, -0.438, 0.899, 519.342, 879.049)">
+      <path id="Path_18200" data-name="Path 18200" d="M292.294,168.465,144.831,85.326,300.21,152.361Z" transform="translate(-144.831 -85.325)" fill="#656d78"/>
+      <path id="Path_18201" data-name="Path 18201" d="M296.252,160.413,144.831,85.326l155.38,67.036Z" transform="translate(-144.83 -85.326)" fill="#494e57"/>
+    </g>
+    <path id="Path_18221" data-name="Path 18221" d="M216.242,158.774a61.895,61.895,0,1,1-61.893-62.165,62.03,62.03,0,0,1,61.893,62.165" transform="translate(459.467 850.441)" fill="#d9d9d9"/>
+    <path id="Path_18219" data-name="Path 18219" d="M216.242,145.47a61.895,61.895,0,1,1-123.788,0Z" transform="translate(459.467 863.746)" fill="#bdbdbd"/>
+    <path id="Path_18220" data-name="Path 18220" d="M204.9,156.761a52.525,52.525,0,1,1-52.525-52.756A52.639,52.639,0,0,1,204.9,156.761" transform="translate(461.44 852.456)" fill="#83c400"/>
+    <g id="Group_25789" data-name="Group 25789" transform="translate(596.511 995.834)" style="mix-blend-mode: multiply;isolation: isolate">
+      <g id="Group_25438" data-name="Group 25438" transform="translate(0)">
+        <g id="Group_25437" data-name="Group 25437" clip-path="url(#clip-path)">
+          <path id="Path_18208" data-name="Path 18208" d="M215.964,67.643a18.444,18.444,0,0,0,17.753-13.293,1.578,1.578,0,1,0-3.021-.91,15.351,15.351,0,0,1-29.464,0,1.578,1.578,0,1,0-3.021.91,18.444,18.444,0,0,0,17.753,13.293" transform="translate(-198.144 -38.88)"/>
+          <path id="Path_18209" data-name="Path 18209" d="M200.164,46.7a4.929,4.929,0,1,0,4.929-4.95,4.94,4.94,0,0,0-4.929,4.95" transform="translate(-176.94 -41.754)"/>
+          <path id="Path_18210" data-name="Path 18210" d="M216.478,46.7a4.929,4.929,0,1,0,4.929-4.95,4.94,4.94,0,0,0-4.929,4.95" transform="translate(-213.919 -41.754)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

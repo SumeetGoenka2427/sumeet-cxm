@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="87" height="98" viewBox="0 0 87 98">
+  <defs>
+    <filter id="Rectangle_5187" x="-9" y="-9" width="105" height="116" filterUnits="userSpaceOnUse">
+      <feOffset input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-opacity="0.102"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <clipPath id="clip-path">
+      <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#Rectangle_5187)">
+        <rect id="Rectangle_5187-2" data-name="Rectangle 5187" width="87" height="98" rx="10" transform="translate(1773 1068)" fill="#fcfcfc"/>
+      </g>
+    </clipPath>
+  </defs>
+  <g id="Mask_Group_8" data-name="Mask Group 8" transform="translate(-1773 -1068)" opacity="0.3" clip-path="url(#clip-path)">
+    <g id="_281e42218df232e62aa6c4e0965b49bb" data-name="281e42218df232e62aa6c4e0965b49bb" transform="translate(1768.813 1049)">
+      <path id="Path_18948" data-name="Path 18948" d="M108.514,571.455A27.259,27.259,0,0,0,94.271,595.4v45.424a27.268,27.268,0,0,0,27.255,27.255H166.95a27.28,27.28,0,0,0,26.639-21.474,27.113,27.113,0,0,1-13.012,3.3H135.153A27.268,27.268,0,0,1,107.9,622.66V577.235A27.248,27.248,0,0,1,108.514,571.455Z" transform="translate(-85.729 -555.608)" fill="#f47321" fill-rule="evenodd"/>
+      <path id="Path_18949" data-name="Path 18949" d="M15.981,270H97.747a4.542,4.542,0,0,1,0,9.085H15.981a4.542,4.542,0,0,1,0-9.085Z" transform="translate(28.899 -212.033)" fill="#354c9e" fill-rule="evenodd"/>
+      <path id="Path_18950" data-name="Path 18950" d="M10.965,27.254l19.5-19.5A4.542,4.542,0,0,0,24.043,1.33L1.33,24.043a4.541,4.541,0,0,0,0,6.423L24.043,53.178a4.542,4.542,0,1,0,6.423-6.423Z" transform="translate(40.34 35.255)" fill="#354c9e" fill-rule="evenodd"/>
+      <path id="Path_18951" data-name="Path 18951" d="M201.019,644.679v4.543a31.812,31.812,0,0,1-31.8,31.8H123.8a31.812,31.812,0,0,1-31.8-31.8V603.8A31.812,31.812,0,0,1,123.8,572h45.424a31.812,31.812,0,0,1,31.8,31.8v22.712a4.542,4.542,0,1,1-9.085,0V603.8a22.723,22.723,0,0,0-22.712-22.712H123.8A22.723,22.723,0,0,0,101.085,603.8v45.424A22.723,22.723,0,0,0,123.8,671.934h45.424a22.723,22.723,0,0,0,22.712-22.712v-4.543a4.542,4.542,0,0,1,9.085,0Z" transform="translate(-88 -564)" fill="#354c9e" fill-rule="evenodd"/>
+    </g>
+  </g>
+</svg>

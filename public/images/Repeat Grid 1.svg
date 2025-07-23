@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="33.75" height="22.5" viewBox="0 0 33.75 22.5">
+  <defs>
+    <clipPath id="clip-path">
+      <rect width="33.75" height="22.5" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="Repeat_Grid_1" data-name="Repeat Grid 1" clip-path="url(#clip-path)">
+    <g transform="translate(-1026.25 -605)">
+      <path id="Icon_ionic-md-cloud-upload" data-name="Icon ionic-md-cloud-upload" d="M28.336,15.258A10.529,10.529,0,0,0,8.649,12.445a8.427,8.427,0,0,0,.914,16.8H27.844a7.052,7.052,0,0,0,7.031-7.031A6.945,6.945,0,0,0,28.336,15.258ZM20.25,19.406V24.75h-4.5V19.406H10.969L18,12.375l7.031,7.031Z" transform="translate(1025.125 598.25)" fill="#f47321"/>
+    </g>
+  </g>
+</svg>

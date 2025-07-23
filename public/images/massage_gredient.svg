@@ -1,0 +1,10 @@
+<svg id="_6eb0c9ca2210554d9f053a9f1373bebe" data-name="6eb0c9ca2210554d9f053a9f1373bebe" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="35" height="35" viewBox="0 0 35 35">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.218" y1="-8.831" x2="1.218" y2="-8.831" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#045fa0"/>
+      <stop offset="1" stop-color="#92c3e6"/>
+    </linearGradient>
+  </defs>
+  <path id="Path_39792" data-name="Path 39792" d="M0,27.417V7.583A7.568,7.568,0,0,1,7.583,0H27.417A7.568,7.568,0,0,1,35,7.583V27.417A7.568,7.568,0,0,1,27.417,35H7.583A7.587,7.587,0,0,1,0,27.417Z" transform="translate(0 0)" fill-rule="evenodd" fill="url(#linear-gradient)"/>
+  <path id="Path_39793" data-name="Path 39793" d="M41.625,48.517a1.782,1.782,0,0,1-.875.233h-21a1.7,1.7,0,0,1-.875-.233l7-7L27.6,43.238a3.564,3.564,0,0,0,2.654.992,3.609,3.609,0,0,0,2.654-.992l1.721-1.721Zm.613-.642-7-7,7-7a1.782,1.782,0,0,1,.233.875V47a1.327,1.327,0,0,1-.233.875Zm-24,0A1.782,1.782,0,0,1,18,47V34.75a1.7,1.7,0,0,1,.233-.875l7,7ZM41.625,33.233,32.262,42.6a3.05,3.05,0,0,1-4.025,0l-9.363-9.363A1.782,1.782,0,0,1,19.75,33h21A1.782,1.782,0,0,1,41.625,33.233Z" transform="translate(-12.75 -23.375)" fill="#fff" fill-rule="evenodd"/>
+</svg>

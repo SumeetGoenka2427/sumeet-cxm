@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+  <g id="smiley" transform="translate(0.408 0.408)">
+    <circle id="Ellipse_591" data-name="Ellipse 591" cx="28" cy="28" r="28" transform="translate(-0.408 -0.408)" fill="#51b077"/>
+    <path id="Path_18436" data-name="Path 18436" d="M111.833,246.464c-8.08,0-14.414-4.739-16.944-12.676a1.983,1.983,0,0,1,1.169-2.479,1.837,1.837,0,0,1,2.352,1.232c.959,3.009,4.187,10.007,13.422,10.007a13.55,13.55,0,0,0,8.9-3,14.477,14.477,0,0,0,4.516-6.986,1.84,1.84,0,0,1,2.338-1.262,1.981,1.981,0,0,1,1.2,2.464,18.387,18.387,0,0,1-5.757,8.862,17.058,17.058,0,0,1-11.194,3.835Z" transform="translate(-84.241 -199.205)"/>
+    <circle id="Ellipse_592" data-name="Ellipse 592" cx="3.395" cy="3.395" r="3.395" transform="translate(12.654 16.739)"/>
+    <circle id="Ellipse_593" data-name="Ellipse 593" cx="3.395" cy="3.395" r="3.395" transform="translate(35.74 16.739)"/>
+  </g>
+</svg>

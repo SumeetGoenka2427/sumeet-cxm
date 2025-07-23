@@ -17,7 +17,7 @@ class CrosstabDashboard extends Component
 
     public function mount()
     {
-        $filePath = storage_path('app/public/excel/demo-data.xlsx');
+        $filePath = public_path('excel/demo-data.xlsx');
         $rows = Excel::toArray([], $filePath)[0];
 
         $this->headers = array_map('trim', $rows[0]);

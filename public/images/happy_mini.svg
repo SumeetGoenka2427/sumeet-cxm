@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g id="happy_mini" transform="translate(-3.456 -3.456)">
+    <path id="Path_187" data-name="Path 187" d="M24,0A24,24,0,1,1,0,24,24,24,0,0,1,24,0Z" transform="translate(3.456 3.456)" fill="#ffce00"/>
+    <g id="Group_150" data-name="Group 150" transform="translate(13.12 20.893)">
+      <g id="Group_147" data-name="Group 147" transform="translate(22.396)">
+        <g id="Group_146" data-name="Group 146">
+          <path id="Path_80" data-name="Path 80" d="M355.077,71.817a.373.373,0,0,0,.571-.313V71.5a3.139,3.139,0,1,0-6.278,0V71.5a.375.375,0,0,0,.571.313,4.883,4.883,0,0,1,5.137,0Z" transform="translate(-349.37 -68.36)" fill="#562912"/>
+        </g>
+      </g>
+      <g id="Group_149" data-name="Group 149" transform="translate(0)">
+        <g id="Group_148" data-name="Group 148">
+          <path id="Path_81" data-name="Path 81" d="M314.267,71.817a.373.373,0,0,0,.571-.313V71.5a3.139,3.139,0,1,0-6.278,0V71.5a.375.375,0,0,0,.571.313,4.884,4.884,0,0,1,5.137,0Z" transform="translate(-308.56 -68.36)" fill="#562912"/>
+        </g>
+      </g>
+    </g>
+    <g id="Group_153" data-name="Group 153" transform="translate(16.424 32.148)">
+      <g id="Group_152" data-name="Group 152">
+        <g id="Group_151" data-name="Group 151">
+          <path id="Path_82" data-name="Path 82" d="M325.743,94.829a16.007,16.007,0,0,1-10.789-4.215,1.161,1.161,0,0,1,1.58-1.7,13.6,13.6,0,0,0,18.181.214,1.162,1.162,0,1,1,1.542,1.74A15.845,15.845,0,0,1,325.743,94.829Z" transform="translate(-314.581 -88.601)" fill="#562912"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

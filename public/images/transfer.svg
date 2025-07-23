@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="90" height="90" viewBox="0 0 90 90">
+  <defs>
+    <filter id="Ellipse_754" x="0" y="0" width="90" height="90" filterUnits="userSpaceOnUse">
+      <feOffset input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Group_37929" data-name="Group 37929" transform="translate(-2867 4310)">
+    <g transform="matrix(1, 0, 0, 1, 2867, -4310)" filter="url(#Ellipse_754)">
+      <circle id="Ellipse_754-2" data-name="Ellipse 754" cx="36" cy="36" r="36" transform="translate(9 9)" fill="rgba(113,157,255,0.18)"/>
+    </g>
+    <g id="Group_37945" data-name="Group 37945" transform="translate(2832.604 -4376.269)">
+      <g id="Group_37886" data-name="Group 37886" transform="translate(68.67 93.347)">
+        <path id="Path_20215" data-name="Path 20215" d="M93.5,102.654V98.2H79.7v4.453a3.472,3.472,0,0,1-2.108,3.193h0a3.472,3.472,0,0,0-2.108,3.193V132.23H97.715V109.039a3.472,3.472,0,0,0-2.108-3.193h0A3.473,3.473,0,0,1,93.5,102.654Z" transform="translate(-75.489 -95.748)" fill="#354c9e"/>
+        <rect id="Rectangle_5625" data-name="Rectangle 5625" width="17.321" height="4.905" transform="translate(2.453)" fill="#fff"/>
+        <g id="Group_37885" data-name="Group 37885" transform="translate(3.526)">
+          <line id="Line_564" data-name="Line 564" y2="4.906" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_565" data-name="Line 565" y2="4.906" transform="translate(1.686)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_566" data-name="Line 566" y2="4.906" transform="translate(3.372)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_567" data-name="Line 567" y2="4.906" transform="translate(5.058)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_568" data-name="Line 568" y2="4.906" transform="translate(6.744)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_569" data-name="Line 569" y2="4.906" transform="translate(8.431)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_570" data-name="Line 570" y2="4.906" transform="translate(10.117)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_571" data-name="Line 571" y2="4.906" transform="translate(11.803)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_572" data-name="Line 572" y2="4.906" transform="translate(13.489)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_573" data-name="Line 573" y2="4.906" transform="translate(15.175)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+        </g>
+        <rect id="Rectangle_5626" data-name="Rectangle 5626" width="17.321" height="12.723" transform="translate(2.453 16.402)" fill="#fff"/>
+        <rect id="Rectangle_5627" data-name="Rectangle 5627" width="13.489" height="3.219" transform="translate(3.526 17.934)" fill="#95aaea"/>
+        <rect id="Rectangle_5628" data-name="Rectangle 5628" width="10.117" height="1.839" transform="translate(3.526 22.674)" fill="#d6e1fe"/>
+        <rect id="Rectangle_5629" data-name="Rectangle 5629" width="10.117" height="1.839" transform="translate(3.526 25.433)" fill="#d6e1fe"/>
+      </g>
+      <g id="Group_37888" data-name="Group 37888" transform="translate(85.894 109.976)">
+        <path id="Path_20216" data-name="Path 20216" d="M115.958,127.954v-1.393a1.581,1.581,0,0,0-1.58-1.58h-5.725a1.58,1.58,0,0,0-1.58,1.58v1.393a1.58,1.58,0,0,1-1.357,1.564h0a1.581,1.581,0,0,0-1.357,1.564v11.949h14.316V131.083a1.58,1.58,0,0,0-1.357-1.564h0A1.581,1.581,0,0,1,115.958,127.954Z" transform="translate(-104.358 -123.179)" fill="#354c9e" stroke="#567acc" stroke-width="0.2"/>
+        <rect id="Rectangle_5630" data-name="Rectangle 5630" width="11.157" height="5.315" transform="translate(1.579 0)" fill="#fff"/>
+        <g id="Group_37887" data-name="Group 37887" transform="translate(2.27 0)">
+          <line id="Line_574" data-name="Line 574" y2="5.315" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_575" data-name="Line 575" y2="5.315" transform="translate(1.086)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_576" data-name="Line 576" y2="5.315" transform="translate(2.172)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_577" data-name="Line 577" y2="5.315" transform="translate(3.258)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_578" data-name="Line 578" y2="5.315" transform="translate(4.344)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_579" data-name="Line 579" y2="5.315" transform="translate(5.43)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_580" data-name="Line 580" y2="5.315" transform="translate(6.516)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_581" data-name="Line 581" y2="5.315" transform="translate(7.602)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_582" data-name="Line 582" y2="5.315" transform="translate(8.688)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+          <line id="Line_583" data-name="Line 583" y2="5.315" transform="translate(9.774)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+        </g>
+        <rect id="Rectangle_5631" data-name="Rectangle 5631" width="11.157" height="8.194" transform="translate(1.579 8.853)" fill="#fff"/>
+        <rect id="Rectangle_5632" data-name="Rectangle 5632" width="8.688" height="2.073" transform="translate(2.27 9.84)" fill="#95aaea"/>
+        <rect id="Rectangle_5633" data-name="Rectangle 5633" width="6.516" height="1.185" transform="translate(2.27 12.893)" fill="#d6e1fe"/>
+        <rect id="Rectangle_5634" data-name="Rectangle 5634" width="6.516" height="1.185" transform="translate(2.27 14.67)" fill="#d6e1fe"/>
+      </g>
+      <g id="Group_37889" data-name="Group 37889" transform="translate(58.583 92.247)">
+        <path id="Path_20217" data-name="Path 20217" d="M69.121,118.934V116.6H61.543v2.334a4.124,4.124,0,0,1-1.48,3.165h0a4.124,4.124,0,0,0-1.48,3.165v13.183a1.666,1.666,0,0,0,1.666,1.666H70.416a1.666,1.666,0,0,0,1.666-1.666V125.264A4.124,4.124,0,0,0,70.6,122.1h0A4.122,4.122,0,0,1,69.121,118.934Z" transform="translate(-58.583 -102.07)" fill="#354c9e"/>
+        <rect id="Rectangle_5635" data-name="Rectangle 5635" width="13.498" height="10.857" transform="translate(0 24.226)" fill="#fff"/>
+        <rect id="Rectangle_5636" data-name="Rectangle 5636" width="3.418" height="10.857" transform="translate(0 24.226)" fill="#99b8ff"/>
+        <path id="Path_20218" data-name="Path 20218" d="M69.588,100.829l-.421-3.805a2.044,2.044,0,0,0-.888-1.545h0a1.243,1.243,0,0,1-.544-1.027V93.49a1.243,1.243,0,0,0-1.243-1.243h0a1.243,1.243,0,0,0-1.243,1.243v.961a1.243,1.243,0,0,1-.544,1.027h0a2.042,2.042,0,0,0-.888,1.545l-.421,3.805a1.94,1.94,0,0,1-1.936,1.8h0v5.683H71.524v-5.683h0A1.942,1.942,0,0,1,69.588,100.829Z" transform="translate(-59.743 -92.247)" fill="#fff"/>
+        <rect id="Rectangle_5637" data-name="Rectangle 5637" width="10.064" height="5.684" transform="translate(1.717 10.386)" fill="#fff"/>
+        <line id="Line_584" data-name="Line 584" x2="10.044" transform="translate(1.717 10.386)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+        <line id="Line_585" data-name="Line 585" y2="5.675" transform="translate(2.659 10.366)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+        <line id="Line_586" data-name="Line 586" y2="5.675" transform="translate(3.817 10.366)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+        <line id="Line_587" data-name="Line 587" y2="5.675" transform="translate(4.977 10.366)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+        <line id="Line_588" data-name="Line 588" y2="5.675" transform="translate(6.135 10.366)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+        <line id="Line_589" data-name="Line 589" y2="5.675" transform="translate(7.294 10.366)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+        <line id="Line_590" data-name="Line 590" y2="5.675" transform="translate(8.453 10.366)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+        <line id="Line_591" data-name="Line 591" y2="5.675" transform="translate(9.611 10.366)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+        <line id="Line_592" data-name="Line 592" y2="5.675" transform="translate(10.771 10.366)" fill="none" stroke="#95aaea" stroke-width="0.425"/>
+        <line id="Line_593" data-name="Line 593" x2="6.709" transform="translate(4.523 31.057)" fill="none" stroke="#ccc" stroke-width="0.425"/>
+        <line id="Line_594" data-name="Line 594" x2="6.709" transform="translate(4.523 32.478)" fill="none" stroke="#ccc" stroke-width="0.425"/>
+        <line id="Line_595" data-name="Line 595" x2="6.709" transform="translate(4.523 33.899)" fill="none" stroke="#ccc" stroke-width="0.425"/>
+      </g>
+    </g>
+  </g>
+</svg>

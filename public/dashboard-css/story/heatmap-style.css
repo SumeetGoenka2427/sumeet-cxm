@@ -1,0 +1,256 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+.fs-7 {
+    font-size: 14px !important;
+}
+
+.fs-8 {
+    font-size: 12px !important;
+}
+
+.bg-light {
+    background: #f0f0f0 !important;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.dots {
+    min-width: 5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 100px;
+    background: currentColor;
+    display: block;
+}
+
+.cardBox {
+    box-shadow: 0px 0px 6px #0000001A;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 15px;
+}
+
+.cardHead {
+    margin-bottom: 30px;
+}
+
+.cardHead h3 {
+    color: #414141;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 9;
+    padding: 21px 0px;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .075);
+}
+
+.right-side-menu a {
+    padding: 0px 10px;
+    display: block;
+    color: #818e94;
+    font-size: 13px;
+}
+
+.right-side-menu a:hover {
+    color: #f27421;
+}
+
+.right-side-menu a img {
+    height: 30px;
+}
+
+.toggleTheme img:nth-child(2) {
+    display: none;
+}
+
+.dashboardMain {
+    padding-top: 80px;
+}
+
+.textOrange {
+    color: #F47321 !important;
+}
+
+.filterCont h6 {
+    color: #f27421;
+    font-size: 14px;
+}
+
+.filterCont span,
+.calenderCont span {
+    display: block;
+    font-size: 14px;
+    color: #707070;
+}
+
+.calenderCont h6 {
+    font-size: 14px;
+    margin: 0;
+    color: #354C9E;
+    text-align: end;
+}
+
+.calenderMenuman {
+    border: 0;
+    inset: 4px auto auto -100px !important;
+}
+
+.calenderMenuman::before {
+
+    content: "";
+    position: absolute;
+    left: 73%;
+    border-right: 10px solid transparent;
+    border-left: 10px solid transparent;
+    border-bottom: 10px solid #ffffff;
+    z-index: 1;
+    top: -10px;
+}
+
+.calenderMenuman li a {
+    font-size: 13px;
+}
+
+.switch-field {
+    display: flex;
+    overflow: hidden;
+    border-radius: 100px;
+    background-color: #f3f3f3;
+    border-radius: 100px;
+
+}
+
+.switch-field input {
+    position: absolute !important;
+    clip: rect(0, 0, 0, 0);
+    height: 1px;
+    width: 1px;
+    border: 0;
+    overflow: hidden;
+}
+
+.switch-field label {
+    background-color: #f3f3f3;
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 14px;
+    line-height: 1;
+    text-align: center;
+    padding: 8px 16px;
+    transition: all 0.1s ease-in-out;
+}
+
+.switch-field label:hover {
+    cursor: pointer;
+}
+
+.switch-field input:checked+label {
+    background-color: #F47321;
+    box-shadow: none;
+    color: #fff;
+    border-radius: 100px;
+    padding: 10px 20px;
+}
+
+.switch-field label:first-of-type {
+    border-radius: 4px 0 0 4px;
+}
+
+.switch-field label:last-of-type {
+    border-radius: 0 4px 4px 0;
+}
+
+.secondHeader {
+    box-shadow: 1px 0px 10px #0000001A;
+    padding: 16px 10px;
+    margin: 6px 0px;
+}
+
+.regionWise {
+    background: #F8F8F8 url(../images/hand-icon.svg);
+    background-position: bottom right;
+    background-size: 90px;
+    background-repeat: no-repeat;
+    box-shadow: 2px 0px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.regionWise ul li {
+    display: block;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: #414141;
+    position: relative;
+    padding-left: 15px;
+}
+.regionWise ul li:before{
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 100px;
+    background: #F47321;
+}
+
+.tableDiv .table {
+    border: none;
+    margin: 0;
+}
+.tableDiv .table thead tr th {
+    font-size: 13px;
+    font-weight: 900;
+    color: #1D5A7F;
+    background: #F5F5F5;
+    padding: 14px 14px;
+    vertical-align: middle;
+    border: none;
+    white-space: nowrap;
+    width: 5%;
+}
+.tableDiv .table tbody tr td {
+    font-size: 13px;
+    font-weight: 400;
+    color: #1B1B1B;
+    padding: 14px 14px;
+    border: none;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.tableDiv .table>tbody>tr:nth-of-type(even)>* {
+    background: #EEF3FB;
+}
+.tableDiv .table tbody tr td.inferenceTd{
+    white-space: normal;
+    width: 30%;
+}

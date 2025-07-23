@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="558" height="153" viewBox="0 0 558 153">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_5371" data-name="Rectangle 5371" width="558" height="152" transform="translate(2180 3437.21)" fill="#fff"/>
+    </clipPath>
+    <filter id="Ellipse_615" x="271" y="55" width="164" height="168" filterUnits="userSpaceOnUse">
+      <feOffset input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-color="#f58542" flood-opacity="0.239"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Ellipse_614" x="104" y="44" width="130" height="133" filterUnits="userSpaceOnUse">
+      <feOffset input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-2"/>
+      <feFlood flood-color="#f58542" flood-opacity="0.239"/>
+      <feComposite operator="in" in2="blur-2"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Ellipse_609" x="-41" y="18" width="181" height="185" filterUnits="userSpaceOnUse">
+      <feOffset input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-3"/>
+      <feFlood flood-color="#239f47" flood-opacity="0.271"/>
+      <feComposite operator="in" in2="blur-3"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Ellipse_609-2" x="-41" y="18" width="181" height="185" filterUnits="userSpaceOnUse">
+      <feOffset dy="1" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-4"/>
+      <feFlood flood-color="#239f47" flood-opacity="0.271" result="color"/>
+      <feComposite operator="out" in="SourceGraphic" in2="blur-4"/>
+      <feComposite operator="in" in="color"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+    <filter id="Ellipse_613" x="383" y="18" width="200" height="205" filterUnits="userSpaceOnUse">
+      <feOffset input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-5"/>
+      <feFlood flood-color="#239f47" flood-opacity="0.271"/>
+      <feComposite operator="in" in2="blur-5"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Ellipse_613-2" x="383" y="18" width="200" height="205" filterUnits="userSpaceOnUse">
+      <feOffset dy="1" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-6"/>
+      <feFlood flood-color="#239f47" flood-opacity="0.271" result="color-2"/>
+      <feComposite operator="out" in="SourceGraphic" in2="blur-6"/>
+      <feComposite operator="in" in="color-2"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+    <filter id="Ellipse_612" x="282" y="79" width="164" height="168" filterUnits="userSpaceOnUse">
+      <feOffset input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-7"/>
+      <feFlood flood-color="#239f47" flood-opacity="0.271"/>
+      <feComposite operator="in" in2="blur-7"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Ellipse_612-2" x="282" y="79" width="164" height="168" filterUnits="userSpaceOnUse">
+      <feOffset dy="1" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-8"/>
+      <feFlood flood-color="#239f47" flood-opacity="0.271" result="color-3"/>
+      <feComposite operator="out" in="SourceGraphic" in2="blur-8"/>
+      <feComposite operator="in" in="color-3"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+    <filter id="Ellipse_610" x="94" y="72" width="130" height="133" filterUnits="userSpaceOnUse">
+      <feOffset input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-9"/>
+      <feFlood flood-color="#239f47" flood-opacity="0.271"/>
+      <feComposite operator="in" in2="blur-9"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Ellipse_610-2" x="94" y="72" width="130" height="133" filterUnits="userSpaceOnUse">
+      <feOffset dy="1" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-10"/>
+      <feFlood flood-color="#239f47" flood-opacity="0.271" result="color-4"/>
+      <feComposite operator="out" in="SourceGraphic" in2="blur-10"/>
+      <feComposite operator="in" in="color-4"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+    <filter id="Ellipse_611" x="200" y="93" width="108" height="112" filterUnits="userSpaceOnUse">
+      <feOffset input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-11"/>
+      <feFlood flood-color="#239f47" flood-opacity="0.271"/>
+      <feComposite operator="in" in2="blur-11"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Ellipse_611-2" x="200" y="93" width="108" height="112" filterUnits="userSpaceOnUse">
+      <feOffset dy="1" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-12"/>
+      <feFlood flood-color="#239f47" flood-opacity="0.271" result="color-5"/>
+      <feComposite operator="out" in="SourceGraphic" in2="blur-12"/>
+      <feComposite operator="in" in="color-5"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Group_38886" data-name="Group 38886" transform="translate(-1321 -2079)">
+    <rect id="Rectangle_5372" data-name="Rectangle 5372" width="558" height="138" rx="10" transform="translate(1321 2079)" fill="#239f47"/>
+    <g id="Mask_Group_10" data-name="Mask Group 10" transform="translate(-859 -1357.21)" clip-path="url(#clip-path)">
+      <g id="Group_37055" data-name="Group 37055" transform="translate(2130 3443.497)">
+        <g transform="matrix(1, 0, 0, 1, 50, -7.29)" filter="url(#Ellipse_615)">
+          <ellipse id="Ellipse_615-2" data-name="Ellipse 615" cx="73" cy="75" rx="73" ry="75" transform="translate(280 64)" fill="#fff" opacity="0.25"/>
+        </g>
+        <g transform="matrix(1, 0, 0, 1, 50, -7.29)" filter="url(#Ellipse_614)">
+          <ellipse id="Ellipse_614-2" data-name="Ellipse 614" cx="56" cy="57.5" rx="56" ry="57.5" transform="translate(113 53)" fill="#fff" opacity="0.25"/>
+        </g>
+        <g data-type="innerShadowGroup">
+          <g transform="matrix(1, 0, 0, 1, 50, -7.29)" filter="url(#Ellipse_609)">
+            <ellipse id="Ellipse_609-3" data-name="Ellipse 609" cx="81.5" cy="83.5" rx="81.5" ry="83.5" transform="translate(-32 27)" fill="#fff"/>
+          </g>
+          <g transform="matrix(1, 0, 0, 1, 50, -7.29)" filter="url(#Ellipse_609-2)">
+            <ellipse id="Ellipse_609-4" data-name="Ellipse 609" cx="81.5" cy="83.5" rx="81.5" ry="83.5" transform="translate(-32 27)" fill="#fff"/>
+          </g>
+        </g>
+        <g data-type="innerShadowGroup">
+          <g transform="matrix(1, 0, 0, 1, 50, -7.29)" filter="url(#Ellipse_613)">
+            <ellipse id="Ellipse_613-3" data-name="Ellipse 613" cx="91" cy="93.5" rx="91" ry="93.5" transform="translate(392 27)" fill="#fff"/>
+          </g>
+          <g transform="matrix(1, 0, 0, 1, 50, -7.29)" filter="url(#Ellipse_613-2)">
+            <ellipse id="Ellipse_613-4" data-name="Ellipse 613" cx="91" cy="93.5" rx="91" ry="93.5" transform="translate(392 27)" fill="#fff"/>
+          </g>
+        </g>
+        <g data-type="innerShadowGroup">
+          <g transform="matrix(1, 0, 0, 1, 50, -7.29)" filter="url(#Ellipse_612)">
+            <ellipse id="Ellipse_612-3" data-name="Ellipse 612" cx="73" cy="75" rx="73" ry="75" transform="translate(291 88)" fill="#fff"/>
+          </g>
+          <g transform="matrix(1, 0, 0, 1, 50, -7.29)" filter="url(#Ellipse_612-2)">
+            <ellipse id="Ellipse_612-4" data-name="Ellipse 612" cx="73" cy="75" rx="73" ry="75" transform="translate(291 88)" fill="#fff"/>
+          </g>
+        </g>
+        <g data-type="innerShadowGroup">
+          <g transform="matrix(1, 0, 0, 1, 50, -7.29)" filter="url(#Ellipse_610)">
+            <ellipse id="Ellipse_610-3" data-name="Ellipse 610" cx="56" cy="57.5" rx="56" ry="57.5" transform="translate(103 81)" fill="#fff"/>
+          </g>
+          <g transform="matrix(1, 0, 0, 1, 50, -7.29)" filter="url(#Ellipse_610-2)">
+            <ellipse id="Ellipse_610-4" data-name="Ellipse 610" cx="56" cy="57.5" rx="56" ry="57.5" transform="translate(103 81)" fill="#fff"/>
+          </g>
+        </g>
+        <g data-type="innerShadowGroup">
+          <g transform="matrix(1, 0, 0, 1, 50, -7.29)" filter="url(#Ellipse_611)">
+            <ellipse id="Ellipse_611-3" data-name="Ellipse 611" cx="45" cy="47" rx="45" ry="47" transform="translate(209 102)" fill="#fff"/>
+          </g>
+          <g transform="matrix(1, 0, 0, 1, 50, -7.29)" filter="url(#Ellipse_611-2)">
+            <ellipse id="Ellipse_611-4" data-name="Ellipse 611" cx="45" cy="47" rx="45" ry="47" transform="translate(209 102)" fill="#fff"/>
+          </g>
+        </g>
+        <rect id="Rectangle_5373" data-name="Rectangle 5373" width="15" height="107" rx="7.5" transform="translate(587 3.713)" fill="#fff" opacity="0.25"/>
+        <rect id="Rectangle_5374" data-name="Rectangle 5374" width="15" height="107" rx="7.5" transform="translate(549 56.713) rotate(90)" fill="#fff" opacity="0.25"/>
+        <rect id="Rectangle_5375" data-name="Rectangle 5375" width="15" height="54" rx="7.5" transform="matrix(0.899, 0.438, -0.438, 0.899, 72.985, -9.301)" fill="#fff" opacity="0.25"/>
+      </g>
+    </g>
+  </g>
+</svg>

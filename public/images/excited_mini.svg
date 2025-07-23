@@ -1,0 +1,24 @@
+<svg id="excited_mini" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <path id="Path_188" data-name="Path 188" d="M24,0A24,24,0,1,1,0,24,24,24,0,0,1,24,0Z" transform="translate(0)" fill="#84d53b"/>
+  <g id="Group_88" data-name="Group 88" transform="translate(11.033 12.02)">
+    <g id="Group_86" data-name="Group 86" transform="translate(20.694)">
+      <path id="Path_49" data-name="Path 49" d="M227.5,220.531a4.89,4.89,0,0,1-.429,2.042.669.669,0,0,1-.987.293,2.032,2.032,0,0,0-1.207-.417,1.975,1.975,0,0,0-1.2.417.669.669,0,0,1-.987-.293,4.889,4.889,0,0,1-.429-2.042c0-2.047,1.173-3.711,2.611-3.711S227.5,218.484,227.5,220.531Z" transform="translate(-222.27 -216.82)" fill="#562912"/>
+    </g>
+    <g id="Group_87" data-name="Group 87">
+      <path id="Path_50" data-name="Path 50" d="M190.814,220.531a4.889,4.889,0,0,1-.429,2.042.669.669,0,0,1-.987.293,2.032,2.032,0,0,0-1.207-.417,1.963,1.963,0,0,0-1.2.417.669.669,0,0,1-.987-.293,4.889,4.889,0,0,1-.429-2.042c0-2.047,1.168-3.711,2.611-3.711S190.814,218.484,190.814,220.531Z" transform="translate(-185.58 -216.82)" fill="#562912"/>
+    </g>
+  </g>
+  <g id="Group_93" data-name="Group 93" transform="translate(10.518 24.971)">
+    <g id="Group_89" data-name="Group 89" transform="translate(0)">
+      <path id="Path_51" data-name="Path 51" d="M185.74,240.31a1.087,1.087,0,0,0-1.032,1.393c1.275,4.653,6.8,8.161,13.435,8.161,6.678,0,12.222-3.548,13.457-8.246a1.063,1.063,0,0,0-1.049-1.3H185.74Z" transform="translate(-184.667 -240.31)" fill="#562912"/>
+    </g>
+    <g id="Group_92" data-name="Group 92" transform="translate(3.888 0.006)">
+      <g id="Group_90" data-name="Group 90">
+        <path id="Path_52" data-name="Path 52" d="M201.143,242.142a24.462,24.462,0,0,0,9.577-1.822H191.56A24.615,24.615,0,0,0,201.143,242.142Z" transform="translate(-191.56 -240.32)" fill="#fff"/>
+      </g>
+      <g id="Group_91" data-name="Group 91" transform="translate(4.935 7.011)">
+        <path id="Path_53" data-name="Path 53" d="M205.189,252.75a7,7,0,0,0-4.879,1.929,18.006,18.006,0,0,0,4.653.6,17.764,17.764,0,0,0,5.008-.711A7.067,7.067,0,0,0,205.189,252.75Z" transform="translate(-200.31 -252.75)" fill="#cc342f"/>
+      </g>
+    </g>
+  </g>
+</svg>

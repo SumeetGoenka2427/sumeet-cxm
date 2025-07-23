@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="177" height="169" viewBox="0 0 177 169">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_5179" data-name="Rectangle 5179" width="177" height="169" rx="10" transform="translate(1703 237)" fill="#354c9e"/>
+    </clipPath>
+  </defs>
+  <g id="Mask_Group_6" data-name="Mask Group 6" transform="translate(-1703 -237)" opacity="0.5" clip-path="url(#clip-path)">
+    <g id="Group_45486" data-name="Group 45486" transform="translate(1693 -778.919)">
+      <rect id="Rectangle_20471" data-name="Rectangle 20471" width="37.51" height="52.514" transform="translate(14.253 1109.9)" fill="#4bbfeb"/>
+      <path id="Path_39900" data-name="Path 39900" d="M10.7,39,6,43.7V49L16.008,39Zm10.608,0L6,54.3v5.3L26.615,39Zm10.608,0L6,64.912v5.311L37.223,39h-5.3Zm10.608,0L6,75.527v5.311L43.51,43.321V39h-.983Zm.983,9.625L7.178,84.964,9.83,87.616,43.51,53.929V48.621Zm0,10.611L12.485,90.268l1.245,1.245h2.813L43.51,64.54v-5.3Z" transform="translate(8.253 1070.908)" fill="#576d7e" fill-rule="evenodd"/>
+      <rect id="Rectangle_20472" data-name="Rectangle 20472" width="37.51" height="90.023" transform="translate(66.766 1072.39)" fill="#4bbfeb"/>
+      <rect id="Rectangle_20473" data-name="Rectangle 20473" width="37.51" height="127.533" transform="translate(119.28 1034.881)" fill="#4bbfeb"/>
+      <rect id="Rectangle_20474" data-name="Rectangle 20474" width="37.51" height="165.043" transform="translate(171.794 997.379)" fill="#4bbfeb"/>
+      <rect id="Rectangle_20475" data-name="Rectangle 20475" width="37.51" height="52.514" transform="translate(14.253 1128.655)" fill="#78c8f0"/>
+      <path id="Path_39901" data-name="Path 39901" d="M24.7,1072.391l-4.7,4.689v5.3l10.008-10H24.7Zm10.608,0L20,1087.694v5.3l20.615-20.608Zm10.608,0L20,1098.31v5.312L51.223,1072.4h-5.3Zm10.608,0L20,1108.925v5.308l37.51-37.517v-4.321h-.983Zm.983,9.629-36.332,36.336,2.652,2.652,33.68-33.684v-5.3Zm0,10.608-31.024,31.031,1.245,1.246h2.813l26.966-26.974v-5.3Zm19.678-57.746-4.674,4.689v5.3l9.978-9.977h-5.3Zm10.608,0-15.281,15.3v5.3L93.1,1034.9h-5.3Zm10.608,0L72.514,1060.8v5.3l31.193-31.2H98.4Zm10.608,0-36.5,36.5v5.307l37.51-37.51v-4.3H109.01Zm1.013,9.6-35.3,35.3,2.652,2.652,32.652-32.652v-5.3Zm0,10.608-30,30,2.652,2.652,27.348-27.349Zm0,10.608-24.7,24.7,2.652,2.652,22.044-22.037v-5.311Zm0,10.615L90.638,1095.7l2.652,2.652,16.733-16.729Zm0,10.608L95.942,1101l2.652,2.652,11.429-11.418v-5.3Zm0,10.608-8.777,8.777,2.652,2.652,6.125-6.126ZM129.7,997.375l-4.674,4.673v5.3L135,997.375h-5.3Zm10.608,0-15.281,15.262v5.307l20.585-20.589h-5.3Zm10.608,0-25.889,25.878v5.307l31.193-31.2h-5.3Zm10.608,0-36.5,36.5v5.3l37.51-37.51v-4.295h-1.013Zm1.013,9.595-35.3,35.3,2.652,2.652,32.652-32.652v-5.3Zm0,10.608-30,30,2.652,2.652,27.348-27.348v-5.3Zm0,10.608-24.7,24.7,2.652,2.652,22.044-22.037v-5.311Zm0,10.615-19.385,19.385,2.652,2.652,16.733-16.73Zm0,10.608-14.081,14.081,2.652,2.652,11.429-11.418v-5.3Zm0,10.608-8.777,8.777,2.652,2.652,6.125-6.125Z" transform="translate(46.766)" fill="#576d7e" fill-rule="evenodd"/>
+      <rect id="Rectangle_20476" data-name="Rectangle 20476" width="37.51" height="101.276" transform="translate(119.28 1079.892)" fill="#78c8f0"/>
+      <rect id="Rectangle_20477" data-name="Rectangle 20477" width="37.51" height="138.786" transform="translate(171.794 1042.383)" fill="#78c8f0"/>
+      <rect id="Rectangle_20478" data-name="Rectangle 20478" width="37.51" height="82.521" transform="translate(66.766 1098.647)" fill="#78c8f0"/>
+      <rect id="Rectangle_20479" data-name="Rectangle 20479" width="217.556" height="7.502" rx="1" transform="translate(3 1177.417)" fill="#34485c"/>
+    </g>
+  </g>
+</svg>
