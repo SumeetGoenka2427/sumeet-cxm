@@ -28,37 +28,25 @@
             color: #6c757d;
         }
     </style>
-
     <div class="container-fluid">
         <nav class="navbar navbar-expand-lg">
-            <!-- Logo -->
             <a class="navbar-brand d-flex align-items-center me-5" href="{{ route('summary.dashboard') }}">
                 <img src="{{ asset('dashboard-img/logo.svg') }}" alt="Logo" style="width: 90px; height: auto;">
             </a>
-
-            <!-- Toggle Button (Mobile) -->
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
                 aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
-            <!-- Nav Links -->
             <div class="collapse navbar-collapse" id="mainNavbar">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-
-                    <!-- Dashboard -->
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('summary.dashboard') ? 'active' : '' }}"
                             href="{{ route('summary.dashboard') }}" wire:navigate>Dashboard</a>
                     </li>
-
-                    <!-- Geo Insights -->
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('demo.dashboard') ? 'active' : '' }}"
                             href="{{ route('demo.dashboard') }}" wire:navigate>Geo Insights</a>
                     </li>
-
-                    <!-- Analysis Dropdown -->
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle {{ request()->routeIs('sentiment.chart', 'demo.nps.search', 'regionNps', 'demo.crosstab', 'googleReviews', 'wordTree') ? 'active' : '' }}"
                             href="#" id="analysisDropdown" role="button" data-bs-toggle="dropdown"
@@ -81,8 +69,6 @@
                                     href="{{ route('wordTree') }}">Keyword Tree</a></li>
                         </ul>
                     </li>
-
-                    <!-- Storytelling Dropdown -->
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle {{ request()->routeIs('story.tree', 'story.house', 'story.loyalty', 'story.360', 'story.quadrant') ? 'active' : '' }}"
                             href="#" id="storyDropdown" role="button" data-bs-toggle="dropdown"
@@ -103,27 +89,19 @@
                                     href="{{ route('story.quadrant') }}" wire:navigate>Quadrant Analysis</a></li>
                         </ul>
                     </li>
-
-                    <!-- AI Analyzer -->
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('ai.index') ? 'active' : '' }}"
                             href="{{ route('ai.index') }}">AI Analyzer</a>
                     </li>
-
-                    <!-- Social Media VOC -->
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('demo.social.media.tabs') ? 'active' : '' }}"
                             href="{{ route('demo.social.media.tabs') }}" wire:navigate>Social VOC</a>
                     </li>
-
-                    <!-- User Management -->
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('user') ? 'active' : '' }}"
                             href="{{ route('user') }}" wire:navigate>Users</a>
                     </li>
                 </ul>
-
-                <!-- Profile Dropdown -->
                 <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle d-flex align-items-center" href="#"
@@ -151,7 +129,6 @@
                         </ul>
                     </li>
                 </ul>
-
             </div>
         </nav>
     </div>
