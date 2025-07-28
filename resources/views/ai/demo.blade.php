@@ -89,7 +89,7 @@
                             placeholder="Ask me anything..." autocomplete="off" style="height: 50px">
                         <div class="input-group-append position-absolute top-0 end-0 me-1 mt-1" style="z-index: 14">
                             <button class="btn btn-primary rounded-circle ml-2 z-2" id="sendMessageBtn"
-                                style="width: 42px; height: 42px;min-width: 42px;padding: 0;">
+                                style="width: 42px; height: 42px;min-width: 42px;padding: 10px;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                     fill="currentColor" viewBox="0 0 16 16">
                                     <path

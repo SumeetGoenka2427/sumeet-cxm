@@ -9,15 +9,25 @@
         style="padding-top: 80px">
         <div class="container">
 
+            {{-- Toast Container --}}
+            @if (session('success'))
+                <div class="position-fixed top-0 end-0 p-3" style="z-index: 9999">
+                    <div class="toast align-items-center text-white bg-success border-0 show" role="alert"
+                        aria-live="assertive" aria-atomic="true">
+                        <div class="d-flex">
+                            <div class="toast-body">
+                                <i class="bi bi-check-circle-fill me-2"></i>
+                                {{ session('success') }}
+                            </div>
+                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                                aria-label="Close"></button>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
             <div class="card shadow-sm p-4">
                 <h3 class="fw-semibold fs-5 mb-3">Raise a Support Ticket</h3>
-
-                @if (session('success'))
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        {{ session('success') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                    </div>
-                @endif
 
                 <p class="text-muted mb-4">
                     Need assistance? Fill out the form below to raise a support ticket, and our team will get back to you as
@@ -76,4 +86,16 @@
 
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toastEl = document.querySelector('.toast');
+            if (toastEl) {
+                const bsToast = new bootstrap.Toast(toastEl, {
+                    delay: 3000
+                });
+                bsToast.show();
+            }
+        });
+    </script>
 @endsection
