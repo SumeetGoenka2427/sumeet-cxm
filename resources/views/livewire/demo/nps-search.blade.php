@@ -60,13 +60,21 @@
                         </tbody>
                     </table>
 
-                    <div class="mt-4 flex justify-between items-center">
-                        <button wire:click="prevPage" class="btn btn-primary"
-                            @if ($currentPage == 1) disabled @endif>Previous</button>
-                        <span class="text-sm">Page {{ $currentPage }} of {{ $totalPages }}</span>
-                        <button wire:click="nextPage" class="btn btn-primary"
-                            @if ($currentPage == $totalPages) disabled @endif>Next</button>
+                    <div class="mt-4 d-flex justify-content-center align-items-center gap-3 flex-wrap">
+                        <button wire:click="prevPage" class="btn btn-sm btn-primary"
+                            @if ($currentPage == 1) disabled @endif>
+                            Previous
+                        </button>
+
+                        <span class="text-muted small">Page {{ $currentPage }} of {{ $totalPages }}</span>
+
+                        <button wire:click="nextPage" class="btn btn-sm btn-primary"
+                            @if ($currentPage == $totalPages) disabled @endif>
+                            Next
+                        </button>
                     </div>
+
+
                 </div>
             </div>
 

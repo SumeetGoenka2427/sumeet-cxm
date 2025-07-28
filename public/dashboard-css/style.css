@@ -208,9 +208,8 @@ img {
 }
 
 .dashboardMain {
-    padding-left: 260px;
     padding-top: 148px;
-    background: url(../images/bg-img.png);
+    background-color: white !important;
     background-position: right top 50px;
     background-size: 90%;
     background-repeat: no-repeat;
@@ -218,9 +217,8 @@ img {
 }
 
 .dashboardMainNew {
-    padding-left: 260px;
     padding-top: 100px;
-    background: url(../images/bg-img.png);
+    background-color: white;
     background-position: right top 50px;
     background-size: 90%;
     background-repeat: no-repeat;
@@ -318,9 +316,9 @@ img {
     padding: 10px 20px;
     position: fixed;
     top: 69px;
-    left: 260px;
+    left: 0px;
     z-index: 970;
-    width: calc(100% - 260px);
+    width: 100%;
     background: #fff;
 }
 
@@ -690,7 +688,7 @@ img {
 }
 
 .tabs-al-cloud .nav-link.active {
-    background-color: #ffcb05;
+    background-color: #3cba84;
     border: 0;
     color: #fff;
 }

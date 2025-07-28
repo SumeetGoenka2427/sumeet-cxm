@@ -34,49 +34,71 @@
         <div class="container-fluid">
 
             <div class="cardBox mb-3">
-                <div class="row mb-3  px-md-1 scrollSection" id="summarySection">
+                <div class="row mb-3 px-md-1 scrollSection" id="summarySection">
+
                     <div class="col-md-3 px-md-2">
-                        <div class="cardBox countResponase h-100 ">
+                        <div class="cardBox countResponase h-100 position-relative">
                             <p>Data Triggered</p>
                             <div class="row">
                                 <div class="col-6">
                                     <b class="border-end-0">1570</b>
                                 </div>
                             </div>
+                            <figure class="m-0 position-absolute top-0 end-0 p-2">
+                                <img src="{{ asset('images/rightgreen.svg') }}" alt="Data Triggered" width="40"
+                                    height="40">
+                            </figure>
                         </div>
                     </div>
+
                     <div class="col-md-3 px-md-2">
-                        <div class="cardBox countResponase h-100">
+                        <div class="cardBox countResponase h-100 position-relative">
                             <p>Response Received</p>
                             <div class="row">
                                 <div class="col-6">
                                     <b class="border-end-0">120</b>
                                 </div>
                             </div>
+                            <figure class="m-0 position-absolute top-0 end-0 p-2">
+                                <img src="{{ asset('images/contactresponded.svg') }}" alt="Response Received"
+                                    width="40" height="40">
+                            </figure>
                         </div>
                     </div>
+
                     <div class="col-md-3 px-md-2">
-                        <div class="cardBox countResponase h-100">
-                            <p>Response % </p>
+                        <div class="cardBox countResponase h-100 position-relative">
+                            <p>Response %</p>
                             <div class="row">
                                 <div class="col-6">
                                     <b class="border-end-0">8%</b>
                                 </div>
                             </div>
+                            <figure class="m-0 position-absolute top-0 end-0 p-2">
+                                <img src="{{ asset('images/sentiment-score.svg') }}" alt="Response %" width="40"
+                                    height="40">
+                            </figure>
                         </div>
                     </div>
+
                     <div class="col-md-3 px-md-2">
-                        <div class="cardBox countResponase h-100">
+                        <div class="cardBox countResponase h-100 position-relative">
                             <p>NPS Score</p>
                             <div class="row">
                                 <div class="col-6">
                                     <b class="border-end-0">77</b>
                                 </div>
                             </div>
+                            <figure class="m-0 position-absolute top-0 end-0 p-2">
+                                <img src="{{ asset('images/loyaltyshift.svg') }}" alt="NPS Score" width="40"
+                                    height="40">
+                            </figure>
                         </div>
                     </div>
+
                 </div>
             </div>
+
 
             <div class="cardBox mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -127,7 +149,6 @@
                     <h3 class="fs-6 fw-bold m-0">Month Wise Summary</h3>
                 </div>
 
-                <!-- Tabs -->
                 <ul class="nav nav-tabs mb-3" id="summaryTabs" role="tablist">
                     <li class="nav-item" role="presentation">
                         <button class="nav-link active" id="customer-tab" data-bs-toggle="tab"
@@ -136,7 +157,8 @@
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="painter-tab" data-bs-toggle="tab" data-bs-target="#painter"
-                            type="button" role="tab" aria-controls="painter" aria-selected="false">Painter</button>
+                            type="button" role="tab" aria-controls="painter"
+                            aria-selected="false">Painter</button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="partner-tab" data-bs-toggle="tab" data-bs-target="#partner"

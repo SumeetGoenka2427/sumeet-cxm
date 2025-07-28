@@ -795,9 +795,6 @@ body {
      display: block;
      margin-top:5px;
  } */
-.navbar {
-  padding: 21px 0px;
-}
 
 .navbar-brand img{
   width: 130px !important;
@@ -1686,10 +1683,6 @@ a {
 
 .setRemindr .form-grp span {
   cursor: pointer;
-}
-
-.main-dash-sec {
-  background-color: #F4F7FC !important;
 }
 
 .remiderUpdateBox h4 span {
@@ -4792,10 +4785,6 @@ width: 90% !important;
 
   .right-side-menu a img {
     height: 25px;
-  }
-
-  .navbar {
-    padding: 8px 0px;
   }
 
   .navbar-brand {
