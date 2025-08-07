@@ -1,4 +1,4 @@
-<div style="padding: 1rem; border: 1px solid #ccc; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+<div style="padding: 1rem; border: 1px solid #ccc; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
 
     <div style="margin-top: 1rem; display: flex; gap: 0.5rem; justify-content: center;">
         @php
@@ -8,20 +8,35 @@
         @if ($ratingScale == 1)
             @foreach ($scores as $score)
                 @php
-                    $color = '#e5e7eb';
+                    $color = '#e5e7eb'; 
                     if ($score <= 6) {
-                        $color = '#ef4444';
+                        $color = '#ef4444'; 
                     } elseif ($score <= 8) {
-                        $color = '#facc15';
+                        $color = '#facc15'; 
                     } else {
-                        $color = '#22c55e';
+                        $color = '#22c55e'; 
                     }
+
+                    $isSelected = $selectedScore === $score;
+                    $selectedStyle = $isSelected ? 'box-shadow:0 0 10px rgba(0,0,0,0.3); transform:scale(1.1);' : '';
                 @endphp
-                <button type="button"
-                    style="padding: 0.5rem 1rem; border-radius: 0.5rem; transition: background 0.2s; background: {{ $color }}; color: white; border: none; cursor: pointer;">
+
+                <button type="button" wire:click="selectScore({{ $score }})"
+                    style="
+                        padding:0.5rem 1rem;
+                        border-radius:0.5rem;
+                        transition:all 0.2s ease;
+                        background: {{ $color }};
+                        color:white;
+                        border:none;
+                        cursor:pointer;
+                        {{ $selectedStyle }}
+                    "
+                    onmouseover="this.style.opacity='0.8';" onmouseout="this.style.opacity='1';">
                     {{ $score }}
                 </button>
             @endforeach
+
         @elseif ($ratingScale == 2)
             @foreach ($scores as $score)
                 @php
@@ -35,11 +50,26 @@
                         $score === 9 => '😁',
                         default => '😍',
                     };
+
+                    $isSelected = $selectedScore === $score;
+                    $selectedStyle = $isSelected ? 'transform:scale(1.3); text-shadow:0 0 5px #000;' : '';
                 @endphp
-                <button type="button" style="font-size: 2rem; background: none; border: none; cursor: pointer;">
+
+                <button type="button" wire:click="selectScore({{ $score }})"
+                    style="
+                        font-size:2rem;
+                        background:none;
+                        border:none;
+                        cursor:pointer;
+                        transition:transform 0.2s;
+                        {{ $selectedStyle }}
+                    "
+                    onmouseover="this.style.transform='scale(1.3)'"
+                    onmouseout="if(!{{ $isSelected ? 'true' : 'false' }}) this.style.transform='scale(1)'">
                     {{ $smiley }}
                 </button>
             @endforeach
+
         @elseif ($ratingScale == 3)
             @foreach ($scores as $score)
                 @php
@@ -53,8 +83,22 @@
                         $score === 9 => '🤩',
                         default => '🔥',
                     };
+
+                    $isSelected = $selectedScore === $score;
+                    $selectedStyle = $isSelected ? 'transform:scale(1.3); text-shadow:0 0 5px orange;' : '';
                 @endphp
-                <button type="button" style="font-size: 2rem; background: none; border: none; cursor: pointer;">
+
+                <button type="button" wire:click="selectScore({{ $score }})"
+                    style="
+                        font-size:2rem;
+                        background:none;
+                        border:none;
+                        cursor:pointer;
+                        transition:transform 0.2s;
+                        {{ $selectedStyle }}
+                    "
+                    onmouseover="this.style.transform='scale(1.3)'"
+                    onmouseout="if(!{{ $isSelected ? 'true' : 'false' }}) this.style.transform='scale(1)'">
                     {{ $emoji }}
                 </button>
             @endforeach

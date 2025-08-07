@@ -5,10 +5,9 @@
         <div class="container-fluid">
             <!-- Modal -->
             <!-- Button to trigger modal -->
-            <button class="px-4 py-2 rounded-lg shadow-md transition bg-blue-600 text-white" wire:click="openModal">
+            <button class="btn btn-primary" wire:click="openModal">
                 Create Survey
             </button>
-
             <!-- Survey Table -->
             <div class="mt-4">
                 <table class="w-full border-collapse border border-gray-300">
@@ -16,9 +15,9 @@
                         <tr class="bg-gray-200">
                             <th class="border border-gray-300 px-4 py-2 text-left">#</th>
                             <th class="border border-gray-300 px-4 py-2 text-left">Survey Name</th>
-                            <th class="border border-gray-300 px-4 py-2 text-left">Edit</th>
-                            <th class="border border-gray-300 px-4 py-2 text-left">Preview</th>
                             <th class="border border-gray-300 px-4 py-2 text-left">Created At</th>
+                            <th class="border border-gray-300 px-4 py-2 text-left">Action</th>
+                            {{--  <th class="border border-gray-300 px-4 py-2 text-left">Preview</th>  --}}
                         </tr>
                     </thead>
                     <tbody>
@@ -26,14 +25,22 @@
                             <tr class="hover:bg-gray-100">
                                 <td class="border border-gray-300 px-4 py-2">{{ $index + 1 }}</td>
                                 <td class="border border-gray-300 px-4 py-2">{{ $survey->name }}</td>
-                                <td class="border border-gray-300 px-4 py-2"><a href="{{ route('create-survey', ['surveyId' => $survey->id]) }}" class="">
-                                        Edit Survey
-                                    </a></td>
-                                <td class="border border-gray-300 px-4 py-2"><a href="{{ route('survey-preview', ['surveyId' => $survey->id]) }}" class="">
-                                        Preview Survey
-                                    </a></td>
 
                                 <td class="border border-gray-300 px-4 py-2">{{ $survey->created_at->format('d M Y') }}
+                                </td>
+                                <td class="border border-gray-300 px-4 py-2"><a
+                                        href="{{ route('create-survey', ['surveyId' => $survey->id]) }}"
+                                        class="btn btn-success btn-sm">
+                                        Edit Survey
+                                    </a>
+                                    <a href="{{ route('survey-preview', ['surveyId' => $survey->id]) }}"
+                                        class="btn btn-info btn-sm">
+                                        Preview Survey
+                                    </a>
+                                    <a href="{{ route('survey-add-logic', ['surveyId' => $survey->id]) }}"
+                                        class="btn btn-dark btn-sm">
+                                        Add Logic
+                                    </a>
                                 </td>
                             </tr>
                         @empty
@@ -46,9 +53,28 @@
                 </table>
             </div>
 
+            <div class="modal fade @if ($showModal) show d-block @endif" tabindex="-1" role="dialog"
+                @if ($showModal) style="background: rgba(0,0,0,0.5);" @endif>
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: #b41f2e; color: #fff;">
+                            <h5 class="modal-title">Create Survey</h5>
+                            <button type="button" class="btn-close" wire:click="closeModal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="text" class="w-full border rounded px-3 py-2" placeholder="Survey Name"
+                                wire:model.defer="surveyName">
 
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" wire:click="closeModal">Cancel</button>
+                            <button class="btn btn-success" wire:click="saveSurvey">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-            <!-- Modal -->
+            {{--  <!-- Modal -->
             @if ($showModal)
                 <div class="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50 z-50">
                     <div class="bg-white p-6 rounded-lg shadow-lg w-96">
@@ -65,7 +91,7 @@
                         </div>
                     </div>
                 </div>
-            @endif
+            @endif  --}}
 
         </div>
     </div>

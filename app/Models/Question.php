@@ -6,10 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Question extends Model
 {
-    protected $fillable = ['survey_id', 'type', 'question', 'rating_scale', 'slug', 'scale','design'];
+    protected $fillable = ['survey_id', 'type', 'question', 'rating_scale', 'slug', 'scale', 'design', 'sort_order'];
 
     public function options()
     {
         return $this->hasMany(Option::class);
+    }
+    public function nextJumpQuestion()
+    {
+        return $this->hasMany(SurveyQuestionLogic::class, 'question_id', 'id');
     }
 }

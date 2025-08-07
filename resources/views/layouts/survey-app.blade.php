@@ -14,9 +14,14 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
 
+    <!-- Font Awesome Icons CDN -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
     <!-- Custom CSS -->
     <link href="{{ asset('dashboard-css/style.css') }}" rel="stylesheet">
 
+    <!-- In your head section -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
     <!-- Flatpickr (Date Picker) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
@@ -56,7 +61,7 @@
     </main>
 
     @livewireScripts
-    <x-livewire-alert::scripts />
+    {{--  <livewire-alert::scripts />  --}}
     @livewireChartsScripts
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -67,6 +72,21 @@
     <!-- Flatpickr (Date Picker) -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
+
+    <!-- Before closing body tag -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script>
+        toastr.options = {
+            "closeButton": true,
+            "progressBar": true,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": true,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000"
+        };
+    </script>
     @stack('scripts')
 </body>
 

@@ -14,13 +14,18 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return redirect()->route('login');
 });
+Route::get('/react', function () {
+    return view('survey.react');
+});
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::get('/makeTable', [DemoController::class, 'makeTable']);
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 
 Route::get('survey-list', [CreateSurveyController::class, 'surveyList'])->name('surveyList');
 Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])->name('create-survey');
 Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');
+Route::get('survey-add-logic/{surveyId}', [CreateSurveyController::class, 'addLogic'])->name('survey-add-logic');
 Route::post('/chat/query', [AiController::class, 'handleQuery'])->name('chat.query');
 
 Route::get('demo-ai-analyzer', [AiController::class, 'demo'])->name('ai.demo');
@@ -30,6 +35,10 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
     Route::get('state-wise-analysis', [DemoController::class, 'index'])->name('demo.dashboard');
+    Route::get('1', [DemoController::class, 'getZones']);
+    Route::get('/nps/states', [DemoController::class, 'getStates']);
+    Route::get('/nps/journeys', [DemoController::class, 'getJourneys']);
+    Route::get('/nps/touchpoints', [DemoController::class, 'getTouchpoints']);
     Route::get('sentiment-chart', [DemoController::class, 'sentimentChart'])->name('sentiment.chart');
     Route::get('crosstab-analysis', [DemoController::class, 'crosstab'])->name('demo.crosstab');
     Route::get('insight-selector', [DemoController::class, 'insightSelector'])->name('demo.insight');

@@ -6,8 +6,10 @@ use Livewire\Component;
 use App\Models\Question;
 use App\Models\Option;
 use App\Models\Survey;
+use Illuminate\Support\Facades\Storage;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
 
 class CreateSurvey extends Component
 {
@@ -18,6 +20,7 @@ class CreateSurvey extends Component
     public string $fontColor = '#000000';
     public string $font = 'Arial';
     public string $buttonColor = '#007bff';
+    public $removedOptions = [];
 
     protected $listeners = [
         'surveyUpdated' => 'updateSurveyStyles',
@@ -56,6 +59,7 @@ class CreateSurvey extends Component
             if (in_array($question->type, ['mcq', 'radio'])) {
                 $q['options'] = $question->options->map(function ($option) {
                     return [
+                        'id' => $option->id,
                         'text' => $option->option,
                         'image' => $option->image ? asset('storage/' . $option->image) : null,
                     ];
@@ -73,8 +77,23 @@ class CreateSurvey extends Component
             }
 
             if ($question->type === 'matrix') {
-                $q['rows'] = ['Row 1', 'Row 2'];
-                $q['columns'] = ['Column 1', 'Column 2'];
+                $q['rows'] = $question->options
+                    ->where('option_type', 'matrix_row')
+                    ->map(fn($opt) => [
+                        'id'   => $opt->id,
+                        'text' => $opt->option,
+                    ])
+                    ->values()
+                    ->toArray();
+
+                $q['columns'] = $question->options
+                    ->where('option_type', 'matrix_column')
+                    ->map(fn($opt) => [
+                        'id'   => $opt->id,
+                        'text' => $opt->option,
+                    ])
+                    ->values()
+                    ->toArray();
             }
 
             if ($question->type === 'datetime') {
@@ -121,8 +140,14 @@ class CreateSurvey extends Component
             $question['rating_design'] = 'buttons';
         }
         if ($type === 'matrix') {
-            $question['rows'] = ['Row 1', 'Row 2'];
-            $question['columns'] = ['Column 1', 'Column 2'];
+            $question['rows'] = [
+                ['id' => null, 'text' => ''],
+                ['id' => null, 'text' => ''],
+            ];
+            $question['columns'] = [
+                ['id' => null, 'text' => ''],
+                ['id' => null, 'text' => ''],
+            ];
         }
 
         if ($type === 'datetime') {
@@ -144,11 +169,23 @@ class CreateSurvey extends Component
 
     public function addOption($questionIndex)
     {
-        $this->questions[$questionIndex]['options'][] = ['text' => '', 'image' => null];
+        $this->questions[$questionIndex]['options'][] = ['id' => '', 'text' => '', 'image' => null];
     }
 
     public function removeOption($questionIndex, $optionIndex)
     {
+        $removedOption = $this->questions[$questionIndex]['options'][$optionIndex] ?? null;
+
+        if (!empty($removedOption['id'])) {
+            $option = Option::find($removedOption['id']);
+            if ($option) {
+                if ($option->image && Storage::disk('public')->exists($option->image)) {
+                    Storage::disk('public')->delete($option->image);
+                }
+                $option->delete();
+            }
+        }
+
         unset($this->questions[$questionIndex]['options'][$optionIndex]);
         $this->questions[$questionIndex]['options'] = array_values($this->questions[$questionIndex]['options']);
     }
@@ -179,21 +216,38 @@ class CreateSurvey extends Component
 
     public function addMatrixRow($index)
     {
-        $this->questions[$index]['rows'][] = '';
+        $this->questions[$index]['rows'][] = [
+            'id' => null,
+            'text' => '',
+        ];
     }
     public function removeMatrixRow($index, $rowIndex)
     {
+        $row = $this->questions[$index]['rows'][$rowIndex];
+        if (!empty($row['id'])) {
+            Option::where('id', $row['id'])->delete();
+            $this->js("toastr.info('Matrix row deleted successfully.')");
+        }
         unset($this->questions[$index]['rows'][$rowIndex]);
         $this->questions[$index]['rows'] = array_values($this->questions[$index]['rows']);
     }
 
     public function addMatrixColumn($index)
     {
-        $this->questions[$index]['columns'][] = '';
+        $this->questions[$index]['columns'][] = [
+            'id' => null,
+            'text' => '',
+        ];
     }
+
 
     public function removeMatrixColumn($index, $colIndex)
     {
+        $column = $this->questions[$index]['columns'][$colIndex];
+        if (!empty($column['id'])) {
+            Option::where('id', $column['id'])->delete();
+            $this->js("toastr.info('Matrix column deleted successfully.')");
+        }
         unset($this->questions[$index]['columns'][$colIndex]);
         $this->questions[$index]['columns'] = array_values($this->questions[$index]['columns']);
     }
@@ -201,43 +255,100 @@ class CreateSurvey extends Component
 
     public function saveSurvey()
     {
-        foreach ($this->questions as $q) {
-            $question = Question::create([
-                'survey_id' =>  $this->surveyId,
-                'type' => $q['type'],
-                'question' => $q['question_text'],
-                'scale' => $q['rating_scale'] ?? null,
-                'design' => $q['rating_design'] ?? null,
-                'slug' => Str::uuid(),
-            ]);
+        DB::beginTransaction();
 
-            if (in_array($q['type'], ['mcq', 'radio'])) {
-                foreach ($q['options'] as $option) {
-                    $imagePath = null;
+        try {
+            $sort_order = 0;
 
-                    if (isset($option['image']) && is_object($option['image'])) {
-                        $imagePath = $option['image']->store('survey-options', 'public');
+            foreach ($this->questions as $q) {
+                $sort_order++;
+
+                $question = Question::updateOrCreate(
+                    ['id' => $q['id'] ?? null],
+                    [
+                        'survey_id' => $this->surveyId,
+                        'type' => $q['type'],
+                        'sort_order' => $sort_order,
+                        'question' => $q['question_text'],
+                        'scale' => $q['rating_scale'] ?? null,
+                        'design' => $q['rating_design'] ?? null,
+                        'slug' => $q['slug'] ?? Str::uuid(),
+                    ]
+                );
+
+                // Handle MCQ/Radio options
+                if (in_array($q['type'], ['mcq', 'radio'])) {
+                    foreach ($q['options'] as $option) {
+                        $existingImage = !empty($option['id']) ? Option::where('id', $option['id'])->value('image') : null;
+
+                        $data = [
+                            'question_id' => $question->id,
+                            'option'      => $option['text'] ?? '',
+                            'option_type' => $q['type'] ?? '',
+                            'image'       => $existingImage,
+                        ];
+
+                        if (isset($option['image']) && is_object($option['image'])) {
+                            $data['image'] = $option['image']->store('survey-options', 'public');
+                        }
+
+                        Option::updateOrCreate(
+                            ['id' => !empty($option['id']) ? $option['id'] : null],
+                            $data
+                        );
+                    }
+                }
+
+                // Handle Matrix Question
+                if ($q['type'] === 'matrix') {
+                    // dd($q);
+                    foreach ($q['rows'] as $row) {
+                        $rowText = is_array($row) ? $row['text'] : $row;
+                        $rowId = is_array($row) ? $row['id'] ?? null : null;
+
+                        Option::updateOrCreate(
+                            ['id' => $rowId],
+                            [
+                                'question_id' => $question->id,
+                                'option'      => $rowText,
+                                'option_type' => 'matrix_row',
+                                'image'       => null,
+                            ]
+                        );
                     }
 
-                    Option::create([
-                        'question_id' => $question->id,
-                        'option' => $option['text'] ?? '',
-                        'image' => $imagePath,
-                    ]);
+                    foreach ($q['columns'] as $col) {
+                        $colText = is_array($col) ? $col['text'] : $col;
+                        $colId = is_array($col) ? $col['id'] ?? null : null;
+
+                        Option::updateOrCreate(
+                            ['id' => $colId],
+                            [
+                                'question_id' => $question->id,
+                                'option'      => $colText,
+                                'option_type' => 'matrix_column',
+                                'image'       => null,
+                            ]
+                        );
+                    }
                 }
             }
+
+            Survey::where('id', $this->surveyId)->update([
+                'font' => $this->font,
+                'text_color' => $this->fontColor,
+                'button_color' => $this->buttonColor,
+            ]);
+
+            DB::commit();
+            $this->js("toastr.success('Survey questions saved successfully!')");
+            $this->reset();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            report($e);
+            $this->js("toastr.error('Something went wrong while saving. Please try again.')");
         }
-
-        Survey::where('id', $this->surveyId)->update([
-            'font' => $this->font,
-            'text_color' => $this->fontColor,
-            'button_color' => $this->buttonColor,
-        ]);
-
-        session()->flash('message', 'Survey questions saved successfully!');
-        $this->reset();
     }
-
     public function render()
     {
         return view('livewire.survey.create-survey', ['questions' => $this->questions]);
