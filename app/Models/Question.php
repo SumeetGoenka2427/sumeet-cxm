@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Question extends Model
 {
-    protected $fillable = ['survey_id', 'type', 'question', 'rating_scale', 'slug', 'scale', 'design', 'sort_order'];
+    protected $fillable = ['survey_id', 'survey_page_id', 'page_number', 'type', 'question', 'rating_scale', 'slug', 'scale', 'design', 'sort_order'];
 
     public function options()
     {

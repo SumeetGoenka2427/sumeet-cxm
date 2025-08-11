@@ -1,5 +1,5 @@
 <div class="p-6 bg-white rounded-lg shadow-md">
-    @livewire('survey.survey-sidebar')
+    @livewire('survey.survey-sidebar', ['surveyId' => $surveyId])
 
     <style>
         :root {
@@ -28,7 +28,8 @@
             <form wire:submit.prevent="saveSurvey" class="mt-4 space-y-4 text-black">
                 @foreach ($questions as $index => $question)
                     <div class="p-4 border rounded shadow-sm mb-4 bg-light">
-
+                        <input name="page_number" type="hidden" value={{ $question['page_number'] ?? null }}>
+                        <input name="survey_page_id" type="hidden" value={{ $question['survey_page_id'] ?? null }}>
                         <h5 class="mb-3 text-capitalize">
                             <i class="fas fa-question-circle text-primary me-2"></i>
                             {{ ucfirst($question['type']) }} Question

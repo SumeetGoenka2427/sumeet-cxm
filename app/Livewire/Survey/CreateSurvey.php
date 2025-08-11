@@ -54,6 +54,8 @@ class CreateSurvey extends Component
                 'id' => $question->id,
                 'type' => $question->type,
                 'question_text' => $question->question,
+                'survey_page_id' => $question->survey_page_id,
+                'page_number' => $question->page_number,
             ];
 
             if (in_array($question->type, ['mcq', 'radio'])) {
@@ -120,12 +122,14 @@ class CreateSurvey extends Component
         $this->buttonColor = $data['buttonColor'];
     }
 
-    public function addQuestion($type)
+    public function addQuestion($type, $page)
     {
         $question = [
             'id' => uniqid(),
             'type' => $type,
             'question_text' => $this->suggestedQuestions[$type][0] ?? '',
+            'survey_page_id' => $page['id'] ?? null,
+            'page_number' => $page['page_number'] ?? null,
         ];
 
         if (in_array($type, ['mcq', 'radio'])) {
@@ -273,6 +277,8 @@ class CreateSurvey extends Component
                         'scale' => $q['rating_scale'] ?? null,
                         'design' => $q['rating_design'] ?? null,
                         'slug' => $q['slug'] ?? Str::uuid(),
+                        'survey_page_id' => $q['survey_page_id'] ?? null,
+                        'page_number'    => $q['page_number'] ?? null,
                     ]
                 );
 

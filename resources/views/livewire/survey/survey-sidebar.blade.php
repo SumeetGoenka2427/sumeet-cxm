@@ -7,6 +7,9 @@
         <ul class="list-group list-group-flush">
 
             {{-- NPS --}}
+
+
+
             <li class="list-group-item d-flex justify-content-between align-items-center">
                 <span><i class="fas fa-chart-line text-danger me-2"></i> NPS</span>
                 <button type="button" class="btn btn-sm btn-primary" wire:click="addQuestion('nps')">
@@ -71,6 +74,57 @@
             </li>
             <livewire:survey.survey-config />
 
+
+            @if ($showModal)
+                <div class="modal fade show d-block" tabindex="-1" role="dialog"
+                    style="background: rgba(0,0,0,0.5); z-index: 1050;">
+                    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                        <div class="modal-content">
+
+                            <div class="modal-header">
+                                <h5 class="modal-title">Add Survey Page</h5>
+                                <button type="button" class="btn-close" wire:click="closeModal"></button>
+                            </div>
+
+                            <div class="modal-body">
+
+                                @if ($askNextPage)
+                                    <div class="mb-3 border p-3 rounded position-relative">
+                                        <div class="row g-2 align-items-start">
+                                            <div class="col-md-4">
+                                                <label class="form-label">Page Title</label>
+                                                <input type="text" class="form-control" wire:model="title"
+                                                    placeholder="Enter page title">
+                                            </div>
+
+                                            <div class="col-md-5">
+                                                <label class="form-label">Page Description</label>
+                                                <input type="text" class="form-control" wire:model="description"
+                                                    placeholder="Enter page title">
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary"
+                                            wire:click="$set('showModal', false)">Close</button>
+                                        <button type="button" class="btn btn-primary"
+                                            wire:click="savePages">Save</button>
+                                    </div>
+                                @else
+                                    <div class="text-center p-3">
+                                        <p class="mb-2 fw-bold">Do you want to add another page?</p>
+                                        <button class="btn btn-success me-2"
+                                            wire:click="addAnotherPage('yes')">Yes</button>
+                                        <button class="btn btn-danger" wire:click="addAnotherPage('no')">No</button>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
         </ul>
 
     </div>
