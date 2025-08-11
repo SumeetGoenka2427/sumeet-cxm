@@ -24,6 +24,7 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 
 Route::get('survey-list', [CreateSurveyController::class, 'surveyList'])->name('surveyList');
 Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])->name('create-survey');
+Route::get('survey-landing/{surveyId}', [CreateSurveyController::class, 'surveyLanding'])->name('survey-landing');
 Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');
 Route::get('survey-add-logic/{surveyId}', [CreateSurveyController::class, 'addLogic'])->name('survey-add-logic');
 Route::post('/chat/query', [AiController::class, 'handleQuery'])->name('chat.query');

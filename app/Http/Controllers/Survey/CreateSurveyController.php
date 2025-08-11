@@ -18,6 +18,11 @@ class CreateSurveyController extends Controller
         return view('survey.list');
     }
 
+    public function surveyLanding($surveyId)
+    {
+        return view('survey.landing',compact('surveyId'));
+    }
+
     public function preview($surveyId)
     {
         return view('survey.preview', compact('surveyId'));
