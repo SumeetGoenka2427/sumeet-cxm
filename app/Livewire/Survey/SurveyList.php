@@ -10,6 +10,7 @@ class SurveyList extends Component
     public $surveys;
     public $showModal = false;
     public $surveyName = '';
+    public $detailedPage ;
 
     public function mount()
     {
@@ -40,12 +41,16 @@ class SurveyList extends Component
 
         $survey = Survey::create([
             'name' => $this->surveyName,
+            'detailed_page' => $this->detailedPage,
         ]);
-
-        return redirect()->route('create-survey', ['surveyId' => $survey->id]);
 
         $this->closeModal();
         $this->loadSurveys();
+
+        return redirect()->route(
+            $this->detailedPage ? 'survey-landing' : 'create-survey',
+            ['surveyId' => $survey->id]
+        );
     }
 
     public function render()

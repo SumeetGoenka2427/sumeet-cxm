@@ -62,10 +62,25 @@
                             <button type="button" class="btn-close" wire:click="closeModal"></button>
                         </div>
                         <div class="modal-body">
-                            <input type="text" class="w-full border rounded px-3 py-2" placeholder="Survey Name"
+                            <input type="text" class="w-full border rounded px-3 py-2 mb-3" placeholder="Survey Name"
                                 wire:model.defer="surveyName">
 
+                            <div class="mt-3">
+                                <label class="form-label d-block">Do you want a detailed form page or language select
+                                    page?</label>
+                                <div>
+                                    <label class="me-3">
+                                        <input type="radio" name="detailedPage" wire:model.defer="detailedPage" value="1">
+                                        Yes
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="detailedPage" wire:model.defer="detailedPage" value="0">
+                                        No
+                                    </label>
+                                </div>
+                            </div>
                         </div>
+
                         <div class="modal-footer">
                             <button class="btn btn-secondary" wire:click="closeModal">Cancel</button>
                             <button class="btn btn-success" wire:click="saveSurvey">Save</button>
