@@ -41,6 +41,14 @@
                                         class="btn btn-dark btn-sm">
                                         Add Logic
                                     </a>
+                                    @if ($survey->is_multilingual == 1)
+                                        <a href="{{ route('survey-language', ['surveyId' => $survey->id]) }}"
+                                            class="btn btn-sm"
+                                            style="background-color:#1b51b6; color:white; border:none;">
+                                            Language Converter
+                                        </a>
+                                    @endif
+
                                 </td>
                             </tr>
                         @empty
@@ -70,11 +78,13 @@
                                     page?</label>
                                 <div>
                                     <label class="me-3">
-                                        <input type="radio" name="detailedPage" wire:model.defer="detailedPage" value="1">
+                                        <input type="radio" name="detailedPage" wire:model.defer="detailedPage"
+                                            value="1">
                                         Yes
                                     </label>
                                     <label>
-                                        <input type="radio" name="detailedPage" wire:model.defer="detailedPage" value="0">
+                                        <input type="radio" name="detailedPage" wire:model.defer="detailedPage"
+                                            value="0">
                                         No
                                     </label>
                                 </div>

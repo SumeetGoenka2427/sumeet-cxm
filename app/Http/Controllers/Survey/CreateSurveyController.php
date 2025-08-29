@@ -31,4 +31,8 @@ class CreateSurveyController extends Controller
     {
         return view('survey.add-logic', compact('surveyId'));
     }
+    public function language($surveyId)
+    {
+        return view('survey.language', compact('surveyId'));
+    }
 }

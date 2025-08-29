@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\SurveyEntry;
 use App\Models\SurveyResponse;
+use App\Models\Survey;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -102,5 +103,29 @@ class SurveyController extends Controller
     public function thankYou()
     {
         return view('survey_pages.thank-you');
+    }
+
+    /**
+     * Show survey in iframe wrapper for responsive mobile/tablet experience
+     */
+    public function showIframeWrapper(Request $request, $surveyId = null)
+    {
+        // Get survey data (you can modify this based on your Survey model structure)
+        $survey = [
+            'id' => $surveyId ?? 1,
+            'title' => 'Survey',
+            'button_color' => '#007bff'
+        ];
+
+        // Build iframe source URL
+        $iframeSrc = route('survey.preview') . '?' . http_build_query([
+            'survey' => $survey['id'],
+            'template' => $request->get('template', 'template-2')
+        ]);
+
+        return view('livewire.survey.iframe-wrapper', [
+            'survey' => $survey,
+            'iframeSrc' => $iframeSrc
+        ]);
     }
 }

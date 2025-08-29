@@ -2,4 +2,5 @@
 
 @section('content')
     <livewire:survey.survey-landing :surveyId="$surveyId" />
+     
 @endsection

@@ -19,6 +19,7 @@ class SurveySidebar extends Component
     public $description;
     public $showModal = false;
     public $surveyIdForModal;
+    public $selectedPageNumber;
 
     public function mount($surveyId)
     {
@@ -37,9 +38,7 @@ class SurveySidebar extends Component
             $this->firstPageQuestion = false;
             return;
         }
-
         $this->pageNumber = $this->allPages->max('page_number');
-
         $pageIds = $this->allPages->pluck('id')->toArray();
         $pageNumbers = $this->allPages->pluck('page_number')->toArray();
 
@@ -47,10 +46,12 @@ class SurveySidebar extends Component
             ->whereIn('survey_page_id', $pageIds)
             ->whereIn('page_number', $pageNumbers)
             ->get();
-
+        if ($questions->isNotEmpty()) {
+            $this->selectedPageNumber = $questions->last()->page_number;
+        }
         if ($questions->isEmpty()) {
             $this->firstPageQuestion = true;
-            $this->askNextPage = false; 
+            $this->askNextPage = false;
         } else {
             $this->firstPageQuestion = false;
         }
@@ -69,7 +70,7 @@ class SurveySidebar extends Component
 
         if (!$this->showModal) {
             $this->firstPageQuestion = false;
-            $this->surveyPageModel($this->surveyId); 
+            $this->surveyPageModel($this->surveyId);
         }
     }
 
@@ -83,6 +84,9 @@ class SurveySidebar extends Component
 
     public function savePages()
     {
+        if ($this->askNextPage == true && !$this->allPages->isEmpty()) {
+            $this->pageNumber++;
+        }
         $page = SurveyPage::create([
             'survey_id' => $this->surveyIdForModal,
             'page_number' => $this->pageNumber,
@@ -102,15 +106,19 @@ class SurveySidebar extends Component
         $this->description = '';
     }
 
+
     public function addAnotherPage($answer)
     {
-        if ($answer === 'yes') {
-            $this->askNextPage = true;
-            $this->pageNumber++;
-        } else {
-            $this->resetPageFields();
+        if ($answer === 'no' && $this->selectedPageNumber) {
+            $page = $this->allPages->firstWhere('page_number', $this->selectedPageNumber);
+            $this->dispatch('question-added', type: $this->questionTypeToAdd, page: $page);
             $this->showModal = false;
-            $page = $this->allPages->firstWhere('page_number', $this->pageNumber) ?? $this->allPages->last();
+        } elseif ($answer === 'yes') {
+            $this->askNextPage = true;
+        } elseif ($answer === 'skip') {
+            $this->showModal = false;
+            $this->pageNumber = $this->selectedPageNumber;
+            $page = $this->allPages->firstWhere('page_number', $this->pageNumber);
             $this->dispatch('question-added', type: $this->questionTypeToAdd, page: $page);
         }
     }

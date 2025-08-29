@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Birla opus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="mainBg" style="background-image: url(./images/bg-vector.png);background-size: contain;">
+        <div class="container">
+            <div class="sectionMain">
+                <div class="text-center mb-5">
+                    <img src="images/Birla-opus-logo.png" width="165" class="logoHeader">
+                </div>
+                <div class="surveyQuestion">
+                    <strong class="mb-3 d-block">We are glad to know that you had a great experience! Please tell us
+                        what all you liked?</strong>
+                    <div class="selectMain">
+                        <div class="my-3">
+                            <p class="text-primary mb-0 fs-7">Select Category (L1)</p>
+                            <span class="fs-8 text-secondary fw-medium">(You may select the Maximum 2 options as per
+                                your
+                                experience)</span>
+                            <ul class="checkUl mt-2">
+                                <li class="border-0">
+                                    <div class="cstmCheckbox">
+                                        <input type="checkbox" id="CategoryCheck1" checked>
+                                        <label for="CategoryCheck1">Store Environment & Accessibility</label>
+                                    </div>
+                                </li>
+                                <li class="border-0">
+                                    <div class="cstmCheckbox">
+                                        <input type="checkbox" id="CategoryCheck2">
+                                        <label for="CategoryCheck2">Product Exploration, selection &
+                                            Merchandising</label>
+                                    </div>
+                                </li>
+                                <li class="border-0">
+                                    <div class="cstmCheckbox">
+                                        <input type="checkbox" id="CategoryCheck3" checked>
+                                        <label for="CategoryCheck3">Customer Service & Consultation Quality</label>
+                                    </div>
+                                </li>
+                                <li class="border-0">
+                                    <div class="cstmCheckbox">
+                                        <input type="checkbox" id="CategoryCheck4">
+                                        <label for="CategoryCheck4">Customer Comfort &amp; Convenience <b> (Store
+                                                facilities
+                                                &amp;
+                                                billing convenience)</b></label>
+                                    </div>
+                                </li>
+                                <li class="border-0">
+                                    <div class="cstmCheckbox">
+                                        <input type="checkbox" id="CategoryCheck5">
+                                        <label for="CategoryCheck5">Product Pricing &amp; Offers</label>
+                                    </div>
+                                </li>
+                                <li class="border-0">
+                                    <div class="cstmCheckbox">
+                                        <input type="checkbox" id="CategoryCheck6">
+                                        <label for="CategoryCheck6">Others (Pls specify)</label>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <label>Store Environment & Accessibility (L2)</label>
+                        <div class="selectDiv" data-bs-target="#serviceCustomer" data-bs-toggle="modal">
+                            <ul class="categoryUl">
+                                <li><span>
+                                        Location Accessibility & Connec... <button type="button" class="btnClose"><img
+                                                src="images/cross-icon.svg" alt="" width="15"></button></span></li>
+
+                            </ul>
+                        </div>
+                        <label>Customer Service & Consultation Quality (L2)</label>
+                        <div class="selectDiv" data-bs-target="#categoryOne" data-bs-toggle="modal">
+                            <ul class="categoryUl">
+                                <li><b>Select Options</b></li>
+
+                            </ul>
+                        </div>
+                        <div class="text-center pb-3 pt-2">
+                            <button type="button" class="btn btn-primary">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="serviceCustomer">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h1 class="modal-title fs-6">Store Environment & Accessibility <span class="d-block">(You may select
+                            the Maximum 2 options as per your experience)</span></h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="checkUl">
+                        <li>
+                            <div class="cstmCheckbox">
+                                <input type="checkbox" id="termCheck1">
+                                <label for="termCheck1">Location Accessibility & Connectivity</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="cstmCheckbox">
+                                <input type="checkbox" id="termCheck2">
+                                <label for="termCheck2">Exterior & Storefront Appeal</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="cstmCheckbox">
+                                <input type="checkbox" id="termCheck3">
+                                <label for="termCheck3">Interior Design & Layout <b>(furniture design, store layout,
+                                        info displays etc)</b></label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="cstmCheckbox">
+                                <input type="checkbox" id="termCheck4">
+                                <label for="termCheck4">Sensory & Environmental Comfort <b>(Lighting, ventilation,
+                                        temperature, sound etc)</b></label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="cstmCheckbox">
+                                <input type="checkbox" id="termCheck5">
+                                <label for="termCheck5">Overall Ambience & Experience</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="cstmCheckbox">
+                                <input type="checkbox" id="termCheck6">
+                                <label for="termCheck6">Others (Pls specify)</label>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="text-center mt-5">
+                        <button type="button" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="categoryOne">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h1 class="modal-title fs-6">Customer Service & Consultation Quality <span class="d-block">(You may
+                            select the Maximum 2 options as per your experience)</span></h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="checkUl">
+                        <li>
+                            <div class="cstmCheckbox">
+                                <input type="checkbox" id="check1">
+                                <label for="check1">Consultation Quality & Expertise</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="cstmCheckbox">
+                                <input type="checkbox" id="check2">
+                                <label for="check2">Session Experience & Engagement</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="cstmCheckbox">
+                                <input type="checkbox" id="check3">
+                                <label for="check3">Responsiveness & Timeliness</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="cstmCheckbox">
+                                <input type="checkbox" id="check4">
+                                <label for="check4">Staff Presentation & Behaviour</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="cstmCheckbox">
+                                <input type="checkbox" id="check5">
+                                <label for="check5">Customer Welcome & Hospitality</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="cstmCheckbox">
+                                <input type="checkbox" id="check6">
+                                <label for="check6">Others (Pls specify)</label>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="text-center mt-5">
+                        <button type="button" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

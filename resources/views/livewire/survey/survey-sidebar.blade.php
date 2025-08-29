@@ -73,8 +73,6 @@
                 </button>
             </li>
             <livewire:survey.survey-config />
-
-
             @if ($showModal)
                 <div class="modal fade show d-block" tabindex="-1" role="dialog"
                     style="background: rgba(0,0,0,0.5); z-index: 1050;">
@@ -85,9 +83,7 @@
                                 <h5 class="modal-title">Add Survey Page</h5>
                                 <button type="button" class="btn-close" wire:click="closeModal"></button>
                             </div>
-
                             <div class="modal-body">
-
                                 @if ($askNextPage)
                                     <div class="mb-3 border p-3 rounded position-relative">
                                         <div class="row g-2 align-items-start">
@@ -103,21 +99,28 @@
                                                     placeholder="Enter page title">
                                             </div>
                                         </div>
-
                                     </div>
-
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-secondary"
-                                            wire:click="$set('showModal', false)">Close</button>
+                                            wire:click="closeModal">Close</button>
                                         <button type="button" class="btn btn-primary"
                                             wire:click="savePages">Save</button>
                                     </div>
                                 @else
                                     <div class="text-center p-3">
                                         <p class="mb-2 fw-bold">Do you want to add another page?</p>
-                                        <button class="btn btn-success me-2"
-                                            wire:click="addAnotherPage('yes')">Yes</button>
-                                        <button class="btn btn-danger" wire:click="addAnotherPage('no')">No</button>
+                                        <button class="btn btn-danger me-2" wire:click="addAnotherPage('yes')">Create
+                                            New</button>
+                                        <select class="form-select d-inline-block w-auto"
+                                            wire:model="selectedPageNumber" wire:change="addAnotherPage('no')">
+                                            <option value="">Select Page</option>
+                                            @foreach ($allPages as $page)
+                                                <option value="{{ $page->page_number }}">Page {{ $page->page_number }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        <button class="btn btn-secondary me-2"
+                                            wire:click="addAnotherPage('skip')">skip</button>
                                     </div>
                                 @endif
                             </div>
@@ -126,7 +129,5 @@
                 </div>
             @endif
         </ul>
-
     </div>
-
 </div>

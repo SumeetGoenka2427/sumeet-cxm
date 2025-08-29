@@ -36,6 +36,34 @@
 
 
                 <div id="options-container" class="mb-4">
+                    {{-- Add All Checkbox - Available for both radio and NPS questions --}}
+                    @if (!empty($currentQuestion) && in_array($currentQuestion->type, ['radio', 'nps']))
+                        <div class="d-flex justify-content-center mb-3">
+                            <div class="card add-all-card" style="max-width: 400px;">
+                                <div class="card-body text-center">
+                                    <div class="form-check d-inline-block">
+                                        <input class="form-check-input add-all-checkbox" type="checkbox"
+                                            id="addAllCheckbox" wire:model.live="addAllChecked"
+                                            wire:change="toggleAddAll">
+                                        <label class="form-check-label fw-bold text-info" for="addAllCheckbox">
+                                            <i class="fas fa-list-check me-2"></i>Add Logic for All Options
+                                        </label>
+                                    </div>
+                                    <div class="mt-2">
+                                        <small class="text-muted">
+                                            @if ($currentQuestion->type === 'radio')
+                                                Check this to apply the same logic rule to all options of this question
+                                            @else
+                                                Check this to apply the same logic rule to all NPS categories (Promoter,
+                                                Passive, Detractor)
+                                            @endif
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
                     @if (!empty($currentQuestion) && $currentQuestion->type === 'radio')
                         @php
                             // Define the input name here
@@ -48,7 +76,7 @@
                                     @if (!empty($options) && count($options))
                                         @foreach ($options as $index => $data)
                                             <div class="col-6">
-                                                <div class="form-check p-3 text-center border rounded h-100 
+                                                <div class="form-check p-3 text-center border rounded h-100 option-card
                                 {{ $selectedOptionId == $data->id ? 'bg-primary text-white' : 'bg-light' }}"
                                                     wire:key="option-{{ $currentQuestion->id }}-{{ $data->id }}"
                                                     wire:click="selectOptionAndLoadLogic({{ $data->id }}, '{{ $data->option }}', '{{ $currentQuestion->type }}')"
@@ -89,7 +117,7 @@
                                     <div class="card-body text-center">
                                         <input type="radio" class="form-check-input mb-2" name="nps"
                                             id="nps_{{ $index }}" value="{{ $optionValue }}"
-                                            wire:click="loadLogicQuestion('{{ $optionValue }}', 'nps')"
+                                            wire:click="selectNpsOptionAndLoadLogic('{{ $optionValue }}', 'nps')"
                                             {{ $selectedOptionText === $optionValue ? 'checked' : '' }}>
                                         <label for="nps_{{ $index }}">
                                             <h5 class="text-{{ $opt['color'] }}">{{ $opt['label'] }}</h5>
@@ -102,48 +130,88 @@
                     @endif
                 </div>
 
-                @if ($logicQuestion === true)
+                {{-- Unified Logic Question Selection --}}
+                @if ($logicQuestion === true || $addAllLogicQuestion === true)
                     <div class="d-flex justify-content-center">
-                        <div class="card border rounded shadow-sm mb-4" style="width: 100%; max-width: 600px;">
-                            <div class="card-header bg-light">
-                                <h6 class="mb-0">Choose Next Logic Question</h6>
+                        <div class="card rounded shadow-sm mb-4 logic-card-enter {{ $addAllLogicQuestion ? 'border-info' : 'border-secondary' }}"
+                            style="width: 100%; max-width: 600px;">
+                            <div class="card-header {{ $addAllLogicQuestion ? 'bg-info text-white' : 'bg-light' }}">
+                                <h6 class="mb-0">
+                                    @if ($addAllLogicQuestion)
+                                        <i class="fas fa-list-check me-2"></i>Add Logic for All Options
+                                    @else
+                                        <i class="fas fa-arrow-right me-2"></i>Choose Next Logic Question
+                                    @endif
+                                </h6>
                             </div>
                             <div class="card-body">
-                                <div class="form-group">
+                                @if ($addAllLogicQuestion)
+                                    <div class="alert alert-info" role="alert">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        @if ($currentQuestion->type === 'nps')
+                                            This will create logic rules for <strong>all 3 NPS categories</strong>
+                                            (Promoter, Passive, Detractor) to jump to the selected next question.
+                                        @else
+                                            This will create logic rules for <strong>all {{ count($options ?? []) }}
+                                                options</strong>
+                                            of the current question to jump to the selected next question.
+                                        @endif
+                                    </div>
+                                @endif
+
+                                <div class="form-group mb-3">
                                     <label for="logic-question-select" class="form-label fw-semibold">
-                                        Logic Question <span class="text-danger">*</span>
+                                        Next Logic Question <span class="text-danger">*</span>
                                     </label>
-                                    <select id="logic-question-select" class="form-select mb-3"
-                                        wire:model="selectedLogicQuestion" wire:change='nextQuestionListing'>
+                                    <select id="logic-question-select" class="form-select"
+                                        wire:model="{{ $addAllLogicQuestion ? 'selectedAllLogicQuestion' : 'selectedLogicQuestion' }}">
                                         <option value="">-- Please select a question --</option>
                                         @foreach ($nextQuestionsListing as $q)
-                                            <option value="{{ $q->id }}"
-                                                {{ $selectedLogicQuestion == $q->id ? 'selected' : null }}>
-                                                {{ $q->question }}:<strong>{{ $q->type }}</strong>
+                                            <option value="{{ $q->id }}">
+                                                {{ $q->question }} ({{ ucfirst($q->type) }})
                                             </option>
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="form-group">
+
+                                <div class="form-group mb-3">
                                     <label for="logic-required-select" class="form-label fw-semibold">
                                         Required <span class="text-danger">*</span>
                                     </label>
-                                    <select id="logic-required-select" class="form-select" wire:model="selectRequired">
+                                    <select id="logic-required-select" class="form-select"
+                                        wire:model="{{ $addAllLogicQuestion ? 'selectAllRequired' : 'selectRequired' }}">
                                         <option value="">-- Please select --</option>
                                         <option value="1">Yes</option>
                                         <option value="0">No</option>
                                     </select>
                                 </div>
+
+                                <div class="d-flex justify-content-end gap-2">
+                                    @if ($addAllLogicQuestion)
+                                        <button type="button" class="btn btn-secondary btn-sm"
+                                            wire:click="resetAddAllState">
+                                            <i class="fas fa-times me-1"></i>Cancel
+                                        </button>
+                                        <button type="button" class="btn btn-info btn-sm"
+                                            wire:click="submitAddAllLogic">
+                                            <i class="fas fa-check me-1"></i>
+                                            @if ($currentQuestion->type === 'nps')
+                                                Add Logic for All NPS Categories
+                                            @else
+                                                Add Logic for All Options
+                                            @endif
+                                        </button>
+                                    @else
+                                        <button type="button" class="btn btn-success btn-sm"
+                                            wire:click="submitLogic">
+                                            <i class="fas fa-check me-1"></i>Submit Logic
+                                        </button>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     </div>
                 @endif
-
-                <div class="d-flex justify-content-end">
-                    <button class="btn btn-success btn-sm d-flex align-items-center gap-2" wire:click="submitLogic">
-                        <i class="fas fa-check"></i> Submit
-                    </button>
-                </div>
 
                 <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
                     <h3 class="fs-6 fw-bold m-0">Logic Questions Listing</h3>
@@ -221,6 +289,48 @@
             </div>
         </div>
     </div>
+
+    <style>
+        .add-all-card {
+            transition: all 0.3s ease;
+            border: 2px dashed #17a2b8;
+        }
+
+        .add-all-card:hover {
+            border-style: solid;
+            box-shadow: 0 4px 8px rgba(23, 162, 184, 0.2);
+        }
+
+        .add-all-checkbox:checked+label {
+            color: #17a2b8 !important;
+            font-weight: bold;
+        }
+
+        .logic-card-enter {
+            animation: slideInDown 0.3s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .option-card {
+            transition: all 0.2s ease;
+        }
+
+        .option-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
 
     <script>
         document.addEventListener('livewire:load', function() {

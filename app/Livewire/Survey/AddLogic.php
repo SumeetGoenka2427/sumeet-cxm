@@ -29,6 +29,12 @@ class AddLogic extends Component
     public $tableLightQuestion = null;
     public $logicQuestions = [];
 
+    // Add All functionality
+    public $addAllChecked = false;
+    public $addAllLogicQuestion = false;
+    public $selectedAllLogicQuestion = null;
+    public $selectAllRequired = null;
+
     public function mount($surveyId)
     {
         $this->surveyId = $surveyId;
@@ -62,7 +68,8 @@ class AddLogic extends Component
     }
     public function loadQuestion()
     {
-        $this->reset(['selectedOptionText', 'logicQuestion', 'selectedLogicQuestion', 'selectRequired']);
+        $this->resetLogicState();
+        $this->reset(['selectedOptionText', 'selectRequired']);
 
         $question = Question::find($this->questionId);
         $this->currentQuestion = $question;
@@ -75,7 +82,20 @@ class AddLogic extends Component
 
     public function selectOptionAndLoadLogic($optionId, $optionText, $type)
     {
+        // Reset Add All mode when individual option is selected
+        $this->resetAddAllState();
+
         $this->selectedOptionId = $optionId;
+        $this->selectedOptionText = $optionText;
+        $this->selectedQuestionType = $type;
+        $this->loadLogicQuestion($optionText, $type);
+    }
+
+    public function selectNpsOptionAndLoadLogic($optionText, $type)
+    {
+        // Reset Add All mode when individual NPS option is selected
+        $this->resetAddAllState();
+
         $this->selectedOptionText = $optionText;
         $this->selectedQuestionType = $type;
         $this->loadLogicQuestion($optionText, $type);
@@ -100,16 +120,11 @@ class AddLogic extends Component
             ->whereNotIn('id', $excludeQuestionIds)
             ->get();
 
-
-
         $this->selectedQuestionType = $type ?? $this->currentQuestion->type;
         $this->logicQuestion = true;
     }
 
-    public function nextQuestionListing()
-    {
-        $nextQuestionId = $this->selectedLogicQuestion;
-    }
+
 
     public function submitLogic()
     {
@@ -142,6 +157,7 @@ class AddLogic extends Component
         $this->js("toastr.success('Logic saved successfully.')");
 
         $this->loadTable();
+        $this->resetLogicState();
     }
 
     public function resetLogicState()
@@ -149,6 +165,106 @@ class AddLogic extends Component
         $this->logicQuestion = false;
         $this->selectedOptionText = null;
         $this->selectedLogicQuestion = null;
+        $this->resetAddAllState();
+    }
+
+    /**
+     * Handle Add All checkbox toggle
+     */
+    public function toggleAddAll()
+    {
+        if ($this->addAllChecked) {
+            // Reuse existing logic question loading method
+            $this->loadLogicQuestion();
+            $this->addAllLogicQuestion = true;
+            $this->logicQuestion = false; // Disable individual logic
+        } else {
+            $this->resetAddAllState();
+        }
+    }
+
+    /**
+     * Submit logic for all options
+     */
+    public function submitAddAllLogic()
+    {
+        if (!$this->selectedAllLogicQuestion || $this->selectAllRequired === null) {
+            $this->js("toastr.warning('Please select a logic question and required field.')");
+            return;
+        }
+
+        $createdCount = 0;
+        $skippedCount = 0;
+        $triggerOptions = [];
+
+        // Handle different question types
+        if ($this->currentQuestion->type === 'radio') {
+            if (!$this->options || $this->options->isEmpty()) {
+                $this->js("toastr.warning('No options available for this question.')");
+                return;
+            }
+
+            // For radio questions, use actual option IDs
+            foreach ($this->options as $option) {
+                $triggerOptions[] = [
+                    'value' => $option->id,
+                    'label' => $option->option
+                ];
+            }
+        } elseif ($this->currentQuestion->type === 'nps') {
+            // For NPS questions, use predefined categories
+            $triggerOptions = [
+                ['value' => 'Promoter(9-10)', 'label' => 'Promoter (9-10)'],
+                ['value' => 'Passive(7-8)', 'label' => 'Passive (7-8)'],
+                ['value' => 'Detractor(0-6)', 'label' => 'Detractor (0-6)']
+            ];
+        }
+
+        foreach ($triggerOptions as $triggerOption) {
+            // Check if logic already exists for this option
+            $existingLogic = SurveyQuestionLogic::where('survey_id', $this->surveyId)
+                ->where('question_id', $this->currentQuestion->id)
+                ->where('trigger_option', $triggerOption['value'])
+                ->where('next_question_id', $this->selectedAllLogicQuestion)
+                ->first();
+
+            if (!$existingLogic) {
+                SurveyQuestionLogic::create([
+                    'survey_id' => $this->surveyId,
+                    'question_id' => $this->currentQuestion->id,
+                    'trigger_option' => $triggerOption['value'],
+                    'next_question_id' => $this->selectedAllLogicQuestion,
+                    'is_required' => $this->selectAllRequired,
+                ]);
+                $createdCount++;
+            } else {
+                $skippedCount++;
+            }
+        }
+
+        if ($createdCount > 0) {
+            $questionType = $this->currentQuestion->type === 'nps' ? 'NPS categories' : 'options';
+            $this->js("toastr.success('Logic saved for {$createdCount} {$questionType} successfully.')");
+        }
+
+        if ($skippedCount > 0) {
+            $questionType = $this->currentQuestion->type === 'nps' ? 'NPS categories' : 'options';
+            $this->js("toastr.info('{$skippedCount} {$questionType} already had logic rules and were skipped.')");
+        }
+
+        $this->loadTable();
+        $this->resetAddAllState();
+    }
+
+    /**
+     * Reset Add All state
+     */
+    public function resetAddAllState()
+    {
+        $this->addAllChecked = false;
+        $this->addAllLogicQuestion = false;
+        $this->selectedAllLogicQuestion = null;
+        $this->selectAllRequired = null;
     }
     protected $listeners = [
         'deleteConfirmed' => 'deleteLogic'

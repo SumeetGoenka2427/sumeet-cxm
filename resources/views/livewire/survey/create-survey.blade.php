@@ -21,10 +21,18 @@
         .save-button {
             background-color: var(--button-color) !important;
         }
+
+        .error-message {
+            color: #e53e3e;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
     </style>
 
     <div class="dashboardMain" style="padding-top:76px">
         <div class="container-fluid">
+
+
             <form wire:submit.prevent="saveSurvey" class="mt-4 space-y-4 text-black">
                 @foreach ($questions as $index => $question)
                     <div class="p-4 border rounded shadow-sm mb-4 bg-light">
@@ -35,8 +43,11 @@
                             {{ ucfirst($question['type']) }} Question
                         </h5>
 
-                        <textarea class="form-control mb-3" rows="2" wire:model="questions.{{ $index }}.question_text"
-                            placeholder="Enter your question here..."></textarea>
+                        <textarea class="form-control mb-3 @error('questions.' . $index . '.question_text') is-invalid @enderror" rows="2"
+                            wire:model="questions.{{ $index }}.question_text" placeholder="Enter your question here..."></textarea>
+                        @error('questions.' . $index . '.question_text')
+                            <div class="error-message mb-3">{{ $message }}</div>
+                        @enderror
 
                         @if ($question['type'] === 'nps')
                             <div class="row align-items-center mb-3">
@@ -108,9 +119,13 @@
                                                 <div class="card-body">
                                                     <label class="form-label fw-bold">Option
                                                         {{ $optionIndex + 1 }}</label>
-                                                    <input type="text" class="form-control mb-3"
+                                                    <input type="text"
+                                                        class="form-control @error('questions.' . $index . '.options.' . $optionIndex . '.text') is-invalid @enderror"
                                                         wire:model="questions.{{ $index }}.options.{{ $optionIndex }}.text"
                                                         placeholder="Enter option text">
+                                                    @error('questions.' . $index . '.options.' . $optionIndex . '.text')
+                                                        <div class="error-message mb-3 mb-3">{{ $message }}</div>
+                                                    @enderror
 
                                                     @if (!empty($option['image']))
                                                         <div class="mb-2 text-center">
@@ -128,15 +143,19 @@
                                                         wire:model="questions.{{ $index }}.options.{{ $optionIndex }}.id">
                                                     <input type="file"
                                                         wire:model="questions.{{ $index }}.options.{{ $optionIndex }}.image"
-                                                        class="form-control">
-                                                    @error("questions.$index.options.$optionIndex.image")
-                                                        <small class="text-danger">{{ $message }}</small>
+                                                        class="form-control @error('questions.' . $index . '.options.' . $optionIndex . '.image') is-invalid @enderror">
+                                                    @error('questions.' . $index . '.options.' . $optionIndex .
+                                                        '.image')
+                                                        <div class="error-message mb-3">{{ $message }}</div>
                                                     @enderror
                                                 </div>
                                             </div>
                                         </div>
                                     @endforeach
                                 </div>
+                                @error('questions.' . $index . '.options')
+                                    <div class="error-message mb-3 mt-2">{{ $message }}</div>
+                                @enderror
                                 <div class="text-center mt-4">
                                     <button type="button" class="btn btn-success"
                                         wire:click="addOption({{ $index }})">
@@ -199,26 +218,34 @@
                         @elseif ($question['type'] === 'matrix')
                             <div class="card shadow-sm mb-3">
                                 <div class="card-body">
-
                                     <div class="row">
-                                        <div class="col-md-6 border-end">
-                                            <h5 class="fw-bold mb-3">
-                                                <i class="fas fa-list me-1 text-primary"></i> Rows
+                                        <!-- Rows Section -->
+                                        <div class="col-md-6 border-end pe-4">
+                                            <h5 class="fw-bold mb-3 text-primary">
+                                                <i class="fas fa-list me-1"></i> Rows
+                                                @error('questions.' . $index . '.rows')
+                                                    <span class="text-danger fs-6">({{ $message }})</span>
+                                                @enderror
                                             </h5>
+
                                             @foreach ($question['rows'] as $rowIndex => $row)
-                                                <input type="hidden"
-                                                    wire:model="questions.{{ $index }}.rows.{{ $rowIndex }}.id">
-                                                <div class="input-group mb-2">
-                                                    <input type="text" class="form-control"
-                                                        wire:model="questions.{{ $index }}.rows.{{ $rowIndex }}.text"
-                                                        placeholder="Enter row name">
-                                                    @if ($rowIndex > 0)
-                                                        <button class="btn btn-outline-danger btn-sm" type="button"
-                                                            title="Remove Row"
-                                                            wire:click="removeMatrixRow({{ $index }}, {{ $rowIndex }})">
-                                                            Remove Row
-                                                        </button>
-                                                    @endif
+                                                <div class="mb-3">
+                                                    <div class="input-group">
+                                                        <input type="text"
+                                                            class="form-control @error('questions.' . $index . '.rows.' . $rowIndex . '.text') is-invalid @enderror"
+                                                            wire:model="questions.{{ $index }}.rows.{{ $rowIndex }}.text"
+                                                            placeholder="Enter row name">
+                                                        @if ($rowIndex > 0)
+                                                            <button class="btn btn-outline-danger" type="button"
+                                                                title="Remove Row"
+                                                                wire:click="removeMatrixRow({{ $index }}, {{ $rowIndex }})">
+                                                                <i class="fas fa-trash"></i>
+                                                            </button>
+                                                        @endif
+                                                    </div>
+                                                    @error('questions.' . $index . '.rows.' . $rowIndex . '.text')
+                                                        <div class="text-danger small mt-1">{{ $message }}</div>
+                                                    @enderror
                                                 </div>
                                             @endforeach
 
@@ -228,26 +255,36 @@
                                             </button>
                                         </div>
 
-                                        <div class="col-md-6">
-                                            <h5 class="fw-bold mb-3">
-                                                <i class="fas fa-columns me-1 text-info"></i> Columns
+                                        <!-- Columns Section -->
+                                        <div class="col-md-6 ps-4">
+                                            <h5 class="fw-bold mb-3 text-info">
+                                                <i class="fas fa-columns me-1"></i> Columns
+                                                @error('questions.' . $index . '.columns')
+                                                    <span class="text-danger fs-6">({{ $message }})</span>
+                                                @enderror
                                             </h5>
+
                                             @foreach ($question['columns'] as $colIndex => $col)
-                                                <input type="hidden"
-                                                    wire:model="questions.{{ $index }}.columns.{{ $rowIndex }}.id">
-                                                <div class="input-group mb-2">
-                                                    <input type="text" class="form-control"
-                                                        wire:model="questions.{{ $index }}.columns.{{ $colIndex }}.text"
-                                                        placeholder="Enter column name">
-                                                    @if ($colIndex > 0)
-                                                        <button class="btn btn-outline-danger btn-sm" type="button"
-                                                            title="Remove Column"
-                                                            wire:click="removeMatrixColumn({{ $index }}, {{ $colIndex }})">
-                                                            Remove Column
-                                                        </button>
-                                                    @endif
+                                                <div class="mb-3">
+                                                    <div class="input-group">
+                                                        <input type="text"
+                                                            class="form-control @error('questions.' . $index . '.columns.' . $colIndex . '.text') is-invalid @enderror"
+                                                            wire:model="questions.{{ $index }}.columns.{{ $colIndex }}.text"
+                                                            placeholder="Enter column name">
+                                                        @if ($colIndex > 0)
+                                                            <button class="btn btn-outline-danger" type="button"
+                                                                title="Remove Column"
+                                                                wire:click="removeMatrixColumn({{ $index }}, {{ $colIndex }})">
+                                                                <i class="fas fa-trash"></i>
+                                                            </button>
+                                                        @endif
+                                                    </div>
+                                                    @error('questions.' . $index . '.columns.' . $colIndex . '.text')
+                                                        <div class="text-danger small mt-1">{{ $message }}</div>
+                                                    @enderror
                                                 </div>
                                             @endforeach
+
                                             <button type="button" class="btn btn-success btn-sm mt-2"
                                                 wire:click="addMatrixColumn({{ $index }})">
                                                 <i class="fas fa-plus me-1"></i> Add Column

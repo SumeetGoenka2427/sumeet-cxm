@@ -57,3 +57,15 @@
         </div>
     </div>
 @endif
+
+
+<script>
+    window.addEventListener('toast', event => {
+        const {
+            type = 'info', message = ''
+        } = event.detail || {};
+        if (typeof toastr !== 'undefined') {
+            toastr[type](message);
+        }
+    });
+</script>

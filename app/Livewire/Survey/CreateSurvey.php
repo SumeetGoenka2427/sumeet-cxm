@@ -229,6 +229,7 @@ class CreateSurvey extends Component
     {
         $row = $this->questions[$index]['rows'][$rowIndex];
         if (!empty($row['id'])) {
+
             Option::where('id', $row['id'])->delete();
             $this->js("toastr.info('Matrix row deleted successfully.')");
         }
@@ -259,9 +260,35 @@ class CreateSurvey extends Component
 
     public function saveSurvey()
     {
+        $this->validate([
+            'questions' => 'required|array|min:1',
+            'questions.*.question_text' => 'required|string|min:3',
+            'questions.*.type' => 'required|in:text,input,file,datetime,nps,mcq,radio,rating,matrix',
+            'questions.*.options' => 'required_if:questions.*.type,mcq,radio|array|min:2',
+            'questions.*.options.*.text' => 'required_if:questions.*.type,mcq,radio|string|min:1',
+            'questions.*.options.*.image' => 'nullable|image|max:2048',
+            'questions.*.rows' => 'required_if:questions.*.type,matrix|array|min:1',
+            'questions.*.rows.*.text' => 'required_if:questions.*.type,matrix|string|min:1',
+            'questions.*.columns' => 'required_if:questions.*.type,matrix|array|min:1',
+            'questions.*.columns.*.text' => 'required_if:questions.*.type,matrix|string|min:1',
+        ], [
+            'questions.required' => 'At least one question is required.',
+            'questions.*.question_text.required' => 'Question text is required.',
+            'questions.*.question_text.min' => 'Question text must be at least 3 characters.',
+            'questions.*.options.required_if' => 'Options are required for MCQ/Radio questions.',
+            'questions.*.options.min' => 'At least two options are required for MCQ/Radio questions.',
+            'questions.*.options.*.text.required_if' => 'Option text is required.',
+            'questions.*.rows.required_if' => 'At least one row is required for matrix questions.',
+            'questions.*.columns.required_if' => 'At least one column is required for matrix questions.',
+            'questions.*.rows.*.text.required_if' => 'Row text is required.',
+            'questions.*.columns.*.text.required_if' => 'Column text is required.',
+        ]);
         DB::beginTransaction();
 
         try {
+            // Validate the request data
+
+
             $sort_order = 0;
 
             foreach ($this->questions as $q) {
@@ -348,13 +375,16 @@ class CreateSurvey extends Component
 
             DB::commit();
             $this->js("toastr.success('Survey questions saved successfully!')");
-            $this->reset();
+            return redirect(request()->headers->get('referer'));
         } catch (\Exception $e) {
             DB::rollBack();
             report($e);
             $this->js("toastr.error('Something went wrong while saving. Please try again.')");
         }
     }
+
+
+
     public function render()
     {
         return view('livewire.survey.create-survey', ['questions' => $this->questions]);

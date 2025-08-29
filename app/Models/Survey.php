@@ -19,4 +19,14 @@ class Survey extends Model
     {
         return $this->hasMany(Question::class);
     }
+
+    public function languages()
+    {
+        return $this->belongsToMany(
+            MasterLanguage::class,   
+            'survey_languages',     
+            'survey_id',           
+            'language_id'          
+        );
+    }
 }

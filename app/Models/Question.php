@@ -16,4 +16,9 @@ class Question extends Model
     {
         return $this->hasMany(SurveyQuestionLogic::class, 'question_id', 'id');
     }
+
+    public function translations()
+    {
+        return $this->hasMany(SurveyQuestionsLanguage::class, 'question_id', 'id');
+    }
 }
