@@ -44,7 +44,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
     Route::get('state-wise-analysis', [DemoController::class, 'index'])->name('demo.dashboard');
-    Route::get('1', [DemoController::class, 'getZones']);
+    Route::get('getZones', [DemoController::class, 'getZones']);
     Route::get('/nps/states', [DemoController::class, 'getStates']);
     Route::get('/nps/journeys', [DemoController::class, 'getJourneys']);
     Route::get('/nps/touchpoints', [DemoController::class, 'getTouchpoints']);

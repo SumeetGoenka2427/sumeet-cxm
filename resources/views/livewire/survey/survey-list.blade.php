@@ -29,20 +29,20 @@
                                 <td class="border border-gray-300 px-4 py-2">{{ $survey->created_at->format('d M Y') }}
                                 </td>
                                 <td class="border border-gray-300 px-4 py-2"><a
-                                        href="{{ route('create-survey', ['surveyId' => $survey->id]) }}"
+                                        href="{{ route('create-survey', ['surveyId' => base64_encode($survey->id)]) }}"
                                         class="btn btn-success btn-sm">
                                         Edit Survey
                                     </a>
-                                    <a href="{{ route('survey-preview', ['surveyId' => $survey->id]) }}"
+                                    <a href="{{ route('survey-preview', ['surveyId' => base64_encode($survey->id)]) }}"
                                         class="btn btn-info btn-sm">
                                         Preview Survey
                                     </a>
-                                    <a href="{{ route('survey-add-logic', ['surveyId' => $survey->id]) }}"
+                                    <a href="{{ route('survey-add-logic', ['surveyId' => base64_encode($survey->id)]) }}"
                                         class="btn btn-dark btn-sm">
                                         Add Logic
                                     </a>
                                     @if ($survey->is_multilingual == 1)
-                                        <a href="{{ route('survey-language', ['surveyId' => $survey->id]) }}"
+                                        <a href="{{ route('survey-language', ['surveyId' => base64_encode($survey->id)]) }}"
                                             class="btn btn-sm"
                                             style="background-color:#1b51b6; color:white; border:none;">
                                             Language Converter

@@ -10,6 +10,7 @@ class CreateSurveyController extends Controller
 {
     public function index($surveyId)
     {
+        $surveyId = base64_decode($surveyId);
         return view('survey.create', compact('surveyId'));
     }
 
@@ -20,19 +21,21 @@ class CreateSurveyController extends Controller
 
     public function surveyLanding($surveyId)
     {
-        return view('survey.landing',compact('surveyId'));
+        return view('survey.landing', compact('surveyId'));
     }
-
     public function preview($surveyId)
     {
+        $surveyId = base64_decode($surveyId);
         return view('survey.preview', compact('surveyId'));
     }
     public function addLogic($surveyId)
     {
+        $surveyId = base64_decode($surveyId);
         return view('survey.add-logic', compact('surveyId'));
     }
     public function language($surveyId)
     {
+        $surveyId = base64_decode($surveyId);
         return view('survey.language', compact('surveyId'));
     }
 }

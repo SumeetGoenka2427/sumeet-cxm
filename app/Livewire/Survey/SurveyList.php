@@ -4,6 +4,7 @@ namespace App\Livewire\Survey;
 
 use Livewire\Component;
 use App\Models\Survey;
+use Illuminate\Support\Facades\Auth;
 
 class SurveyList extends Component
 {
@@ -19,7 +20,12 @@ class SurveyList extends Component
 
     public function loadSurveys()
     {
-        $this->surveys = Survey::all();
+        $userId = Auth::id();
+        if (!$userId) {
+            $this->surveys = collect();
+            return;
+        }
+        $this->surveys = Survey::where('client_id', $userId)->get();
     }
 
     public function openModal()
@@ -39,8 +45,14 @@ class SurveyList extends Component
             'surveyName' => 'required|string|max:255',
         ]);
 
+        $userId = Auth::id();
+        if (!$userId) {
+            abort(403);
+        }
+
         $survey = Survey::create([
             'name' => $this->surveyName,
+            'client_id' => $userId,
             'detailed_page' => $this->detailedPage,
         ]);
 
