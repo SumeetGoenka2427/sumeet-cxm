@@ -1,7 +1,7 @@
 <div>
 
     <h6 class="text-lg font-semibold bgClr m-0">
-        <strong>{{ ucfirst($question['displayType']) }} {{ __('Question') }}</strong>
+        <strong>{{ Str::upper($question['displayType']) }} {{ __('Question') }}</strong>
     </h6>
     @if ($question['type'] === 'radio')
         <div wire:key="radio-question-{{ $currentQuestionIndex }}">
