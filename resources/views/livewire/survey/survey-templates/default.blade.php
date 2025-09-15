@@ -1,51 +1,57 @@
 <div>
-    <h6 class="text-lg font-semibold mb-2 text-center">
+   
+    <h6 class="text-lg font-semibold bgClr m-0">
         <strong>{{ ucfirst($question['displayType']) }} {{ __('Question') }}</strong>
     </h6>
-    @if (in_array($question['type'], ['mcq', 'radio']))
-        <div wire:key="question-{{ $currentQuestionIndex }}">
-            <p class="mb-2 text-center">{{ $question['question_text'] }}</p>
+    @if ($question['type'] === 'radio')
+        <div wire:key="radio-question-{{ $currentQuestionIndex }}">
+            <p class="mb-3">{{ $question['question_text'] }}</p>
+            <div class="d-flex flex-column gap-2 radio-toolbar">
+                @foreach ($question['options'] as $option)
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="radio" name="question_{{ $currentQuestionIndex }}" value="{{ $option['id'] }}"
+                            wire:model="currentQuestions.{{ $currentQuestionIndex }}.answer"
+                            wire:change="nextQuestion('{{ $option['id'] }}')" class="hidden">
+                        <span class="" style="background-color: {{ $survey['button_color'] }}; color: white;">
+                            {{ $option['option'] }}
+                        </span>
+                    </label>
+                @endforeach
+
+                @error("currentQuestions.{$currentQuestionIndex}.answer")
+                    <div class="text-danger mt-2">{{ $message }}</div>
+                @enderror
+            </div>
+        </div>
+    @elseif ($question['type'] === 'mcq')
+        <div wire:key="mcq-question-{{ $currentQuestionIndex }}">
+            <p class="mb-3">{{ $question['question_text'] }}</p>
             <div class="flex flex-wrap gap-2 radio-toolbar text-center">
                 @foreach ($question['options'] as $optionIndex => $option)
                     <label class="flex items-center space-x-2 cursor-pointer">
-                        <input type="{{ $question['type'] === 'mcq' ? 'checkbox' : 'radio' }}"
-                            name="question_{{ $currentQuestionIndex }}" value="{{ $option['option'] }}"
-                            wire:model="currentQuestions.{{ $currentQuestionIndex }}.selected"
-                            @if ($question['type'] === 'radio') wire:change="nextQuestion('{{ $option['id'] }}')" @endif
-                            class="hidden">
-                        @if (!empty($option['image']))
-                            <div class="mb-2 text-center">
-                                <img src="{{ is_object($option['image'])
-                                    ? $option['image']->temporaryUrl()
-                                    : (Str::startsWith($option['image'], 'http')
-                                        ? $option['image']
-                                        : asset('storage/' . $option['image'])) }}"
-                                    class="img-fluid rounded border" style="max-height: 100px; object-fit: cover;"
-                                    alt="{{ __('Option Image') }}">
-                            </div>
-                        @endif
+                        <input type="checkbox" value="{{ $option['id'] }}"
+                            wire:model="currentQuestions.{{ $currentQuestionIndex }}.selected" class="hidden">
                         <span class="px-4 py-2 border rounded hover:bg-gray-300 transition"
                             style="background-color: {{ $survey['button_color'] }}; color: white;">
                             {{ $option['option'] }}
                         </span>
                     </label>
                 @endforeach
+
                 @error("currentQuestions.{$currentQuestionIndex}.selected")
                     <div class="text-danger mt-2">{{ $message }}</div>
                 @enderror
 
-                @if ($question['type'] === 'mcq')
-                    <div class="mt-4">
-                        <button class="btn btn-success btn-sm"
-                            wire:click="nextQuestion({{ json_encode($question['selected'] ?? []) }})">
-                            {{ __('Submit') }}
-                        </button>
-                    </div>
-                @endif
+                <div class="mt-4">
+                    <button class="btn btn-success btn-sm"
+                        wire:click="nextQuestion(currentQuestions.{{ $currentQuestionIndex }}.selected)">
+                        {{ __('Submit') }}
+                    </button>
+                </div>
             </div>
         </div>
     @elseif ($question['type'] === 'rating')
-        <p class="mb-2 text-center">{{ $question['question_text'] }}</p>
+        <p class="mb-3">{{ $question['question_text'] }}</p>
         <div class="mt-4 text-center">
             @if ($question['design'] === 'buttons')
                 <div class="flex justify-center gap-2">
@@ -70,22 +76,24 @@
                     </button>
                 </div>
             @elseif ($question['design'] == 'stars')
-                <div class="text-3xl space-x-2">
+                <div class="star-rating">
                     @foreach (range(1, $question['scale']) as $score)
-                        <span wire:click="nextQuestion({{ $score }})">
-                            {{ ($selectedRating ?? 1) >= $score ? '⭐' : '☆' }}
-                        </span>
+                        <input type="radio" id="star{{ $score }}" name="rating" value="{{ $score }}"
+                            wire:click="nextQuestion({{ $score }})" @checked(($selectedRating ?? 0) == $score)>
+                        <label for="star{{ $score }}">★</label>
                     @endforeach
                 </div>
             @endif
+
+
         </div>
     @elseif($question['type'] === 'nps')
-        <p class="mb-2 text-center">{{ $question['question_text'] }}</p>
-        <div style="padding: 1rem; border: 1px solid #ccc; border-radius: 0.5rem; text-align:center;">
+        <p class="mb-4">{{ $question['question_text'] }}</p>
+        <div class="">
             @php
                 $scores = $question['design'] == 1 ? range(10, 0) : range(0, 10);
             @endphp
-            <div style="margin-top: 1rem; display: flex; gap: 0.5rem; justify-content: center; flex-wrap:wrap;">
+            <div class="ratimgs" style="display: flex; gap: 0.5rem; justify-content: start; flex-wrap:wrap;">
                 @if ($question['scale'] == 1)
                     @foreach ($scores as $score)
                         @php
@@ -149,28 +157,12 @@
                 @endif
             </div>
         </div>
-    @elseif ($question['type'] === 'text')
-        <p class="mb-2 text-center">{{ $question['question_text'] }}</p>
+    @elseif ($question['type'] === 'datetime')
+        <p class="mb-3">{{ $question['question_text'] }}</p>
         <div class="col-md-4 mx-auto text-center">
-            <textarea class="w-full p-2 border rounded" wire:model.defer="currentQuestions.{{ $currentQuestionIndex }}.answer"
-                placeholder="{{ __('Enter Text Here ..........') }}"></textarea>
-
-            @error("currentQuestions.$currentQuestionIndex.answer")
-                <div class="text-danger">{{ $message }}</div>
-            @enderror
-
-            <div class="div">
-                <button class="btn btn-success btn-sm mt-2" wire:click.prevent="nextQuestion">
-                    {{ __('Submit') }}
-                </button>
-            </div>
-        </div>
-    @elseif ($question['type'] === 'file')
-        <p class="mb-2 text-center">{{ $question['question_text'] }}</p>
-        <div class="col-md-4 mx-auto text-center">
-            <input type="file" class="form-control mt-2 mx-auto" style="max-width: 250px;"
-                wire:model="currentQuestions.{{ $currentQuestionIndex }}.file">
-            @error("currentQuestions.$currentQuestionIndex.file")
+            <input type="datetime-local" class="form-control mt-2 mx-auto" style="max-width: 250px;"
+                wire:model="currentQuestions.{{ $currentQuestionIndex }}.datetime">
+            @error("currentQuestions.$currentQuestionIndex.datetime")
                 <div class="text-danger">{{ $message }}</div>
             @enderror
 
@@ -178,12 +170,28 @@
                 {{ __('Submit') }}
             </button>
         </div>
-    @elseif ($question['type'] === 'datetime')
-        <p class="mb-2 text-center">{{ $question['question_text'] }}</p>
+    @elseif ($question['type'] === 'text')
+        <p class="mb-3">{{ $question['question_text'] }}</p>
+        <div class="">
+            <textarea class="textMain form-control" wire:model.defer="currentQuestions.{{ $currentQuestionIndex }}.answer"
+                placeholder="{{ __('Enter Text Here ..........') }}" style="height: 80px"></textarea>
+
+            @error("currentQuestions.$currentQuestionIndex.answer")
+                <div class="text-danger">{{ $message }}</div>
+            @enderror
+
+            <div class="submit mt-3 mt-md-5">
+                <button class="btn btn-success btn-sm mt-2" wire:click.prevent="nextQuestion">
+                    {{ __('Submit') }}
+                </button>
+            </div>
+        </div>
+    @elseif ($question['type'] === 'file')
+        <p class="mb-3">{{ $question['question_text'] }}</p>
         <div class="col-md-4 mx-auto text-center">
-            <input type="datetime-local" class="form-control mt-2 mx-auto" style="max-width: 250px;"
-                wire:model="currentQuestions.{{ $currentQuestionIndex }}.datetime">
-            @error("currentQuestions.$currentQuestionIndex.datetime")
+            <input type="file" class="form-control mt-2 mx-auto" style="max-width: 250px;"
+                wire:model.defer="currentQuestions.{{ $currentQuestionIndex }}.file">
+            @error("currentQuestions.$currentQuestionIndex.file")
                 <div class="text-danger">{{ $message }}</div>
             @enderror
 

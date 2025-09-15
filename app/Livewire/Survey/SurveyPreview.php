@@ -15,22 +15,14 @@ class SurveyPreview extends Component
 
     public int $survey_id;
     public $survey;
-    public $logicQuestions;
     public $currentQuestions;
-    public $triggeredLogicQuestions;
-    public $returnToNormalIndex;
-    public $pendingLogicQuestions;
-    public $normalQuestions;
-    public $questions = [];
     public $currentQuestionIndex = 0;
     public $completed = false;
-    public $showingLogicQuestion = false;
-    public array $visibleQuestionIds = [];
-    public $jumpedLogicQuestionId = null;
     public $selectedTemplate = 'default';
     public string $selectedLanguage = 'en';
     public $showQuestions = false;
 
+    
     
     public $previewDevice = 'desktop';
     public $previewWidth = '100%';
@@ -41,7 +33,6 @@ class SurveyPreview extends Component
     public function startSurvey()
     {
         $this->language();
-        $this->changeTemplate($this->selectedTemplate);
         $this->showQuestions = true;
         $this->setPreviewDevice('desktop'); 
     }
@@ -130,11 +121,20 @@ class SurveyPreview extends Component
             ->get()
             ->groupBy('language_code');
 
+        
+        $requiredByQuestionId = SurveyQuestionLogic::where('survey_id', $this->survey_id)
+            ->get()
+            ->groupBy('next_question_id')
+            ->map(function ($group) {
+                return (bool) $group->max('is_required');
+            })
+            ->toArray();
+
         $allQuestions = Question::where('survey_id', $this->survey_id)
             ->orderBy('sort_order')
             ->with(['options', 'nextJumpQuestion'])
             ->get()
-            ->map(function ($question) use ($savedTranslations) {
+            ->map(function ($question) use ($savedTranslations, $requiredByQuestionId) {
                 $text = $question->question;
 
                 if ($this->selectedLanguage && isset($savedTranslations[$this->selectedLanguage])) {
@@ -183,33 +183,19 @@ class SurveyPreview extends Component
                         ->pluck('option')
                         ->toArray(),
                     'nextJumpQuestion' => $question->nextJumpQuestion,
+                    'is_required' => $requiredByQuestionId[$question->id] ?? false,
                     'selected' => [],
                 ];
             })
             ->toArray();
 
-        $this->normalQuestions = [];
-        $this->logicQuestions = [];
-        $this->triggeredLogicQuestions = [];
+        $this->currentQuestions = $allQuestions;
 
-        $logicQuestionIds = SurveyQuestionLogic::where('survey_id', $this->survey_id)
-            ->pluck('next_question_id')
-            ->unique()
-            ->toArray();
-
-        foreach ($allQuestions as $question) {
-            if (in_array($question['id'], $logicQuestionIds)) {
-                $this->logicQuestions[] = $question;
-            } else {
-                $this->normalQuestions[] = $question;
-            }
-        }
-
-        $this->currentQuestions = $this->normalQuestions;
+        
         $this->currentQuestionIndex = 0;
         $this->completed = false;
-        $this->returnToNormalIndex = 0;
-    }
+
+            }
 
 
     public function nextQuestion($answer = null)
@@ -219,9 +205,9 @@ class SurveyPreview extends Component
         }
 
         $currentQuestion = $this->currentQuestions[$this->currentQuestionIndex];
-        $isRequired = SurveyQuestionLogic::where('next_question_id', $currentQuestion['id'])->first();
+        $isRequired = $currentQuestion['is_required'] ?? false;
 
-        if ($isRequired && $isRequired->is_required) {
+        if ($isRequired) {
             $this->resetErrorBag(); 
 
             switch ($currentQuestion['type']) {
@@ -298,84 +284,101 @@ class SurveyPreview extends Component
             $segment = null;
         }
 
-        if ($segment && $surveyLogic) {
+        if (!$segment || !$surveyLogic) {
+            return false;
+        }
+
+        $matchingLogic = null;
+        if ($surveyLogic instanceof \Illuminate\Support\Collection) {
             $matchingLogic = $surveyLogic->firstWhere('trigger_option', $segment);
-            if ($matchingLogic) {
-                $this->triggeredLogicQuestions[$matchingLogic->next_question_id] = true;
-                $this->jumpToQuestion($matchingLogic->next_question_id);
-                return true;
+        } elseif (is_array($surveyLogic)) {
+            foreach ($surveyLogic as $logic) {
+                if (($logic['trigger_option'] ?? null) === $segment) {
+                    $matchingLogic = $logic;
+                    break;
+                }
             }
         }
-        return false;
+
+        if (!$matchingLogic) {
+            return false;
+        }
+
+        $nextQuestionId = is_array($matchingLogic) ? ($matchingLogic['next_question_id'] ?? null) : $matchingLogic->next_question_id;
+
+        if (!$nextQuestionId) {
+            return false;
+        }
+
+        $targetIndex = collect($this->currentQuestions)->search(function ($q) use ($nextQuestionId) {
+            return $q['id'] === $nextQuestionId;
+        });
+
+        if ($targetIndex !== false) {
+            $this->currentQuestionIndex = $targetIndex;
+            return true;
+        }
+
+        $this->completed = true;
+        return true;
     }
 
     protected function handleRadioJump($currentQuestion, $answer)
     {
         $surveyLogic = $currentQuestion['nextJumpQuestion'];
-        $matchingLogic = $surveyLogic->firstWhere('trigger_option', $answer);
 
-        if ($matchingLogic) {
-            $this->triggeredLogicQuestions[$matchingLogic->next_question_id] = true;
-            $this->jumpToQuestion($matchingLogic->next_question_id);
+        if (!$surveyLogic) {
+            return false;
+        }
+
+        $matchingLogic = null;
+        if ($surveyLogic instanceof \Illuminate\Support\Collection) {
+            $matchingLogic = $surveyLogic->firstWhere('trigger_option', $answer);
+        } elseif (is_array($surveyLogic)) {
+            foreach ($surveyLogic as $logic) {
+                if (($logic['trigger_option'] ?? null) === $answer) {
+                    $matchingLogic = $logic;
+                    break;
+                }
+            }
+        }
+
+        if (!$matchingLogic) {
+            return false;
+        }
+
+        $nextQuestionId = is_array($matchingLogic) ? ($matchingLogic['next_question_id'] ?? null) : $matchingLogic->next_question_id;
+
+        if (!$nextQuestionId) {
+            return false;
+        }
+
+        $targetIndex = collect($this->currentQuestions)->search(function ($q) use ($nextQuestionId) {
+            return $q['id'] === $nextQuestionId;
+        });
+
+        if ($targetIndex !== false) {
+            $this->currentQuestionIndex = $targetIndex;
             return true;
         }
-        return false;
+
+        $this->completed = true;
+        return true;
     }
 
-    protected function jumpToQuestion($questionId)
+    
+
+    protected function moveToNextQuestion()
     {
-        $logicQuestionIndex = collect($this->logicQuestions)->search(function ($q) use ($questionId) {
-            return $q['id'] === $questionId;
-        });
-
-        if ($logicQuestionIndex !== false) {
-            $logicQuestion = $this->logicQuestions[$logicQuestionIndex];
-            $this->returnToNormalIndex = $this->currentQuestionIndex + 1;
-
-            $this->currentQuestions = [$logicQuestion];
-            $this->currentQuestionIndex = 0;
-            return;
-        }
-
         
-        $normalQuestionIndex = collect($this->normalQuestions)->search(function ($q) use ($questionId) {
-            return $q['id'] === $questionId;
-        });
+        $this->currentQuestionIndex++;
 
-        if ($normalQuestionIndex !== false) {
-            $this->currentQuestions = $this->normalQuestions;
-            $this->currentQuestionIndex = $normalQuestionIndex;
-        } else {
-            
+        if ($this->currentQuestionIndex >= count($this->currentQuestions)) {
             $this->completed = true;
         }
     }
 
-
-    protected function moveToNextQuestion()
-    {
-        $this->currentQuestionIndex++;
-
-        if (
-            $this->currentQuestionIndex >= count($this->currentQuestions) &&
-            count($this->currentQuestions) === 1 &&
-            isset($this->triggeredLogicQuestions[$this->currentQuestions[0]['id']])
-        ) {
-
-            $this->currentQuestions = $this->normalQuestions;
-            $this->currentQuestionIndex = $this->returnToNormalIndex;
-        }
-
-        if ($this->currentQuestionIndex >= count($this->currentQuestions)) {
-            if ($this->currentQuestions === $this->normalQuestions) {
-
-                $this->completed = true;
-            } else {
-                $this->completed = true;
-            }
-        }
-    }
-
+    
 
     public function render()
     {

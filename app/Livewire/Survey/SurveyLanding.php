@@ -20,7 +20,7 @@ class SurveyLanding extends Component
         ['label' => '', 'type' => 'text', 'options' => []]
     ];
     protected $listeners = ['languagesUpdated' => 'updateSelectedLanguages'];
-    
+
     public function mount($surveyId)
     {
         $this->surveyId = $surveyId;
@@ -144,7 +144,7 @@ class SurveyLanding extends Component
         });
 
         return redirect()
-            ->route('create-survey', ['surveyId' => $this->surveyId])
+            ->route('create-survey', ['surveyId' => base64_encode($this->surveyId)])
             ->with('message', 'Survey configuration saved successfully!');
     }
 

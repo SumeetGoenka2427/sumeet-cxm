@@ -112,12 +112,10 @@ class AddLogic extends Component
         $this->selectedOptionText = $optionText;
         $normalQuestionIds = collect($this->questionIndex)->pluck('question_id')->toArray();
         $logicQuestionIds = collect($this->questionIndex)->pluck('next_question_id')->toArray();
-        $excludeQuestionIds = array_unique(
-            array_merge($normalQuestionIds, $logicQuestionIds, [$this->currentQuestion->id])
-        );
+     
 
         $this->nextQuestionsListing = Question::where('survey_id', $this->surveyId)
-            ->whereNotIn('id', $excludeQuestionIds)
+            ->whereNot('id', $this->currentQuestion->id)
             ->get();
 
         $this->selectedQuestionType = $type ?? $this->currentQuestion->type;
@@ -129,20 +127,7 @@ class AddLogic extends Component
     public function submitLogic()
     {
         $option = $this->currentQuestion->type === 'radio' ? $this->selectedOptionId : $this->selectedOptionText;
-        $existingLogic = SurveyQuestionLogic::where('survey_id', $this->surveyId)
-            ->where(function ($query) use ($option) {
-                $query->where('next_question_id', $this->selectedLogicQuestion)
-                    ->orWhere(function ($subQuery) use ($option) {
-                        $subQuery->where('question_id', $this->currentQuestion->id)
-                            ->where('trigger_option', $option);
-                    });
-            })
-            ->first();
-
-        if ($existingLogic) {
-            $this->js("toastr.warning('This logic already exists.')");
-            return;
-        }
+       
 
         SurveyQuestionLogic::create(
             [

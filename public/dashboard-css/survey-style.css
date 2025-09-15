@@ -1,0 +1,126 @@
+.headermain {
+    padding: 20px 20px;
+    margin-bottom: 40px;
+    border-bottom: 5px solid #457d58;
+    background: #000;
+}
+.mainSurvey {
+    padding: 20px 20px;
+}
+
+.btn-success {
+    padding: 8px 10px;
+    min-width: 110px;
+    white-space: nowrap;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background-color: #457d58 !important;
+}
+.bgClr strong {
+    background-color: #457d58;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+.radio-toolbar input {
+    display: none;
+}
+
+.radio-toolbar label span {
+    display: block;
+    max-width: 340px;
+    padding: 10px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    background-color: #457d5870 !important;
+    color: #000 !important;
+    cursor: pointer;
+    transition: 0.3s all;
+}
+.radio-toolbar label span:hover {
+    background-color: #788d7f !important;
+}
+
+.mainSurvey p {
+    font-weight: 700;
+}
+
+.radio-toolbar label {
+    white-space: nowrap;
+}
+
+.startMain span {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.textMain {
+    font-size: 13px;
+    border-radius: 4px;
+    max-width: 400px;
+}
+
+.mpGTIt {
+    background-color: #457d58;
+    padding: 10px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+@media (max-width: 767px) {
+    .mainSurvey {
+        padding: 20px 10px;
+    }
+    .ratimgs {
+        justify-content: center !important;
+    }
+    .submit {
+        text-align: center;
+    }
+    .rating-star {
+        font-size: 40px; /* smaller stars for mobile */
+    }
+}
+
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: start;
+    font-size: 40px;
+}
+
+.star-rating input {
+    display: none; /* hide radios */
+}
+
+.star-rating label {
+    cursor: pointer;
+    color: #ccc; /* default gray */
+    transition: transform 0.2s, color 0.2s;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: gold; /* highlight on hover */
+    transform: scale(1.2);
+}
+
+.star-rating input:checked ~ label {
+    color: gold; /* keep selected stars gold */
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+    .star-rating {
+        font-size: 40px; /* smaller stars on mobile */
+        gap: 4px;
+    }
+}

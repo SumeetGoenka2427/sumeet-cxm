@@ -160,7 +160,7 @@
                                         <input type="radio" name="t2_radio_{{ $currentQuestionIndex }}"
                                             id="{{ $optionId }}"
                                             value="{{ $option['id'] ?? ($option['option'] ?? '') }}"
-                                            wire:model="currentQuestions.{{ $currentQuestionIndex }}.selected"
+                                            wire:model="currentQuestions.{{ $currentQuestionIndex }}.answer"
                                             wire:change="nextQuestion('{{ $option['id'] ?? '' }}')">
                                         <label for="{{ $optionId }}">{{ $option['option'] ?? '' }}</label>
                                     </li>
@@ -169,11 +169,7 @@
                             @error("currentQuestions.$currentQuestionIndex.selected")
                                 <div class="text-danger small">{{ $message }}</div>
                             @enderror
-                            <div class="text-center pb-3 pt-2">
-                                <button type="button" class="btn btn-primary"
-                                    style="background-color: {{ $survey['button_color'] ?? '' }}; border-color: {{ $survey['button_color'] ?? '' }}"
-                                    wire:click="nextQuestion">{{ $question['button_text'] ?? 'Next' }}</button>
-                            </div>
+                           
                         </div>
 
                     @elseif (($question['type'] ?? '') === 'matrix')

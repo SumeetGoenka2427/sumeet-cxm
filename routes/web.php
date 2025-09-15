@@ -26,6 +26,7 @@ Route::get('survey-list', [CreateSurveyController::class, 'surveyList'])->name('
 Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])->name('create-survey');
 Route::get('survey-landing/{surveyId}', [CreateSurveyController::class, 'surveyLanding'])->name('survey-landing');
 Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');
+Route::get('start-survey/{surveyId}', [CreateSurveyController::class, 'startSurvey'])->name('start-survey');
 Route::get('survey-add-logic/{surveyId}', [CreateSurveyController::class, 'addLogic'])->name('survey-add-logic');
 Route::get('survey-language/{surveyId}', [CreateSurveyController::class, 'language'])->name('survey-language');
 

@@ -41,6 +41,11 @@
                                         class="btn btn-dark btn-sm">
                                         Add Logic
                                     </a>
+                                    <!-- Button to open modal -->
+                                    <button type="button" class="btn btn-danger btn-sm"
+                                        wire:click="openTemplateModal({{ $survey->id }})">
+                                        Template
+                                    </button>
                                     @if ($survey->is_multilingual == 1)
                                         <a href="{{ route('survey-language', ['surveyId' => base64_encode($survey->id)]) }}"
                                             class="btn btn-sm"
@@ -48,7 +53,14 @@
                                             Language Converter
                                         </a>
                                     @endif
-
+                                    <div
+                                        class="form-check form-switch d-flex justify-content-center align-items-center">
+                                        <input class="form-check-input" type="checkbox" id="templateSwitch"
+                                            wire:model="isPublish" wire:change="published({{ $survey->id }})">
+                                        <label class="form-check-label ms-2" for="templateSwitch">
+                                            {{ $survey->is_published === 1 ? 'Template ON' : 'Template OFF' }}
+                                        </label>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
@@ -60,6 +72,34 @@
                     </tbody>
                 </table>
             </div>
+            @if ($showTemplateModal)
+                <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header bg-light">
+                                <h5 class="modal-title">Choose Template</h5>
+                                <button type="button" class="btn-close" wire:click="closeTemplateModal"></button>
+                            </div>
+
+                            <div class="modal-body text-center">
+                                <label class="fw-bold mb-2">Choose Template:</label>
+                                <select wire:model="selectedTemplate" class="form-select">
+                                    <option value="">-- Select Template --</option>
+                                    <option value="default">Default</option>
+                                    <option value="template-2">Template 2</option>
+                                </select>
+                            </div>
+
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" wire:click="closeTemplateModal">Close</button>
+                                <button class="btn btn-primary" wire:click="saveTemplate">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+
 
             <div class="modal fade @if ($showModal) show d-block @endif" tabindex="-1" role="dialog"
                 @if ($showModal) style="background: rgba(0,0,0,0.5);" @endif>
@@ -78,12 +118,12 @@
                                     page?</label>
                                 <div>
                                     <label class="me-3">
-                                        <input type="radio" name="detailedPage" wire:model.defer="detailedPage"
+                                        <input type="radio" name="detailedPage" wire:model="detailedPage"
                                             value="1">
                                         Yes
                                     </label>
                                     <label>
-                                        <input type="radio" name="detailedPage" wire:model.defer="detailedPage"
+                                        <input type="radio" name="detailedPage" wire:model="detailedPage"
                                             value="0">
                                         No
                                     </label>

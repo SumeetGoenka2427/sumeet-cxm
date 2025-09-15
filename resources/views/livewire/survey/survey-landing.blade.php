@@ -139,9 +139,11 @@
                         <button class="btn btn-success px-4" wire:click="saveConfig">
                             <i class="fas fa-save"></i> Save Configuration
                         </button>
-                        <a href="{{ route('create-survey', $surveyId) }}" class="btn btn-outline-secondary px-4">
+                        <a href="{{ route('create-survey', ['surveyId' => base64_encode($surveyId)]) }}"
+                            class="btn btn-outline-secondary px-4">
                             <i class="fas fa-forward"></i> Skip
                         </a>
+
                     </div>
 
                     @if (session()->has('message'))
