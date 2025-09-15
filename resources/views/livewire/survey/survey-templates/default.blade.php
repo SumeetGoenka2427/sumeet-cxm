@@ -95,7 +95,7 @@
             @endphp
             <div class="ratimgs">
                 @if ($question['scale'] == 1)
-                    <div style="display:flex; gap:0.5rem;">
+                    <div class="topRating" style="display:flex; gap:0.5rem;">
                         @foreach ($scores as $score)
                             @if ($score <= 6)
                                 @php

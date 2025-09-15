@@ -114,7 +114,7 @@ unset($__errorArgs, $__bag); ?><!--[if ENDBLOCK]><![endif]-->
             ?>
             <div class="ratimgs">
                 <!--[if BLOCK]><![endif]--><?php if($question['scale'] == 1): ?>
-                    <div style="display:flex; gap:0.5rem;">
+                    <div class="topRating" style="display:flex; gap:0.5rem;">
                         <!--[if BLOCK]><![endif]--><?php $__currentLoopData = $scores; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $score): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                             <!--[if BLOCK]><![endif]--><?php if($score <= 6): ?>
                                 <?php

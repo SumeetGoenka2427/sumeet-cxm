@@ -95,6 +95,9 @@
     .btmRating {
         justify-content: center;
     }
+    .topRating {
+        justify-content: center;
+    }
 }
 
 .star-rating {
