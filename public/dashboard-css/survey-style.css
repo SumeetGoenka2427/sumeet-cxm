@@ -7,7 +7,10 @@
 .mainSurvey {
     padding: 20px 20px;
 }
-
+.ratimgs {
+    display: flex !important;
+    gap: 10px;
+}
 .btn-success {
     padding: 8px 10px;
     min-width: 110px;
@@ -81,12 +84,16 @@
     }
     .ratimgs {
         justify-content: center !important;
+                flex-direction: column;
     }
     .submit {
         text-align: center;
     }
     .rating-star {
         font-size: 40px; /* smaller stars for mobile */
+    }
+    .btmRating {
+        justify-content: center;
     }
 }
 

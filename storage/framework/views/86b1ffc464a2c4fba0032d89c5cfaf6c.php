@@ -1,5 +1,5 @@
 <div>
-   
+
     <h6 class="text-lg font-semibold bgClr m-0">
         <strong><?php echo e(ucfirst($question['displayType'])); ?> <?php echo e(__('Question')); ?></strong>
     </h6>
@@ -112,26 +112,53 @@ unset($__errorArgs, $__bag); ?><!--[if ENDBLOCK]><![endif]-->
             <?php
                 $scores = $question['design'] == 1 ? range(10, 0) : range(0, 10);
             ?>
-            <div class="ratimgs" style="display: flex; gap: 0.5rem; justify-content: start; flex-wrap:wrap;">
+            <div class="ratimgs">
                 <!--[if BLOCK]><![endif]--><?php if($question['scale'] == 1): ?>
-                    <!--[if BLOCK]><![endif]--><?php $__currentLoopData = $scores; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $score): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                        <?php
-                            $color = '#e5e7eb';
-                            if ($score <= 6) {
-                                $color = '#ef4444';
-                            } elseif ($score <= 8) {
-                                $color = '#facc15';
-                            } else {
-                                $color = '#22c55e';
-                            }
-                        ?>
-                        <button type="button" wire:click="nextQuestion(<?php echo e($score); ?>)"
-                            style="padding:0.5rem 1rem; border-radius:0.5rem; background: <?php echo e($color); ?>; color:white; border:none; cursor:pointer;"
-                            onmouseover="this.style.opacity='0.8';" onmouseout="this.style.opacity='1';">
-                            <?php echo e($score); ?>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                        <!--[if BLOCK]><![endif]--><?php $__currentLoopData = $scores; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $score): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                            <!--[if BLOCK]><![endif]--><?php if($score <= 6): ?>
+                                <?php
+                                    $color = '#e5e7eb';
+                                    if ($score <= 6) {
+                                        $color = '#ef4444';
+                                    } elseif ($score <= 8) {
+                                        $color = '#facc15';
+                                    } else {
+                                        $color = '#22c55e';
+                                    }
+                                ?>
+                                <button type="button" wire:click="nextQuestion(<?php echo e($score); ?>)"
+                                    style="padding:0.5rem 1rem; border-radius:0.5rem; background: <?php echo e($color); ?>; color:white; border:none; cursor:pointer;"
+                                    onmouseover="this.style.opacity='0.8';" onmouseout="this.style.opacity='1';">
+                                    <?php echo e($score); ?>
 
-                        </button>
-                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><!--[if ENDBLOCK]><![endif]-->
+                                </button>
+                            <?php endif; ?><!--[if ENDBLOCK]><![endif]-->
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><!--[if ENDBLOCK]><![endif]-->
+                    </div>
+
+                    <div class="btmRating" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                        <!--[if BLOCK]><![endif]--><?php $__currentLoopData = $scores; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $score): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                            <!--[if BLOCK]><![endif]--><?php if($score >= 7): ?>
+                                <?php
+                                    $color = '#22c55e';
+                                    if ($score <= 6) {
+                                        $color = '#ef4444';
+                                    } elseif ($score <= 8) {
+                                        $color = '#facc15';
+                                    } else {
+                                        $color = '#22c55e';
+                                    }
+                                ?>
+                                <button type="button" wire:click="nextQuestion(<?php echo e($score); ?>)"
+                                    style="padding:0.5rem 1rem; border-radius:0.5rem; background: <?php echo e($color); ?>; color:white; border:none; cursor:pointer;"
+                                    onmouseover="this.style.opacity='0.8';" onmouseout="this.style.opacity='1';">
+                                    <?php echo e($score); ?>
+
+                                </button>
+                            <?php endif; ?><!--[if ENDBLOCK]><![endif]-->
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><!--[if ENDBLOCK]><![endif]-->
+                    </div>
                 <?php elseif($question['scale'] == 2): ?>
                     <!--[if BLOCK]><![endif]--><?php $__currentLoopData = $scores; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $score): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                         <?php
