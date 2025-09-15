@@ -1,7 +1,7 @@
 <div>
 
     <h6 class="text-lg font-semibold bgClr m-0">
-        <strong><?php echo e(ucfirst($question['displayType'])); ?> <?php echo e(__('Question')); ?></strong>
+        <strong><?php echo e(Str::upper($question['displayType'])); ?> <?php echo e(__('Question')); ?></strong>
     </h6>
     <!--[if BLOCK]><![endif]--><?php if($question['type'] === 'radio'): ?>
         <div wire:key="radio-question-<?php echo e($currentQuestionIndex); ?>">
@@ -114,7 +114,7 @@ unset($__errorArgs, $__bag); ?><!--[if ENDBLOCK]><![endif]-->
             ?>
             <div class="ratimgs">
                 <!--[if BLOCK]><![endif]--><?php if($question['scale'] == 1): ?>
-                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <div style="display:flex; gap:0.5rem;">
                         <!--[if BLOCK]><![endif]--><?php $__currentLoopData = $scores; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $score): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                             <!--[if BLOCK]><![endif]--><?php if($score <= 6): ?>
                                 <?php
