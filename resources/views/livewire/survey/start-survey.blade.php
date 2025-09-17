@@ -145,10 +145,8 @@
 
         document.addEventListener("DOMContentLoaded", () => {
             @if ($showQuestions)
-                // run automatically on page load
                 initTrustDevice(true);
             @else
-                // wait for user click
                 const btn = document.getElementById("startSurveyBtn");
                 if (btn) {
                     btn.addEventListener("click", () => {

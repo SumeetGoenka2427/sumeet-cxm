@@ -22,27 +22,32 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::get('/makeTable', [DemoController::class, 'makeTable']);
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 
-Route::get('survey-list', [CreateSurveyController::class, 'surveyList'])->name('surveyList');
-Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])->name('create-survey');
-Route::get('survey-landing/{surveyId}', [CreateSurveyController::class, 'surveyLanding'])->name('survey-landing');
-Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');
+
 Route::get('start-survey/{surveyId}', [CreateSurveyController::class, 'startSurvey'])->name('start-survey');
-Route::get('survey-add-logic/{surveyId}', [CreateSurveyController::class, 'addLogic'])->name('survey-add-logic');
-Route::get('survey-language/{surveyId}', [CreateSurveyController::class, 'language'])->name('survey-language');
-Route::get('survey-other-config/{surveyId}', [CreateSurveyController::class, 'otherConfig'])->name('survey-other-config');
 
 // Iframe wrapper routes for responsive mobile/tablet surveys
-Route::get('survey-iframe/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.iframe');
-Route::get('survey-mobile/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.mobile');
-Route::get('survey-iframe-example', function () {
-    return view('survey.iframe-example');
-})->name('survey.iframe.example');
+
 Route::post('/chat/query', [AiController::class, 'handleQuery'])->name('chat.query');
 
 Route::get('demo-ai-analyzer', [AiController::class, 'demo'])->name('ai.demo');
 Route::get('ai-analyzer-demo', [AiController::class, 'demoAi'])->name('ai.demoAi');
 
 Route::middleware(['auth'])->group(function () {
+    //Survey Creation routes
+    Route::get('survey-list', [CreateSurveyController::class, 'surveyList'])->name('surveyList');
+    Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])->name('create-survey');
+    Route::get('survey-landing/{surveyId}', [CreateSurveyController::class, 'surveyLanding'])->name('survey-landing');
+    Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');
+    Route::get('survey-add-logic/{surveyId}', [CreateSurveyController::class, 'addLogic'])->name('survey-add-logic');
+    Route::get('survey-language/{surveyId}', [CreateSurveyController::class, 'language'])->name('survey-language');
+    Route::get('survey-other-config/{surveyId}', [CreateSurveyController::class, 'otherConfig'])->name('survey-other-config');
+    Route::get('survey-iframe/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.iframe');
+    Route::get('survey-mobile/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.mobile');
+    Route::get('survey-iframe-example', function () {
+        return view('survey.iframe-example');
+    })->name('survey.iframe.example');
+    //Survey Creation routes
+
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
     Route::get('state-wise-analysis', [DemoController::class, 'index'])->name('demo.dashboard');
