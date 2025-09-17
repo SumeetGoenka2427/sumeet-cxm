@@ -17,7 +17,6 @@
                             <th class="border border-gray-300 px-4 py-2 text-left">Survey Name</th>
                             <th class="border border-gray-300 px-4 py-2 text-left">Created At</th>
                             <th class="border border-gray-300 px-4 py-2 text-left">Action</th>
-                            {{--  <th class="border border-gray-300 px-4 py-2 text-left">Preview</th>  --}}
                         </tr>
                     </thead>
                     <tbody>
@@ -25,48 +24,64 @@
                             <tr class="hover:bg-gray-100">
                                 <td class="border border-gray-300 px-4 py-2">{{ $index + 1 }}</td>
                                 <td class="border border-gray-300 px-4 py-2">{{ $survey->name }}</td>
-
-                                <td class="border border-gray-300 px-4 py-2">{{ $survey->created_at->format('d M Y') }}
+                                <td class="border border-gray-300 px-4 py-2">
+                                    {{ $survey->created_at->format('d M Y') }}
                                 </td>
-                                <td class="border border-gray-300 px-4 py-2"><a
-                                        href="{{ route('create-survey', ['surveyId' => base64_encode($survey->id)]) }}"
-                                        class="btn btn-success btn-sm">
-                                        Edit Survey
-                                    </a>
-                                    <a href="{{ route('survey-preview', ['surveyId' => base64_encode($survey->id)]) }}"
-                                        class="btn btn-info btn-sm">
-                                        Preview Survey
-                                    </a>
-                                    <a href="{{ route('survey-add-logic', ['surveyId' => base64_encode($survey->id)]) }}"
-                                        class="btn btn-dark btn-sm">
-                                        Add Logic
-                                    </a>
-                                    <!-- Button to open modal -->
-                                    <button type="button" class="btn btn-danger btn-sm"
-                                        wire:click="openTemplateModal({{ $survey->id }})">
-                                        Template
-                                    </button>
-                                    @if ($survey->is_multilingual == 1)
-                                        <a href="{{ route('survey-language', ['surveyId' => base64_encode($survey->id)]) }}"
-                                            class="btn btn-sm"
-                                            style="background-color:#1b51b6; color:white; border:none;">
-                                            Language Converter
+                                <td class="border border-gray-300 px-4 py-2">
+                                    <div class="d-flex flex-wrap align-items-center gap-2">
+
+                                        <a href="{{ route('create-survey', ['surveyId' => base64_encode($survey->id)]) }}"
+                                            class="btn btn-success btn-sm">
+                                            Edit Survey
                                         </a>
-                                    @endif
-                                    <div
-                                        class="form-check form-switch d-flex justify-content-center align-items-center">
-                                        <input class="form-check-input" type="checkbox" id="templateSwitch"
-                                            wire:model="isPublish" wire:change="published({{ $survey->id }})">
-                                        <label class="form-check-label ms-2" for="templateSwitch">
-                                            {{ $survey->is_published === 1 ? 'Template ON' : 'Template OFF' }}
-                                        </label>
+
+                                        <a href="{{ route('survey-preview', ['surveyId' => base64_encode($survey->id)]) }}"
+                                            class="btn btn-info btn-sm">
+                                            Preview Survey
+                                        </a>
+
+                                        <a href="{{ route('survey-add-logic', ['surveyId' => base64_encode($survey->id)]) }}"
+                                            class="btn btn-dark btn-sm">
+                                            Add Logic
+                                        </a>
+                                        <a href="{{ route('survey-other-config', ['surveyId' => base64_encode($survey->id)]) }}"
+                                            class="btn btn-sm"
+                                            style="background-color:#17a2b8; color:white; border:none;">
+                                            Other Configurations
+                                        </a>
+
+                                        <button type="button" class="btn btn-danger btn-sm"
+                                            wire:click="openTemplateModal({{ $survey->id }})">
+                                            Template
+                                        </button>
+
+                                        @if ($survey->is_multilingual == 1)
+                                            <a href="{{ route('survey-language', ['surveyId' => base64_encode($survey->id)]) }}"
+                                                class="btn btn-sm"
+                                                style="background-color:#1b51b6; color:white; border:none;">
+                                                Language Converter
+                                            </a>
+                                        @endif
+
+                                        <div class="custom-toggle ms-2">
+                                            <input type="checkbox" id="toggle-{{ $survey->id }}"
+                                                wire:click="published({{ $survey->id }})"
+                                                @if ($survey->is_published == '1') checked @endif>
+                                            <label for="toggle-{{ $survey->id }}"></label>
+                                            <span
+                                                class="status-text {{ $survey->is_published == '1' ? 'published' : 'not-published' }}">
+                                                {{ $survey->is_published == '1' ? 'Published' : 'Not Published' }}
+                                            </span>
+                                        </div>
+
                                     </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="3" class="text-center border border-gray-300 px-4 py-2">No surveys
-                                    available</td>
+                                <td colspan="4" class="text-center border border-gray-300 px-4 py-2">
+                                    No surveys available
+                                </td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -160,4 +175,5 @@
 
         </div>
     </div>
+
 </div>

@@ -88,8 +88,10 @@ img {
 
 .mainHeader {
     padding: 15px 0;
-    background: #ffffff; /* White background for contrast */
-    border-bottom: 8px solid #b41f2e; /* IDFC FIRST red bottom border */
+    background: #ffffff;
+    /* White background for contrast */
+    border-bottom: 8px solid #b41f2e;
+    /* IDFC FIRST red bottom border */
     position: fixed;
     top: 0;
     left: 0;
@@ -419,7 +421,7 @@ img {
     font-style: italic;
 }
 
-.tableDiv .table > tbody > tr:nth-of-type(even) > * {
+.tableDiv .table>tbody>tr:nth-of-type(even)>* {
     background: #f1f1f1;
 }
 
@@ -718,15 +720,19 @@ img {
 
 .remove-btn {
     padding: 0.5rem 1rem;
-    background-color: #ef4444; /* Red color */
-    border-radius: 0.375rem; /* Rounded corners */
+    background-color: #ef4444;
+    /* Red color */
+    border-radius: 0.375rem;
+    /* Rounded corners */
     margin-top: 1rem;
     color: white;
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
+
 .remove-btn:hover {
-    background-color: #e53e3e; /* Darker red on hover */
+    background-color: #e53e3e;
+    /* Darker red on hover */
 }
 
 /* Button rating style */
@@ -737,14 +743,17 @@ img {
 
 .button-rating button {
     padding: 0.5rem 1rem;
-    background-color: #e5e7eb; /* Gray background */
-    border-radius: 0.375rem; /* Rounded corners */
+    background-color: #e5e7eb;
+    /* Gray background */
+    border-radius: 0.375rem;
+    /* Rounded corners */
     transition: background-color 0.2s, transform 0.2s;
     cursor: pointer;
 }
 
 .button-rating button:hover {
-    background-color: #d1d5db; /* Darker gray background */
+    background-color: #d1d5db;
+    /* Darker gray background */
     transform: scale(1.1);
 }
 
@@ -759,7 +768,8 @@ img {
     width: 100%;
     margin-top: 0.5rem;
     -webkit-appearance: none;
-    background-color: #d1d5db; /* Light gray background */
+    background-color: #d1d5db;
+    /* Light gray background */
     height: 6px;
     border-radius: 3px;
 }
@@ -767,7 +777,8 @@ img {
 .slider-rating input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    background-color: #4b5563; /* Dark gray for thumb */
+    background-color: #4b5563;
+    /* Dark gray for thumb */
     width: 20px;
     height: 20px;
     border-radius: 50%;
@@ -797,23 +808,92 @@ img {
 .star-rating span:hover {
     transform: scale(1.1);
 }
+
 /* Styling for inputs with full width, padding, border, and rounded corners */
 .custom-input {
-    width: 100%; /* Full width */
-    padding: 0.5rem; /* Padding for the input */
-    border: 1px solid #e5e7eb; /* Light gray border */
-    border-radius: 0.375rem; /* Rounded corners */
-    transition: all 0.2s ease-in-out; /* Smooth transition for all properties */
+    width: 100%;
+    /* Full width */
+    padding: 0.5rem;
+    /* Padding for the input */
+    border: 1px solid #e5e7eb;
+    /* Light gray border */
+    border-radius: 0.375rem;
+    /* Rounded corners */
+    transition: all 0.2s ease-in-out;
+    /* Smooth transition for all properties */
 }
 
 /* Focus state styling */
 .custom-input:focus {
-    outline: none; /* Remove the default focus outline */
-    border-color: #3b82f6; /* Blue border color */
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4); /* Blue focus ring */
+    outline: none;
+    /* Remove the default focus outline */
+    border-color: #3b82f6;
+    /* Blue border color */
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+    /* Blue focus ring */
 }
 
 /* Additional styling for smooth interaction */
 .custom-input:focus-visible {
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4); /* Focus ring on focus-visible */
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+    /* Focus ring on focus-visible */
+}
+
+.custom-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.custom-toggle input {
+    display: none;
+}
+
+.custom-toggle label {
+    position: relative;
+    width: 38px;
+    /* smaller */
+    height: 20px;
+    /* smaller */
+    background: #dc3545;
+    /* red */
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+}
+
+.custom-toggle label::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    /* smaller knob */
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.3s ease-in-out;
+}
+
+.custom-toggle input:checked+label {
+    background: #28a745;
+    /* green */
+}
+
+.custom-toggle input:checked+label::after {
+    transform: translateX(18px);
+}
+
+.status-text {
+    font-weight: 500;
+    font-size: 14px;
+    /* a bit smaller text */
+}
+
+.status-text.published {
+    color: #28a745;
+}
+
+.status-text.not-published {
+    color: #dc3545;
 }

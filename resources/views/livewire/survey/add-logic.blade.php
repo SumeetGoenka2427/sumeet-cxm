@@ -261,6 +261,15 @@
                             </tbody>
                         </table>
                     </div>
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ route('create-survey', base64_encode($surveyId)) }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i> Back to Edit Questions
+                        </a>
+
+                        <a href="{{ route('survey-preview', base64_encode($surveyId)) }}" class="btn btn-success">
+                            Go to Preview Survey <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
 
                     <div class="modal fade" id="deleteConfirmationModal" tabindex="-1" aria-hidden="true"
                         wire:ignore.self>

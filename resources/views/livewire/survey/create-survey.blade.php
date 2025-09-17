@@ -322,7 +322,11 @@
                 @endforeach
 
                 @if ($questions)
-                    <button type="submit" class="btn-primary save-button">Save Survey</button>
+                    <div class="d-flex justify-content-end gap-2 mb-3">
+                        <button type="submit" class="btn btn-primary save-button">
+                            Save Survey
+                        </button>
+                    </div>
                 @else
                     <h3>Please select Question to create Survey</h3>
                 @endif

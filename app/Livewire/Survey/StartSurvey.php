@@ -36,7 +36,6 @@ class StartSurvey extends Component
     {
         $this->device_id = $data['deviceId'] ?? null;
         $this->device_info = $data['deviceInfo'] ?? null;
-        $this->ip_address = $data['ip'] ?? null;
     }
 
     public function startSurvey()
@@ -45,7 +44,6 @@ class StartSurvey extends Component
         session([
             'device_id' => $this->device_id,
             'device_info' => $this->device_info,
-            'ip_address' => $this->ip_address,
         ]);
 
         $this->showQuestions = true;
@@ -73,7 +71,7 @@ class StartSurvey extends Component
 
     public function loadQuestions()
     {
-        $this->survey = Survey::with('languages')->find($this->survey_id);
+        $this->survey = Survey::with('languages', 'otherConfig')->find($this->survey_id);
         $this->selectedTemplate = $this->survey->template;
 
         if ($this->survey->is_multilingual == 1) {
@@ -335,7 +333,6 @@ class StartSurvey extends Component
             'survey_id' => $this->survey['id'],
             'lang_code' => $this->selectedLanguage,
             'device_id' => $this->device_id,
-            'ip_address' => $this->ip_address,
             'device_info' => $this->device_info,
             'created_at' => now(),
             'updated_at' => now(),

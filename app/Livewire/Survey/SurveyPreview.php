@@ -8,7 +8,7 @@ use App\Models\SurveyQuestionLogic;
 use App\Models\SurveyQuestionsLanguage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
- 
+
 class SurveyPreview extends Component
 {
     use WithFileUploads;
@@ -22,8 +22,8 @@ class SurveyPreview extends Component
     public string $selectedLanguage = 'en';
     public $showQuestions = false;
 
-    
-    
+
+
     public $previewDevice = 'desktop';
     public $previewWidth = '100%';
     public $previewHeight = '600px';
@@ -34,7 +34,7 @@ class SurveyPreview extends Component
     {
         $this->language();
         $this->showQuestions = true;
-        $this->setPreviewDevice('desktop'); 
+        $this->setPreviewDevice('desktop');
     }
 
 
@@ -121,7 +121,7 @@ class SurveyPreview extends Component
             ->get()
             ->groupBy('language_code');
 
-        
+
         $requiredByQuestionId = SurveyQuestionLogic::where('survey_id', $this->survey_id)
             ->get()
             ->groupBy('next_question_id')
@@ -151,7 +151,7 @@ class SurveyPreview extends Component
                 return [
                     'id' => $question->id,
                     'type' => $question->type,
-                    'displayType' => $question->type, 
+                    'displayType' => $question->type,
                     'scale' => $question->scale,
                     'design' => $question->design,
                     'question_text' => $text,
@@ -191,11 +191,10 @@ class SurveyPreview extends Component
 
         $this->currentQuestions = $allQuestions;
 
-        
+
         $this->currentQuestionIndex = 0;
         $this->completed = false;
-
-            }
+    }
 
 
     public function nextQuestion($answer = null)
@@ -208,7 +207,7 @@ class SurveyPreview extends Component
         $isRequired = $currentQuestion['is_required'] ?? false;
 
         if ($isRequired) {
-            $this->resetErrorBag(); 
+            $this->resetErrorBag();
 
             switch ($currentQuestion['type']) {
                 case 'text':
@@ -366,11 +365,11 @@ class SurveyPreview extends Component
         return true;
     }
 
-    
+
 
     protected function moveToNextQuestion()
     {
-        
+
         $this->currentQuestionIndex++;
 
         if ($this->currentQuestionIndex >= count($this->currentQuestions)) {
@@ -378,7 +377,7 @@ class SurveyPreview extends Component
         }
     }
 
-    
+
 
     public function render()
     {

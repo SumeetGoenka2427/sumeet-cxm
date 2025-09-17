@@ -29,6 +29,7 @@ Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview
 Route::get('start-survey/{surveyId}', [CreateSurveyController::class, 'startSurvey'])->name('start-survey');
 Route::get('survey-add-logic/{surveyId}', [CreateSurveyController::class, 'addLogic'])->name('survey-add-logic');
 Route::get('survey-language/{surveyId}', [CreateSurveyController::class, 'language'])->name('survey-language');
+Route::get('survey-other-config/{surveyId}', [CreateSurveyController::class, 'otherConfig'])->name('survey-other-config');
 
 // Iframe wrapper routes for responsive mobile/tablet surveys
 Route::get('survey-iframe/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.iframe');

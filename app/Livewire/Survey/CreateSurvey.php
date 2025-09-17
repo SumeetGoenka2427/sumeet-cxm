@@ -375,7 +375,7 @@ class CreateSurvey extends Component
 
             DB::commit();
             $this->js("toastr.success('Survey questions saved successfully!')");
-            return redirect(request()->headers->get('referer'));
+            return redirect()->route('survey-add-logic', base64_encode($this->surveyId));
         } catch (\Exception $e) {
             DB::rollBack();
             report($e);

@@ -78,21 +78,25 @@ class SurveyList extends Component
         $this->selectedTemplate = Survey::where('id', $survey_id)->value('template');
         $this->showTemplateModal = true;
     }
-    public function published($value)
+    public function published($surveyId)
     {
-        if ($value &&  $this->isPublish === true) {
-            $survey = Survey::find($value);
-            $survey->is_published = 1;
-            $survey->update();
-            
-            $this->ensureResponseTableExists($value);
-        } else {
-            $survey = Survey::find($value);
-            $survey->is_published = 0;
-            $survey->update();
-            $this->isPublish = false;
+        $survey = Survey::find($surveyId);
+
+        if (! $survey) {
+            return;
         }
+
+        $survey->is_published = $survey->is_published == '1' ? '0' : '1';
+        $survey->save();
+
+        if ($survey->is_published == '1') {
+            $this->ensureResponseTableExists($surveyId);
+        }
+
+        $this->loadSurveys();
     }
+
+
     protected function ensureResponseTableExists($surveyId)
     {
         $tableName = "survey_responses_{$surveyId}";
@@ -103,8 +107,7 @@ class SurveyList extends Component
                 $table->unsignedBigInteger('survey_id')->nullable();
                 $table->string('lang_code', 45)->nullable();
                 $table->string('device_id', 100)->nullable();
-                $table->string('ip_address', 255)->nullable();
-                $table->string('device_info', 500)->nullable();
+                $table->longText('device_info')->nullable();
                 $table->timestamps();
             });
         }
