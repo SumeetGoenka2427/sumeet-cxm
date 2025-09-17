@@ -36,7 +36,6 @@ CREATE TABLE `cache` (
 
 LOCK TABLES `cache` WRITE;
 /*!40000 ALTER TABLE `cache` DISABLE KEYS */;
-INSERT INTO `cache` VALUES ('surveycxm_cache_356a192b7913b04c54574d18c28d46e6395428ab','i:1;',1754554161),('surveycxm_cache_356a192b7913b04c54574d18c28d46e6395428ab:timer','i:1754554161;',1754554161);
 /*!40000 ALTER TABLE `cache` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -209,6 +208,147 @@ LOCK TABLES `jobs` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `lead_activities`
+--
+
+DROP TABLE IF EXISTS `lead_activities`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `lead_activities` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `lead_id` bigint unsigned NOT NULL,
+  `status` enum('fresh','interested','not_interested','not_reachable','switched_off','callback_scheduled','appointment_scheduled','hot','won','lost') DEFAULT 'fresh',
+  `rating` tinyint(1) DEFAULT NULL,
+  `remarks` text,
+  `created_by` bigint unsigned DEFAULT NULL,
+  `updated_by` bigint unsigned DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `lead_activities`
+--
+
+LOCK TABLES `lead_activities` WRITE;
+/*!40000 ALTER TABLE `lead_activities` DISABLE KEYS */;
+/*!40000 ALTER TABLE `lead_activities` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `lead_activity_history`
+--
+
+DROP TABLE IF EXISTS `lead_activity_history`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `lead_activity_history` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `lead_activity_id` bigint unsigned NOT NULL,
+  `field_changed` varchar(100) NOT NULL,
+  `old_value` text,
+  `new_value` text,
+  `changed_by` bigint unsigned DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `lead_activity_history`
+--
+
+LOCK TABLES `lead_activity_history` WRITE;
+/*!40000 ALTER TABLE `lead_activity_history` DISABLE KEYS */;
+/*!40000 ALTER TABLE `lead_activity_history` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `leads`
+--
+
+DROP TABLE IF EXISTS `leads`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `leads` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `full_name` varchar(255) NOT NULL,
+  `phone` varchar(20) NOT NULL,
+  `alternate_phone` varchar(20) DEFAULT NULL,
+  `email` varchar(255) DEFAULT NULL,
+  `contacted_date` date DEFAULT NULL,
+  `city` varchar(100) DEFAULT NULL,
+  `area` varchar(100) DEFAULT NULL,
+  `camp_name` varchar(100) DEFAULT NULL,
+  `address` text,
+  `notes` text,
+  `follow_up_date` date DEFAULT NULL,
+  `hip_pain` enum('Yes','No') DEFAULT 'No',
+  `unable_to_enjoy` enum('Yes','No') DEFAULT 'No',
+  `climbing_stairs_issue` enum('Yes','No') DEFAULT 'No',
+  `facebook_ads_source` varchar(100) DEFAULT NULL,
+  `facebook_campaign` varchar(100) DEFAULT NULL,
+  `source` varchar(100) DEFAULT NULL,
+  `facebook_lead_id` varchar(100) DEFAULT NULL,
+  `doctor` tinyint(1) DEFAULT '0',
+  `physio` tinyint(1) DEFAULT '0',
+  `pensioners` tinyint(1) DEFAULT '0',
+  `team_member` tinyint(1) DEFAULT '0',
+  `sn` tinyint(1) DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `status` enum('fresh','interested','not_interested','not_reachable','switched_off','callback_scheduled','appointment_scheduled') NOT NULL DEFAULT 'fresh',
+  `remarks` text,
+  `last_contacted_at` timestamp NULL DEFAULT NULL,
+  `callback_scheduled_at` timestamp NULL DEFAULT NULL,
+  `assigned_agent` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `leads`
+--
+
+LOCK TABLES `leads` WRITE;
+/*!40000 ALTER TABLE `leads` DISABLE KEYS */;
+INSERT INTO `leads` VALUES (1,'a','7014700834',NULL,'catonigab@mailinator.com','2012-12-21','Odio iste nesciunt','Sint quaerat expedi','Camp Two','Elit deserunt et no','Repellendus Tenetur','1977-10-06','No','No','Yes','Select Ad Source','Campaign One','added','Molestias debitis au',0,0,0,0,0,'2025-09-01 11:29:19','2025-09-01 17:33:39','fresh',NULL,NULL,NULL,NULL),(2,'b','7014700834',NULL,'catonigab@mailinator.com','2012-12-21','Odio iste nesciunt','Sint quaerat expedi','Camp Two','Elit deserunt et no','Repellendus Tenetur','1977-10-06','No','No','Yes','Select Ad Source','Campaign One','uploaded','Molestias debitis au',0,0,0,0,0,'2025-09-01 11:29:19','2025-09-01 17:33:41','fresh',NULL,NULL,NULL,NULL),(3,'cd','7014700834',NULL,'catonigab@mailinator.com','2012-12-21','Odio iste nesciunt','Sint quaerat expedi','Camp Two','Elit deserunt et no','Repellendus Tenetur','1977-10-06','No','No','Yes','Select Ad Source','Campaign One','added','Molestias debitis au',0,0,0,0,0,'2025-09-01 11:29:19','2025-09-01 17:33:45','fresh',NULL,NULL,NULL,NULL),(4,'fg','7014700834',NULL,'catonigab@mailinator.com','2012-12-21','Odio iste nesciunt','Sint quaerat expedi','Camp Two','Elit deserunt et no','Repellendus Tenetur','1977-10-06','No','No','Yes','Select Ad Source','Campaign One','uploaded','Molestias debitis au',0,0,0,0,0,'2025-09-01 11:29:19','2025-09-01 17:33:47','fresh',NULL,NULL,NULL,NULL),(5,'thy','7014700834',NULL,'catonigab@mailinator.com','2012-12-21','Odio iste nesciunt','Sint quaerat expedi','Camp Two','Elit deserunt et no','Repellendus Tenetur','1977-10-06','No','No','Yes','Select Ad Source','Campaign One','uploaded','Molestias debitis au',0,0,0,0,0,'2025-09-01 11:29:19','2025-09-01 17:33:50','fresh',NULL,NULL,NULL,NULL),(6,'ki','7014700834',NULL,'catonigab@mailinator.com','2012-12-21','Odio iste nesciunt','Sint quaerat expedi','Camp Two','Elit deserunt et no','Repellendus Tenetur','1977-10-06','No','No','Yes','Select Ad Source','Campaign One','added','Molestias debitis au',0,0,0,0,0,'2025-09-01 11:29:19','2025-09-01 17:33:52','fresh',NULL,NULL,NULL,NULL),(7,'John Doe','1234567890',NULL,'john@example.com',NULL,'New York',NULL,NULL,NULL,NULL,NULL,'No','No','No',NULL,NULL,NULL,NULL,0,0,0,0,0,'2025-09-09 01:13:11','2025-09-09 01:13:11','fresh',NULL,NULL,NULL,NULL);
+/*!40000 ALTER TABLE `leads` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `master_languages`
+--
+
+DROP TABLE IF EXISTS `master_languages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `master_languages` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `code` varchar(10) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `native_name` varchar(100) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT '1',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `code` (`code`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `master_languages`
+--
+
+LOCK TABLES `master_languages` WRITE;
+/*!40000 ALTER TABLE `master_languages` DISABLE KEYS */;
+INSERT INTO `master_languages` VALUES (1,'en','English','English',1,'2025-08-13 09:12:51','2025-08-13 09:12:51'),(2,'hi','Hindi','हिन्दी',1,'2025-08-13 09:12:51','2025-08-13 09:12:51'),(3,'gu','Gujarati','ગુજરાતી',1,'2025-08-13 09:12:51','2025-08-13 09:12:51'),(4,'bn','Bengali','বাংলা',1,'2025-08-13 09:12:51','2025-08-13 09:12:51'),(5,'ta','Tamil','தமிழ்',1,'2025-08-13 09:12:51','2025-08-13 09:12:51'),(6,'te','Telugu','తెలుగు',1,'2025-08-13 09:12:51','2025-08-13 09:12:51'),(7,'ml','Malayalam','മലയാളം',1,'2025-08-13 09:12:51','2025-08-13 09:12:51'),(8,'mr','Marathi','मराठी',1,'2025-08-13 09:12:51','2025-08-13 09:12:51'),(9,'pa','Punjabi','ਪੰਜਾਬੀ',1,'2025-08-13 09:12:51','2025-08-13 09:12:51'),(10,'ur','Urdu','اردو',1,'2025-08-13 09:12:51','2025-08-13 09:12:51');
+/*!40000 ALTER TABLE `master_languages` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `migrations`
 --
 
@@ -220,7 +360,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `batch` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -229,7 +369,7 @@ CREATE TABLE `migrations` (
 
 LOCK TABLES `migrations` WRITE;
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
-INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2025_02_11_110222_create_permission_tables',2),(5,'2025_02_15_090649_create_questions_table',3),(6,'2025_02_15_090753_create_options_table',3),(7,'2025_03_19_072734_create_tickets_table',4),(8,'2025_03_19_073447_create_notifications_table',5);
+INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2025_02_11_110222_create_permission_tables',2),(5,'2025_02_15_090649_create_questions_table',3),(6,'2025_02_15_090753_create_options_table',3),(7,'2025_03_19_072734_create_tickets_table',4),(8,'2025_03_19_073447_create_notifications_table',5),(9,'2025_08_22_081030_create_survey_questions_languages_table',6);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -281,7 +421,7 @@ CREATE TABLE `options` (
   PRIMARY KEY (`id`),
   KEY `options_question_id_foreign` (`question_id`),
   CONSTRAINT `options_question_id_foreign` FOREIGN KEY (`question_id`) REFERENCES `questions` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=75 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=89 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -290,8 +430,43 @@ CREATE TABLE `options` (
 
 LOCK TABLES `options` WRITE;
 /*!40000 ALTER TABLE `options` DISABLE KEYS */;
-INSERT INTO `options` VALUES (1,93,'Option 1sadasxcvb','mcq','survey-options/MkpPt6pPXgYCIwyWFXHSU5UDQu9Uh8itdnmbbI7J.jpg','2025-07-19 05:58:40','2025-07-21 00:23:13'),(2,93,'Option 2','mcq','survey-options/Ryp0V6DXX7KuyGZgVP4PuRAoNO5S9dL5PTWcEhhU.jpg','2025-07-19 05:58:40','2025-07-20 23:51:51'),(3,94,'dfh','radio','survey-options/nYEHtQMnXW2iOisJtFWoJJwizUKlWhn3MDSgmC7p.jpg','2025-07-20 23:16:57','2025-07-21 23:37:03'),(4,94,'sdgfgasda','radio',NULL,'2025-07-20 23:16:57','2025-07-20 23:17:07'),(5,94,'sdfds','radio',NULL,'2025-07-20 23:17:07','2025-07-20 23:17:07'),(6,98,'Rows 1','matrix_row',NULL,'2025-07-21 00:55:00','2025-07-21 00:55:00'),(7,98,'Rows 2asdasd','matrix_row',NULL,'2025-07-21 00:55:00','2025-07-21 02:38:34'),(8,98,'asjnd','matrix_column',NULL,'2025-07-21 00:55:00','2025-07-21 01:41:22'),(9,98,'ascasd','matrix_column',NULL,'2025-07-21 00:55:00','2025-07-21 01:41:22'),(19,98,'svbnm ','matrix_column',NULL,'2025-07-21 03:31:18','2025-07-21 03:31:18'),(23,98,'zAXCV','matrix_row',NULL,'2025-07-21 03:33:09','2025-07-21 03:33:09'),(28,104,'wfghj','radio',NULL,'2025-07-29 02:32:14','2025-07-29 02:32:14'),(29,104,'asdvbn','radio',NULL,'2025-07-29 02:32:14','2025-07-29 02:32:14'),(30,104,'sdfg','radio',NULL,'2025-07-29 02:32:14','2025-07-29 02:32:14'),(31,104,'sdvbn','radio',NULL,'2025-07-29 02:32:14','2025-07-29 02:32:14'),(32,109,'Excellent','radio',NULL,'2025-07-30 23:52:11','2025-07-30 23:52:11'),(33,109,'Good','radio',NULL,'2025-07-30 23:52:11','2025-07-30 23:52:11'),(34,109,'Average','radio',NULL,'2025-07-30 23:52:11','2025-07-30 23:52:11'),(35,109,'Poor','radio',NULL,'2025-07-30 23:52:11','2025-07-30 23:52:11'),(36,109,'Very Poor','radio',NULL,'2025-07-30 23:52:11','2025-07-30 23:52:11'),(37,110,'Extremely Easy','radio',NULL,'2025-07-30 23:53:01','2025-07-30 23:53:01'),(38,110,'Somewhat Easy','radio',NULL,'2025-07-30 23:53:01','2025-07-30 23:53:01'),(39,110,'Neutral','radio',NULL,'2025-07-30 23:53:01','2025-07-30 23:53:01'),(40,110,'Somewhat Difficult','radio',NULL,'2025-07-30 23:53:01','2025-07-30 23:53:01'),(41,110,'Very Difficult','radio',NULL,'2025-07-30 23:53:01','2025-07-30 23:53:01'),(42,113,'satisfied','radio',NULL,'2025-08-01 02:31:52','2025-08-01 02:31:52'),(43,113,'unsatisfied','radio',NULL,'2025-08-01 02:31:52','2025-08-01 02:31:52'),(44,115,'sdfsdf','mcq',NULL,'2025-08-01 04:19:23','2025-08-01 04:19:23'),(45,115,'sdfdsfdsf','mcq',NULL,'2025-08-01 04:19:23','2025-08-01 04:19:23'),(46,115,'sdfs','mcq',NULL,'2025-08-01 04:19:23','2025-08-01 04:19:23'),(47,119,'Very satisfied','radio',NULL,'2025-08-01 04:36:58','2025-08-01 04:36:58'),(48,119,'Somewhat satisfied','radio',NULL,'2025-08-01 04:36:58','2025-08-01 04:36:58'),(49,119,'Very dissatisfied','radio',NULL,'2025-08-01 04:36:58','2025-08-01 04:36:58'),(50,120,'Affordable pricing','mcq',NULL,'2025-08-01 04:38:58','2025-08-01 04:38:58'),(51,120,'Easy to use','mcq',NULL,'2025-08-01 04:38:58','2025-08-01 04:38:58'),(52,120,' Trusted brand','mcq',NULL,'2025-08-01 04:38:58','2025-08-01 04:38:58'),(53,122,'Extremely satisfied','radio',NULL,'2025-08-01 23:05:46','2025-08-01 23:05:46'),(54,122,'Satisfied','radio',NULL,'2025-08-01 23:05:46','2025-08-01 23:05:46'),(55,122,'Neutral','radio',NULL,'2025-08-01 23:05:46','2025-08-01 23:05:46'),(56,122,'Dissatisfied','radio',NULL,'2025-08-01 23:05:46','2025-08-01 23:05:46'),(57,123,'Quality of the product/service','mcq',NULL,'2025-08-01 23:05:46','2025-08-01 23:05:46'),(58,123,'Customer support experience','mcq',NULL,'2025-08-01 23:05:46','2025-08-01 23:05:46'),(59,123,'Pricing and value for money','mcq',NULL,'2025-08-01 23:05:46','2025-08-01 23:05:46'),(60,123,'Ease of use','mcq',NULL,'2025-08-01 23:05:46','2025-08-01 23:05:46'),(67,136,'Product Quality','matrix_row',NULL,'2025-08-01 23:29:00','2025-08-01 23:29:00'),(68,136,'Customer Support','matrix_row',NULL,'2025-08-01 23:29:00','2025-08-01 23:29:00'),(69,136,'Pricing','matrix_row',NULL,'2025-08-01 23:29:00','2025-08-01 23:29:00'),(70,136,'Excellent','matrix_column',NULL,'2025-08-01 23:29:00','2025-08-01 23:29:00'),(71,136,'Good','matrix_column',NULL,'2025-08-01 23:29:00','2025-08-01 23:29:00'),(72,136,'Fair','matrix_column',NULL,'2025-08-01 23:29:00','2025-08-01 23:29:00'),(73,136,'sdcf','matrix_row',NULL,'2025-08-01 23:29:14','2025-08-01 23:29:14'),(74,136,'azxcv','matrix_column',NULL,'2025-08-01 23:29:14','2025-08-01 23:29:14');
+INSERT INTO `options` VALUES (39,224,'High-quality medical care','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(40,224,'Quick Specialist Access','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(41,224,'Availability and responsiveness','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(42,224,'Clear communication and diagnosis by doctor','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(43,224,'Clean, hygienic, and comfortable facility','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(44,225,'Long Wait Time','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(45,225,'Limited availability of some specialists','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(46,225,'Follow-up Issues','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(47,225,'Better clarity on procedures, charges, or prescriptions','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(48,225,'Hidden Charges','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(49,226,'Doctor was unavailable or unresponsive','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(50,226,'Staff was unprofessional','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(51,226,'Confusing Diagnosis /treatment plan','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(52,226,'Poor Hygiene','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(53,226,'Poor Hygiene','radio',NULL,'2025-09-01 03:57:13','2025-09-01 03:57:13'),(54,229,'High-quality medical care','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(55,229,'Quick Specialist Access','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(56,229,'Availability and responsiveness','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(57,229,'Clear communication and diagnosis by doctor','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(58,229,'Clean, hygienic, and comfortable facility','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(59,230,'Long Wait Time','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(60,230,'Limited availability of some specialists','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(61,230,'Follow-up Issues','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(62,230,'Better clarity on procedures, charges, or prescriptions','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(63,230,'Hidden Charges','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(64,231,'Doctor was unavailable or unresponsive','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(65,231,'Staff was unprofessional','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(66,231,'Confusing Diagnosis /treatment plan','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(67,231,'Poor Hygiene','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(68,231,'Hidden Charges','radio',NULL,'2025-09-01 05:21:27','2025-09-01 05:21:27'),(69,233,'fssdfsd','mcq',NULL,'2025-09-09 00:52:28','2025-09-09 00:52:28'),(70,233,'fsdfsdfsdf','mcq',NULL,'2025-09-09 00:52:28','2025-09-09 00:52:28'),(71,233,'sdfsdf','mcq',NULL,'2025-09-09 00:52:28','2025-09-09 00:52:28'),(72,238,'Timely and transparent communication','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(73,238,'Quality and accuracy of reports & statements','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(74,238,'Strong partnership and trust','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(75,238,'Customer service responsiveness','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(76,238,'Other (please specify)','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(77,239,'Reports & statements not timely or accurate','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(78,239,'Reports & statements not timely or accurate','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(79,239,'Delays in issue/concern resolution','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(80,239,'Delays in issue/concern resolution','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(81,239,'Other (please specify)','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(82,240,'Very Satisfied','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(83,240,'Satisfied','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(84,240,'Netural','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(85,240,'Dissatisfied','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(86,240,'Very Dissatisfied','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(87,242,'Yes','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(88,242,'No','radio',NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10');
 /*!40000 ALTER TABLE `options` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `other_configs`
+--
+
+DROP TABLE IF EXISTS `other_configs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `other_configs` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `survey_id` bigint unsigned NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `contact_number` varchar(50) DEFAULT NULL,
+  `email` varchar(255) DEFAULT NULL,
+  `logo` varchar(255) DEFAULT NULL,
+  `linkedin` varchar(255) DEFAULT NULL,
+  `facebook` varchar(255) DEFAULT NULL,
+  `x` varchar(255) DEFAULT NULL,
+  `instagram` varchar(255) DEFAULT NULL,
+  `other_details` text,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `other_configs`
+--
+
+LOCK TABLES `other_configs` WRITE;
+/*!40000 ALTER TABLE `other_configs` DISABLE KEYS */;
+INSERT INTO `other_configs` VALUES (1,1,'DebtWork','7023543843','jiteshchahoun75@gmail.com','company-logos/DebtWorks_1758015430.png','sadasd','asd',NULL,NULL,NULL,'2025-09-16 04:02:31','2025-09-16 23:25:16'),(2,3,'DebtWorks','9535048215','connect@debtworks.in','company-logos/DebtWork_1758016412.avif','','','','','dsdadfsdf','2025-09-16 04:14:42','2025-09-16 23:34:05');
+/*!40000 ALTER TABLE `other_configs` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -327,6 +502,8 @@ DROP TABLE IF EXISTS `questions`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `questions` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `survey_page_id` int DEFAULT NULL,
+  `page_number` int DEFAULT NULL,
   `survey_id` int NOT NULL,
   `sort_order` int DEFAULT NULL,
   `question` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -337,7 +514,7 @@ CREATE TABLE `questions` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=139 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=244 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -346,7 +523,7 @@ CREATE TABLE `questions` (
 
 LOCK TABLES `questions` WRITE;
 /*!40000 ALTER TABLE `questions` DISABLE KEYS */;
-INSERT INTO `questions` VALUES (1,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','b6daa700-fc12-4ab7-82ee-7224a8da7cb9','csat',NULL,NULL,NULL,'2025-07-19 05:26:10'),(2,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','ee1ed8cc-1e14-411d-bad5-f8f5ffc51484','radio',NULL,NULL,NULL,'2025-07-19 05:26:10'),(3,1,NULL,'How clear and helpful was the communication from our team during the registry process?','0612de96-70ed-4ed2-8bfb-977dc4c444f0','radio',NULL,NULL,NULL,'2025-07-19 05:26:10'),(4,1,NULL,'How would you describe the effort you had to make to complete your property registration?','e379a244-d61c-45e8-9be5-6ba01e66dcc4','radio',NULL,NULL,NULL,'2025-07-19 05:26:10'),(5,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','131590bf-be5b-4f77-a295-19e8dccb3ef3','text',NULL,NULL,NULL,'2025-07-19 05:26:10'),(6,4,1,'How likely are you to recommend us to a friend or colleague?','04b74bf9-394b-4be2-a304-4ff877516629','nps','1','1','2025-07-19 02:08:43','2025-07-31 01:19:53'),(7,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','c886ec27-5133-4dd2-883f-e31f30d96d2a','csat',NULL,NULL,'2025-07-19 04:46:58','2025-07-19 05:08:58'),(8,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','91887310-6080-4f9c-8533-34eb463de2b3','radio',NULL,NULL,'2025-07-19 04:46:59','2025-07-19 05:08:58'),(9,1,NULL,'How clear and helpful was the communication from our team during the registry process?','8117445f-11a8-4e76-841a-f88860ddc371','radio',NULL,NULL,'2025-07-19 04:46:59','2025-07-19 05:08:58'),(10,1,NULL,'How would you describe the effort you had to make to complete your property registration?','ecf1d2b8-e1aa-48d2-84c2-9fbc70bc3124','radio',NULL,NULL,'2025-07-19 04:46:59','2025-07-19 05:08:58'),(11,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','16b4ad04-8d9c-4955-809f-47ee44cdc75e','text',NULL,NULL,'2025-07-19 04:46:59','2025-07-19 05:08:58'),(12,1,NULL,'Evaluate the following aspects of our service.','6278b08c-4c36-42ba-a65a-21c78d08d803','matrix',NULL,NULL,'2025-07-19 04:46:59','2025-07-19 05:08:58'),(13,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','6a1b4515-e8c1-4702-9aac-050418c90820','csat',NULL,NULL,'2025-07-19 04:57:44','2025-07-19 05:08:58'),(14,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','36bc441e-4092-4ba4-81c2-d52057593bf5','radio',NULL,NULL,'2025-07-19 04:57:44','2025-07-19 05:08:58'),(15,1,NULL,'How clear and helpful was the communication from our team during the registry process?','8d322b61-12a4-49e6-b8cf-604e4cd1f5be','radio',NULL,NULL,'2025-07-19 04:57:44','2025-07-19 05:08:58'),(16,1,NULL,'How would you describe the effort you had to make to complete your property registration?','9cdd381f-72bf-4bc8-86c4-a9d021ebbe34','radio',NULL,NULL,'2025-07-19 04:57:44','2025-07-19 05:08:58'),(17,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','53af147d-1025-48f6-91dc-c0b75aa382b0','text',NULL,NULL,'2025-07-19 04:57:44','2025-07-19 05:08:58'),(18,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','1f554990-7425-4547-9d97-3793ca56f6d0','csat',NULL,NULL,'2025-07-19 04:57:44','2025-07-19 05:08:58'),(19,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','9c09bbb4-657d-44f9-b548-f4a179ec5dba','radio',NULL,NULL,'2025-07-19 04:57:44','2025-07-19 05:08:58'),(20,1,NULL,'How clear and helpful was the communication from our team during the registry process?','65888954-52e5-412a-b10e-5b9e15ac8db9','radio',NULL,NULL,'2025-07-19 04:57:44','2025-07-19 05:08:58'),(21,1,NULL,'How would you describe the effort you had to make to complete your property registration?','a61a71ae-0e60-40f7-911d-64d065853626','radio',NULL,NULL,'2025-07-19 04:57:44','2025-07-19 05:08:58'),(22,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','087dd519-e92e-4822-af5e-fe3c6eb5cdb0','text',NULL,NULL,'2025-07-19 04:57:44','2025-07-19 05:08:58'),(23,1,NULL,'Evaluate the following aspects of our service.','afde4f5e-1889-41a6-a9cd-3eb39853db4e','matrix',NULL,NULL,'2025-07-19 04:57:44','2025-07-19 05:08:58'),(24,1,NULL,'Which of the following services have you used?','0aad6d53-fad8-4936-97cc-afdad133f033','mcq',NULL,NULL,'2025-07-19 04:57:44','2025-07-19 05:08:58'),(25,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','0f985c17-b513-4b2f-9b29-0bc560ae4bac','csat',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(26,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','d7fb95ef-6d69-4871-b7fa-227d3f430736','radio',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(27,1,NULL,'How clear and helpful was the communication from our team during the registry process?','a83fa800-51e8-4532-ad62-3c1ff22c79e9','radio',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(28,1,NULL,'How would you describe the effort you had to make to complete your property registration?','3d28c584-c117-4f0c-8322-702bf7314466','radio',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(29,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','2203640b-7618-431f-b1fc-cf39f076a269','text',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(30,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','f68f8728-2278-4933-9d96-104f3d4686c8','csat',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(31,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','d7cd980f-af1c-40a0-90ec-c9746e9f12fc','radio',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(32,1,NULL,'How clear and helpful was the communication from our team during the registry process?','4050ce27-9dd1-401b-ad88-f6f0e10b404a','radio',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(33,1,NULL,'How would you describe the effort you had to make to complete your property registration?','5ea7efce-3a82-42c9-86e5-0a10e7c44750','radio',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(34,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','e0b21a3f-9bc0-4cb6-8287-8187933ed04f','text',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(35,1,NULL,'Evaluate the following aspects of our service.','ee473d04-096f-47e2-a2eb-5015b9ad66fd','matrix',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(36,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','b49c4b44-e1e2-46b6-a57f-4bc14fb0db9b','csat',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(37,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','6ffec4b8-2cb1-4764-8eae-1902af828805','radio',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(38,1,NULL,'How clear and helpful was the communication from our team during the registry process?','6e94652c-47ae-4e3a-8020-ea973f8996f6','radio',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(39,1,NULL,'How would you describe the effort you had to make to complete your property registration?','3e68dfed-05c8-4fc9-aeeb-25e335ed1107','radio',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(40,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','d6fb4d45-e19f-4501-b2db-a1b291e5d586','text',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(41,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','d61fff7d-be39-462f-9d52-ed08e9a850c0','csat',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(42,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','53491b32-12aa-457f-8141-d99f83cd1cac','radio',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(43,1,NULL,'How clear and helpful was the communication from our team during the registry process?','46db9268-1bca-462a-b8b3-a4e0baa30b4f','radio',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(44,1,NULL,'How would you describe the effort you had to make to complete your property registration?','f3712cdd-dea6-4e1c-abdb-35df15c9b9b0','radio',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(45,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','bfff2c71-0a37-48df-8576-64f4ecd56b08','text',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(46,1,NULL,'Evaluate the following aspects of our service.','e2b440f9-ddff-44c0-88a4-f81176a95fba','matrix',NULL,NULL,'2025-07-19 04:57:57','2025-07-19 05:08:58'),(47,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','59ac4559-e572-4bed-82d8-40bb851c63a8','csat',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(48,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','0cdf4e33-4664-4cf1-83ac-d5685e4ea61b','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(49,1,NULL,'How clear and helpful was the communication from our team during the registry process?','c38119bf-37ff-4669-ab41-b03500c2a69f','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(50,1,NULL,'How would you describe the effort you had to make to complete your property registration?','3eff96e9-c8d6-4bc1-aa9e-430f93d89d93','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(51,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','7853ae9f-17d7-4156-b3db-d19edcbc8cec','text',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(52,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','837735a2-53f3-42b8-a475-9bf3969d961d','csat',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(53,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','2c3c183b-478c-4bec-b74c-3a553f9f55c4','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(54,1,NULL,'How clear and helpful was the communication from our team during the registry process?','530f07d3-8389-4693-8b91-0b9737875048','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(55,1,NULL,'How would you describe the effort you had to make to complete your property registration?','d92a3b14-a47f-40d8-a2bf-3f1251e779ed','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(56,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','474aefa7-10a3-48a5-a182-fd2e4ea70f7a','text',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(57,1,NULL,'Evaluate the following aspects of our service.','917d89d5-820f-478a-ac0b-a76c7f9d8327','matrix',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(58,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','6ccce25f-139e-488b-a31d-a65046a93ef5','csat',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(59,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','ff247a9c-a7e8-4a78-a540-d55c9bff0133','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(60,1,NULL,'How clear and helpful was the communication from our team during the registry process?','2c9d5183-164e-4d5d-a132-5777976d0d5e','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(61,1,NULL,'How would you describe the effort you had to make to complete your property registration?','bd5726b5-0b6e-484c-8d0c-2e28f1f209b1','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(62,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','5cd53126-c31f-4740-937c-a52c55175f4e','text',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(63,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','8e7e6ca0-ac3a-4617-83d9-db4b8c8852a4','csat',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(64,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','141e4a2f-4524-4843-94f4-51dea80db3db','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(65,1,NULL,'How clear and helpful was the communication from our team during the registry process?','e1530f20-f7b2-44ce-92ca-a12e31bdb5fd','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(66,1,NULL,'How would you describe the effort you had to make to complete your property registration?','6dbce62d-2464-4347-ac4f-802e7bd27a2d','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(67,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','8beb1bb7-ccab-4b14-bcfa-2461a0571ec8','text',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(68,1,NULL,'Evaluate the following aspects of our service.','ea117c0d-0350-493f-8a98-ae77397b9a8a','matrix',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(69,1,NULL,'Which of the following services have you used?','77955db5-540f-42f1-9e68-3c336fba9105','mcq',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(70,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','e36a4a0a-ff2d-4a97-8697-695d8197a609','csat',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(71,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','2605bcbf-ba3b-4cb1-ba41-c152f5db50e2','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(72,1,NULL,'How clear and helpful was the communication from our team during the registry process?','6c350fbb-c975-408a-b9c6-c39cad7a0c7e','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(73,1,NULL,'How would you describe the effort you had to make to complete your property registration?','3fd57fa3-b00f-4684-bc87-ab0ffa7f5044','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(74,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','e6213902-a5fa-4687-b360-fb4e0e66f01b','text',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(75,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','568faaa1-af4c-4267-bc78-0404478cbbf9','csat',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(76,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','707d996e-376b-40fc-9923-24d53d2c08e7','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(77,1,NULL,'How clear and helpful was the communication from our team during the registry process?','7d1aa2e1-0ce3-41bd-b0b0-1102ad961c0f','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(78,1,NULL,'How would you describe the effort you had to make to complete your property registration?','7a5219f1-d407-455e-98c6-c48c1aae6078','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(79,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','de70eb4c-70f8-47d9-ae27-6ac1e1709fe6','text',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(80,1,NULL,'Evaluate the following aspects of our service.','eb2c6eb1-a17e-4c39-b3eb-93f986e8ca3b','matrix',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(81,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','7fa312eb-39cd-486e-babe-349335360be3','csat',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(82,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','bb0c7db4-a2e5-4fc8-9138-d60f7974bb60','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(83,1,NULL,'How clear and helpful was the communication from our team during the registry process?','04f78035-2446-49c2-890c-f04d36f116b6','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(84,1,NULL,'How would you describe the effort you had to make to complete your property registration?','a6c862d8-5a95-43ae-ad69-36dacddf9334','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(85,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','71cf535f-5b5b-4721-9fb0-a9008f13fc5e','text',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(86,1,NULL,'On a scale of 1 to 5, how satisfied are you with the overall registration experience (from documentation to final handover)?','77f3d1d7-ff7f-4f61-a2e6-29235b6e9972','csat',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(87,1,NULL,'How would you rate the overall support, communication, and guidance provided by our CRM team throughout your journey — including payments, documentation, agreement execution, and registry?','9610f60f-6ce0-4582-a159-455570c13f94','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(88,1,NULL,'How clear and helpful was the communication from our team during the registry process?','b8298877-9a8d-4c91-9c69-8ecf2d469591','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(89,1,NULL,'How would you describe the effort you had to make to complete your property registration?','cfa8a1af-f389-4702-82e0-b2952f499466','radio',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(90,1,NULL,'Any feedback or suggestions that you would like to share with us? (Open Feedback)','c6084c32-18aa-4459-8e3c-1657c5ed686e','text',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(91,1,NULL,'Evaluate the following aspects of our service.','81ce528f-9a74-4960-9dbe-b6cd3d590747','matrix',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(92,1,NULL,'Which of the following services have you used?','0745a50a-685e-4db3-97ca-9ce783347334','mcq',NULL,NULL,'2025-07-19 05:01:09','2025-07-19 05:08:58'),(93,4,2,'Which of the following services have you used?asdasd','45a12e5b-b22a-4046-9e2a-32cef0ca9bf4','mcq',NULL,NULL,'2025-07-19 05:43:54','2025-07-31 01:19:53'),(94,4,3,'How satisfied are you with our service?','ecc2014c-363f-4392-81e5-d6432cd5b169','radio',NULL,NULL,'2025-07-20 23:16:57','2025-07-31 01:19:53'),(95,4,4,'How likely are you to recommend us to a friend or colleaasdasdgue?','a3bf86e0-5a9d-42b7-8307-9ec4769c860c','nps','2','0','2025-07-21 00:14:21','2025-07-31 01:19:53'),(96,4,5,'Rate your overall experience.','70ba75ef-fa88-4dfe-b4ff-f575f4df3f72','rating','10','buttons','2025-07-21 00:16:54','2025-07-31 01:19:53'),(97,4,6,'Please share your feedback.','6471d7b3-a130-4f73-9677-7176c0e820fb','text',NULL,NULL,'2025-07-21 00:17:35','2025-07-31 01:19:53'),(98,4,7,'Evaluate the following aspects of our service.','edf1a973-dc23-41eb-a154-7945ec6371f0','matrix',NULL,NULL,'2025-07-21 00:22:39','2025-07-31 01:19:53'),(99,4,8,'Rate your overall experience.','735877a9-3669-49c3-8751-e9843bf2d923','rating','10','buttons','2025-07-21 00:24:17','2025-07-31 01:19:53'),(100,4,9,'Please upload your resume.','7148f022-2761-47f0-8732-870de5b350c9','file',NULL,NULL,'2025-07-21 00:24:17','2025-07-31 01:19:53'),(101,4,10,'When would you prefer the appointment?','6f5da1f6-31cd-47a7-b6d9-7d7d0ca750fa','datetime',NULL,NULL,'2025-07-21 02:42:15','2025-07-31 01:19:53'),(102,4,11,'Please share your feedback.','e22177ac-797c-42a3-a22d-6081878164e1','text',NULL,NULL,'2025-07-21 02:48:38','2025-07-31 01:19:53'),(103,4,12,'Rate your overall experience.','d36f8e19-2afe-4ae9-8b6c-131c6b1fff58','rating','5','stars','2025-07-21 02:48:38','2025-07-31 01:19:53'),(104,4,13,'asdfghnjmk,','349649d0-132d-47a8-a0dc-32854369af09','radio',NULL,NULL,'2025-07-29 02:32:14','2025-07-31 01:19:53'),(105,7,1,'How likely are you to recommend our online store to others?','db268f7d-2744-46c1-8d87-29f7c178f6a5','nps','1','0','2025-07-30 23:22:32','2025-08-01 02:31:52'),(106,7,2,'What did you love most about your experience with us?','57c84b10-85bc-4c76-b490-dccf4d3c3129','text',NULL,NULL,'2025-07-30 23:22:32','2025-08-01 02:31:52'),(107,7,3,'What could we do to improve your experience?','2247fcdb-0660-4d06-9073-5f5ae9549022','text',NULL,NULL,'2025-07-30 23:23:17','2025-08-01 02:31:52'),(108,7,4,'What was missing or disappointing in your experience?','eaaab259-5f75-453f-a0a8-d2157ae6e4dd','text',NULL,NULL,'2025-07-30 23:23:17','2025-08-01 02:31:52'),(109,7,5,'How would you rate your overall experience with our service?','e92b5db4-ce0a-4d5c-8496-fadaa5be94b0','radio',NULL,NULL,'2025-07-30 23:52:11','2025-08-01 02:31:52'),(110,7,6,'How easy was it to use our product or service?','8f3b938f-85ae-4c15-bf1b-ee1537f6b735','radio',NULL,NULL,'2025-07-30 23:53:01','2025-08-01 02:31:52'),(111,7,7,'Please share your feedback.','7e2b797e-a3d1-4215-a60e-1fcf8898251b','text',NULL,NULL,'2025-07-31 04:25:24','2025-08-01 02:31:52'),(112,7,8,'Please share your feedback about our serviec?','5b2017ac-a798-4787-8cf3-e6d6aa55f499','text',NULL,NULL,'2025-07-31 04:26:39','2025-08-01 02:31:52'),(113,7,9,'How satisfied are you with our service?','065ed520-5dd9-4a9c-93e3-f3ef494c395b','radio',NULL,NULL,'2025-08-01 02:31:52','2025-08-01 02:31:52'),(114,8,1,'How likely are you to recommend us to a friend or colleague?','2f2fb16c-f1be-4e23-9fc4-ccb6c4d83318','nps','2','0','2025-08-01 04:19:09','2025-08-01 04:39:17'),(115,8,2,'Which of the following services have you used?','5be35790-017c-42df-bfb1-5ae4b2473065','mcq',NULL,NULL,'2025-08-01 04:19:23','2025-08-01 04:39:17'),(116,8,3,'What did you like most about your experience with us?','80d8dd20-ec0c-444d-846e-cd60dcd3f9df','text',NULL,NULL,'2025-08-01 04:35:38','2025-08-01 04:39:17'),(117,8,4,'What could we do to improve your experience?','d885005c-64b3-4890-b910-b9843397b659','text',NULL,NULL,'2025-08-01 04:36:24','2025-08-01 04:39:17'),(118,8,5,'What was the main reason for your score?','650236b8-5b1a-4685-a515-1b15a63b0d55','text',NULL,NULL,'2025-08-01 04:36:24','2025-08-01 04:39:17'),(119,8,6,'How satisfied are you with our product/service?','cde0b822-e8cc-4c73-adae-f3b27fdf91dc','radio',NULL,NULL,'2025-08-01 04:36:58','2025-08-01 04:39:17'),(120,8,7,' What were the main reasons you chose our service?','3acfd787-ccbd-41e5-9a7a-21a33f7aa3e6','mcq',NULL,NULL,'2025-08-01 04:38:58','2025-08-01 04:39:18'),(121,8,8,'How would you rate the overall quality of our product?','e5383b5b-bde1-47f3-88ac-0c7de525212c','rating','5','buttons','2025-08-01 04:39:18','2025-08-01 04:39:18'),(122,10,1,' What best describes your experience with our product/service?','37944984-7acf-4e56-91c2-a2e9ffa05624','radio',NULL,NULL,'2025-08-01 23:05:46','2025-08-01 23:29:44'),(123,10,2,'What influenced your rating the most?','f774d5b9-bab0-478f-b9c7-f319c4e916d6','mcq',NULL,NULL,'2025-08-01 23:05:46','2025-08-01 23:29:44'),(124,10,3,'Rate your overall experience.','ff11882a-2dce-40e0-b66c-d79c197cb967','rating','10','buttons','2025-08-01 23:05:46','2025-08-01 23:29:44'),(125,10,4,'How likely are you to recommend us to a friend or colleague?','55c6573c-33dd-4b0c-bf7d-93720ce8cc49','nps','3','1','2025-08-01 23:06:05','2025-08-01 23:29:44'),(136,10,5,'Evaluate the following aspects of our service.','c14cf576-7e8b-4777-9701-61c3ff7dd9ca','matrix',NULL,NULL,'2025-08-01 23:29:00','2025-08-01 23:29:44'),(137,10,6,'Please upload your resume.','9f98ea6b-7bb6-4e57-a35f-86b34d6be5b8','file',NULL,NULL,'2025-08-01 23:29:31','2025-08-01 23:29:44'),(138,10,7,'When would you prefer the appointment?','254c5734-0b65-4a29-baff-54f9e71aec91','datetime',NULL,NULL,'2025-08-01 23:29:44','2025-08-01 23:29:44');
+INSERT INTO `questions` VALUES (223,3,1,1,1,'Based on your recent experience, how likely are you to recommend Caspian Healthcare to a friend or colleague (Rate this on a scale of 0-10, wherein 0 being not likely to refer & 10 being extremely likely to refer)','b3f2eda2-214e-4b26-a7a8-8db2c4aaaabe','nps','1','0','2025-09-01 03:57:13','2025-09-16 23:21:11'),(224,3,1,1,2,'We are glad to know, thank you for your rating. Can you help us understand what went well for you? Choose the most relevant option basis your experience.','84cdaeaf-c754-4d6d-bbba-c9d0032b449a','radio',NULL,NULL,'2025-09-01 03:57:13','2025-09-16 23:21:11'),(225,3,1,1,3,'We would like to know, how can we make your experience better. Choose the most relevant option basis your experience.','5a18ef7c-f8fe-47e4-91b8-a260cac24a09','radio',NULL,NULL,'2025-09-01 03:57:13','2025-09-16 23:21:11'),(226,3,1,1,4,'We are sorry you had a poor experience. Your feedback will help us improve. Choose the most relevant option basis your experience.','07c00ab5-1491-4b57-928e-73caf142d3da','radio',NULL,NULL,'2025-09-01 03:57:13','2025-09-16 23:21:11'),(227,3,1,1,5,'Would you like to share anything else about your experience ?','2e472114-0b30-42df-8aa9-b84c39c12b78','text',NULL,NULL,'2025-09-01 03:57:13','2025-09-16 23:21:11'),(228,4,1,2,1,'Based on your recent experience, how likely are you to recommend Caspian Healthcare to a friend or colleague (Rate this on a scale of 0-10, wherein 0 being not likely to refer & 10 being extremely likely to refer)','729b90b8-dff7-4095-8109-97f5b5a07d07','nps','1','0','2025-09-01 05:21:27','2025-09-09 00:52:55'),(229,4,1,2,2,'We are glad to know, thank you for your rating. Can you help us understand what went well for you? Choose the most relevant option basis your experience.','34bf0552-fe16-452e-b98b-d7f34360e06b','radio',NULL,NULL,'2025-09-01 05:21:27','2025-09-09 00:52:55'),(230,4,1,2,3,'We would like to know, how can we make your experience better. Choose the most relevant option basis your experience.','65bacb02-36fa-4fb1-b451-fdde0ec5fc15','radio',NULL,NULL,'2025-09-01 05:21:27','2025-09-09 00:52:55'),(231,4,1,2,4,'We are sorry you had a poor experience. Your feedback will help us improve. Choose the most relevant option basis your experience.','3f52f185-3c30-4d98-ad59-a1478d20128f','radio',NULL,NULL,'2025-09-01 05:21:27','2025-09-09 00:52:55'),(232,4,1,2,5,'Please share your feedback.','d48cf88a-90b3-42fa-a954-3dbdb888e341','text',NULL,NULL,'2025-09-01 05:21:27','2025-09-09 00:52:55'),(233,4,1,2,6,'Which of the following services have you used?','33724425-3b89-4d9d-8469-942fb6835216','mcq',NULL,NULL,'2025-09-09 00:52:28','2025-09-09 00:52:55'),(234,4,1,2,7,'Rate your overall experience.','983c34d1-3f6f-4e4e-a27e-8f3f5c940b9f','rating','5','buttons','2025-09-09 00:52:41','2025-09-09 00:52:55'),(235,4,1,2,8,'When would you prefer the appointment?','accdeb0e-26ee-4ddb-b07d-70b0ff712241','datetime',NULL,NULL,'2025-09-09 00:52:55','2025-09-09 00:52:55'),(236,4,1,2,9,'Please upload your resume.','09b5bdfd-ef57-4cc7-a74b-9f75bb23e89a','file',NULL,NULL,'2025-09-09 00:52:55','2025-09-09 00:52:55'),(237,5,1,3,1,'On a scale of 0 to 10, how likely are you to recommend Debtworks to other businesses seeking alternative Debt / financial solutions? (10 being Extremely Likely and 0 being Not Likely at all)','ac916296-2009-4983-9957-b6111099908e','nps','1','0','2025-09-12 01:59:12','2025-09-12 02:03:10'),(238,5,1,3,2,'We are glad to know, thank you for your rating. Can you help us understand what went well for you? Choose the most relevant option basis your experience.','a2eec3a8-0ecb-4ad7-a5d8-2c79a3218c8b','radio',NULL,NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(239,5,1,3,3,'What was the main reason for your dissatisfaction?','f6f2081d-09bd-4561-98b7-92a2b7242488','radio',NULL,NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(240,5,1,3,4,'How would you rate the responsiveness of the customer service team?','33808cc9-7113-4365-86e0-118a866e7c10','radio',NULL,NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(241,5,1,3,5,'How satisfied are you with the frequency of reports & statements you receive? (1 means \"Very Dissatisfied\" and 5 means \"Very Satisfied\")','fb10b151-10b0-40e4-af1e-477b467f39a5','rating','5','stars','2025-09-12 02:03:10','2025-09-12 02:03:10'),(242,5,1,3,6,'Would you be interested in exploring additional financial solutions from us?','738d1445-618c-4221-b522-8c168dcd9cb6','radio',NULL,NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10'),(243,5,1,3,7,'Would you like to share anything else about your experience ?','01cc4044-f123-4b30-8373-774968a0956d','text',NULL,NULL,'2025-09-12 02:03:10','2025-09-12 02:03:10');
 /*!40000 ALTER TABLE `questions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -900,6 +1077,35 @@ INSERT INTO `survey_entries` VALUES (1,'9799540004','Contractor','Client Consult
 UNLOCK TABLES;
 
 --
+-- Table structure for table `survey_languages`
+--
+
+DROP TABLE IF EXISTS `survey_languages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `survey_languages` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `survey_id` bigint unsigned NOT NULL,
+  `language_id` varchar(45) NOT NULL,
+  `is_active` tinyint DEFAULT '1',
+  `is_default` tinyint(1) NOT NULL DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `survey_languages`
+--
+
+LOCK TABLES `survey_languages` WRITE;
+/*!40000 ALTER TABLE `survey_languages` DISABLE KEYS */;
+INSERT INTO `survey_languages` VALUES (11,6,'5',1,0,'2025-09-01 03:24:15','2025-09-01 03:24:15'),(12,6,'6',1,0,'2025-09-01 03:24:15','2025-09-01 03:24:15'),(13,2,'3',1,0,'2025-09-01 05:18:34','2025-09-01 05:18:34'),(14,2,'6',1,0,'2025-09-01 05:18:34','2025-09-01 05:18:34'),(15,3,'2',1,0,'2025-09-12 01:59:00','2025-09-12 01:59:00'),(16,3,'3',1,0,'2025-09-12 01:59:00','2025-09-12 01:59:00'),(17,3,'4',1,0,'2025-09-12 01:59:00','2025-09-12 01:59:00'),(18,3,'6',1,0,'2025-09-12 01:59:00','2025-09-12 01:59:00');
+/*!40000 ALTER TABLE `survey_languages` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `survey_monthly_aggregate_state`
 --
 
@@ -935,6 +1141,36 @@ INSERT INTO `survey_monthly_aggregate_state` VALUES (1,1,'TAMIL NADU',1,2024,116
 UNLOCK TABLES;
 
 --
+-- Table structure for table `survey_pages`
+--
+
+DROP TABLE IF EXISTS `survey_pages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `survey_pages` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `survey_id` int NOT NULL,
+  `page_number` int DEFAULT NULL,
+  `title` varchar(45) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `others` varchar(45) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `survey_pages`
+--
+
+LOCK TABLES `survey_pages` WRITE;
+/*!40000 ALTER TABLE `survey_pages` DISABLE KEYS */;
+INSERT INTO `survey_pages` VALUES (3,1,1,'NEw page',NULL,NULL,'2025-09-01 03:31:22','2025-09-01 03:31:22'),(4,2,1,'',NULL,NULL,'2025-09-01 05:18:43','2025-09-01 05:18:43'),(5,3,1,NULL,NULL,NULL,'2025-09-12 01:59:03','2025-09-12 01:59:03');
+/*!40000 ALTER TABLE `survey_pages` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `survey_question_logics`
 --
 
@@ -951,7 +1187,7 @@ CREATE TABLE `survey_question_logics` (
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=54 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=85 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -960,33 +1196,78 @@ CREATE TABLE `survey_question_logics` (
 
 LOCK TABLES `survey_question_logics` WRITE;
 /*!40000 ALTER TABLE `survey_question_logics` DISABLE KEYS */;
-INSERT INTO `survey_question_logics` VALUES (24,7,105,'Passive(7-8)',107,1,'2025-07-31 02:54:58','2025-07-31 02:54:58'),(25,7,105,'Detractor(0-6)',108,1,'2025-07-31 03:31:00','2025-07-31 03:31:00'),(27,7,109,'33',111,0,'2025-07-31 04:25:50','2025-07-31 04:25:50'),(28,7,109,'32',112,1,'2025-07-31 04:26:56','2025-07-31 04:26:56'),(33,7,105,'Promoter(9-10)',106,0,'2025-08-01 02:30:52','2025-08-01 02:30:52'),(34,7,110,'38',113,0,'2025-08-01 02:32:12','2025-08-01 02:32:12'),(44,8,114,'Passive(7-8)',117,1,'2025-08-01 05:05:07','2025-08-01 05:05:07'),(45,8,114,'Detractor(0-6)',118,1,'2025-08-01 05:06:37','2025-08-01 05:06:37'),(46,8,114,'Promoter(9-10)',116,0,'2025-08-01 05:06:43','2025-08-01 05:06:43'),(47,8,119,'47',121,1,'2025-08-01 05:07:08','2025-08-01 05:07:08'),(48,8,119,'49',115,1,'2025-08-01 05:07:18','2025-08-01 05:07:18'),(49,10,122,'54',123,0,'2025-08-01 23:13:52','2025-08-01 23:13:52'),(50,10,122,'53',124,1,'2025-08-01 23:30:42','2025-08-01 23:30:42'),(51,10,122,'55',136,1,'2025-08-01 23:31:01','2025-08-01 23:31:01'),(52,10,122,'56',138,1,'2025-08-01 23:31:15','2025-08-01 23:31:15'),(53,10,125,'Promoter(9-10)',137,1,'2025-08-01 23:31:30','2025-08-01 23:31:30');
+INSERT INTO `survey_question_logics` VALUES (74,1,223,'Promoter(9-10)',224,1,'2025-09-01 03:58:03','2025-09-01 03:58:03'),(75,1,223,'Passive(7-8)',224,1,'2025-09-01 04:11:41','2025-09-01 04:11:41'),(76,1,223,'Detractor(0-6)',226,1,'2025-09-01 05:02:22','2025-09-01 05:02:22'),(77,2,228,'Promoter(9-10)',232,1,'2025-09-01 05:23:34','2025-09-01 05:23:34'),(78,2,228,'Detractor(0-6)',231,1,'2025-09-01 05:23:40','2025-09-01 05:23:40'),(79,2,229,'55',234,1,'2025-09-09 00:53:29','2025-09-09 00:53:29'),(80,2,229,'58',234,1,'2025-09-09 01:58:14','2025-09-09 01:58:14'),(81,2,229,'54',233,1,'2025-09-09 01:58:29','2025-09-09 01:58:29'),(82,3,237,'Promoter(9-10)',238,1,'2025-09-12 02:05:54','2025-09-12 02:05:54'),(83,3,237,'Passive(7-8)',239,1,'2025-09-12 02:07:01','2025-09-12 02:07:01'),(84,3,237,'Detractor(0-6)',239,1,'2025-09-12 02:07:08','2025-09-12 02:07:08');
 /*!40000 ALTER TABLE `survey_question_logics` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
--- Table structure for table `survey_responses`
+-- Table structure for table `survey_questions_languages`
 --
 
-DROP TABLE IF EXISTS `survey_responses`;
+DROP TABLE IF EXISTS `survey_questions_languages`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `survey_responses` (
-  `id` int unsigned NOT NULL AUTO_INCREMENT,
+CREATE TABLE `survey_questions_languages` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `survey_id` bigint DEFAULT NULL,
+  `question_id` bigint unsigned NOT NULL,
+  `language_code` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `translated_text` text COLLATE utf8mb4_unicode_ci,
+  `option_id` bigint unsigned DEFAULT NULL,
+  `translated_option` text COLLATE utf8mb4_unicode_ci,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  PRIMARY KEY (`id`),
+  KEY `survey_questions_languages_question_id_language_code_index` (`question_id`,`language_code`),
+  KEY `survey_questions_languages_option_id_language_code_index` (`option_id`,`language_code`),
+  CONSTRAINT `survey_questions_languages_option_id_foreign` FOREIGN KEY (`option_id`) REFERENCES `options` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `survey_questions_languages_question_id_foreign` FOREIGN KEY (`question_id`) REFERENCES `questions` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=609 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `survey_responses`
+-- Dumping data for table `survey_questions_languages`
 --
 
-LOCK TABLES `survey_responses` WRITE;
-/*!40000 ALTER TABLE `survey_responses` DISABLE KEYS */;
-INSERT INTO `survey_responses` VALUES (1,'2025-07-09 05:27:50','2025-07-09 06:06:45'),(2,'2025-07-09 06:08:20','2025-07-09 06:18:19'),(3,'2025-07-09 06:50:05','2025-07-09 06:51:44'),(4,'2025-07-10 02:36:22','2025-07-10 04:34:33'),(5,'2025-07-10 05:23:11','2025-07-10 05:39:25'),(6,'2025-07-10 06:15:49','2025-07-10 06:22:59'),(7,'2025-07-14 05:57:20','2025-07-14 06:06:21'),(8,'2025-07-14 23:23:34','2025-07-15 00:11:12'),(9,'2025-07-16 03:26:18','2025-07-16 03:29:19');
-/*!40000 ALTER TABLE `survey_responses` ENABLE KEYS */;
+LOCK TABLES `survey_questions_languages` WRITE;
+/*!40000 ALTER TABLE `survey_questions_languages` DISABLE KEYS */;
+INSERT INTO `survey_questions_languages` VALUES (473,2,228,'gu','તમારા તાજેતરના અનુભવના આધારે, તમે કોઈ મિત્ર અથવા સાથીદારને કેસ્પિયન હેલ્થકેરની ભલામણ કરવાની સંભાવના કેવી રીતે છો (આને 0-10 ના સ્કેલ પર રેટ કરો, જેમાં 0 નો સંદર્ભ લેવાની સંભાવના નથી અને 10 નો સંદર્ભ લેવાની સંભાવના છે)',NULL,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(474,2,229,'gu','અમને જાણીને આનંદ થાય છે, તમારી રેટિંગ બદલ આભાર. તમારા માટે શું સારું રહ્યું તે સમજવામાં તમે અમને મદદ કરી શકો છો? તમારા અનુભવને આધારે સૌથી સંબંધિત વિકલ્પ પસંદ કરો.',NULL,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(475,2,229,'gu','ઉચ્ચ ગુણવત્તાની તબીબી સંભાળ',54,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(476,2,229,'gu','ઝડપી નિષ્ણાત પ્રવેશ',55,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(477,2,229,'gu','પ્રાપ્યતા અને પ્રતિભાવ',56,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(478,2,229,'gu','ડ doctor ક્ટર દ્વારા સ્પષ્ટ વાતચીત અને નિદાન',57,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(479,2,229,'gu','સ્વચ્છ, આરોગ્યપ્રદ અને આરામદાયક સુવિધા',58,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(480,2,230,'gu','અમે જાણવા માંગીએ છીએ, અમે તમારા અનુભવને કેવી રીતે વધુ સારું બનાવી શકીએ. તમારા અનુભવને આધારે સૌથી સંબંધિત વિકલ્પ પસંદ કરો.',NULL,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(481,2,230,'gu','લાંબી પ્રતીક્ષા સમય',59,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(482,2,230,'gu','કેટલાક નિષ્ણાતોની મર્યાદિત ઉપલબ્ધતા',60,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(483,2,230,'gu','અનુવર્તી મુદ્દાઓ',61,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(484,2,230,'gu','કાર્યવાહી, ચાર્જ અથવા પ્રિસ્ક્રિપ્શનો પર વધુ સારી સ્પષ્ટતા',62,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(485,2,230,'gu','છુપાયેલા ખર્ચ',63,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(486,2,231,'gu','અમને દિલગીર છે કે તમને નબળો અનુભવ હતો. તમારો પ્રતિસાદ અમને સુધારવામાં મદદ કરશે. તમારા અનુભવને આધારે સૌથી સંબંધિત વિકલ્પ પસંદ કરો.',NULL,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(487,2,231,'gu','ડ doctor ક્ટર અનુપલબ્ધ અથવા પ્રતિસાદ ન આપતા હતા',64,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(488,2,231,'gu','સ્ટાફ વ્યવસાયિક હતો',65,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(489,2,231,'gu','મૂંઝવણમાં નિદાન /સારવાર યોજના',66,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(490,2,231,'gu','નબળી સ્વચ્છતા',67,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(491,2,231,'gu','છુપાયેલા ખર્ચ',68,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(492,2,232,'gu','કૃપા કરીને તમારો પ્રતિસાદ શેર કરો.',NULL,NULL,'2025-09-01 05:22:00','2025-09-01 05:22:00'),(493,2,228,'te','మీ ఇటీవలి అనుభవం ఆధారంగా, మీరు ఒక స్నేహితుడు లేదా సహోద్యోగికి కాస్పియన్ హెల్త్‌కేర్‌ను ఎంతగానో సిఫార్సు చేసే అవకాశం ఉంది (దీనిని 0-10 స్కేల్‌లో రేట్ చేయండి, దీనిలో 0 సూచించే అవకాశం లేదు & 10 సూచించే అవకాశం ఉంది)',NULL,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(494,2,229,'te','మేము తెలుసుకోవడం ఆనందంగా ఉంది, మీ రేటింగ్‌కు ధన్యవాదాలు. మీకు బాగా ఏమి జరిగిందో అర్థం చేసుకోవడానికి మీరు మాకు సహాయం చేయగలరా? మీ అనుభవాన్ని అత్యంత సంబంధిత ఎంపిక ప్రాతిపదికను ఎంచుకోండి.',NULL,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(495,2,229,'te','అధిక-నాణ్యత వైద్య సంరక్షణ',54,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(496,2,229,'te','శీఘ్ర స్పెషలిస్ట్ యాక్సెస్',55,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(497,2,229,'te','లభ్యత మరియు ప్రతిస్పందన',56,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(498,2,229,'te','డాక్టర్ చేత కమ్యూనికేషన్ మరియు రోగ నిర్ధారణ',57,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(499,2,229,'te','శుభ్రమైన, పరిశుభ్రమైన మరియు సౌకర్యవంతమైన సౌకర్యం',58,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(500,2,230,'te','మేము తెలుసుకోవాలనుకుంటున్నాము, మేము మీ అనుభవాన్ని ఎలా మెరుగుపరుస్తాము. మీ అనుభవాన్ని అత్యంత సంబంధిత ఎంపిక ప్రాతిపదికను ఎంచుకోండి.',NULL,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(501,2,230,'te','దీర్ఘ నిరీక్షణ సమయం',59,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(502,2,230,'te','కొంతమంది నిపుణుల పరిమిత లభ్యత',60,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(503,2,230,'te','తదుపరి సమస్యలు',61,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(504,2,230,'te','విధానాలు, ఛార్జీలు లేదా ప్రిస్క్రిప్షన్లపై మంచి స్పష్టత',62,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(505,2,230,'te','దాచిన ఛార్జీలు',63,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(506,2,231,'te','క్షమించండి, మీకు పేలవమైన అనుభవం ఉంది. మీ అభిప్రాయం మెరుగుపరచడానికి మాకు సహాయపడుతుంది. మీ అనుభవాన్ని అత్యంత సంబంధిత ఎంపిక ప్రాతిపదికను ఎంచుకోండి.',NULL,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(507,2,231,'te','డాక్టర్ అందుబాటులో లేదు లేదా స్పందించలేదు',64,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(508,2,231,'te','సిబ్బంది వృత్తిపరమైనది కాదు',65,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(509,2,231,'te','రోగ నిర్ధారణ /చికిత్స ప్రణాళిక',66,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(510,2,231,'te','పేలవమైన పరిశుభ్రత',67,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(511,2,231,'te','దాచిన ఛార్జీలు',68,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(512,2,232,'te','దయచేసి మీ అభిప్రాయాన్ని పంచుకోండి.',NULL,NULL,'2025-09-01 05:22:24','2025-09-01 05:22:24'),(513,3,237,'hi','0 से 10 के पैमाने पर, आप वैकल्पिक ऋण / वित्तीय समाधानों की मांग करने वाले अन्य व्यवसायों के लिए Dogworks की सिफारिश करने की कितनी संभावना है? (10 बेहद संभावना है और 0 की संभावना नहीं है)',NULL,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(514,3,238,'hi','हमें यह जानकर खुशी हुई, आपकी रेटिंग के लिए धन्यवाद। क्या आप हमें यह समझने में मदद कर सकते हैं कि आपके लिए क्या अच्छा हुआ? अपने अनुभव को सबसे अधिक प्रासंगिक विकल्प के आधार पर चुनें।',NULL,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(515,3,238,'hi','समय पर और पारदर्शी संचार',72,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(516,3,238,'hi','रिपोर्ट और बयान की गुणवत्ता और सटीकता',73,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(517,3,238,'hi','मजबूत भागीदारी और विश्वास',74,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(518,3,238,'hi','ग्राहक सेवा जवाबदेही',75,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(519,3,238,'hi','अन्य (कृपया निर्दिष्ट करें)',76,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(520,3,239,'hi','आपके असंतोष का मुख्य कारण क्या था?',NULL,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(521,3,239,'hi','रिपोर्ट और कथन समय पर या सटीक नहीं हैं',77,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(522,3,239,'hi','रिपोर्ट और कथन समय पर या सटीक नहीं हैं',78,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(523,3,239,'hi','मुद्दे/चिंता समाधान में देरी',79,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(524,3,239,'hi','मुद्दे/चिंता समाधान में देरी',80,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(525,3,239,'hi','अन्य (कृपया निर्दिष्ट करें)',81,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(526,3,240,'hi','आप ग्राहक सेवा टीम की जवाबदेही को कैसे रेट करेंगे?',NULL,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(527,3,240,'hi','बहुत संतुष्ट',82,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(528,3,240,'hi','संतुष्ट',83,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(529,3,240,'hi','Netural',84,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(530,3,240,'hi','असंतुष्ट',85,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(531,3,240,'hi','बहुत असंतुष्ट',86,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(532,3,241,'hi','आप रिपोर्ट और बयानों की आवृत्ति से आपको कितने संतुष्ट हैं? (1 का अर्थ है \"बहुत असंतुष्ट\" और 5 का अर्थ है \"बहुत संतुष्ट\")',NULL,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(533,3,242,'hi','क्या आप हमसे अतिरिक्त वित्तीय समाधान खोजने में रुचि लेंगे?',NULL,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(534,3,242,'hi','हाँ',87,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(535,3,242,'hi','नहीं',88,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(536,3,243,'hi','क्या आप अपने अनुभव के बारे में कुछ और साझा करना चाहेंगे?',NULL,NULL,'2025-09-12 02:03:47','2025-09-12 02:03:47'),(537,3,237,'gu','0 થી 10 ના સ્કેલ પર, તમે વૈકલ્પિક debt ણ / નાણાકીય ઉકેલોની શોધમાં અન્ય વ્યવસાયોને દેવાની ભલામણ કરવાની સંભાવના કેવી રીતે છો? (10 અત્યંત સંભવિત છે અને 0 સંભવિત નથી)',NULL,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(538,3,238,'gu','અમને જાણીને આનંદ થાય છે, તમારી રેટિંગ બદલ આભાર. તમારા માટે શું સારું રહ્યું તે સમજવામાં તમે અમને મદદ કરી શકો છો? તમારા અનુભવને આધારે સૌથી સંબંધિત વિકલ્પ પસંદ કરો.',NULL,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(539,3,238,'gu','સમયસર અને પારદર્શક સંદેશાવ્યવહાર',72,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(540,3,238,'gu','અહેવાલો અને નિવેદનોની ગુણવત્તા અને ચોકસાઈ',73,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(541,3,238,'gu','મજબૂત ભાગીદારી અને વિશ્વાસ',74,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(542,3,238,'gu','ગ્રાહક સેવા પ્રતિભાવ',75,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(543,3,238,'gu','અન્ય (કૃપા કરીને સ્પષ્ટ કરો)',76,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(544,3,239,'gu','તમારા અસંતોષનું મુખ્ય કારણ શું હતું?',NULL,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(545,3,239,'gu','અહેવાલો અને નિવેદનો સમયસર અથવા સચોટ નથી',77,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(546,3,239,'gu','અહેવાલો અને નિવેદનો સમયસર અથવા સચોટ નથી',78,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(547,3,239,'gu','ઇશ્યૂમાં વિલંબ/ચિંતા ઠરાવ',79,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(548,3,239,'gu','ઇશ્યૂમાં વિલંબ/ચિંતા ઠરાવ',80,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(549,3,239,'gu','અન્ય (કૃપા કરીને સ્પષ્ટ કરો)',81,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(550,3,240,'gu','તમે ગ્રાહક સેવા ટીમની પ્રતિભાવને કેવી રીતે રેટ કરશો?',NULL,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(551,3,240,'gu','ખૂબ સંતુષ્ટ',82,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(552,3,240,'gu','સંતોષકારક',83,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(553,3,240,'gu','સ્વાભાવિક',84,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(554,3,240,'gu','અસંતુષ્ટ',85,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(555,3,240,'gu','ખૂબ અસંતોષ',86,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(556,3,241,'gu','તમને પ્રાપ્ત કરેલા અહેવાલો અને નિવેદનોની આવર્તનથી તમે કેટલા સંતુષ્ટ છો? (1 નો અર્થ \"ખૂબ અસંતોષ\" અને 5 નો અર્થ \"ખૂબ સંતુષ્ટ\")',NULL,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(557,3,242,'gu','શું તમે અમારા તરફથી વધારાના નાણાકીય ઉકેલોની શોધ કરવામાં રસ ધરાવશો?',NULL,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(558,3,242,'gu','હા',87,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(559,3,242,'gu','કોઈ',88,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(560,3,243,'gu','શું તમે તમારા અનુભવ વિશે બીજું કંઈપણ શેર કરવા માંગો છો?',NULL,NULL,'2025-09-12 02:04:10','2025-09-12 02:04:10'),(561,3,237,'bn','0 থেকে 10 এর স্কেলে, আপনি বিকল্প debt ণ / আর্থিক সমাধানগুলি সন্ধানকারী অন্যান্য ব্যবসায়গুলিতে debt ণকর্মগুলি কতটা সুপারিশ করবেন? (10 অত্যন্ত সম্ভাবনা রয়েছে এবং 0 সম্ভবত মোটেই না হওয়া)',NULL,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(562,3,238,'bn','আমরা জানতে পেরে আনন্দিত, আপনার রেটিংয়ের জন্য আপনাকে ধন্যবাদ। আপনার পক্ষে কী ভাল হয়েছে তা বুঝতে আপনি কি আমাদের সহায়তা করতে পারেন? আপনার অভিজ্ঞতা সবচেয়ে প্রাসঙ্গিক বিকল্প ভিত্তি চয়ন করুন।',NULL,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(563,3,238,'bn','সময়োপযোগী এবং স্বচ্ছ যোগাযোগ',72,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(564,3,238,'bn','প্রতিবেদন এবং বিবৃতিগুলির গুণমান এবং নির্ভুলতা',73,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(565,3,238,'bn','শক্তিশালী অংশীদারিত্ব এবং বিশ্বাস',74,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(566,3,238,'bn','গ্রাহক পরিষেবা প্রতিক্রিয়াশীলতা',75,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(567,3,238,'bn','অন্যান্য (দয়া করে নির্দিষ্ট করুন)',76,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(568,3,239,'bn','আপনার অসন্তুষ্টির মূল কারণ কী ছিল?',NULL,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(569,3,239,'bn','প্রতিবেদন এবং বিবৃতি সময়োপযোগী বা নির্ভুল নয়',77,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(570,3,239,'bn','প্রতিবেদন এবং বিবৃতি সময়োপযোগী বা নির্ভুল নয়',78,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(571,3,239,'bn','ইস্যু/উদ্বেগের সমাধানে বিলম্ব',79,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(572,3,239,'bn','ইস্যু/উদ্বেগের সমাধানে বিলম্ব',80,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(573,3,239,'bn','অন্যান্য (দয়া করে নির্দিষ্ট করুন)',81,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(574,3,240,'bn','আপনি কীভাবে গ্রাহক পরিষেবা দলের প্রতিক্রিয়াশীলতা রেট করবেন?',NULL,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(575,3,240,'bn','খুব সন্তুষ্ট',82,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(576,3,240,'bn','সন্তুষ্ট',83,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(577,3,240,'bn','প্রাকৃতিক',84,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(578,3,240,'bn','অসন্তুষ্ট',85,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(579,3,240,'bn','খুব অসন্তুষ্ট',86,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(580,3,241,'bn','আপনি প্রাপ্ত প্রতিবেদন এবং বিবৃতিগুলির ফ্রিকোয়েন্সি নিয়ে আপনি কতটা সন্তুষ্ট? (1 এর অর্থ \"খুব অসন্তুষ্ট\" এবং 5 এর অর্থ \"খুব সন্তুষ্ট\")',NULL,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(581,3,242,'bn','আপনি কি আমাদের কাছ থেকে অতিরিক্ত আর্থিক সমাধানগুলি অন্বেষণ করতে আগ্রহী হবেন?',NULL,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(582,3,242,'bn','হ্যাঁ',87,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(583,3,242,'bn','না',88,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(584,3,243,'bn','আপনি কি আপনার অভিজ্ঞতা সম্পর্কে অন্য কিছু ভাগ করতে চান?',NULL,NULL,'2025-09-12 02:04:33','2025-09-12 02:04:33'),(585,3,237,'te','0 నుండి 10 వరకు, ప్రత్యామ్నాయ రుణ / ఆర్థిక పరిష్కారాలను కోరుకునే ఇతర వ్యాపారాలకు రుణదాతలను మీరు సిఫార్సు చేసే అవకాశం ఎంత? (10 చాలా అవకాశం ఉంది మరియు 0 అస్సలు అవకాశం లేదు)',NULL,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(586,3,238,'te','మేము తెలుసుకోవడం ఆనందంగా ఉంది, మీ రేటింగ్‌కు ధన్యవాదాలు. మీకు బాగా ఏమి జరిగిందో అర్థం చేసుకోవడానికి మీరు మాకు సహాయం చేయగలరా? మీ అనుభవాన్ని అత్యంత సంబంధిత ఎంపిక ప్రాతిపదికను ఎంచుకోండి.',NULL,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(587,3,238,'te','సకాలంలో మరియు పారదర్శక కమ్యూనికేషన్',72,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(588,3,238,'te','నివేదికలు & ప్రకటనల నాణ్యత మరియు ఖచ్చితత్వం',73,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(589,3,238,'te','బలమైన భాగస్వామ్యం మరియు నమ్మకం',74,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(590,3,238,'te','కస్టమర్ సేవా ప్రతిస్పందన',75,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(591,3,238,'te','ఇతర (దయచేసి పేర్కొనండి)',76,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(592,3,239,'te','మీ అసంతృప్తికి ప్రధాన కారణం ఏమిటి?',NULL,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(593,3,239,'te','నివేదికలు & ప్రకటనలు సమయానుకూలంగా లేదా ఖచ్చితమైనవి కావు',77,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(594,3,239,'te','నివేదికలు & ప్రకటనలు సమయానుకూలంగా లేదా ఖచ్చితమైనవి కావు',78,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(595,3,239,'te','ఇష్యూ/ఆందోళన పరిష్కారంలో ఆలస్యం',79,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(596,3,239,'te','ఇష్యూ/ఆందోళన పరిష్కారంలో ఆలస్యం',80,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(597,3,239,'te','ఇతర (దయచేసి పేర్కొనండి)',81,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(598,3,240,'te','కస్టమర్ సేవా బృందం యొక్క ప్రతిస్పందనను మీరు ఎలా రేట్ చేస్తారు?',NULL,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(599,3,240,'te','చాలా సంతృప్తి',82,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(600,3,240,'te','సంతృప్తి',83,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(601,3,240,'te','సహజ',84,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(602,3,240,'te','అసంతృప్తి',85,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(603,3,240,'te','చాలా అసంతృప్తి',86,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(604,3,241,'te','మీరు అందుకున్న నివేదికలు & ప్రకటనల ఫ్రీక్వెన్సీతో మీరు ఎంత సంతృప్తి చెందారు? (1 అంటే \"చాలా అసంతృప్తి\" మరియు 5 అంటే \"చాలా సంతృప్తికరంగా\")',NULL,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(605,3,242,'te','మా నుండి అదనపు ఆర్థిక పరిష్కారాలను అన్వేషించడానికి మీకు ఆసక్తి ఉందా?',NULL,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(606,3,242,'te','అవును',87,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(607,3,242,'te','లేదు',88,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56'),(608,3,243,'te','మీ అనుభవం గురించి మరేదైనా పంచుకోవాలనుకుంటున్నారా?',NULL,NULL,'2025-09-12 02:04:56','2025-09-12 02:04:56');
+/*!40000 ALTER TABLE `survey_questions_languages` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `survey_responses_1`
+--
+
+DROP TABLE IF EXISTS `survey_responses_1`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `survey_responses_1` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `survey_id` bigint unsigned DEFAULT NULL,
+  `lang_code` varchar(45) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `device_id` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ip_address` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `device_info` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `935bbc1b-3f02-43d4-b95d-bd08d6d048ac` text COLLATE utf8mb4_unicode_ci,
+  `a11a19a7-3d80-4618-b3ad-b74d94d5559d` text COLLATE utf8mb4_unicode_ci,
+  `ecf50836-f920-4feb-96e9-8114bccb31d2` text COLLATE utf8mb4_unicode_ci,
+  `86c422cc-5549-4a36-bab7-4579bfaba8aa` text COLLATE utf8mb4_unicode_ci,
+  `091cc781-94aa-44bb-af5a-b80f6888c029` text COLLATE utf8mb4_unicode_ci,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `survey_responses_1`
+--
+
+LOCK TABLES `survey_responses_1` WRITE;
+/*!40000 ALTER TABLE `survey_responses_1` DISABLE KEYS */;
+INSERT INTO `survey_responses_1` VALUES (1,1,'en','dev-bvri3ho1cdw','127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','2025-09-12 00:26:08','2025-09-12 00:26:08',NULL,'Availability and responsiveness','Follow-up Issues','Staff was unprofessional','sdf'),(2,1,'en','dev-bvri3ho1cdw','127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','2025-09-12 00:35:44','2025-09-12 00:35:44',NULL,'Availability and responsiveness','Follow-up Issues','Confusing Diagnosis /treatment plan','sad'),(3,1,'en','dev-bvri3ho1cdw','127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','2025-09-12 00:40:45','2025-09-12 00:40:45',NULL,'Availability and responsiveness','Better clarity on procedures, charges, or prescriptions','Staff was unprofessional','asd'),(4,1,'en','dev-bvri3ho1cdw','127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','2025-09-12 00:52:38','2025-09-12 00:52:38','9','41','46','51',NULL),(5,1,'en','dev-bvri3ho1cdw','127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','2025-09-12 01:14:00','2025-09-12 01:14:00','9','41','46','50',NULL),(6,1,'en','dev-bvri3ho1cdw','127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','2025-09-12 01:15:43','2025-09-12 01:15:43','10','41','46','50',NULL),(7,1,'en','dev-bvri3ho1cdw','127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','2025-09-12 01:21:10','2025-09-12 01:21:10','10','42','46','51',''),(8,1,'en','dev-bvri3ho1cdw','127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','2025-09-12 01:55:19','2025-09-12 01:55:19','5',NULL,NULL,'49',NULL),(9,1,'gu','dev-bvri3ho1cdw','127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','2025-09-12 01:55:48','2025-09-12 01:55:48','4',NULL,NULL,'50',NULL);
+/*!40000 ALTER TABLE `survey_responses_1` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -997,23 +1278,25 @@ DROP TABLE IF EXISTS `survey_responses_2`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `survey_responses_2` (
-  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `survey_id` bigint unsigned DEFAULT NULL,
+  `lang_code` varchar(45) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `device_id` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ip_address` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `device_info` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `howlik_6` text,
-  `whicho_93` text,
-  `howsat_94` text,
-  `howlik_95` text,
-  `rateyo_96` text,
-  `please_97` text,
-  `evalua_98` text,
-  `rateyo_99` text,
-  `please_100` text,
-  `whenwo_101` text,
-  `please_102` text,
-  `rateyo_103` text,
+  `729b90b8-dff7-4095-8109-97f5b5a07d07` text COLLATE utf8mb4_unicode_ci,
+  `34bf0552-fe16-452e-b98b-d7f34360e06b` text COLLATE utf8mb4_unicode_ci,
+  `65bacb02-36fa-4fb1-b451-fdde0ec5fc15` text COLLATE utf8mb4_unicode_ci,
+  `3f52f185-3c30-4d98-ad59-a1478d20128f` text COLLATE utf8mb4_unicode_ci,
+  `d48cf88a-90b3-42fa-a954-3dbdb888e341` text COLLATE utf8mb4_unicode_ci,
+  `33724425-3b89-4d9d-8469-942fb6835216` text COLLATE utf8mb4_unicode_ci,
+  `983c34d1-3f6f-4e4e-a27e-8f3f5c940b9f` text COLLATE utf8mb4_unicode_ci,
+  `accdeb0e-26ee-4ddb-b07d-70b0ff712241` text COLLATE utf8mb4_unicode_ci,
+  `09b5bdfd-ef57-4cc7-a74b-9f75bb23e89a` text COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1023,6 +1306,42 @@ CREATE TABLE `survey_responses_2` (
 LOCK TABLES `survey_responses_2` WRITE;
 /*!40000 ALTER TABLE `survey_responses_2` DISABLE KEYS */;
 /*!40000 ALTER TABLE `survey_responses_2` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `survey_responses_3`
+--
+
+DROP TABLE IF EXISTS `survey_responses_3`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `survey_responses_3` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `survey_id` bigint unsigned DEFAULT NULL,
+  `lang_code` varchar(45) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `device_id` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `device_info` longtext COLLATE utf8mb4_unicode_ci,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `ac916296-2009-4983-9957-b6111099908e` text COLLATE utf8mb4_unicode_ci,
+  `a2eec3a8-0ecb-4ad7-a5d8-2c79a3218c8b` text COLLATE utf8mb4_unicode_ci,
+  `f6f2081d-09bd-4561-98b7-92a2b7242488` text COLLATE utf8mb4_unicode_ci,
+  `33808cc9-7113-4365-86e0-118a866e7c10` text COLLATE utf8mb4_unicode_ci,
+  `fb10b151-10b0-40e4-af1e-477b467f39a5` text COLLATE utf8mb4_unicode_ci,
+  `738d1445-618c-4221-b522-8c168dcd9cb6` text COLLATE utf8mb4_unicode_ci,
+  `01cc4044-f123-4b30-8373-774968a0956d` text COLLATE utf8mb4_unicode_ci,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `survey_responses_3`
+--
+
+LOCK TABLES `survey_responses_3` WRITE;
+/*!40000 ALTER TABLE `survey_responses_3` DISABLE KEYS */;
+INSERT INTO `survey_responses_3` VALUES (1,3,'en','96ac805d7f64a890f65aec72c927c7eb','{\"device_id\":\"96ac805d7f64a890f65aec72c927c7eb\",\"device_risk_label\":{\"debugger\":0,\"disabledCookie\":0},\"device_detail\":{\"height\":900,\"width\":1440,\"colorDepth\":24,\"pixelDepth\":24,\"appCodeName\":\"Mozilla\",\"appName\":\"Netscape\",\"appVersion\":\"5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\",\"deviceMemory\":8,\"doNotTrack\":\"1\",\"hardwareConcurrency\":12,\"language\":\"en-GB\",\"mimeTypes\":[{\"description\":\"Portable Document Format\",\"suffixes\":\"pdf\",\"type\":\"application/pdf\"},{\"description\":\"Portable Document Format\",\"suffixes\":\"pdf\",\"type\":\"text/pdf\"}],\"platform\":\"Win32\",\"plugins\":[{\"description\":\"Portable Document Format\",\"filename\":\"internal-pdf-viewer\",\"length\":2,\"name\":\"PDF Viewer\"},{\"description\":\"Portable Document Format\",\"filename\":\"internal-pdf-viewer\",\"length\":2,\"name\":\"Chrome PDF Viewer\"},{\"description\":\"Portable Document Format\",\"filename\":\"internal-pdf-viewer\",\"length\":2,\"name\":\"Chromium PDF Viewer\"},{\"description\":\"Portable Document Format\",\"filename\":\"internal-pdf-viewer\",\"length\":2,\"name\":\"Microsoft Edge PDF Viewer\"},{\"description\":\"Portable Document Format\",\"filename\":\"internal-pdf-viewer\",\"length\":2,\"name\":\"WebKit built-in PDF\"}],\"product\":\"Gecko\",\"productSub\":\"20030107\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\",\"vendor\":\"Google Inc.\",\"vendorSub\":\"\",\"webdriver\":false,\"canvas\":\"3dbfcffa45adbd153cb430389a0a5133\",\"maxTouchPoints\":0,\"timezone\":330,\"touchSupport\":false,\"gpu\":\"Google Inc. (Intel)|ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11)\",\"support\":{\"localStorage\":true,\"sessionStorage\":true,\"indexedDB\":true},\"font\":\"82fcf00a5db3bf1151966d1d1d220fd6\",\"audioRipple\":1706.8327522277832,\"userAgentData\":{\"architecture\":\"x86\",\"bitness\":\"64\",\"brands\":[{\"brand\":\"Chromium\",\"version\":\"140\"},{\"brand\":\"Not=A?Brand\",\"version\":\"24\"},{\"brand\":\"Google Chrome\",\"version\":\"140\"}],\"fullVersionList\":[{\"brand\":\"Chromium\",\"version\":\"140.0.7339.80\"},{\"brand\":\"Not=A?Brand\",\"version\":\"24.0.0.0\"},{\"brand\":\"Google Chrome\",\"version\":\"140.0.7339.80\"}],\"mobile\":false,\"model\":\"\",\"platform\":\"Windows\",\"platformVersion\":\"19.0.0\",\"uaFullVersion\":\"140.0.7339.80\",\"wow64\":false},\"timezoneStr\":\"Asia/Calcutta\",\"initTime\":24}}','2025-09-16 05:56:30','2025-09-16 05:56:30','9','74','77','84','3','87','asd'),(2,3,'en','96ac805d7f64a890f65aec72c927c7eb','{\"device_id\":\"96ac805d7f64a890f65aec72c927c7eb\",\"device_risk_label\":{\"debugger\":0,\"disabledCookie\":0},\"device_detail\":{\"height\":900,\"width\":1440,\"colorDepth\":24,\"pixelDepth\":24,\"appCodeName\":\"Mozilla\",\"appName\":\"Netscape\",\"appVersion\":\"5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\",\"deviceMemory\":8,\"doNotTrack\":\"1\",\"hardwareConcurrency\":12,\"language\":\"en-GB\",\"mimeTypes\":[{\"description\":\"Portable Document Format\",\"suffixes\":\"pdf\",\"type\":\"application/pdf\"},{\"description\":\"Portable Document Format\",\"suffixes\":\"pdf\",\"type\":\"text/pdf\"}],\"platform\":\"Win32\",\"plugins\":[{\"description\":\"Portable Document Format\",\"filename\":\"internal-pdf-viewer\",\"length\":2,\"name\":\"PDF Viewer\"},{\"description\":\"Portable Document Format\",\"filename\":\"internal-pdf-viewer\",\"length\":2,\"name\":\"Chrome PDF Viewer\"},{\"description\":\"Portable Document Format\",\"filename\":\"internal-pdf-viewer\",\"length\":2,\"name\":\"Chromium PDF Viewer\"},{\"description\":\"Portable Document Format\",\"filename\":\"internal-pdf-viewer\",\"length\":2,\"name\":\"Microsoft Edge PDF Viewer\"},{\"description\":\"Portable Document Format\",\"filename\":\"internal-pdf-viewer\",\"length\":2,\"name\":\"WebKit built-in PDF\"}],\"product\":\"Gecko\",\"productSub\":\"20030107\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\",\"vendor\":\"Google Inc.\",\"vendorSub\":\"\",\"webdriver\":false,\"canvas\":\"3dbfcffa45adbd153cb430389a0a5133\",\"maxTouchPoints\":0,\"timezone\":330,\"touchSupport\":false,\"gpu\":\"Google Inc. (Intel)|ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11)\",\"support\":{\"localStorage\":true,\"sessionStorage\":true,\"indexedDB\":true},\"font\":\"82fcf00a5db3bf1151966d1d1d220fd6\",\"audioRipple\":1706.8327522277832,\"userAgentData\":{\"architecture\":\"x86\",\"bitness\":\"64\",\"brands\":[{\"brand\":\"Chromium\",\"version\":\"140\"},{\"brand\":\"Not=A?Brand\",\"version\":\"24\"},{\"brand\":\"Google Chrome\",\"version\":\"140\"}],\"fullVersionList\":[{\"brand\":\"Chromium\",\"version\":\"140.0.7339.80\"},{\"brand\":\"Not=A?Brand\",\"version\":\"24.0.0.0\"},{\"brand\":\"Google Chrome\",\"version\":\"140.0.7339.80\"}],\"mobile\":false,\"model\":\"\",\"platform\":\"Windows\",\"platformVersion\":\"19.0.0\",\"uaFullVersion\":\"140.0.7339.80\",\"wow64\":false},\"timezoneStr\":\"Asia/Calcutta\",\"initTime\":72}}','2025-09-16 23:34:26','2025-09-16 23:34:26','9','74','78','83','2','87','asd');
+/*!40000 ALTER TABLE `survey_responses_3` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -1036,21 +1355,26 @@ CREATE TABLE `surveys` (
   `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT 'survey name ',
   `code` varchar(2) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `detailed_page` int DEFAULT NULL,
+  `template` varchar(45) COLLATE utf8mb3_unicode_ci DEFAULT 'default',
   `client_id` int DEFAULT NULL COMMENT 'client table primary key id',
   `font` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci DEFAULT NULL,
+  `info_fields` json DEFAULT NULL,
+  `is_multilingual` tinyint DEFAULT NULL,
   `text_color` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
   `button_color` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
   `survey_link` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
   `survey_link_qrcode` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
   `status` enum('1','2','3','4') CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT '2' COMMENT '1=>active,2=>inactive,3=>paused,4=>completed',
   `is_published` enum('0','1') CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT '0' COMMENT '0=> not published , 1=> published',
+  `type` varchar(45) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
   `end_date` date DEFAULT NULL COMMENT 'Survey end date',
   `created_at` datetime DEFAULT NULL,
   `updated_at` datetime DEFAULT NULL,
   `deleted_at` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `workspace_id` (`client_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1059,7 +1383,7 @@ CREATE TABLE `surveys` (
 
 LOCK TABLES `surveys` WRITE;
 /*!40000 ALTER TABLE `surveys` DISABLE KEYS */;
-INSERT INTO `surveys` VALUES (1,'Avinash Developers',NULL,NULL,'Courier New','#581845','#900C3F',NULL,NULL,'2','0',NULL,'2025-04-05 09:16:58','2025-07-19 10:56:10',NULL),(4,'Test Survey',NULL,NULL,'Arial','#000000','#007bff',NULL,NULL,'2','0',NULL,'2025-07-19 05:41:16','2025-07-31 06:49:53',NULL),(5,'Test Survey 1',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2','0',NULL,'2025-07-19 05:51:36','2025-07-19 05:51:36',NULL),(6,'New Test 2',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2','0',NULL,'2025-07-22 10:39:47','2025-07-22 10:39:47',NULL),(7,'new testing survery',NULL,NULL,'Arial','#000000','#007bff',NULL,NULL,'2','0',NULL,'2025-07-31 04:49:35','2025-08-01 08:01:52',NULL),(8,'All question Survey',NULL,NULL,'Arial','#000000','#007bff',NULL,NULL,'2','0',NULL,'2025-08-01 09:48:47','2025-08-01 10:09:18',NULL),(10,'All question Survey 2',NULL,NULL,'Arial','#000000','#007bff',NULL,NULL,'2','0',NULL,'2025-08-01 11:24:51','2025-08-02 04:59:44',NULL),(11,'New survey',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2','0',NULL,'2025-08-07 08:38:47','2025-08-07 08:38:47',NULL);
+INSERT INTO `surveys` VALUES (1,'Demo Survey',NULL,1,'template-2',1,'Arial',NULL,NULL,'#000000','#007bff',NULL,NULL,'2','0',NULL,NULL,'2025-09-01 08:55:45','2025-09-17 04:51:11',NULL),(2,'Demo survey 2',NULL,1,'template-2',1,'Arial','[{\"type\": \"text\", \"label\": \"acv\", \"options\": []}]',1,'#000000','#007bff',NULL,NULL,'2','1',NULL,NULL,'2025-09-01 10:43:28','2025-09-17 05:03:46',NULL),(3,'Demo Survey New',NULL,1,'default',1,'Arial','[{\"type\": \"text\", \"label\": \"sfd\", \"options\": []}]',0,'#000000','#007bff',NULL,NULL,'2','1',NULL,NULL,'2025-09-12 07:28:33','2025-09-16 11:26:19',NULL),(4,'casd',NULL,1,'default',1,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2','0',NULL,NULL,'2025-09-15 08:26:45','2025-09-15 08:26:45',NULL);
 /*!40000 ALTER TABLE `surveys` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1194,4 +1518,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-08-07 14:23:55
+-- Dump completed on 2025-09-17 13:40:50
