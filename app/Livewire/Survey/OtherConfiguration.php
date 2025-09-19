@@ -3,6 +3,7 @@
 namespace App\Livewire\Survey;
 
 use App\Models\OtherConfig;
+use App\Models\Survey;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -21,6 +22,7 @@ class OtherConfiguration extends Component
     public $facebook;
     public $x;
     public $instagram;
+    public $survey_type;
 
     public $saved = false;
     public $savedData = [];
@@ -34,6 +36,7 @@ class OtherConfiguration extends Component
     public function mount()
     {
         $config = OtherConfig::where('survey_id', $this->surveyId)->first();
+        $survey = Survey::find($this->surveyId);
         if ($config) {
             $this->companyName    = $config->name;
             $this->contactNumber  = $config->contact_number;
@@ -43,6 +46,7 @@ class OtherConfiguration extends Component
             $this->facebook       = $config->facebook;
             $this->x              = $config->x;
             $this->instagram      = $config->instagram;
+            $this->survey_type      = $survey->type;
             $this->savedData      = $config->toArray();
         }
     }
@@ -72,6 +76,12 @@ class OtherConfiguration extends Component
                 'facebook'       => $this->facebook ?? null,
                 'x'              => $this->x ?? null,
                 'instagram'      => $this->instagram ?? null,
+            ]
+        );
+        Survey::updateOrCreate(
+            ['id' => $this->surveyId],
+            [
+                'type'           => $this->survey_type,
             ]
         );
 

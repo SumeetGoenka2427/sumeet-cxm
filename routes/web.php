@@ -17,6 +17,7 @@ Route::get('/', function () {
 Route::get('/react', function () {
     return view('survey.react');
 });
+Route::get('/testSMS', [AiController::class, 'testSMS']);
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::get('/makeTable', [DemoController::class, 'makeTable']);
@@ -43,10 +44,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('survey-other-config/{surveyId}', [CreateSurveyController::class, 'otherConfig'])->name('survey-other-config');
     Route::get('survey-iframe/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.iframe');
     Route::get('survey-mobile/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.mobile');
+    Route::get('survey-type/{surveyId?}', [CreateSurveyController::class, 'surveyType'])->name('survey-type');
     Route::get('survey-iframe-example', function () {
         return view('survey.iframe-example');
     })->name('survey.iframe.example');
-    //Survey Creation routes
+    //Survey Creation routess
 
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');

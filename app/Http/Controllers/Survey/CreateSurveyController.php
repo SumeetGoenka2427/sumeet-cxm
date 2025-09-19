@@ -49,4 +49,9 @@ class CreateSurveyController extends Controller
         $surveyId = base64_decode($surveyId);
         return view('survey.other-config', compact('surveyId'));
     }
+    public function surveyType($surveyId)
+    {
+        $surveyId = base64_decode($surveyId);
+        return view('survey.survey-type', compact('surveyId'));
+    }
 }

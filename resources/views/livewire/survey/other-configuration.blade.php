@@ -59,7 +59,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">LinkedIn <span class="text-danger">*</span></label>
+                            <label class="form-label fw-semibold">LinkedIn </label>
                             <input type="text" class="form-control" placeholder="Enter LinkedIn URL"
                                 wire:model.lazy="linkedin">
                             @error('linkedin')
@@ -68,7 +68,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Facebook <span class="text-danger">*</span></label>
+                            <label class="form-label fw-semibold">Facebook </label>
                             <input type="text" class="form-control" placeholder="Enter Facebook URL"
                                 wire:model.lazy="facebook">
                             @error('facebook')
@@ -77,7 +77,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">X (Twitter) <span class="text-danger">*</span></label>
+                            <label class="form-label fw-semibold">X (Twitter) </label>
                             <input type="text" class="form-control" placeholder="Enter X/Twitter URL"
                                 wire:model.lazy="x">
                             @error('x')
@@ -86,14 +86,23 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Instagram <span class="text-danger">*</span></label>
+                            <label class="form-label fw-semibold">Instagram </label>
                             <input type="text" class="form-control" placeholder="Enter Instagram URL"
                                 wire:model.lazy="instagram">
                             @error('instagram')
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
                         </div>
-
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Survey Type</label>
+                            <select class="form-control" wire:model.lazy="survey_type">
+                                <option value="excel">Excel Based</option>
+                                <option value="qr">QR Based</option>
+                            </select>
+                            @error('survey_type')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
                         <div class="col-md-12">
                             <label class="form-label fw-semibold">Other Details</label>
                             <textarea class="form-control" rows="3" placeholder="Enter any additional information"

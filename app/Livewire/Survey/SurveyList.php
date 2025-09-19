@@ -91,6 +91,7 @@ class SurveyList extends Component
 
         if ($survey->is_published == '1') {
             $this->ensureResponseTableExists($surveyId);
+            $this->ensureNrTableExists($surveyId);
         }
 
         $this->loadSurveys();
@@ -120,6 +121,21 @@ class SurveyList extends Component
                     $table->text($slug)->nullable();
                 });
             }
+        }
+    }
+    protected function ensureNrTableExists($surveyId)
+    {
+        $tableName = "survey_responses_nr_{$surveyId}";
+
+        if (!Schema::hasTable($tableName)) {
+            Schema::create($tableName, function ($table) {
+                $table->id();
+                $table->string('name', 50)->nullable();
+                $table->string('number', 15)->nullable();
+                $table->tinyInteger('is_click')->default(0)->nullable(false);
+                $table->string('tokken', 10)->nullable();
+                $table->timestamps();
+            });
         }
     }
     public function closeTemplateModal()

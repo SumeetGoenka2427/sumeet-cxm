@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Helper;
+
 use Session;
 use DB;
 use Auth;
@@ -19,5 +21,6 @@ class Helpers
     // public function children() {
     //     return $this->hasMany(static::class, 'parent')->orderBy('name', 'asc');
     // }
+
+
 }
-?>

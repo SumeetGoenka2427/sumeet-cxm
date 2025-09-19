@@ -1,7 +1,7 @@
 <div>
     <h2 class="text-2xl font-bold mb-4">Survey List</h2>
 
-    <div class="dashboardMain" style="padding-top:76px">
+    <div class="" style="padding-top:76px">
         <div class="container-fluid">
             <!-- Modal -->
             <!-- Button to trigger modal -->
@@ -17,6 +17,7 @@
                             <th class="border border-gray-300 px-4 py-2 text-left">Survey Name</th>
                             <th class="border border-gray-300 px-4 py-2 text-left">Created At</th>
                             <th class="border border-gray-300 px-4 py-2 text-left">Action</th>
+                            <th class="border border-gray-300 px-4 py-2 text-left">Configuartions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -44,11 +45,33 @@
                                             class="btn btn-dark btn-sm">
                                             Add Logic
                                         </a>
+                                        <div class="custom-toggle ms-2">
+                                            <input type="checkbox" id="toggle-{{ $survey->id }}"
+                                                wire:click="published({{ $survey->id }})"
+                                                @if ($survey->is_published == '1') checked @endif>
+                                            <label for="toggle-{{ $survey->id }}"></label>
+                                            <span
+                                                class="status-text {{ $survey->is_published == '1' ? 'published' : 'not-published' }}">
+                                                {{ $survey->is_published == '1' ? 'Published' : 'Not Published' }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="border border-gray-300 px-4 py-2">
+                                    <div class="d-flex flex-wrap align-items-center gap-2">
+
                                         <a href="{{ route('survey-other-config', ['surveyId' => base64_encode($survey->id)]) }}"
                                             class="btn btn-sm"
                                             style="background-color:#17a2b8; color:white; border:none;">
                                             Other Configurations
                                         </a>
+                                        @if (!is_null($survey->type))
+                                            <a href="{{ route('survey-type', ['surveyId' => base64_encode($survey->id)]) }}"
+                                                class="btn btn-sm"
+                                                style="background-color:#007bff; color:white; border:none;">
+                                                Survey Type
+                                            </a>
+                                        @endif
 
                                         <button type="button" class="btn btn-danger btn-sm"
                                             wire:click="openTemplateModal({{ $survey->id }})">
@@ -63,16 +86,6 @@
                                             </a>
                                         @endif
 
-                                        <div class="custom-toggle ms-2">
-                                            <input type="checkbox" id="toggle-{{ $survey->id }}"
-                                                wire:click="published({{ $survey->id }})"
-                                                @if ($survey->is_published == '1') checked @endif>
-                                            <label for="toggle-{{ $survey->id }}"></label>
-                                            <span
-                                                class="status-text {{ $survey->is_published == '1' ? 'published' : 'not-published' }}">
-                                                {{ $survey->is_published == '1' ? 'Published' : 'Not Published' }}
-                                            </span>
-                                        </div>
 
                                     </div>
                                 </td>
