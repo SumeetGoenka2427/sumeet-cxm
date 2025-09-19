@@ -1,23 +1,37 @@
-/.phpunit.cache
+# Dependencies
 /node_modules
+/vendor
+
+# Laravel specific
 /public/build
 /public/hot
 /public/storage
-/storage/*.key
-/storage/pail
-/vendor
+/storage
+/bootstrap/cache
+
+# Environment files
 .env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
+.env.*
 Homestead.json
 Homestead.yaml
-npm-debug.log
-yarn-error.log
-/auth.json
+auth.json
+
+# OS / Editor / IDE files
 /.fleet
 /.idea
-/.nova
 /.vscode
-/.zed
+/nbproject/private/
+nbproject/
+*.swp
+*.swo
+
+# Logs & caches
+*.log
+*.cache
+*.key
+.phpunit.result.cache
+
+# Package manager locks (optional, if you don't want to lock)
+/composer.lock
+/package-lock.json
+/yarn.lock

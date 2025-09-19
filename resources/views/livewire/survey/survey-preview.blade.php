@@ -1,142 +1,116 @@
 <div class="p-6 bg-gray-100 rounded-lg shadow-md"
-    style="font-family: '{{ $survey['font'] ?? 'sans-serif' }}'; color: {{ $survey['text_color'] ?? '#000' }};">
-    <div class="pt-20">
+    style="font-family: '{{ $survey['font'] }}'; color: {{ $survey['text_color'] }};">
+    <div class="" style="padding-top:120px">
         <div class="container-fluid">
-            <h2 class="text-xl font-bold mb-4">Survey Preview</h2>
+            @if (!$showQuestions)
+                <h2 class="text-xl font-bold mb-4 text-center">Survey config</h2>
+                <div class="mb-4 text-center">
+                    <label class="mr-2">Choose Template:</label>
+                    <select wire:model="selectedTemplate" class="border rounded p-2">
+                        <option value="default">Default</option>
+                        <option value="template-2">Template 2</option>
+                    </select>
+                </div>
+                @if ($this->survey->is_multilingual == 1)
+                    <div class="mb-4 text-center">
+                        <label>Choose Language:</label>
+                        <select wire:model="selectedLanguage" class="border rounded p-2">
+                            <option value="en">English</option>
+                            @foreach ($survey->languages as $lang)
+                                <option value="{{ $lang->code }}">{{ $lang->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                @endif
+                <div class="text-center">
+                    <button wire:click="startSurvey" class="btn btn-success btn-sm text-white px-4 py-2 rounded">
+                        Start Survey
+                    </button>
+                </div>
+            @else
+                {{-- Iframe-Style Survey Preview --}}
+                <div class="iframe-preview-section">
+                    <h2 class="text-xl font-bold mb-4 text-center">{{ __('Survey Preview') }}</h2>
 
-            @php
-                $question = $questions[$currentQuestionIndex];
-            @endphp
-
-            <div class="p-4 bg-white border rounded-lg mb-4 shadow">
-                <h6 class="text-lg font-semibold mb-2">{{ ucfirst($question['type']) }} Question</h6>
-
-                <p class="mb-2">{{ $question['question_text'] }}</p>
-
-                {{-- MCQ or Radio --}}
-                @if (in_array($question['type'], ['mcq', 'radio']))
-                    <div class="flex flex-wrap gap-2 radio-toolbar">
-                        @foreach ($question['options'] as $optionIndex => $option)
-                            <label class="flex items-center space-x-2 cursor-pointer">
-                                <input type="{{ $question['type'] === 'mcq' ? 'checkbox' : 'radio' }}"
-                                    name="preview_{{ $currentQuestionIndex }}" value="{{ $option }}"
-                                    wire:model="questions.{{ $currentQuestionIndex }}.selected.{{ $optionIndex }}"
-                                    class="hidden">
-                                <span class="px-4 py-2 border rounded bg-gray-200 hover:bg-gray-300"
-                                    style="background-color: {{ $survey['button_color'] ?? '#4F46E5' }}; color: white;">
-                                    {{ $option }}
-                                </span>
-                            </label>
-                        @endforeach
+                    {{-- Device Size Controls --}}
+                    <div class="device-controls text-center mb-4">
+                        <div class="btn-group" role="group">
+                            <button type="button"
+                                class="btn btn-sm {{ $previewDevice === 'mobile' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                wire:click="setPreviewDevice('mobile')">
+                                📱 Mobile (375px)
+                            </button>
+                            <button type="button"
+                                class="btn btn-sm {{ $previewDevice === 'tablet' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                wire:click="setPreviewDevice('tablet')">
+                                📱 Tablet (768px)
+                            </button>
+                            <button type="button"
+                                class="btn btn-sm {{ $previewDevice === 'desktop' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                wire:click="setPreviewDevice('desktop')">
+                                🖥️ Desktop (100%)
+                            </button>
+                        </div>
                     </div>
 
+                    {{-- Preview Container --}}
+                    <div class="preview-container" style="display: flex; justify-content: center; margin: 0 auto;">
+                        <div class="iframe-simulator" wire:key="iframe-{{ $previewDevice }}"
+                            style="
+                                width: {{ $previewWidth }};
+                                max-width: {{ $previewMaxWidth }};
+                                height: {{ $previewHeight }};
+                                border: 3px solid #dee2e6;
+                                border-radius: 12px;
+                                background: #ffffff;
+                                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+                                overflow: hidden;
+                                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                                position: relative;
+                                margin: 0 auto;
+                            ">
 
-                    {{-- Rating Scale --}}
-                @elseif ($question['type'] === 'rating')
-                    @livewire(
-                        'survey.rating-scale-component',
-                        [
-                            'ratingScale' => $question['scale'],
-                            'ratingDesign' => $question['design'],
-                            'index' => $currentQuestionIndex,
-                        ],
-                        key('rating-scale-' . $currentQuestionIndex)
-                    )
 
-                    {{-- NPS --}}
-                @elseif ($question['type'] === 'nps')
-                    @livewire(
-                        'survey.nps-question',
-                        [
-                            'ratingScale' => $question['scale'],
-                            'index' => $currentQuestionIndex,
-                        ],
-                        key('nps-' . $currentQuestionIndex)
-                    )
+                            {{-- Survey Content Area --}}
+                            <div class="survey-content-area"
+                                style="
+                                width: 100%;
+                                height: 100%;
+                                overflow-y: auto;
+                                padding: 20px;
+                                box-sizing: border-box;
+                            ">
+                                @if (!$completed)
+                                    @php
+                                        $question = $currentQuestions[$currentQuestionIndex] ?? null;
+                                    @endphp
 
-                    {{-- Matrix --}}
-                @elseif ($question['type'] === 'matrix')
-                    <table class="w-full border mt-2">
-                        <thead>
-                            <tr>
-                                <th class="border px-4 py-2"></th>
-                                @foreach ($question['columns'] as $col)
-                                    <th class="border px-4 py-2">{{ $col }}</th>
-                                @endforeach
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($question['rows'] as $rowIndex => $row)
-                                <tr>
-                                    <td class="border px-4 py-2">{{ $row }}</td>
-                                    @foreach ($question['columns'] as $colIndex => $col)
-                                        <td class="border px-4 py-2 text-center">
-                                            <input type="radio"
-                                                name="matrix_{{ $currentQuestionIndex }}_{{ $rowIndex }}"
-                                                class="form-radio">
-                                        </td>
-                                    @endforeach
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                                    @if ($question)
+                                        @include($templateView, [
+                                            'question' => $question,
+                                            'survey' => $survey,
+                                            'currentQuestionIndex' => $currentQuestionIndex,
+                                        ])
+                                    @endif
+                                @else
+                                    <div class="text-center py-5">
+                                        <h3 class="text-success">✅ {{ __('Survey Completed') }}</h3>
+                                        <p class="text-muted">Thank you for completing the survey!</p>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
 
-                    {{-- Input --}}
-                @elseif ($question['type'] === 'input')
-                    <input type="text" class="w-full p-2 border rounded mt-2" placeholder="Your answer here"
-                        wire:model="questions.{{ $currentQuestionIndex }}.text">
-
-                    {{-- File --}}
-                @elseif ($question['type'] === 'file')
-                    <input type="file" class="w-full p-2 border rounded mt-2">
-
-                    {{-- Datetime --}}
-                @elseif ($question['type'] === 'datetime')
-                    <input type="datetime-local" class="w-full border rounded mt-2">
-
-                    {{-- Text Area --}}
-                @elseif ($question['type'] === 'text')
-                    <textarea class="w-full p-2 border rounded mt-2" wire:model="questions.{{ $currentQuestionIndex }}.text"
-                        placeholder="Enter your answer here..."></textarea>
-                @endif
-
-                {{-- Button Logic --}}
-                <div class="mt-4 text-right">
-                    @php
-                        $showNext = false;
-
-                        if ($question['type'] === 'radio') {
-                            // For radio buttons (single selection)
-                            $showNext = isset($question['selected']) && $question['selected'] !== null;
-                        } elseif ($question['type'] === 'mcq') {
-                            $showNext = true;
-                        } elseif ($question['type'] === 'nps') {
-                            $showNext = isset($this->receivedRating) && !is_null($this->receivedRating);
-                        } elseif ($question['type'] === 'rating') {
-                            $showNext = isset($question['selected']) && !is_null($question['selected']);
-                        } elseif (in_array($question['type'], ['input', 'text'])) {
-                            $showNext = !empty($question['text']);
-                        } elseif ($question['type'] === 'matrix') {
-                            $showNext = true;
-                        } elseif (in_array($question['type'], ['file', 'datetime'])) {
-                            $showNext = true;
-                        }
-                    @endphp
-
-                    @if ($showNext)
-                        @if ($currentQuestionIndex < count($questions) - 1)
-                            <button wire:click="nextQuestion" class="btn btn-primary">
-                                Next
-                            </button>
-                        @else
-                            <button wire:click="submitSurvey" class="btn btn-primary">
-                                Submit
-                            </button>
-                        @endif
-                    @endif
+                    {{-- Dimensions Display --}}
+                    <div class="dimensions-info text-center mt-3">
+                        <span class="badge bg-secondary">{{ $this->getDeviceDisplayText() }}</span>
+                    </div>
                 </div>
-
-            </div>
+            @endif
         </div>
     </div>
+
+
+
 </div>

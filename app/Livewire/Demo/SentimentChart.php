@@ -15,13 +15,14 @@ class SentimentChart extends Component
 
     public function mount()
     {
+        // $filePath = storage_path('app/public/excel/demo-data.xlsx');
         $filePath = public_path('excel/demo-data.xlsx');
+
         $data = Excel::toArray([], $filePath)[0];
         $headers = array_map('trim', $data[0]);
         $rows = array_slice($data, 1);
 
         $leads = collect($rows)->map(fn($row) => array_combine($headers, $row))->filter();
-
         $this->loadPolarData = $this->loadPolarData($leads);
         $this->overallSentimentData = $this->calculateOverallSentiment($leads);
         $this->sankeyData = $this->generateSankeyData($leads);

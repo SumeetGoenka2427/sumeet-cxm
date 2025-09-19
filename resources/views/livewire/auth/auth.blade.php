@@ -20,28 +20,28 @@
 
 <body class="fill">
     <div class="container-fluid login-pg">
-    <div class="row col-md-12">
+        <div class="row col-md-12">
 
-        <div class="col-md-7 login-bg px-0">
-            <img src="{{ asset('dist\img\loginview.jpeg') }}" class="img-fluid">
-        </div>
-
-        <div class="col-md-5 login-card d-flex align-items-center justify-content-center">
-            <!-- /.login-logo -->
-            <div class="card card-outline card-primary">
-                <div class="card-header text-center">
-                    <a class="h1"><b>Water Billing </b>App</a>
-                </div>
-                <div class="card-body">
-                    <p class="login-box-msg">Sign in to start your session</p>
-                    <livewire:login>
-                </div>
-                <!-- /.card-body -->
+            <div class="col-md-7 login-bg px-0">
+                <img src="{{ asset('dist\img\loginview.jpeg') }}" class="img-fluid">
             </div>
-            <!-- /.card -->
+
+            <div class="col-md-5 login-card d-flex align-items-center justify-content-center">
+                <!-- /.login-logo -->
+                <div class="card card-outline card-primary">
+                    <div class="card-header text-center">
+                        <a class="h1"><b>Water Billing </b>App</a>
+                    </div>
+                    <div class="card-body">
+                        <p class="login-box-msg">Sign in to start your session</p>
+                        <livewire:login>
+                    </div>
+                    <!-- /.card-body -->
+                </div>
+                <!-- /.card -->
+            </div>
+            <!-- /.login-box -->
         </div>
-        <!-- /.login-box -->
-    </div>
     </div>
     @livewireScripts
     <!-- jQuery -->
@@ -51,7 +51,7 @@
     <script src="{{ asset('plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <!-- AdminLTE App -->
     <script src="{{ asset('dist/js/adminlte.min.js') }}"></script>
-    {{-- <x-livewire-alert::scripts /> --}}
+    {{--  <livewire-alert::scripts />  --}}
 </body>
 
 </html>

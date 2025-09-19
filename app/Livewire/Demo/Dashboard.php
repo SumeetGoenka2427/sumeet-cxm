@@ -15,7 +15,8 @@ class Dashboard extends Component
 
     public function mount()
     {
-        $filePath = storage_path('app/public/excel/demo-data.xlsx');
+        // $filePath = storage_path('app/public/excel/demo-data.xlsx');
+        $filePath = public_path('excel/demo-data.xlsx');
 
         $data = Excel::toArray([], $filePath)[0];
         $headers = array_map('trim', $data[0]);
@@ -31,7 +32,6 @@ class Dashboard extends Component
 
         foreach ($groupedBySurvey as $survey => $surveyLeads) {
             $groupedByZone = $surveyLeads->groupBy('Zone');
-
             foreach (['all', 'North', 'South', 'East', 'West', 'Central'] as $zone) {
                 if ($zone === 'all') {
                     $npsData[$zone][] = [
@@ -46,7 +46,6 @@ class Dashboard extends Component
                 }
             }
         }
-
         $this->npsData = $npsData;
     }
 
@@ -85,7 +84,9 @@ class Dashboard extends Component
 
     public function fetchCityNps($survey, $state)
     {
-        $filePath = storage_path('app/public/excel/demo-data.xlsx');
+        // $filePath = storage_path('app/public/excel/demo-data.xlsx');
+        $filePath = public_path('excel/demo-data.xlsx');
+
         $data = Excel::toArray([], $filePath)[0];
         $headers = array_map('trim', $data[0]);
         $rows = array_slice($data, 1);
@@ -122,7 +123,9 @@ class Dashboard extends Component
 
     public function leadSource($survey, $city)
     {
-        $filePath = storage_path('app/public/excel/demo-data.xlsx');
+        // $filePath = storage_path('app/public/excel/demo-data.xlsx');
+        $filePath = public_path('excel/demo-data.xlsx');
+
         $data = Excel::toArray([], $filePath)[0];
         $headers = array_map('trim', $data[0]);
         $rows = array_slice($data, 1);
@@ -160,7 +163,9 @@ class Dashboard extends Component
 
     public function leadDetails($leadSource, $city, $survey)
     {
-        $filePath = storage_path('app/public/excel/demo-data.xlsx');
+        // $filePath = storage_path('app/public/excel/demo-data.xlsx');
+        $filePath = public_path('excel/demo-data.xlsx');
+
         $data = Excel::toArray([], $filePath)[0];
         $headers = array_map('trim', $data[0]);
         $rows = array_slice($data, 1);

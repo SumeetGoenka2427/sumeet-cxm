@@ -3,14 +3,13 @@
         <div>
             <select wire:change="updateSelectedSurvey($event.target.value)" class="form-select" style="font-size:14px">
                 <option value="">Select Survey</option>
-                <option value="">Lead generation</option>
-                <option value="">Site Survey Scheduling</option>
-                <option value="">Site Survey</option>
-                <option value="">Estimation & conversion</option>
-                <option value="">Quotation & Payment</option>
-                <option value="">Colour Consultation</option>
-                <option value="">Site Execution</option>
-
+                <option value="account_opening">Account Opening Experience</option>
+                <option value="loan_services">Loan Services</option>
+                <option value="net_banking">Net Banking Usability</option>
+                <option value="mobile_app">Mobile App Experience</option>
+                <option value="customer_support">Customer Support</option>
+                <option value="atm_experience">ATM Experience</option>
+                <option value="feedback">General Feedback</option>
             </select>
         </div>
     @endif
@@ -40,7 +39,8 @@
 
     <div>
         <a href="{{ asset('excel/demo-data.xlsx') }}"
-            class="btn btn-success d-flex align-items-center justify-content-center" download title="Download Responses">
+            class="btn btn-success d-flex align-items-center justify-content-center" download
+            title="Download Responses">
             <i class="fas fa-arrow-down" style="color: white;"></i>
         </a>
     </div>

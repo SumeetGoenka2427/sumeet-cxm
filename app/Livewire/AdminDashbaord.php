@@ -46,8 +46,6 @@ class AdminDashbaord extends Component
         $this->calculateRegionWiseNps($startDate, $endDate);
     }
 
-
-
     public function npsCountData($startDate, $endDate)
     {
         $query = DB::table('survey_monthly_aggregate')

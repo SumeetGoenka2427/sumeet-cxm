@@ -21,7 +21,9 @@ class SummaryDashboard extends Component
     public $passiveWords = [];
     public $detractorWords = [];
     public $feedbacks = [];
-
+    public $selectedFeedback = '';
+    public $selectedScore = '';
+    public $showModal = false;
     public function mount()
     {
         // $filePath = storage_path('app/public/excel/demo-data.xlsx');
@@ -46,7 +48,17 @@ class SummaryDashboard extends Component
         // $this->wordCloud = $this->generateWordCloud($leads);
         // $this->sentimentScores = $leads->groupBy('Sentiments')->map(fn($g) => $g->count())->toArray();
     }
-
+    public function showFeedback($data)
+    {
+        [$text, $score] = $data; 
+        $this->selectedFeedback = $text;
+        $this->selectedScore = $score;
+        $this->showModal = true;
+    }
+    public function closeModal()
+    {
+        $this->showModal = false;
+    }
     public function calculateNps($leads, $groupBy)
     {
         return $leads->groupBy($groupBy)->map(function ($group, $key) use ($groupBy) {
@@ -108,32 +120,28 @@ class SummaryDashboard extends Component
     public function marqeeText()
     {
         $feedbackWithScores = [
-            ['score' => 10, 'text' => "Its was pretty quick & easy"],
-            ['score' => 1, 'text' => "My pin code is not reflecting, had to enter another pin code"],
-            ['score' => 10, 'text' => "Birla Opus is really fast in service, barely 15 min I put a request on website and I got a call for fixing an appointment for site survey. The representative visited today itself. Great going!"],
-            ['score' => 10, 'text' => "Excellent website"],
-            ['score' => 10, 'text' => "Super fast"],
-            ['score' => 1, 'text' => "I had registered yesterday and still havent received any call"],
-            ['score' => 1, 'text' => "I didn’t get the OTP"],
-            ['score' => 10, 'text' => "The executive was very polite & understanding"],
-            ['score' => 1, 'text' => "I wanted a late evening time slot but was told that last slot is at 5:00 pm"],
-            ['score' => 9, 'text' => "I didn’t get any call, have been waiting for over 6 hours"],
-            ['score' => 10, 'text' => "Ajay was very helpful and gave all the info I needed"],
-            ['score' => 1, 'text' => "Earliest slot available was tomorrow"],
-            ['score' => 10, 'text' => "Very good service .. Responsive"],
-            ['score' => 9, 'text' => "Berger measured our house and told us the paintable area was 900."],
-            ['score' => 10, 'text' => "Opus executive was very helpful and explained everything in detail"],
-            ['score' => 1, 'text' => "We had to wait for 2 hours after the scheduled time, whats the point of taking an appointment"],
-            ['score' => 1, 'text' => "We were on our way and requested Ashish to wait for 15 min, but he denied and said will have to reschedule the visit"],
-            ['score' => 10, 'text' => "Its was really quick, instantly after the call ended"],
-            ['score' => 9, 'text' => "The costing received is almost 25% expensive than Berger"],
-            ['score' => 9, 'text' => "Why should I pay advance even before the work starts?"],
-            ['score' => 10, 'text' => "Quick & easy"],
-            ['score' => 10, 'text' => "Pretty detailed"],
-            ['score' => 10, 'text' => "Shaynaya was very informative and addressed all my queries"],
-            ['score' => 10, 'text' => "Love the exercise, it was fun choosing the colours"],
-            ['score' => 9, 'text' => "Excellent work by the painters, better than what we had imagined"],
-            ['score' => 10, 'text' => "The project was delivered well within time committed .. Kudos to Team Birla Opus"],
+            ['score' => 10, 'text' => "Opened my savings account in just 10 minutes. Great efficiency!"],
+            ['score' => 1,  'text' => "Couldn't access net banking for days, no proper help received."],
+            ['score' => 10, 'text' => "Loan approval was seamless and completely digital. Impressed!"],
+            ['score' => 10, 'text' => "Mobile app is intuitive and works without lag."],
+            ['score' => 10, 'text' => "Customer care resolved my complaint on first call."],
+            ['score' => 1,  'text' => "ATM near my branch is always out of cash."],
+            ['score' => 1,  'text' => "Had to visit the branch 3 times just to update KYC."],
+            ['score' => 10, 'text' => "Bank manager personally helped with loan queries. Appreciated!"],
+            ['score' => 9,  'text' => "Took some time to reach support but service was good."],
+            ['score' => 1,  'text' => "Online fund transfer failed multiple times today."],
+            ['score' => 10, 'text' => "Very easy to block and reissue ATM card online."],
+            ['score' => 10, 'text' => "Super fast UPI setup and instant payments."],
+            ['score' => 10, 'text' => "Staff at the branch were polite and knowledgeable."],
+            ['score' => 9,  'text' => "Loan documentation took longer than expected."],
+            ['score' => 10, 'text' => "Net banking has improved a lot lately."],
+            ['score' => 1,  'text' => "Account was frozen without notice due to system error."],
+            ['score' => 1,  'text' => "Cash deposit machine was not working on two visits."],
+            ['score' => 10, 'text' => "Re-issued debit card arrived in 3 days — excellent turnaround!"],
+            ['score' => 9,  'text' => "SMS alerts are useful, but a bit too frequent."],
+            ['score' => 10, 'text' => "Loan tracking on the app is a great feature!"],
+            ['score' => 9,  'text' => "Branch staff was courteous and explained charges clearly."],
+            ['score' => 1,  'text' => "Still waiting for account statement request after 4 days."],
         ];
 
         shuffle($feedbackWithScores);
@@ -144,34 +152,22 @@ class SummaryDashboard extends Component
 
     public function wordCloud()
     {
-        // Sample feedback with scores
         $feedbackWithScores = [
-            ['text' => "Its was pretty quick & easy", 'customer' => 'Cust 47', 'state' => 'Uttar Pradesh', 'score' => 10],
-            ['text' => "My pin code is not reflecting, had to enter another pin code", 'customer' => 'Cust 259', 'state' => 'Telangana', 'score' => 1],
-            ['text' => "Birla Opus is really fast in service, barely 15 min I put a request on website and I got a call for fixing an appointment for site survey. The representative visited today itself. Great going!", 'customer' => 'Cust 351', 'state' => 'Telangana', 'score' => 1],
-            ['text' => "Excellent website", 'customer' => 'Cust 368', 'state' => 'Maharashtra', 'score' => 10],
-            ['text' => "Super fast", 'customer' => 'Cust 372', 'state' => 'Delhi', 'score' => 1],
-            ['text' => "I had registered yesterday and still havent received any call", 'customer' => 'Cust 379', 'state' => 'Delhi', 'score' => 9],
-            ['text' => "I didn’t get the OTP", 'customer' => 'Cust 458', 'state' => 'Maharashtra', 'score' => 10],
-            ['text' => "The executive was very polite & understanding", 'customer' => 'Cust 587', 'state' => 'Telangana', 'score' => 1],
-            ['text' => "I wanted a late evening time slot but was told that last slot is at 5:00 pm", 'customer' => 'Cust 728', 'state' => 'Telangana', 'score' => 10],
-            ['text' => "I didn’t get any call, have been waiting for over 6 hours", 'customer' => 'Cust 730', 'state' => 'Gujarat', 'score' => 9],
-            ['text' => "Ajay was very helpful and gave all the info I needed", 'customer' => 'Cust 778', 'state' => 'Karnataka', 'score' => 10],
-            ['text' => "Earliest slot available was tomorrow", 'customer' => 'Cust 822', 'state' => 'West Bengal', 'score' => 1],
-            ['text' => "Very good service .. Responsive", 'customer' => 'Cust 913', 'state' => 'Delhi', 'score' => 1],
-            ['text' => "Berger measured our house and told us the paintable area was 900.", 'customer' => 'Cust 1008', 'state' => 'Delhi', 'score' => 10],
-            ['text' => "Opus executive was very helpful and explained everything in detail", 'customer' => 'Cust 1031', 'state' => 'Rajasthan', 'score' => 9],
-            ['text' => "We had to wait for 2 hours after the scheduled time, whats the point of taking an appointment", 'customer' => 'Cust 1044', 'state' => 'Gujarat', 'score' => 9],
-            ['text' => "We were on our way and requested Ashish to wait for 15 min, but he denied and said will have to reschedule the visit", 'customer' => 'Cust 1126', 'state' => 'Telangana', 'score' => 10],
-            ['text' => "Its was really quick, instantly after the call ended", 'customer' => 'Cust 1129', 'state' => 'Tamil Nadu', 'score' => 10],
-            ['text' => "The costing received is almost 25% expensive than Berger", 'customer' => 'Cust 1138', 'state' => 'Maharashtra', 'score' => 10],
-            ['text' => "Why should I pay advance even before the work starts?", 'customer' => 'Cust 1141', 'state' => 'Maharashtra', 'score' => 10],
-            ['text' => "Quick & easy", 'customer' => 'Cust 1143', 'state' => 'Maharashtra', 'score' => 9],
-            ['text' => "Pretty detailed", 'customer' => 'Cust 1154', 'state' => 'Maharashtra', 'score' => 10],
-            ['text' => "Shaynaya was very informative and addressed all my queries", 'customer' => null, 'state' => 'Karnataka', 'score' => null],
-            ['text' => "Love the exercise, it was fun choosing the colours", 'customer' => null, 'state' => 'Tamil Nadu', 'score' => null],
-            ['text' => "Excellent work by the painters, better than what we had imagined", 'customer' => null, 'state' => 'Maharashtra', 'score' => null],
-            ['text' => "The project was delivered well within time committed .. Kudos to Team Birla Opus", 'customer' => null, 'state' => 'Karnataka', 'score' => null],
+            ['text' => "Account opening was super fast and paperless", 'customer' => 'Cust 104', 'state' => 'Delhi', 'score' => 10],
+            ['text' => "Customer care put me on hold for 20 minutes", 'customer' => 'Cust 205', 'state' => 'Maharashtra', 'score' => 1],
+            ['text' => "The mobile app is smooth and user-friendly", 'customer' => 'Cust 312', 'state' => 'Karnataka', 'score' => 10],
+            ['text' => "ATM near my home is always out of service", 'customer' => 'Cust 406', 'state' => 'Tamil Nadu', 'score' => 2],
+            ['text' => "Loan disbursement was very quick", 'customer' => 'Cust 478', 'state' => 'Gujarat', 'score' => 9],
+            ['text' => "I couldn’t reset my password — kept getting errors", 'customer' => 'Cust 531', 'state' => 'Punjab', 'score' => 1],
+            ['text' => "Branch executive was polite and gave proper information", 'customer' => 'Cust 589', 'state' => 'Kerala', 'score' => 10],
+            ['text' => "Net banking blocked my login even after correct credentials", 'customer' => 'Cust 634', 'state' => 'West Bengal', 'score' => 3],
+            ['text' => "Good experience overall, staff was welcoming", 'customer' => 'Cust 703', 'state' => 'Rajasthan', 'score' => 9],
+            ['text' => "Mobile notifications are very prompt", 'customer' => 'Cust 745', 'state' => 'Haryana', 'score' => 10],
+            ['text' => "Unable to generate account statement on portal", 'customer' => 'Cust 804', 'state' => 'Uttar Pradesh', 'score' => 4],
+            ['text' => "Staff helped me close my loan early without charges", 'customer' => 'Cust 879', 'state' => 'Odisha', 'score' => 10],
+            ['text' => "App is nice but could use dark mode", 'customer' => 'Cust 902', 'state' => 'Bihar', 'score' => 8],
+            ['text' => "Had to submit documents twice for credit card", 'customer' => 'Cust 938', 'state' => 'Assam', 'score' => 5],
+            ['text' => "Call center was quick and helpful", 'customer' => 'Cust 997', 'state' => 'Chhattisgarh', 'score' => 10],
         ];
 
         $groups = [
@@ -180,7 +176,6 @@ class SummaryDashboard extends Component
             'detractor' => [],
         ];
 
-        // Categorize feedback
         foreach ($feedbackWithScores as $entry) {
             $score = $entry['score'];
             $text = $entry['text'];
@@ -232,8 +227,6 @@ class SummaryDashboard extends Component
 
         return $result;
     }
-
-
 
     public function generateWordCloud($leads)
     {

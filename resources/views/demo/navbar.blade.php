@@ -31,7 +31,7 @@
     <div class="container-fluid">
         <nav class="navbar navbar-expand-lg">
             <a class="navbar-brand d-flex align-items-center me-5" href="{{ route('summary.dashboard') }}">
-                <img src="{{ asset('dashboard-img/logo.svg') }}" alt="Logo" style="width: 90px; height: auto;">
+                <img src="{{ asset('dashboard-img/logo-old.svg') }}" alt="Logo" style="width: 90px; height: auto;">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
                 aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">

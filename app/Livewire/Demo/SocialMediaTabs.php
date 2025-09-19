@@ -28,7 +28,9 @@ class SocialMediaTabs extends Component
 
     public function loadExcelData()
     {
-        $array = Excel::toArray([], storage_path('app/public/excel/birla-social.csv'));
+        // $array = Excel::toArray([], storage_path('app/public/excel/birla-social.csv'));
+        $array = Excel::toArray([], public_path('excel/birla-social.csv'));
+
         $rows = collect($array[0]);
 
         $headers = array_map('trim', $rows->shift());

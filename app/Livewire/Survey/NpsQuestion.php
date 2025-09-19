@@ -8,6 +8,7 @@ class NpsQuestion extends Component
 {
     public $index;
     public $ratingScale;
+    public $selectedScore;
     public $reverseRating = false;
     public $selectedRating = null;
 
@@ -22,7 +23,10 @@ class NpsQuestion extends Component
         $this->ratingScale = $ratingScale;
         $this->index = $index;
     }
-
+    public function selectScore($score)
+    {
+        $this->selectedScore = $score;
+    }
     public function updateNPSScale($index, $scale)
     {
         if ($index == $this->index) {

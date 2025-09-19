@@ -19,11 +19,6 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="alert alert-info mt-4" role="alert">
-                    Categories and sentiments basis the customer free text can be analyzed including % of each segment
-                </div>
-
             </div>
 
             <div class="cardBox mb-3">

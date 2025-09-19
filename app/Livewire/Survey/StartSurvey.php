@@ -1,0 +1,412 @@
+<?php
+
+namespace App\Livewire\Survey;
+
+use App\Models\{Question, Survey, SurveyQuestionLogic, SurveyQuestionsLanguage};
+use Illuminate\Support\Facades\{DB, Schema, Storage};
+use Livewire\{Component, WithFileUploads};
+
+class StartSurvey extends Component
+{
+    use WithFileUploads;
+
+    public int $survey_id;
+    public $survey;
+    public $socialSection = false;
+    public $hoverRating;
+    public $currentQuestions = [];
+    public $currentQuestionIndex = 0;
+    public $completed = false;
+    public $selectedTemplate = 'default';
+    public string $selectedLanguage = 'en';
+    public $device_id, $device_info, $ip_address, $showQuestions = false;
+
+    protected $listeners = ['setDeviceInfo', 'startSurvey'];
+    public function setHover($value)
+    {
+        $this->hoverRating = $value;
+    }
+
+    public function resetHover()
+    {
+        $this->hoverRating = null;
+    }
+
+    public function setDeviceInfo($data)
+    {
+        $this->device_id = $data['deviceId'] ?? null;
+        $this->device_info = $data['deviceInfo'] ?? null;
+    }
+
+    public function startSurvey()
+    {
+        $this->setLanguage();
+        session([
+            'device_id' => $this->device_id,
+            'device_info' => $this->device_info,
+        ]);
+
+        $this->showQuestions = true;
+    }
+
+    public function mount($surveyId)
+    {
+        $this->survey_id = $surveyId;
+        $this->selectedLanguage = session('locale', 'en');
+        $this->loadQuestions();
+    }
+
+    public function setLanguage()
+    {
+        if ($this->survey->is_multilingual == 1) {
+            session(['locale' => $this->selectedLanguage]);
+            app()->setLocale($this->selectedLanguage);
+        } else {
+            session(['locale' => 'en']);
+            app()->setLocale('en');
+        }
+
+        $this->loadQuestions();
+    }
+
+    public function loadQuestions()
+    {
+        $this->survey = Survey::with('languages', 'otherConfig')->find($this->survey_id);
+        $this->selectedTemplate = $this->survey->template;
+
+        if ($this->survey->is_multilingual == 1) {
+            $hasTranslations = SurveyQuestionsLanguage::where('survey_id', $this->survey_id)->exists();
+            if (!$hasTranslations) {
+                session()->flash('error', 'First Convert all Languages');
+                return redirect()->route('surveyList', ['surveyId' => $this->survey_id]);
+            }
+        } else {
+            $this->showQuestions = true;
+        }
+
+        $requiredQuestions = SurveyQuestionLogic::where('survey_id', $this->survey_id)
+            ->get()
+            ->groupBy('next_question_id')
+            ->map(fn($group) => (bool) $group->max('is_required'))
+            ->toArray();
+
+        $this->currentQuestions = Question::where('survey_id', $this->survey_id)
+            ->orderBy('sort_order')
+            ->with(['options', 'nextJumpQuestion'])
+            ->get()
+            ->map(function ($question) use ($requiredQuestions) {
+                $questionData = $this->formatQuestion($question, $requiredQuestions);
+                return $this->addQuestionDefaults($questionData);
+            })
+            ->toArray();
+
+        $this->currentQuestionIndex = 0;
+        $this->completed = false;
+    }
+
+    protected function formatQuestion($question, $requiredQuestions)
+    {
+        $translations = $this->getTranslations();
+
+        return [
+            'id' => $question->id,
+            'type' => $question->type,
+            'displayType' => $question->type,
+            'scale' => $question->scale,
+            'design' => $question->design,
+            'slug' => $question->slug,
+            'question_text' => $this->getQuestionText($question, $translations),
+            'options' => $this->getQuestionOptions($question, $translations),
+            'matrixColumn' => $question->options->where('option_type', 'matrix_column')->pluck('option')->toArray(),
+            'matrixRow' => $question->options->where('option_type', 'matrix_row')->pluck('option')->toArray(),
+            'nextJumpQuestion' => $question->nextJumpQuestion,
+            'is_required' => $requiredQuestions[$question->id] ?? false,
+        ];
+    }
+
+    protected function getTranslations()
+    {
+        return SurveyQuestionsLanguage::where('survey_id', $this->survey_id)
+            ->get()
+            ->groupBy('language_code');
+    }
+
+    protected function getQuestionText($question, $translations)
+    {
+        $text = $question->question;
+
+        if ($this->selectedLanguage && isset($translations[$this->selectedLanguage])) {
+            $translation = $translations[$this->selectedLanguage]
+                ->where('question_id', $question->id)
+                ->whereNull('option_id')
+                ->first();
+
+            if ($translation) {
+                $text = $translation->translated_text;
+            }
+        }
+
+        return $text;
+    }
+
+    protected function getQuestionOptions($question, $translations)
+    {
+        return $question->options->map(function ($option) use ($translations) {
+            $text = $option->option;
+
+            if ($this->selectedLanguage && isset($translations[$this->selectedLanguage])) {
+                $translation = $translations[$this->selectedLanguage]
+                    ->where('option_id', $option->id)
+                    ->first();
+
+                if ($translation) {
+                    $text = $translation->translated_text;
+                }
+            }
+
+            return [
+                'id' => $option->id,
+                'option' => $text,
+                'image' => $option->image,
+            ];
+        })->toArray();
+    }
+
+    protected function addQuestionDefaults($questionData)
+    {
+        switch ($questionData['type']) {
+            case 'radio':
+            case 'nps':
+            case 'text':
+            case 'rating':
+                $questionData['answer'] = null;
+                break;
+            case 'datetime':
+                $questionData['datetime'] = null;
+                break;
+            case 'file':
+                $questionData['file'] = null;
+                break;
+            case 'mcq':
+            case 'matrix':
+                $questionData['selected'] = [];
+                break;
+        }
+
+        return $questionData;
+    }
+
+    public function nextQuestion($answer = null)
+    {
+        // dd($answer);
+        if ($this->completed) return;
+
+        $currentQuestion = $this->currentQuestions[$this->currentQuestionIndex];
+
+        if ($currentQuestion['is_required'] ?? false) {
+            $this->validateQuestion($currentQuestion);
+        }
+        // Store the answer
+        $this->storeAnswer($currentQuestion, $answer);
+
+        // Handle question jumping logic
+        $jumped = $this->handleQuestionJump($currentQuestion, $answer);
+
+        if (!$jumped) {
+            $this->moveToNextQuestion();
+        }
+    }
+
+    protected function validateQuestion($question)
+    {
+        $this->resetErrorBag();
+
+        $rules = [
+            'radio' => ["currentQuestions.{$this->currentQuestionIndex}.answer" => 'required'],
+            'nps' => ["currentQuestions.{$this->currentQuestionIndex}.answer" => 'required'],
+            'text' => ["currentQuestions.{$this->currentQuestionIndex}.answer" => 'required'],
+            'rating' => ["currentQuestions.{$this->currentQuestionIndex}.answer" => 'required'],
+            'datetime' => ["currentQuestions.{$this->currentQuestionIndex}.datetime" => 'required'],
+            'file' => ["currentQuestions.{$this->currentQuestionIndex}.file" => 'required'],
+            'mcq' => ["currentQuestions.{$this->currentQuestionIndex}.selected" => 'required|array|min:1'],
+        ];
+
+        if (isset($rules[$question['type']])) {
+            $this->validate($rules[$question['type']]);
+        }
+    }
+
+    protected function storeAnswer($question, $answer)
+    {
+        switch ($question['type']) {
+            case 'nps':
+            case 'radio':
+            case 'rating':
+                $this->currentQuestions[$this->currentQuestionIndex]['answer'] = $answer;
+                break;
+            case 'datetime':
+                $this->currentQuestions[$this->currentQuestionIndex]['timedate_copy'] = $question['datetime'];
+                break;
+        }
+    }
+
+    protected function handleQuestionJump($question, $answer)
+    {
+        // dd($answer);
+
+        if ($question['type'] === 'nps') {
+            if ($answer > 8) {
+                $this->socialSection = true;
+            }
+            return $this->handleNpsJump($question, $answer);
+        } elseif ($question['type'] === 'radio' && $question['nextJumpQuestion']) {
+            return $this->handleRadioJump($question, $answer);
+        }
+
+        return false;
+    }
+
+    protected function handleNpsJump($question, $answer)
+    {
+        $segment = match (true) {
+            $answer >= 0 && $answer <= 6 => 'Detractor(0-6)',
+            $answer >= 7 && $answer <= 8 => 'Passive(7-8)',
+            $answer >= 9 && $answer <= 10 => 'Promoter(9-10)',
+            default => null
+        };
+
+        return $this->jumpToQuestion($question, $segment);
+    }
+
+    protected function handleRadioJump($question, $answer)
+    {
+        return $this->jumpToQuestion($question, $answer);
+    }
+
+    protected function jumpToQuestion($question, $trigger)
+    {
+        if (!$trigger || !$question['nextJumpQuestion']) return false;
+
+        $logic = $this->findMatchingLogic($question['nextJumpQuestion'], $trigger);
+        if (!$logic) return false;
+
+        $nextQuestionId = is_array($logic) ? ($logic['next_question_id'] ?? null) : $logic->next_question_id;
+        if (!$nextQuestionId) return false;
+
+        $targetIndex = collect($this->currentQuestions)->search(fn($q) => $q['id'] === $nextQuestionId);
+
+        if ($targetIndex !== false) {
+            $this->currentQuestionIndex = $targetIndex;
+            return true;
+        }
+
+        $this->completed = true;
+        return true;
+    }
+
+    protected function findMatchingLogic($logicCollection, $trigger)
+    {
+        if ($logicCollection instanceof \Illuminate\Support\Collection) {
+            return $logicCollection->firstWhere('trigger_option', $trigger);
+        } elseif (is_array($logicCollection)) {
+            return collect($logicCollection)->firstWhere('trigger_option', $trigger);
+        }
+
+        return null;
+    }
+
+    protected function moveToNextQuestion()
+    {
+        $this->currentQuestionIndex++;
+
+        if ($this->currentQuestionIndex >= count($this->currentQuestions)) {
+            $this->completed = true;
+            $this->saveResponses();
+        }
+    }
+
+    protected function saveResponses()
+    {
+        $this->ensureResponseTableExists();
+
+        $data = [
+            'survey_id' => $this->survey['id'],
+            'lang_code' => $this->selectedLanguage,
+            'device_id' => $this->device_id,
+            'device_info' => $this->device_info,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ];
+
+        foreach ($this->currentQuestions as $question) {
+            $data[$question['slug']] = $this->formatResponseValue($question);
+        }
+
+        DB::table("survey_responses_{$this->survey['id']}")->insert($data);
+    }
+
+    protected function ensureResponseTableExists()
+    {
+        $tableName = "survey_responses_{$this->survey['id']}";
+
+        if (!Schema::hasTable($tableName)) {
+            Schema::create($tableName, function ($table) {
+                $table->id();
+                $table->unsignedBigInteger('survey_id')->nullable();
+                $table->string('lang_code', 45)->nullable();
+                $table->string('device_id', 100)->nullable();
+                $table->string('ip_address', 255)->nullable();
+                $table->string('device_info', 500)->nullable();
+                $table->timestamps();
+            });
+        }
+
+        // Add columns for each question
+        $questions = Question::where('survey_id', $this->survey['id'])->pluck('slug');
+        foreach ($questions as $slug) {
+            if (!Schema::hasColumn($tableName, $slug)) {
+                Schema::table($tableName, function ($table) use ($slug) {
+                    $table->text($slug)->nullable();
+                });
+            }
+        }
+    }
+
+    protected function formatResponseValue($question)
+    {
+        // dd($question);
+        return match ($question['type']) {
+            'datetime' => $question['timedate_copy'] ?? null,
+            'file' => $this->handleFileUpload($question),
+            'mcq', 'matrix' => isset($question['selected']) ? json_encode($question['selected']) : null,
+            'radio', 'nps', 'rating', 'text' => $question['answer'] ?? null,
+            default => null,
+        };
+    }
+
+    protected function handleFileUpload($question)
+    {
+        if (!isset($question['file']) || !$question['file'] instanceof \Illuminate\Http\UploadedFile) {
+            return null;
+        }
+
+        try {
+            $filename = time() . '_' . $question['file']->getClientOriginalName();
+            return Storage::disk('local')->putFileAs(
+                "survey_files_{$this->survey['id']}",
+                $question['file'],
+                $filename
+            );
+        } catch (\Exception $e) {
+            report($e);
+            return null;
+        }
+    }
+
+    public function render()
+    {
+        return view('livewire.survey.start-survey', [
+            'templateView' => "livewire.survey.survey-templates.{$this->selectedTemplate}",
+        ]);
+    }
+}
