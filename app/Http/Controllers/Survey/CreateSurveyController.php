@@ -13,26 +13,25 @@ class CreateSurveyController extends Controller
         $surveyId = base64_decode($surveyId);
         return view('survey.create', compact('surveyId'));
     }
-
     public function surveyList()
     {
         return view('survey.list');
     }
-
     public function surveyLanding($surveyId)
     {
         $surveyId = base64_decode($surveyId);
         return view('survey.landing', compact('surveyId'));
-    }
+    }   
     public function preview($surveyId)
     {
         $surveyId = base64_decode($surveyId);
         return view('survey.preview', compact('surveyId'));
     }
-    public function startSurvey($surveyId)
+    public function startSurvey(Request $request, $surveyId)
     {
         $surveyId = base64_decode($surveyId);
-        return view('survey.start-survey', compact('surveyId'));
+        $surveyResponse = $request->token;
+        return view('survey.start-survey', compact('surveyId', 'surveyResponse'));
     }
     public function addLogic($surveyId)
     {

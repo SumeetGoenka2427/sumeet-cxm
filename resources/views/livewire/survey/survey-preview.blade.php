@@ -93,8 +93,9 @@
                                         ])
                                     @endif
                                 @else
-                                    <div class="text-center py-5">
-                                        <h3 class="text-success">✅ {{ __('Survey Completed') }}</h3>
+                                    <div class="text-center py-5 pb-3">
+                                        <lottie-player src="{{ asset('dashboard-img/thank-you.json') }}" loop autoplay
+                                            style="width: 200px;height: 200px; margin: auto"></lottie-player>
                                         <p class="text-muted">Thank you for completing the survey!</p>
                                     </div>
                                 @endif

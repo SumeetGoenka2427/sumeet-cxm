@@ -27,7 +27,7 @@ class DispatchSurveySms extends Command
                 continue;
             }
 
-            $count = DB::table($tableName)->where('is_triggred', 0)->count();
+            $count = DB::table($tableName)->where('is_triggered', 0)->count();
 
             if ($count > 0) {
                 dispatch(new SendSurveySms($survey->id, $tableName));

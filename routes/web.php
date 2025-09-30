@@ -26,7 +26,9 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 
 
 Route::get('start-survey/{surveyId}', [CreateSurveyController::class, 'startSurvey'])->name('start-survey');
-
+Route::get('error', function () {
+    return view('404-error');
+})->name('error-page');
 // Iframe wrapper routes for responsive mobile/tablet surveys
 
 Route::post('/chat/query', [AiController::class, 'handleQuery'])->name('chat.query');

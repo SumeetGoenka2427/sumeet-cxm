@@ -74,7 +74,6 @@
                                 </div>
                             </div>
                         </div>
-
                     @elseif (($question['type'] ?? '') === 'text')
                         <strong>{{ $question['question_text'] ?? '' }}</strong>
                         <div class="form-group mb-3 mt-4">
@@ -91,7 +90,6 @@
                                 style="background-color: {{ $survey['button_color'] ?? '' }}; border-color: {{ $survey['button_color'] ?? '' }}"
                                 wire:click.prevent="nextQuestion">Submit</button>
                         </div>
-
                     @elseif (($question['type'] ?? '') === 'mcq')
                         <strong class="mb-3 d-block">{{ $question['question_text'] ?? '' }}</strong>
                         <div class="selectMain">
@@ -144,7 +142,6 @@
                                     wire:click="nextQuestion({{ json_encode($question['selected'] ?? []) }})">Save</button>
                             </div>
                         </div>
-
                     @elseif (($question['type'] ?? '') === 'radio')
                         @if (!empty($question['section_title']))
                             <span
@@ -169,9 +166,8 @@
                             @error("currentQuestions.$currentQuestionIndex.selected")
                                 <div class="text-danger small">{{ $message }}</div>
                             @enderror
-                           
-                        </div>
 
+                        </div>
                     @elseif (($question['type'] ?? '') === 'matrix')
                         <strong class="mb-3 d-block">{{ $question['question_text'] ?? '' }}</strong>
                         <div class="selectMain">
@@ -204,6 +200,30 @@
                                     wire:click="nextQuestion">Save</button>
                             </div>
                         </div>
+                    @elseif (($question['type'] ?? '') === 'rating')
+                        <strong class="mb-3 d-block">{{ $question['question_text'] ?? '' }}</strong>
+                        <div class="rating-stars text-center my-3">
+                            <ul class="list-inline d-flex justify-content-center gap-3">
+                                @for ($i = 1; $i <= 5; $i++)
+                                    @php $inputId = 't2_rating_'.$currentQuestionIndex.'_'.$i; @endphp
+                                    <li class="list-inline-item">
+                                        <input type="radio" name="t2_rating_{{ $currentQuestionIndex }}"
+                                            id="{{ $inputId }}" value="{{ $i }}"
+                                            wire:model="currentQuestions.{{ $currentQuestionIndex }}.answer"
+                                            wire:change="nextQuestion({{ $i }})" class="d-none">
+                                        <label for="{{ $inputId }}"
+                                            style="cursor: pointer; font-size: 2rem; color: #ccc;"
+                                            onmouseover="this.style.color='#f5b301'"
+                                            onmouseout="if(!document.getElementById('{{ $inputId }}').checked) this.style.color='#ccc'">
+                                            ★
+                                        </label>
+                                    </li>
+                                @endfor
+                            </ul>
+                        </div>
+                        @error("currentQuestions.$currentQuestionIndex.answer")
+                            <div class="text-danger small">{{ $message }}</div>
+                        @enderror
                     @else
                         <strong class="mb-3 d-block">{{ $question['question_text'] ?? 'Question' }}</strong>
                         <div class="text-center">

@@ -14,11 +14,14 @@ class SurveyList extends Component
     public $showModal = false;
     public $surveyName = '';
     public $detailedPage;
+    public $surveyType;
     public $isPublish = false;
 
     public $showTemplateModal = false;
     public $selectedTemplate;
     public $surveyId;
+    public $filtPublished;
+    public $search = '';
 
     public function mount()
     {
@@ -28,12 +31,29 @@ class SurveyList extends Component
     public function loadSurveys()
     {
         $userId = Auth::id();
+
         if (!$userId) {
             $this->surveys = collect();
             return;
         }
-        $this->surveys = Survey::where('client_id', $userId)->get();
+
+        $query = Survey::where('client_id', $userId);
+
+        if ($this->filtPublished != '') {
+            $query->where('is_published', $this->filtPublished);
+        }
+
+        if ($this->surveyType) {
+            $query->where('type', $this->surveyType);
+        }
+
+        if (!empty($this->search)) {
+            $query->where('name', 'like', '%' . $this->search . '%');
+        }
+
+        $this->surveys = $query->get();
     }
+
 
     public function openModal()
     {
@@ -71,7 +91,12 @@ class SurveyList extends Component
             ['surveyId' => base64_encode($survey->id)]
         );
     }
+    public $showConfig = []; // store state of expanded configs
 
+    public function toggleConfig($surveyId)
+    {
+        $this->showConfig[$surveyId] = !($this->showConfig[$surveyId] ?? false);
+    }
     public function openTemplateModal($survey_id)
     {
         $this->surveyId = $survey_id;
@@ -106,6 +131,7 @@ class SurveyList extends Component
             Schema::create($tableName, function ($table) {
                 $table->id();
                 $table->unsignedBigInteger('survey_id')->nullable();
+                $table->string('survey_response', 45)->nullable();
                 $table->string('lang_code', 45)->nullable();
                 $table->string('device_id', 100)->nullable();
                 $table->longText('device_info')->nullable();
@@ -133,6 +159,7 @@ class SurveyList extends Component
                 $table->string('name', 50)->nullable();
                 $table->string('number', 15)->nullable();
                 $table->tinyInteger('is_click')->default(0)->nullable(false);
+                $table->tinyInteger('is_triggered')->default(0)->nullable(false);
                 $table->string('tokken', 10)->nullable();
                 $table->timestamps();
             });

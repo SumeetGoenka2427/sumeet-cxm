@@ -1,6 +1,8 @@
 <div class="p-6 bg-gray-100 rounded-lg shadow-md"
     style="font-family: '{{ $survey['font'] }}'; color: {{ $survey['text_color'] }};">
-    <header class="headermain">
+    <header class="headermain"
+        style="background: {{ $this->survey->otherConfig->header_bg_color ?? '#000000' }};
+            border-bottom: 5px solid {{ $this->survey->otherConfig->header_border_color ?? '#457d58' }};">
         @if (!empty($this->survey->otherConfig))
             <img src="{{ Storage::url($this->survey->otherConfig->logo) }}"alt="Company Logo" width="120">
         @else
@@ -49,7 +51,8 @@
                         <p class="text-muted">Thank you for completing the survey!</p>
                     </div>
                     @if ($socialSection)
-                        <ul class="mpGTIt" aria-label="Social Bar">
+                        <ul class="mpGTIt"
+                            style="background-color: {{ $this->survey->otherConfig->footer_color ?? '#457d58' }}">
                             <li id="dataItem-lcsqm86h1-comp-lcsqm832" class="O6KwRn"><a data-testid="linkElement"
                                     href="{{ $this->survey->otherConfig->instagram }}" target="_blank"
                                     rel="noreferrer noopener" class="oRtuWN" aria-label="Instagram   "><img
@@ -120,7 +123,6 @@
                     Livewire.dispatch("setDeviceInfo", {
                         deviceId: deviceId,
                         deviceInfo: navigator.userAgent,
-                        ip: "{{ request()->ip() }}"
                     });
 
                     if (btn) {
@@ -144,21 +146,18 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-            @if ($showQuestions)
+            const showQuestions = @json($showQuestions);
+
+            if (showQuestions) {
                 initTrustDevice(true);
-            @else
+            } else {
                 const btn = document.getElementById("startSurveyBtn");
                 if (btn) {
                     btn.addEventListener("click", () => {
                         initTrustDevice(true);
                     });
                 }
-            @endif
+            }
         });
     </script>
-
-
-
-
-
 </div>

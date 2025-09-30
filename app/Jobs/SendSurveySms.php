@@ -45,9 +45,9 @@ class SendSurveySms implements ShouldQueue
             $clientName = OtherConfig::where('survey_id',  $this->survey)->value('name');
 
             // Log::info('SMS sending started for survey ' . $this->survey);
-            $data = DB::table($table)->where('number', '!=', '')->where('tokken', '!=', '')->where('is_triggred', '0')->limit(1000)->get();
+            $data = DB::table($table)->where('number', '!=', '')->where('tokken', '!=', '')->where('is_triggered', '0')->limit(1000)->get();
 
-            // $data = DB::table($table)->where('is_triggred', '0')->limit(1000)->get();
+            // $data = DB::table($table)->where('is_triggered', '0')->limit(1000)->get();
             if (isset($data) && !empty($data)) {
                 $sms = new SendSurvey();
                 $shortUrlConverter = new ShortUrlConverter();
@@ -63,7 +63,7 @@ class SendSurveySms implements ShouldQueue
                         $response = $sms->clientName($clientName)->link($short_link)->template($template)->to([$row->number])->send();
                         if ($response) {
                             // when trigger the sms then update the is_trigger value as 1
-                            DB::table($table)->where('id', $row->id)->update(['is_triggred' => '1']);
+                            DB::table($table)->where('id', $row->id)->update(['is_triggered' => '1']);
                             // insert the log for SMS
                             SmsLog::updateOrInsert([
                                 'message_id' => $response['data']['messageid'],

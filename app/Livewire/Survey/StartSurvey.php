@@ -20,6 +20,7 @@ class StartSurvey extends Component
     public $selectedTemplate = 'default';
     public string $selectedLanguage = 'en';
     public $device_id, $device_info, $ip_address, $showQuestions = false;
+    public $surveyResponse;
 
     protected $listeners = ['setDeviceInfo', 'startSurvey'];
     public function setHover($value)
@@ -49,9 +50,10 @@ class StartSurvey extends Component
         $this->showQuestions = true;
     }
 
-    public function mount($surveyId)
+    public function mount($surveyId, $surveyResponse)
     {
         $this->survey_id = $surveyId;
+        $this->surveyResponse = $surveyResponse;
         $this->selectedLanguage = session('locale', 'en');
         $this->loadQuestions();
     }
@@ -71,7 +73,14 @@ class StartSurvey extends Component
 
     public function loadQuestions()
     {
-        $this->survey = Survey::with('languages', 'otherConfig')->find($this->survey_id);
+        $updated = DB::table("survey_responses_nr_{$this->survey_id}")
+            ->where('tokken', $this->surveyResponse)
+            ->update(['is_click' => 1]);
+
+        $this->survey = Survey::with('languages', 'otherConfig')->where('is_published', '1')->find($this->survey_id);
+        if (!$this->survey) {
+            return redirect()->route('error-page');
+        }
         $this->selectedTemplate = $this->survey->template;
 
         if ($this->survey->is_multilingual == 1) {
@@ -327,10 +336,10 @@ class StartSurvey extends Component
 
     protected function saveResponses()
     {
-        $this->ensureResponseTableExists();
 
         $data = [
             'survey_id' => $this->survey['id'],
+            'survey_response' =>  $this->surveyResponse,
             'lang_code' => $this->selectedLanguage,
             'device_id' => $this->device_id,
             'device_info' => $this->device_info,
@@ -343,33 +352,6 @@ class StartSurvey extends Component
         }
 
         DB::table("survey_responses_{$this->survey['id']}")->insert($data);
-    }
-
-    protected function ensureResponseTableExists()
-    {
-        $tableName = "survey_responses_{$this->survey['id']}";
-
-        if (!Schema::hasTable($tableName)) {
-            Schema::create($tableName, function ($table) {
-                $table->id();
-                $table->unsignedBigInteger('survey_id')->nullable();
-                $table->string('lang_code', 45)->nullable();
-                $table->string('device_id', 100)->nullable();
-                $table->string('ip_address', 255)->nullable();
-                $table->string('device_info', 500)->nullable();
-                $table->timestamps();
-            });
-        }
-
-        // Add columns for each question
-        $questions = Question::where('survey_id', $this->survey['id'])->pluck('slug');
-        foreach ($questions as $slug) {
-            if (!Schema::hasColumn($tableName, $slug)) {
-                Schema::table($tableName, function ($table) use ($slug) {
-                    $table->text($slug)->nullable();
-                });
-            }
-        }
     }
 
     protected function formatResponseValue($question)

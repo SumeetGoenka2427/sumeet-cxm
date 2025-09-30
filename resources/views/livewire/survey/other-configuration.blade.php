@@ -103,6 +103,43 @@
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
                         </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Header Background Color</label>
+                            <div class="d-flex align-items-center">
+                                <input type="color" class="form-control form-control-color me-2"
+                                    wire:model="header_bg_color">
+                                <span>{{ $header_bg_color }}</span>
+                            </div>
+                            @error('header_bg_color')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Header Border Color</label>
+                            <div class="d-flex align-items-center">
+                                <input type="color" class="form-control form-control-color me-2"
+                                    wire:model.live="header_border_color">
+                                <span>{{ $header_border_color }}</span>
+
+                            </div>
+                            @error('header_border_color')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Footer Background Color</label>
+                            <div class="d-flex align-items-center">
+                                <input type="color" class="form-control form-control-color me-2"
+                                wire:model.live="footer_color">
+                                <span>{{ $footer_color }}</span>
+                            </div>
+                            @error('footer_color')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+
                         <div class="col-md-12">
                             <label class="form-label fw-semibold">Other Details</label>
                             <textarea class="form-control" rows="3" placeholder="Enter any additional information"

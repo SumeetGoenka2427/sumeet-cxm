@@ -23,6 +23,9 @@ class OtherConfiguration extends Component
     public $x;
     public $instagram;
     public $survey_type;
+    public $header_bg_color = '#000000';
+    public $header_border_color = '#006400';
+    public $footer_color = '';
 
     public $saved = false;
     public $savedData = [];
@@ -32,6 +35,9 @@ class OtherConfiguration extends Component
         'contactNumber' => 'nullable|numeric',
         'companyEmail' => 'nullable|email|max:255',
         'otherDetails' => 'nullable|string|max:500',
+        'header_bg_color' => 'required|string',
+        'header_border_color' => 'required|string',
+        'footer_color' => 'required|string',
     ];
     public function mount()
     {
@@ -45,6 +51,9 @@ class OtherConfiguration extends Component
             $this->linkedin       = $config->linkedin;
             $this->facebook       = $config->facebook;
             $this->x              = $config->x;
+            $this->header_bg_color   = $config->header_bg_color;
+            $this->header_border_color   = $config->header_border_color;
+            $this->footer_color   = $config->footer_color;
             $this->instagram      = $config->instagram;
             $this->survey_type      = $survey->type;
             $this->savedData      = $config->toArray();
@@ -71,6 +80,9 @@ class OtherConfiguration extends Component
                 'contact_number' => $this->contactNumber,
                 'email'          => $this->companyEmail,
                 'logo'           => $logoPath,
+                'header_bg_color'  => $this->header_bg_color,
+                'header_border_color'  => $this->header_border_color,
+                'footer_color'  => $this->footer_color,
                 'other_details'  => $this->otherDetails,
                 'linkedin'       => $this->linkedin ?? null,
                 'facebook'       => $this->facebook ?? null,

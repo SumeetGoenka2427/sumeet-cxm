@@ -31,7 +31,7 @@
 </head>
 
 <body>
-    <livewire:survey.start-survey :surveyId="$surveyId" />
+    <livewire:survey.start-survey :surveyId="$surveyId" :surveyResponse="$surveyResponse" />
 
     @livewireScripts
 </body>
