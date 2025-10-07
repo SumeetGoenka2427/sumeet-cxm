@@ -175,6 +175,7 @@ class CreateSurvey extends Component
         }
         unset($this->questions[$index]);
         $this->questions = array_values($this->questions);
+        $this->js("toastr.error('The question and its options have been deleted successfully.')");
     }
 
     public function addOption($questionIndex)
