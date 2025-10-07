@@ -22,13 +22,10 @@ class SurveyPreview extends Component
     public string $selectedLanguage = 'en';
     public $showQuestions = false;
 
-
-
     public $previewDevice = 'desktop';
     public $previewWidth = '100%';
     public $previewHeight = '600px';
     public $previewMaxWidth = '1200px';
-
 
     public function startSurvey()
     {
@@ -36,7 +33,6 @@ class SurveyPreview extends Component
         $this->showQuestions = true;
         $this->setPreviewDevice('desktop');
     }
-
 
     public function setPreviewDevice($device)
     {
@@ -76,7 +72,6 @@ class SurveyPreview extends Component
                 return 'Width: 100% | Height: 600px (Desktop)';
         }
     }
-
 
     public function mount($surveyId)
     {
@@ -202,7 +197,6 @@ class SurveyPreview extends Component
         $this->currentQuestionIndex = 0;
         $this->completed = false;
     }
-
 
     public function nextQuestion($answer = null)
     {
@@ -372,8 +366,6 @@ class SurveyPreview extends Component
         return true;
     }
 
-
-
     protected function moveToNextQuestion()
     {
 
@@ -383,8 +375,6 @@ class SurveyPreview extends Component
             $this->completed = true;
         }
     }
-
-
 
     public function render()
     {

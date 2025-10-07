@@ -165,8 +165,14 @@ class CreateSurvey extends Component
         $this->questions[] = $question;
     }
 
-    public function removeQuestion($index)
+    public function removeQuestion($index, $questionId)
     {
+        $question = Question::with('options')->find($questionId);
+
+        if ($question) {
+            $question->options()->delete();
+            $question->delete();
+        }
         unset($this->questions[$index]);
         $this->questions = array_values($this->questions);
     }

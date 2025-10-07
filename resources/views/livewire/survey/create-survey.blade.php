@@ -315,8 +315,9 @@
                         @endif
 
                         <button type="button" class="remove-btn mt-2 text-red-500"
-                            wire:click="removeQuestion({{ $index }})"
-                            title="Remove {{ Str::title($question['type']) }}"><i class="fas fa-trash"></i>
+                            wire:click="removeQuestion({{ $index }}, {{ $question['id'] }})"
+                            title="Remove {{ Str::title($question['type']) }}">
+                            <i class="fas fa-trash"></i>
                         </button>
                     </div>
                 @endforeach
