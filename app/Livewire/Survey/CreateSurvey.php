@@ -6,6 +6,8 @@ use Livewire\Component;
 use App\Models\Question;
 use App\Models\Option;
 use App\Models\Survey;
+use App\Models\SurveyQuestionLogic;
+use App\Models\SurveyQuestionsLanguage;
 use Illuminate\Support\Facades\Storage;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Str;
@@ -125,7 +127,7 @@ class CreateSurvey extends Component
     public function addQuestion($type, $page)
     {
         $question = [
-            'id' => uniqid(),
+            'id' => null,
             'type' => $type,
             'question_text' => $this->suggestedQuestions[$type][0] ?? '',
             'survey_page_id' => $page['id'] ?? null,
@@ -165,18 +167,36 @@ class CreateSurvey extends Component
         $this->questions[] = $question;
     }
 
-    public function removeQuestion($index, $questionId)
+    public function removeQuestion($index, $questionId = null)
     {
-        $question = Question::with('options')->find($questionId);
+        if ($questionId) {
+            $question = Question::with('options')->find($questionId);
+            if ($question) {
+                // Delete logic entries
+                SurveyQuestionLogic::where('question_id', $questionId)
+                    ->orWhere('next_question_id', $questionId)
+                    ->delete();
 
-        if ($question) {
-            $question->options()->delete();
-            $question->delete();
+                // Delete options
+                $question->options()->delete();
+                $survey = Survey::with('questions.options')->findOrFail($this->surveyId);
+                if ($survey && $survey->is_multilingual == 1) {
+                    SurveyQuestionsLanguage::where('question_id', $questionId)
+                        ->where('survey_id', $this->surveyId)
+                        ->delete();
+                }
+                // Delete the question itself
+                $question->delete();
+
+                $this->js("toastr.error('Question, its logic, options, and translations have been deleted successfully.')");
+            }
         }
+
+        // Remove from local array
         unset($this->questions[$index]);
         $this->questions = array_values($this->questions);
-        $this->js("toastr.error('The question and its options have been deleted successfully.')");
     }
+
 
     public function addOption($questionIndex)
     {
@@ -272,7 +292,7 @@ class CreateSurvey extends Component
             'questions.*.type' => 'required|in:text,input,file,datetime,nps,mcq,radio,rating,matrix',
             'questions.*.options' => 'required_if:questions.*.type,mcq,radio|array|min:2',
             'questions.*.options.*.text' => 'required_if:questions.*.type,mcq,radio|string|min:1',
-            'questions.*.options.*.image' => 'nullable|image|max:2048',
+            // 'questions.*.options.*.image' => 'nullable|image|max:2048',
             'questions.*.rows' => 'required_if:questions.*.type,matrix|array|min:1',
             'questions.*.rows.*.text' => 'required_if:questions.*.type,matrix|string|min:1',
             'questions.*.columns' => 'required_if:questions.*.type,matrix|array|min:1',

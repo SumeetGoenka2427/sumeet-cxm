@@ -43,8 +43,7 @@
                 @enderror
 
                 <div class="mt-4">
-                    <button class="btn btn-success btn-sm"
-                        wire:click="nextQuestion(currentQuestions.{{ $currentQuestionIndex }}.selected)">
+                    <button class="btn btn-success btn-sm" wire:click="nextQuestion">
                         {{ __('Submit') }}
                     </button>
                 </div>

@@ -75,9 +75,6 @@
                 </div>
             </div>
         @endif
-
-
-
         @foreach ($translations as $lang => $data)
             <div class="p-4 border rounded shadow-sm mb-4 bg-light">
                 <h4 class="text-2xl font-bold mb-4">Language: {{ $availableLanguages[$lang] }}</h4>
@@ -115,7 +112,7 @@
                                         @endif
 
                                         <input type="text"
-                                            wire:model.defer="translations.{{ $lang }}.questions.{{ $q->id }}"
+                                            wire:model="translations.{{ $lang }}.questions.{{ $q->id }}"
                                             class="form-control text-center {{ $isNewQuestion ? 'border-warning' : '' }}"
                                             placeholder="{{ $isNewQuestion ? 'Auto-translate or enter manually' : '' }}" />
                                     </td>
@@ -144,7 +141,7 @@
                                                     @endif
 
                                                     <input type="text"
-                                                        wire:model.defer="translations.{{ $lang }}.options.{{ $opt->id }}"
+                                                        wire:model="translations.{{ $lang }}.options.{{ $opt->id }}"
                                                         class="form-control {{ $isNewOption ? 'border-warning' : '' }}"
                                                         placeholder="{{ $isNewOption ? 'Auto-translate or enter manually' : '' }}" />
                                                 </li>

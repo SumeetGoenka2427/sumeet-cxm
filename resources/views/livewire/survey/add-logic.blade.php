@@ -237,7 +237,7 @@
                                         <td class="text-center border">
                                             {{ $data->option->option ?? $data->trigger_option }}
                                         </td>
-                                        <td class="text-center border">{{ $data->nextQuestion->question }}</td>
+                                        <td class="text-center border">{{ $data->nextQuestion->question ?? null }}</td>
                                         <td class="text-center border">
                                             @if ($data->is_required)
                                                 <span class="badge bg-success">Yes</span>

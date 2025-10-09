@@ -200,6 +200,7 @@ class SurveyPreview extends Component
 
     public function nextQuestion($answer = null)
     {
+        // dd(1);
         if ($this->completed) {
             return;
         }

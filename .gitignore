@@ -6,8 +6,10 @@
 /public/build
 /public/hot
 /public/storage
-/storage
 /bootstrap/cache
+
+# Ignore entire storage directory (includes logs, sessions, cache, etc.)
+/storage
 
 # Environment files
 .env
@@ -21,7 +23,7 @@ auth.json
 /.idea
 /.vscode
 /nbproject/private/
-nbproject/
+/nbproject/
 *.swp
 *.swo
 
@@ -31,7 +33,7 @@ nbproject/
 *.key
 .phpunit.result.cache
 
-# Package manager locks (optional, if you don't want to lock)
-/composer.lock
-/package-lock.json
-/yarn.lock
+# Package manager locks (optional)
+composer.lock
+package-lock.json
+yarn.lock
