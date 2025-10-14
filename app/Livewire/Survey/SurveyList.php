@@ -135,8 +135,27 @@ class SurveyList extends Component
                 $table->string('lang_code', 45)->nullable();
                 $table->string('device_id', 100)->nullable();
                 $table->longText('device_info')->nullable();
+                $table->json('info_fields')->nullable();
                 $table->timestamps();
             });
+        } else {
+            // ensure base columns exist (in case structure changes later)
+            $baseColumns = [
+                'survey_id' => 'unsignedBigInteger',
+                'survey_response' => 'string',
+                'lang_code' => 'string',
+                'device_id' => 'string',
+                'device_info' => 'longText',
+                'info_fields' => 'json',
+            ];
+
+            foreach ($baseColumns as $col => $type) {
+                if (!Schema::hasColumn($tableName, $col)) {
+                    Schema::table($tableName, function ($table) use ($col, $type) {
+                        $table->$type($col)->nullable();
+                    });
+                }
+            }
         }
 
         // Add columns for each question
@@ -149,6 +168,7 @@ class SurveyList extends Component
             }
         }
     }
+
     protected function ensureNrTableExists($surveyId)
     {
         $tableName = "survey_responses_nr_{$surveyId}";
@@ -163,8 +183,26 @@ class SurveyList extends Component
                 $table->string('tokken', 10)->nullable();
                 $table->timestamps();
             });
+        } else {
+            // ensure columns exist if new ones are added later
+            $columns = [
+                'name' => fn($table) => $table->string('name', 50)->nullable(),
+                'number' => fn($table) => $table->string('number', 15)->nullable(),
+                'is_click' => fn($table) => $table->tinyInteger('is_click')->default(0)->nullable(false),
+                'is_triggered' => fn($table) => $table->tinyInteger('is_triggered')->default(0)->nullable(false),
+                'tokken' => fn($table) => $table->string('tokken', 10)->nullable(),
+            ];
+
+            foreach ($columns as $col => $definition) {
+                if (!Schema::hasColumn($tableName, $col)) {
+                    Schema::table($tableName, function ($table) use ($definition) {
+                        $definition($table);
+                    });
+                }
+            }
         }
     }
+
     public function closeTemplateModal()
     {
         $this->showTemplateModal = false;

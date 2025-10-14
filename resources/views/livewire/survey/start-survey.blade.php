@@ -13,24 +13,79 @@
     <div class="mainSurvey">
         <div class="container-fluid">
             @if (!$showQuestions)
-                @if ($this->survey->is_multilingual == 1)
-                    <h2 class="text-xl fw-medium mb-4 fs-5 ">Start Survey</h2>
-                    <div class="mb-4 text-center">
-                        <label>Choose Language:</label>
-                        <select wire:model="selectedLanguage" class="border rounded p-2">
-                            <option value="en">English</option>
-                            @foreach ($survey->languages as $lang)
-                                <option value="{{ $lang->code }}">{{ $lang->name }}</option>
+                <h2 class="text-xl fw-medium mb-4 fs-5">Start Survey</h2>
+                <form wire:submit.prevent="startSurvey">
+                    @if ($infoFields)
+                        <div class="card border-0 shadow-sm p-4 mb-4" style="max-width: 600px; width: 100%;">
+                            <h5 class="fw-semibold text-primary mb-4 text-center">User Information</h5>
+
+                            @foreach ($infoFieldsData as $index => $field)
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">
+                                        {{ $field->label }}
+                                        @if ($field->is_required)
+                                            <span class="text-danger">*</span>
+                                        @endif
+                                    </label>
+
+                                    @if ($field->type === 'text')
+                                        <input type="text" class="form-control" placeholder="{{ $field->label }}"
+                                            wire:model.lazy="userInfo.{{ $index }}">
+                                    @elseif ($field->type === 'number')
+                                        <input type="number" class="form-control" placeholder="{{ $field->label }}"
+                                            wire:model.lazy="userInfo.{{ $index }}">
+                                    @elseif ($field->type === 'email')
+                                        <input type="email" class="form-control" placeholder="{{ $field->label }}"
+                                            wire:model.lazy="userInfo.{{ $index }}">
+                                    @elseif ($field->type === 'date')
+                                        <input type="date" class="form-control"
+                                            wire:model.lazy="userInfo.{{ $index }}">
+                                    @elseif ($field->type === 'select')
+                                        <select class="form-select" wire:model.lazy="userInfo.{{ $index }}">
+                                            <option value="">Select {{ $field->label }}</option>
+                                            @foreach ($field->options as $option)
+                                                <option value="{{ $option }}">{{ $option }}</option>
+                                            @endforeach
+                                        </select>
+                                    @elseif ($field->type === 'radio')
+                                        <div>
+                                            @foreach ($field->options as $option)
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        wire:model.lazy="userInfo.{{ $index }}"
+                                                        value="{{ $option }}">
+                                                    <label class="form-check-label">{{ $option }}</label>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    @endif
+
+                                    @error("userInfo.$index")
+                                        <div class="text-danger small mt-1">{{ $message }}</div>
+                                    @enderror
+                                </div>
                             @endforeach
-                        </select>
-                    </div>
-                    <div class="">
-                        <button type="button" id="startSurveyBtn"
-                            class="btn btn-success btn-sm text-white px-4 py-2 rounded">
-                            Start Survey
-                        </button>
-                    </div>
-                @endif
+
+                            @if ($survey->is_multilingual == 1)
+                                <div class="mb-3 mt-4">
+                                    <label class="fw-semibold mb-2 d-block">Choose Language:</label>
+                                    <select wire:model="selectedLanguage" class="form-select w-auto">
+                                        <option value="en">English</option>
+                                        @foreach ($survey->languages as $lang)
+                                            <option value="{{ $lang->code }}">{{ $lang->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            @endif
+
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-success text-white px-5 py-2 rounded">
+                                    Start Survey
+                                </button>
+                            </div>
+                        </div>
+                    @endif
+                </form>
             @else
                 @if (!$completed)
                     @php
@@ -50,39 +105,30 @@
                             style="width: 200px;height: 200px; margin: auto"></lottie-player>
                         <p class="text-muted">Thank you for completing the survey!</p>
                     </div>
+
                     @if ($socialSection)
                         <ul class="mpGTIt"
-                            style="background-color: {{ $this->survey->otherConfig->footer_color ?? '#457d58' }}">
-                            <li id="dataItem-lcsqm86h1-comp-lcsqm832" class="O6KwRn"><a data-testid="linkElement"
-                                    href="{{ $this->survey->otherConfig->instagram }}" target="_blank"
-                                    rel="noreferrer noopener" class="oRtuWN" aria-label="Instagram   "><img
-                                        sizes="undefinedpx"
-                                        srcset="https://static.wixstatic.com/media/11062b_603340b7bcb14e7785c7b65b233cd9f9~mv2.png/v1/fill/w_30,h_30,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_603340b7bcb14e7785c7b65b233cd9f9~mv2.png 1x, https://static.wixstatic.com/media/11062b_603340b7bcb14e7785c7b65b233cd9f9~mv2.png/v1/fill/w_60,h_60,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_603340b7bcb14e7785c7b65b233cd9f9~mv2.png 2x"
-                                        id="img_0_comp-lcsqm832"
-                                        src="https://static.wixstatic.com/media/11062b_603340b7bcb14e7785c7b65b233cd9f9~mv2.png/v1/fill/w_30,h_30,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_603340b7bcb14e7785c7b65b233cd9f9~mv2.png"
-                                        alt="Instagram   " style="object-fit:cover" class="YaS0jR Tj01hh"></a></li>
-                            <li id="dataItem-lcsqm86h3-comp-lcsqm832" class="O6KwRn"><a data-testid="linkElement"
-                                    href="{{ $this->survey->otherConfig->facebook }}" target="_blank"
-                                    rel="noreferrer noopener" class="oRtuWN" aria-label="Facebook      "><img
-                                        sizes="undefinedpx"
-                                        srcset="https://static.wixstatic.com/media/11062b_ef6a6ac194704911951645990055c2ce~mv2.png/v1/fill/w_30,h_30,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_ef6a6ac194704911951645990055c2ce~mv2.png 1x, https://static.wixstatic.com/media/11062b_ef6a6ac194704911951645990055c2ce~mv2.png/v1/fill/w_60,h_60,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_ef6a6ac194704911951645990055c2ce~mv2.png 2x"
-                                        id="img_1_comp-lcsqm832"
-                                        src="https://static.wixstatic.com/media/11062b_ef6a6ac194704911951645990055c2ce~mv2.png/v1/fill/w_30,h_30,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_ef6a6ac194704911951645990055c2ce~mv2.png"
-                                        alt="Facebook      " style="object-fit:cover" width="40"
-                                        class="YaS0jR Tj01hh"></a></li>
-                            <li id="dataItem-lcsqm86i2-comp-lcsqm832" class="O6KwRn"><a data-testid="linkElement"
-                                    href="{{ $this->survey->otherConfig->linkedin }}" target="_blank"
-                                    rel="noreferrer noopener" class="oRtuWN" aria-label="LinkedIn"><img
-                                        sizes="undefinedpx"
-                                        srcset="https://static.wixstatic.com/media/11062b_7dcffe5daf2944b7be0a46ac6d472634~mv2.png/v1/fill/w_30,h_30,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_7dcffe5daf2944b7be0a46ac6d472634~mv2.png 1x, https://static.wixstatic.com/media/11062b_7dcffe5daf2944b7be0a46ac6d472634~mv2.png/v1/fill/w_60,h_60,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_7dcffe5daf2944b7be0a46ac6d472634~mv2.png 2x"
-                                        id="img_2_comp-lcsqm832"
-                                        src="https://static.wixstatic.com/media/11062b_7dcffe5daf2944b7be0a46ac6d472634~mv2.png/v1/fill/w_30,h_30,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_7dcffe5daf2944b7be0a46ac6d472634~mv2.png"
-                                        alt="LinkedIn" style="object-fit:cover" class="YaS0jR Tj01hh"></a></li>
+                            style="background-color: {{ $survey->otherConfig->footer_color ?? '#457d58' }}">
+                            <li><a href="{{ $survey->otherConfig->instagram }}" target="_blank"
+                                    rel="noreferrer noopener">
+                                    <img src="https://static.wixstatic.com/media/instagram-icon.png" width="30"
+                                        alt="Instagram">
+                                </a></li>
+                            <li><a href="{{ $survey->otherConfig->facebook }}" target="_blank"
+                                    rel="noreferrer noopener">
+                                    <img src="https://static.wixstatic.com/media/facebook-icon.png" width="30"
+                                        alt="Facebook">
+                                </a></li>
+                            <li><a href="{{ $survey->otherConfig->linkedin }}" target="_blank"
+                                    rel="noreferrer noopener">
+                                    <img src="https://static.wixstatic.com/media/linkedin-icon.png" width="30"
+                                        alt="LinkedIn">
+                                </a></li>
                         </ul>
                     @endif
-
                 @endif
             @endif
+
         </div>
     </div>
     <script>

@@ -26,6 +26,10 @@ class SurveyPreview extends Component
     public $previewWidth = '100%';
     public $previewHeight = '600px';
     public $previewMaxWidth = '1200px';
+    public $infoFields = false;
+    public $infoFieldsData;
+    public $userInfo = [];
+
 
     public function startSurvey()
     {
@@ -100,7 +104,10 @@ class SurveyPreview extends Component
     public function loadQuestions()
     {
         $this->survey = Survey::with('languages')->find($this->survey_id);
-
+        if ($this->survey->info_fields != null && empty($this->userInfo)) {
+            $this->infoFields = true;
+            $this->infoFieldsData = json_decode($this->survey->info_fields);
+        }
         if ($this->survey->is_multilingual == 0) {
             $this->showQuestions = false;
         } else {
@@ -115,8 +122,6 @@ class SurveyPreview extends Component
         $savedTranslations = SurveyQuestionsLanguage::where('survey_id', $this->survey_id)
             ->get()
             ->groupBy('language_code');
-
-
         $requiredByQuestionId = SurveyQuestionLogic::where('survey_id', $this->survey_id)
             ->get()
             ->groupBy('next_question_id')
@@ -197,6 +202,24 @@ class SurveyPreview extends Component
         $this->currentQuestionIndex = 0;
         $this->completed = false;
     }
+
+    public function saveUserInfo()
+    {
+        $rules = [];
+        $messages = [];
+        foreach ($this->infoFieldsData as $index => $field) {
+            if ($field->is_required) {
+                $rules["userInfo.$index"] = 'required';
+                $messages["userInfo.$index.required"] = "{$field->label} is required.";
+            }
+        }
+        if (!empty($rules)) {
+            $this->validate($rules, $messages);
+        }
+        $this->infoFields = false;
+        $this->js("toastr.success('Information saved successfully!')");
+    }
+
 
     public function nextQuestion($answer = null)
     {

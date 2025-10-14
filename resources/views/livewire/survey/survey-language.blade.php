@@ -25,7 +25,6 @@
                 </div>
             </div>
         @else
-            {{-- Translation Controls for New Content --}}
             <div class="p-4 border rounded shadow-sm mb-4 bg-info bg-opacity-10 border-info">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
@@ -153,7 +152,6 @@
                         </tbody>
                     </table>
                 </div>
-
                 <div class="text-end mt-3">
                     <button wire:click="saveLanguage('{{ $lang }}')" class="btn btn-success btn-sm">
                         Save

@@ -15,13 +15,15 @@ class StartSurvey extends Component
     public $socialSection = false;
     public $hoverRating;
     public $currentQuestions = [];
+    public $userInfo = [];
     public $currentQuestionIndex = 0;
     public $completed = false;
     public $selectedTemplate = 'default';
     public string $selectedLanguage = 'en';
     public $device_id, $device_info, $ip_address, $showQuestions = false;
     public $surveyResponse;
-
+    public $infoFields = false;
+    public $infoFieldsData;
     protected $listeners = ['setDeviceInfo', 'startSurvey'];
     public function setHover($value)
     {
@@ -41,6 +43,19 @@ class StartSurvey extends Component
 
     public function startSurvey()
     {
+        $rules = [];
+        $messages = [];
+
+        foreach ($this->infoFieldsData as $index => $field) {
+            if (!empty($field->is_required) && $field->is_required) {
+                $rules["userInfo.$index"] = 'required';
+                $messages["userInfo.$index.required"] = "{$field->label} is required.";
+            }
+        }
+        if (!empty($rules)) {
+            $this->validate($rules, $messages);
+        }
+
         $this->setLanguage();
         session([
             'device_id' => $this->device_id,
@@ -77,20 +92,33 @@ class StartSurvey extends Component
             ->where('tokken', $this->surveyResponse)
             ->update(['is_click' => 1]);
 
-        $this->survey = Survey::with('languages', 'otherConfig')->where('is_published', '1')->find($this->survey_id);
+        $this->survey = Survey::with('languages', 'otherConfig')
+            ->where('is_published', '1')
+            ->find($this->survey_id);
+
         if (!$this->survey) {
             return redirect()->route('error-page');
         }
+
         $this->selectedTemplate = $this->survey->template;
 
+        // Check info fields first
+        if ($this->survey->info_fields != null && empty($this->userInfo)) {
+            $this->infoFields = true;
+            $this->infoFieldsData = json_decode($this->survey->info_fields);
+            $this->showQuestions = false; // important: don't show questions yet
+        } else {
+            $this->infoFields = false;
+            $this->showQuestions = true; // info fields done, show questions
+        }
+
+        // Multilingual check (only for translation)
         if ($this->survey->is_multilingual == 1) {
             $hasTranslations = SurveyQuestionsLanguage::where('survey_id', $this->survey_id)->exists();
             if (!$hasTranslations) {
                 session()->flash('error', 'First Convert all Languages');
                 return redirect()->route('surveyList', ['surveyId' => $this->survey_id]);
             }
-        } else {
-            $this->showQuestions = true;
         }
 
         $requiredQuestions = SurveyQuestionLogic::where('survey_id', $this->survey_id)
@@ -336,13 +364,20 @@ class StartSurvey extends Component
 
     protected function saveResponses()
     {
+        // Map userInfo values with their corresponding field labels
+        $infoFields = [];
+        foreach ($this->infoFieldsData as $index => $field) {
+            $label = $field->label ?? "field_$index";
+            $infoFields[$label] = $this->userInfo[$index] ?? null;
+        }
 
         $data = [
             'survey_id' => $this->survey['id'],
-            'survey_response' =>  $this->surveyResponse,
+            'survey_response' => $this->surveyResponse,
             'lang_code' => $this->selectedLanguage,
             'device_id' => $this->device_id,
             'device_info' => $this->device_info,
+            'info_fields' => json_encode($infoFields),
             'created_at' => now(),
             'updated_at' => now(),
         ];
@@ -353,6 +388,7 @@ class StartSurvey extends Component
 
         DB::table("survey_responses_{$this->survey['id']}")->insert($data);
     }
+
 
     protected function formatResponseValue($question)
     {

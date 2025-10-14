@@ -37,6 +37,8 @@
                                                 wire:change="onTypeChanged({{ $index }}, $event.target.value)">
                                                 <option value="">-- Select Type --</option>
                                                 <option value="text">Text Input</option>
+                                                <option value="number">Number</option>
+                                                <option value="email">Email</option>
                                                 <option value="date">Date</option>
                                                 <option value="select">Dropdown</option>
                                                 <option value="radio">Radio Buttons</option>

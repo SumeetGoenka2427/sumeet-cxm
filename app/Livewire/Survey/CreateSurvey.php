@@ -172,12 +172,10 @@ class CreateSurvey extends Component
         if ($questionId) {
             $question = Question::with('options')->find($questionId);
             if ($question) {
-                // Delete logic entries
                 SurveyQuestionLogic::where('question_id', $questionId)
                     ->orWhere('next_question_id', $questionId)
                     ->delete();
 
-                // Delete options
                 $question->options()->delete();
                 $survey = Survey::with('questions.options')->findOrFail($this->surveyId);
                 if ($survey && $survey->is_multilingual == 1) {
@@ -185,14 +183,12 @@ class CreateSurvey extends Component
                         ->where('survey_id', $this->surveyId)
                         ->delete();
                 }
-                // Delete the question itself
                 $question->delete();
 
                 $this->js("toastr.error('Question, its logic, options, and translations have been deleted successfully.')");
             }
         }
 
-        // Remove from local array
         unset($this->questions[$index]);
         $this->questions = array_values($this->questions);
     }
