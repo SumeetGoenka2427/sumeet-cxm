@@ -21,7 +21,7 @@ class CreateSurveyController extends Controller
     {
         $surveyId = base64_decode($surveyId);
         return view('survey.landing', compact('surveyId'));
-    }   
+    }
     public function preview($surveyId)
     {
         $surveyId = base64_decode($surveyId);

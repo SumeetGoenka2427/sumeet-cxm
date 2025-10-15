@@ -27,75 +27,137 @@
             </div>
         </div>
 
-        <!-- Table -->
-        <div class="survey-table-wrapper">
-            <table class="survey-table">
-                <thead>
-                    <tr>
-                        <th>#</th>
+        <div class="survey-table-wrapper p-3 bg-white shadow-sm rounded">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0 fw-bold text-primary">Survey Management</h4>
+                <button class="btn btn-primary" wire:click="openModal">
+                    <i class="fa-solid fa-plus me-1"></i> Create Survey
+                </button>
+            </div>
+
+            <table class="table table-hover align-middle table-bordered table-striped">
+                <thead class="table-light">
+                    <tr class="text-center">
+                        <th style="width: 5%;">#</th>
                         <th>Survey Name</th>
-                        <th>Created At</th>
-                        <th>Action</th>
-                        <th>Configurations</th>
+                        <th style="width: 15%;">Created At</th>
+                        <th style="width: 25%;">Actions</th>
+                        <th style="width: 25%;">Configurations</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($surveys as $index => $survey)
                         <tr>
-                            <td>{{ $index + 1 }}</td>
-                            <td>{{ $survey->name }}</td>
-                            <td>{{ $survey->created_at->format('d M Y') }}</td>
-                            <td>
-                                <div class="actions">
+                            <td class="text-center fw-semibold">{{ $index + 1 }}</td>
+                            <td class="text-center">{{ $survey->name }}</td>
+                            <td class="text-center">{{ $survey->created_at->format('d M Y') }}</td>
+
+                            {{-- ACTIONS --}}
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center flex-wrap gap-2">
                                     <a href="{{ route('create-survey', ['surveyId' => base64_encode($survey->id)]) }}"
-                                        class="btn btn-success">Edit</a>
+                                        class="btn btn-outline-success btn-sm" title="Edit">
+                                        <i class="fa-regular fa-pen-to-square"></i>
+                                    </a>
+
                                     <a href="{{ route('survey-preview', ['surveyId' => base64_encode($survey->id)]) }}"
-                                        class="btn btn-info">Preview</a>
+                                        class="btn btn-outline-info btn-sm" title="Preview">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </a>
+
                                     <a href="{{ route('survey-add-logic', ['surveyId' => base64_encode($survey->id)]) }}"
-                                        class="btn btn-dark">Add Logic</a>
-                                    <div class="custom-toggle ms-2">
-                                        <input type="checkbox" id="toggle-{{ $survey->id }}"
-                                            wire:click="published({{ $survey->id }})"
-                                            @if ($survey->is_published == '1') checked @endif>
-                                        <label for="toggle-{{ $survey->id }}"></label>
+                                        class="btn btn-outline-dark btn-sm" title="Logic">
+                                        Logic
+                                    </a>
+
+                                    <div class="form-check form-switch ms-1" title="Publish/Unpublish">
+                                        <input type="checkbox" id="toggle-{{ $survey->id }}" class="form-check-input"
+                                            wire:click="published({{ $survey->id }})" @checked($survey->is_published == '1')>
                                     </div>
                                 </div>
                             </td>
-                            <td>
-                                <div class="actions">
+
+                            {{-- CONFIGURATIONS --}}
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center flex-wrap gap-2">
                                     <a href="{{ route('survey-other-config', ['surveyId' => base64_encode($survey->id)]) }}"
-                                        class="btn btn-cyan ">Other Config</a>
+                                        class="btn btn-outline-secondary btn-sm">Config</a>
 
                                     <button wire:click="openTemplateModal({{ $survey->id }})"
-                                        class="btn btn-danger">Template</button>
+                                        class="btn btn-outline-danger btn-sm">Template</button>
+
                                     @if (!is_null($survey->type))
                                         <a href="{{ route('survey-type', ['surveyId' => base64_encode($survey->id)]) }}"
-                                            class="btn btn-primary">Survey Type</a>
+                                            class="btn btn-outline-primary btn-sm">Type</a>
                                     @endif
+
                                     @if ($survey->is_multilingual == 1)
                                         <a href="{{ route('survey-language', ['surveyId' => base64_encode($survey->id)]) }}"
-                                            class="btn btn-lang">Language Converter</a>
+                                            class="btn btn-outline-warning btn-sm">Lang</a>
                                     @endif
+
+                                    {{-- QR CODE BUTTON --}}
+                                    <button type="button" class="btn btn-outline-secondary btn-sm"
+                                        data-bs-toggle="modal" data-bs-target="#qrModal-{{ $survey->id }}"
+                                        title="QR Code">
+                                        <i class="fa-solid fa-qrcode"></i>
+                                    </button>
                                 </div>
                             </td>
                         </tr>
+
+                        {{-- ✅ QR MODAL --}}
+                        <div class="modal fade" id="qrModal-{{ $survey->id }}" tabindex="-1"
+                            aria-labelledby="qrModalLabel-{{ $survey->id }}" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content border-0 shadow-lg">
+                                    <div class="modal-header bg-primary text-white">
+                                        <h5 class="modal-title" id="qrModalLabel-{{ $survey->id }}">Survey QR Code
+                                        </h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                            aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body text-center">
+                                        @php
+                                            $surveyUrl = route('start-survey', [
+                                                'surveyId' => base64_encode($survey->id),
+                                            ]);
+                                        @endphp
+
+                                        <div class="mb-3">
+                                            {!! QrCode::size(200)->generate($surveyUrl) !!}
+                                        </div>
+
+                                        <p class="text-break small mb-0">
+                                            <strong>Survey Link:</strong><br>
+                                            <a href="{{ $surveyUrl }}" target="_blank"
+                                                class="text-decoration-none">{{ $surveyUrl }}</a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     @empty
                         <tr>
-                            <td colspan="5" class="no-data">No surveys available</td>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                No surveys available
+                            </td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
+
+            {{-- ✅ Template Modal --}}
             @if ($showTemplateModal)
                 <div class="custom-modal-overlay">
-                    <div class="custom-modal-box">
-                        <div class="modal-header">
+                    <div class="custom-modal-box shadow-lg rounded">
+                        <div class="modal-header bg-danger text-white">
                             <h5>Choose Template</h5>
-                            <button class="btn-close" wire:click="closeTemplateModal">×</button>
+                            <button class="btn-close" wire:click="closeTemplateModal"></button>
                         </div>
                         <div class="modal-body text-center">
-                            <label class="fw-bold mb-2">Choose Template:</label>
-                            <select wire:model="selectedTemplate" class="w-full border rounded px-3 py-2">
+                            <label class="fw-bold mb-2">Select Template:</label>
+                            <select wire:model="selectedTemplate" class="form-select w-auto mx-auto">
                                 <option value="">-- Select Template --</option>
                                 <option value="default">Default</option>
                                 <option value="template-2">Template 2</option>
@@ -109,27 +171,31 @@
                 </div>
             @endif
 
+            {{-- ✅ Create Survey Modal --}}
             @if ($showModal)
                 <div class="custom-modal-overlay">
-                    <div class="custom-modal-box">
-                        <div class="modal-header" style="background:#004182; color:#fff;">
+                    <div class="custom-modal-box shadow-lg rounded">
+                        <div class="modal-header bg-primary text-white">
                             <h5>Create Survey</h5>
-                            <button class="btn-close" wire:click="closeModal">×</button>
+                            <button class="btn-close" wire:click="closeModal"></button>
                         </div>
                         <div class="modal-body">
-                            <input type="text" class="w-full border rounded px-3 py-2 mb-3" placeholder="Survey Name"
+                            <input type="text" class="form-control mb-3" placeholder="Survey Name"
                                 wire:model.defer="surveyName">
 
-                            <div class="mt-3">
-                                <label class="d-block">Do you want a detailed form page or language select page?</label>
-                                <label class="me-3">
-                                    <input type="radio" name="detailedPage" wire:model="detailedPage" value="1">
-                                    Yes
-                                </label>
-                                <label>
-                                    <input type="radio" name="detailedPage" wire:model="detailedPage" value="0">
-                                    No
-                                </label>
+                            <label class="d-block mb-2">Do you want a detailed form page or language select
+                                page?</label>
+                            <div>
+                                <div class="form-check form-check-inline">
+                                    <input type="radio" class="form-check-input" id="detailedYes"
+                                        name="detailedPage" wire:model="detailedPage" value="1">
+                                    <label for="detailedYes" class="form-check-label">Yes</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input type="radio" class="form-check-input" id="detailedNo"
+                                        name="detailedPage" wire:model="detailedPage" value="0">
+                                    <label for="detailedNo" class="form-check-label">No</label>
+                                </div>
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -139,8 +205,9 @@
                     </div>
                 </div>
             @endif
-
         </div>
+
+
     </div>
     <style>
         /* Overlay */
