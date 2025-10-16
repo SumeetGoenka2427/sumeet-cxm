@@ -47,7 +47,17 @@
                                                 <div class="text-danger small mt-1">{{ $message }}</div>
                                             @enderror
                                         </div>
-
+                                        @if ($field['type'] == 'number')
+                                            <div class="form-check form-switch">
+                                                <input type="checkbox" class="form-check-input"
+                                                    id="otpVerification{{ $index }}"
+                                                    wire:model.lazy="fields.{{ $index }}.otp_verification">
+                                                <label class="form-check-label"
+                                                    for="otpVerification{{ $index }}">
+                                                    Otp Verification
+                                                </label>
+                                            </div>
+                                        @endif
                                         <!-- Options -->
                                         @if (in_array($field['type'], ['select', 'radio']))
                                             <div class="mb-3">

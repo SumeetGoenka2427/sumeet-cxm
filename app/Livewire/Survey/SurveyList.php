@@ -7,10 +7,12 @@ use Livewire\Component;
 use App\Models\Survey;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
+use Livewire\WithPagination;
 
 class SurveyList extends Component
 {
-    public $surveys;
+    use WithPagination;
+
     public $showModal = false;
     public $surveyName = '';
     public $detailedPage;
@@ -20,40 +22,42 @@ class SurveyList extends Component
     public $showTemplateModal = false;
     public $selectedTemplate;
     public $surveyId;
-    public $filtPublished;
+    public $filtPublished = '';
     public $search = '';
+
+    public $perPage = 10;
+
+    protected $queryString = [
+        'search' => ['except' => ''],
+        'filtPublished' => ['except' => ''],
+        'surveyType' => ['except' => ''],
+        'perPage' => ['except' => 10],
+    ];
 
     public function mount()
     {
-        $this->loadSurveys();
+        // Initialization if needed
     }
 
-    public function loadSurveys()
+    public function updatingSearch()
     {
-        $userId = Auth::id();
-
-        if (!$userId) {
-            $this->surveys = collect();
-            return;
-        }
-
-        $query = Survey::where('client_id', $userId);
-
-        if ($this->filtPublished != '') {
-            $query->where('is_published', $this->filtPublished);
-        }
-
-        if ($this->surveyType) {
-            $query->where('type', $this->surveyType);
-        }
-
-        if (!empty($this->search)) {
-            $query->where('name', 'like', '%' . $this->search . '%');
-        }
-
-        $this->surveys = $query->get();
+        $this->resetPage();
     }
 
+    public function updatingPerPage()
+    {
+        $this->resetPage();
+    }
+
+    public function updatingFiltPublished()
+    {
+        $this->resetPage();
+    }
+
+    public function updatingSurveyType()
+    {
+        $this->resetPage();
+    }
 
     public function openModal()
     {
@@ -63,9 +67,8 @@ class SurveyList extends Component
     public function closeModal()
     {
         $this->showModal = false;
-        $this->reset('surveyName');
+        $this->reset(['surveyName', 'detailedPage']);
     }
-
     public function saveSurvey()
     {
         $this->validate([
@@ -76,26 +79,25 @@ class SurveyList extends Component
         if (!$userId) {
             abort(403);
         }
-
         $survey = Survey::create([
             'name' => $this->surveyName,
             'client_id' => $userId,
             'detailed_page' => $this->detailedPage,
         ]);
 
-        $this->closeModal();
-        $this->loadSurveys();
+
+        if ($this->detailedPage == '1') {
+
+            $redirectUrl = 'survey-landing';
+        } else {
+            $redirectUrl = 'create-survey';
+        }
 
         return redirect()->route(
-            $this->detailedPage ? 'survey-landing' : 'create-survey',
+            $redirectUrl,
             ['surveyId' => base64_encode($survey->id)]
         );
-    }
-    public $showConfig = []; // store state of expanded configs
-
-    public function toggleConfig($surveyId)
-    {
-        $this->showConfig[$surveyId] = !($this->showConfig[$surveyId] ?? false);
+        $this->closeModal();
     }
     public function openTemplateModal($survey_id)
     {
@@ -103,11 +105,12 @@ class SurveyList extends Component
         $this->selectedTemplate = Survey::where('id', $survey_id)->value('template');
         $this->showTemplateModal = true;
     }
+
     public function published($surveyId)
     {
         $survey = Survey::find($surveyId);
 
-        if (! $survey) {
+        if (!$survey) {
             return;
         }
 
@@ -118,10 +121,7 @@ class SurveyList extends Component
             $this->ensureResponseTableExists($surveyId);
             $this->ensureNrTableExists($surveyId);
         }
-
-        $this->loadSurveys();
     }
-
 
     protected function ensureResponseTableExists($surveyId)
     {
@@ -139,7 +139,6 @@ class SurveyList extends Component
                 $table->timestamps();
             });
         } else {
-            // ensure base columns exist (in case structure changes later)
             $baseColumns = [
                 'survey_id' => 'unsignedBigInteger',
                 'survey_response' => 'string',
@@ -158,7 +157,6 @@ class SurveyList extends Component
             }
         }
 
-        // Add columns for each question
         $questions = Question::where('survey_id', $surveyId)->pluck('slug');
         foreach ($questions as $slug) {
             if (!Schema::hasColumn($tableName, $slug)) {
@@ -184,7 +182,6 @@ class SurveyList extends Component
                 $table->timestamps();
             });
         } else {
-            // ensure columns exist if new ones are added later
             $columns = [
                 'name' => fn($table) => $table->string('name', 50)->nullable(),
                 'number' => fn($table) => $table->string('number', 15)->nullable(),
@@ -206,7 +203,9 @@ class SurveyList extends Component
     public function closeTemplateModal()
     {
         $this->showTemplateModal = false;
+        $this->reset(['selectedTemplate', 'surveyId']);
     }
+
     public function saveTemplate()
     {
         $this->validate([
@@ -216,11 +215,23 @@ class SurveyList extends Component
         Survey::where('id', $this->surveyId)
             ->update(['template' => $this->selectedTemplate]);
 
-        $this->showTemplateModal = false;
-        $this->js("toastr.success('Template updated successfully.')");
+        $this->closeTemplateModal();
+        session()->flash('message', 'Template updated successfully.');
     }
+
     public function render()
     {
-        return view('livewire.survey.survey-list');
+        $userId = Auth::id();
+
+        $query = Survey::query()
+            ->where('client_id', $userId)
+            ->when($this->search, fn($q) => $q->where('name', 'like', "%{$this->search}%"))
+            ->when($this->filtPublished !== '', fn($q) => $q->where('is_published', $this->filtPublished))
+            ->when($this->surveyType, fn($q) => $q->where('type', $this->surveyType))
+            ->latest();
+
+        $surveys = $query->paginate($this->perPage);
+
+        return view('livewire.survey.survey-list', compact('surveys'));
     }
 }

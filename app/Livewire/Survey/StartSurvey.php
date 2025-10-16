@@ -2,7 +2,9 @@
 
 namespace App\Livewire\Survey;
 
-use App\Models\{Question, Survey, SurveyQuestionLogic, SurveyQuestionsLanguage};
+use App\Models\{OtpVerification, Question, Survey, SurveyQuestionLogic, SurveyQuestionsLanguage};
+use App\SMS\TwoStepVerification;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\{DB, Schema, Storage};
 use Livewire\{Component, WithFileUploads};
 
@@ -23,8 +25,14 @@ class StartSurvey extends Component
     public $device_id, $device_info, $ip_address, $showQuestions = false;
     public $surveyResponse;
     public $infoFields = false;
+    public $otpVerificationField = false;
     public $infoFieldsData;
     protected $listeners = ['setDeviceInfo', 'startSurvey'];
+    public $otp;
+    public $surveyStart = false;
+    public $otpTimer = 0; // seconds remaining
+    public $otpTimerActive = false;
+
     public function setHover($value)
     {
         $this->hoverRating = $value;
@@ -43,6 +51,10 @@ class StartSurvey extends Component
 
     public function startSurvey()
     {
+        if ($this->surveyStart == false) {
+            return $this->js("toastr.error('Please verify your OTP to start the survey')");
+        }
+
         $rules = [];
         $messages = [];
 
@@ -63,6 +75,60 @@ class StartSurvey extends Component
         ]);
 
         $this->showQuestions = true;
+    }
+    public function sendOtp($index)
+    {
+        $number = $this->userInfo[$index] ?? null;
+
+        $this->validate([
+            "userInfo.$index" => ['required', 'regex:/^[6-9]\d{9}$/'],
+        ]);
+
+        $otp = rand(100000, 999999);
+
+        $sms = new TwoStepVerification();
+        $response = $sms->otp($otp)->template('OTP')->to([$number])->send();
+
+        if (!empty($response['success']) && $response['success'] == 1) {
+            OtpVerification::create([
+                'survey_id' => $this->survey_id ?? null,
+                'mobile_number' => $number,
+                'otp' => $otp,
+                'expires_at' => now()->addMinutes(5),
+            ]);
+
+            $this->otpVerificationField = true;
+            $this->otpTimer = 60; // start 1-minute countdown
+
+            $this->js("toastr.success('OTP sent to $number')");
+        } else {
+            $this->js("toastr.error('Failed to send OTP. Please try again.')");
+        }
+    }
+    public function decrementOtpTimer()
+    {
+        if ($this->otpTimer > 0) {
+            $this->otpTimer--;
+        }
+    }
+    public function verifyOtp()
+    {
+        $otpRecord = OtpVerification::where('otp', $this->otp)
+            ->where('expires_at', '>', now())
+            ->orderBy('id', 'desc')
+            ->first();
+
+        if (!$otpRecord) {
+            $this->js("toastr.error('Invalid or expired OTP')");
+            return;
+        }
+
+        $otpRecord->delete();
+
+        $this->js("toastr.success('OTP verified successfully')");
+        $this->otpVerificationField = false;
+        $this->surveyStart = true;
+        $this->otpTimer = 0;
     }
 
     public function mount($surveyId, $surveyResponse)

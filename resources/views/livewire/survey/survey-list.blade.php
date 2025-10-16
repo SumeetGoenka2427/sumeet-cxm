@@ -6,16 +6,16 @@
         <div class="survey-card-header">
             <h3><strong>Survey List</strong></h3>
             <div class="filters">
-                <input type="text" class="search-input" placeholder="Search surveys..." wire:model.debounce.10ms="search"
-                    wire:keyup="loadSurveys" />
+                <input type="text" class="search-input" placeholder="Search surveys..."
+                    wire:model.live.debounce.300ms="search" />
 
-                <select wire:model="filtPublished" wire:change="loadSurveys">
+                <select wire:model.live="filtPublished">
                     <option value="">All Surveys</option>
                     <option value="1">Published</option>
                     <option value="0">Unpublished</option>
                 </select>
 
-                <select wire:model="surveyType" wire:change="loadSurveys">
+                <select wire:model.live="surveyType">
                     <option value="">Survey Type</option>
                     <option value="excel">Excel</option>
                     <option value="qr">QR Code</option>
@@ -28,12 +28,6 @@
         </div>
 
         <div class="survey-table-wrapper p-3 bg-white shadow-sm rounded">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h4 class="mb-0 fw-bold text-primary">Survey Management</h4>
-                <button class="btn btn-primary" wire:click="openModal">
-                    <i class="fa-solid fa-plus me-1"></i> Create Survey
-                </button>
-            </div>
 
             <table class="table table-hover align-middle table-bordered table-striped">
                 <thead class="table-light">
@@ -48,7 +42,7 @@
                 <tbody>
                     @forelse ($surveys as $index => $survey)
                         <tr>
-                            <td class="text-center fw-semibold">{{ $index + 1 }}</td>
+                            <td class="text-center fw-semibold">{{ $surveys->firstItem() + $index }}</td>
                             <td class="text-center">{{ $survey->name }}</td>
                             <td class="text-center">{{ $survey->created_at->format('d M Y') }}</td>
 
@@ -147,6 +141,129 @@
                 </tbody>
             </table>
 
+            <!-- Custom Pagination Component -->
+            @if ($surveys->hasPages())
+                <div class="custom-pagination-wrapper mt-4">
+                    <div class="pagination-info mb-2">
+                        <span class="text-muted small">
+                            Showing <strong>{{ $surveys->firstItem() ?? 0 }}</strong> to
+                            <strong>{{ $surveys->lastItem() ?? 0 }}</strong> of
+                            <strong>{{ $surveys->total() }}</strong> surveys
+                        </span>
+                    </div>
+
+                    <div class="pagination-controls d-flex justify-content-between align-items-center">
+                        <div class="pagination-perpage">
+                            <span class="text-muted small me-2">Show:</span>
+                            <select class="form-select form-select-sm d-inline-block w-auto" wire:model.live="perPage">
+                                <option value="5">5</option>
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </div>
+
+                        <nav aria-label="Survey pagination">
+                            <ul class="pagination custom-pagination mb-0">
+                                {{-- First Page Link --}}
+                                <li class="page-item {{ $surveys->onFirstPage() ? 'disabled' : '' }}">
+                                    <button class="page-link" wire:click="gotoPage(1)"
+                                        {{ $surveys->onFirstPage() ? 'disabled' : '' }}>
+                                        <i class="fas fa-angle-double-left"></i>
+                                    </button>
+                                </li>
+
+                                {{-- Previous Page Link --}}
+                                <li class="page-item {{ $surveys->onFirstPage() ? 'disabled' : '' }}">
+                                    <button class="page-link" wire:click="previousPage"
+                                        {{ $surveys->onFirstPage() ? 'disabled' : '' }}>
+                                        <i class="fas fa-angle-left"></i>
+                                    </button>
+                                </li>
+
+                                {{-- Page Number Links --}}
+                                @php
+                                    $currentPage = $surveys->currentPage();
+                                    $lastPage = $surveys->lastPage();
+                                    $startPage = max($currentPage - 2, 1);
+                                    $endPage = min($currentPage + 2, $lastPage);
+
+                                    // Adjust if we're near the beginning
+                                    if ($startPage == 1) {
+                                        $endPage = min(5, $lastPage);
+                                    }
+
+                                    if ($endPage == $lastPage) {
+                                        $startPage = max($lastPage - 4, 1);
+                                    }
+                                @endphp
+
+                                {{-- Show first page and ellipsis if needed --}}
+                                @if ($startPage > 1)
+                                    <li class="page-item">
+                                        <button class="page-link" wire:click="gotoPage(1)">1</button>
+                                    </li>
+                                    @if ($startPage > 2)
+                                        <li class="page-item disabled">
+                                            <span class="page-link">...</span>
+                                        </li>
+                                    @endif
+                                @endif
+
+                                {{-- Page numbers --}}
+                                @for ($page = $startPage; $page <= $endPage; $page++)
+                                    <li class="page-item {{ $page == $currentPage ? 'active' : '' }}">
+                                        <button class="page-link" wire:click="gotoPage({{ $page }})">
+                                            {{ $page }}
+                                        </button>
+                                    </li>
+                                @endfor
+
+                                {{-- Show last page and ellipsis if needed --}}
+                                @if ($endPage < $lastPage)
+                                    @if ($endPage < $lastPage - 1)
+                                        <li class="page-item disabled">
+                                            <span class="page-link">...</span>
+                                        </li>
+                                    @endif
+                                    <li class="page-item">
+                                        <button class="page-link" wire:click="gotoPage({{ $lastPage }})">
+                                            {{ $lastPage }}
+                                        </button>
+                                    </li>
+                                @endif
+
+                                {{-- Next Page Link --}}
+                                <li class="page-item {{ !$surveys->hasMorePages() ? 'disabled' : '' }}">
+                                    <button class="page-link" wire:click="nextPage"
+                                        {{ !$surveys->hasMorePages() ? 'disabled' : '' }}>
+                                        <i class="fas fa-angle-right"></i>
+                                    </button>
+                                </li>
+
+                                {{-- Last Page Link --}}
+                                <li class="page-item {{ !$surveys->hasMorePages() ? 'disabled' : '' }}">
+                                    <button class="page-link" wire:click="gotoPage({{ $lastPage }})"
+                                        {{ !$surveys->hasMorePages() ? 'disabled' : '' }}>
+                                        <i class="fas fa-angle-double-right"></i>
+                                    </button>
+                                </li>
+                            </ul>
+                        </nav>
+
+                        <div class="pagination-jump">
+                            <div class="input-group input-group-sm">
+                                <input type="number" class="form-control" min="1" max="{{ $lastPage }}"
+                                    placeholder="Page" wire:model.live="page"
+                                    wire:change="$dispatch('goto-page', { page: $event.target.value })">
+                                <span class="input-group-text">of {{ $lastPage }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
             {{-- ✅ Template Modal --}}
             @if ($showTemplateModal)
                 <div class="custom-modal-overlay">
@@ -181,7 +298,7 @@
                         </div>
                         <div class="modal-body">
                             <input type="text" class="form-control mb-3" placeholder="Survey Name"
-                                wire:model.defer="surveyName">
+                                wire:model="surveyName">
 
                             <label class="d-block mb-2">Do you want a detailed form page or language select
                                 page?</label>
@@ -206,8 +323,6 @@
                 </div>
             @endif
         </div>
-
-
     </div>
     <style>
         /* Overlay */
@@ -271,4 +386,11 @@
             gap: 10px;
         }
     </style>
+    <script>
+        document.addEventListener('livewire:initialized', () => {
+            Livewire.on('goto-page', (event) => {
+                @this.set('page', event.page);
+            });
+        });
+    </script>
 </div>

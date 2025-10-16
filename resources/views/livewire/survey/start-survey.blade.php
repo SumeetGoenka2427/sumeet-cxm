@@ -34,6 +34,54 @@
                                     @elseif ($field->type === 'number')
                                         <input type="number" class="form-control" placeholder="{{ $field->label }}"
                                             wire:model.lazy="userInfo.{{ $index }}">
+
+                                        {{-- Inline error for number --}}
+                                        @error("userInfo.$index")
+                                            <span class="text-danger small">{{ $message }}</span>
+                                        @enderror
+
+                                        @if ($field->otp_verification == true)
+                                            <div class="mt-2">
+                                                <button type="button" class="btn btn-dark btn-sm"
+                                                    wire:click="sendOtp({{ $index }})"
+                                                    @if ($otpTimer > 0) disabled @endif
+                                                    wire:poll.1000ms="decrementOtpTimer">
+                                                    @if ($otpTimer > 0)
+                                                        Resend OTP in
+                                                        <span
+                                                            class="@if ($otpTimer <= 10) blink @endif">{{ $otpTimer }}s</span>
+                                                    @else
+                                                        Send OTP
+                                                    @endif
+                                                </button>
+
+                                            </div>
+
+                                            @if ($otpVerificationField)
+                                                <div class="mt-3">
+                                                    <label class="form-label fw-semibold">OTP
+                                                        @if ($field->is_required)
+                                                            <span class="text-danger">*</span>
+                                                        @endif
+                                                    </label>
+                                                    <div class="col-md-6">
+                                                        <div class="d-flex align-items-center gap-2">
+                                                            <input type="number" class="form-control"
+                                                                placeholder="Enter OTP" wire:model.lazy="otp"
+                                                                maxlength="6"
+                                                                oninput="if(this.value.length > 6) this.value = this.value.slice(0, 6)">
+                                                            <button type="button" class="btn btn-info btn-sm"
+                                                                wire:click="verifyOtp">
+                                                                Verify
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                    @error('otp')
+                                                        <span class="text-danger small">{{ $message }}</span>
+                                                    @enderror
+                                                </div>
+                                            @endif
+                                        @endif
                                     @elseif ($field->type === 'email')
                                         <input type="email" class="form-control" placeholder="{{ $field->label }}"
                                             wire:model.lazy="userInfo.{{ $index }}">
@@ -59,10 +107,11 @@
                                             @endforeach
                                         </div>
                                     @endif
-
-                                    @error("userInfo.$index")
-                                        <div class="text-danger small mt-1">{{ $message }}</div>
-                                    @enderror
+                                    @if ($field->type != 'number' && $field->otp_verification == false)
+                                        @error("userInfo.$index")
+                                            <div class="text-danger small mt-1">{{ $message }}</div>
+                                        @enderror
+                                    @endif
                                 </div>
                             @endforeach
 
@@ -131,6 +180,30 @@
 
         </div>
     </div>
+    <script>
+        document.addEventListener('start-otp-timer', () => {
+            const timerEl = document.getElementById('otp-timer');
+            let seconds = parseInt(timerEl.textContent);
+
+            const interval = setInterval(() => {
+                if (seconds <= 0) {
+                    clearInterval(interval);
+                    timerEl.textContent = '';
+                    return;
+                }
+
+                seconds--;
+                timerEl.textContent = seconds + 's';
+
+                // Blink effect for last 10 seconds
+                if (seconds <= 10) {
+                    timerEl.style.visibility = (seconds % 2 === 0) ? 'hidden' : 'visible';
+                }
+            }, 1000);
+        });
+    </script>
+
+
     <script>
         function initTrustDevice(autoRun = false) {
             const btn = document.getElementById("startSurveyBtn");

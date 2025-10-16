@@ -17,7 +17,7 @@ class SurveyLanding extends Component
     public $set_default_language = false;
     public $default_language_id = null;
     public $fields = [
-        ['label' => '', 'type' => 'text', 'options' => [], 'is_required' => false]
+        ['label' => '', 'type' => 'text', 'options' => [], 'is_required' => false, 'otp_verification' => false]
     ];
     protected $listeners = ['languagesUpdated' => 'updateSelectedLanguages'];
 
@@ -35,7 +35,7 @@ class SurveyLanding extends Component
     }
     public function addField()
     {
-        $this->fields[] = ['label' => '', 'type' => 'text', 'options' => [], 'is_required' => false];
+        $this->fields[] = ['label' => '', 'type' => 'text', 'options' => [], 'is_required' => false, 'otp_verification' => false];
     }
 
     public function removeField($index)
@@ -95,6 +95,7 @@ class SurveyLanding extends Component
 
     public function saveConfig()
     {
+        // dd($this->fields);
         $rules = [
             'fields.*.label' => 'nullable|string',
             'fields.*.type' => 'nullable|in:text,date,select,radio,number,email',
