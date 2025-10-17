@@ -26,7 +26,7 @@ class StartSurvey extends Component
     public $surveyResponse;
     public $infoFields = false;
     public $otpVerificationField = false;
-    public $infoFieldsData;
+    public $infoFieldsData = [];
     protected $listeners = ['setDeviceInfo', 'startSurvey'];
     public $otp;
     public $surveyStart = false;
@@ -51,14 +51,13 @@ class StartSurvey extends Component
 
     public function startSurvey()
     {
-        if ($this->surveyStart == false) {
-            return $this->js("toastr.error('Please verify your OTP to start the survey')");
-        }
-
         $rules = [];
         $messages = [];
-
         foreach ($this->infoFieldsData as $index => $field) {
+            if ($field->type == 'number' && $field->otp_verification == true)
+                if ($this->surveyStart == false) {
+                    return $this->js("toastr.error('Please verify your OTP to start the survey')");
+                }
             if (!empty($field->is_required) && $field->is_required) {
                 $rules["userInfo.$index"] = 'required';
                 $messages["userInfo.$index.required"] = "{$field->label} is required.";
