@@ -27,6 +27,7 @@ class CreateSurvey extends Component
     protected $listeners = [
         'surveyUpdated' => 'updateSurveyStyles',
         'question-added' => 'addQuestion',
+        'questionDropped' => 'handleQuestionDrop',
     ];
 
     public $suggestedQuestions = [
@@ -166,6 +167,20 @@ class CreateSurvey extends Component
 
         $this->questions[] = $question;
     }
+
+    // In CreateSurvey.php
+    public function handleQuestionDrop(string $type)
+    {
+        if (!$type) return;
+
+        $page = [
+            'id' => $this->pages[0]['id'] ?? null,
+            'page_number' => $this->pages[0]['page_number'] ?? 1,
+        ];
+
+        $this->addQuestion($type, $page);
+    }
+
 
     public function removeQuestion($index, $questionId = null)
     {

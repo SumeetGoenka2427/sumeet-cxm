@@ -32,7 +32,6 @@
     <div class="dashboardMain" style=" padding: 78px 10px 10px 270px;">
         <div class="container-fluid">
 
-
             <form wire:submit.prevent="saveSurvey" class="mt-4 space-y-4 text-black">
                 @foreach ($questions as $index => $question)
                     <div class="p-4 border rounded shadow-sm mb-4 bg-light">
@@ -322,14 +321,20 @@
                     </div>
                 @endforeach
 
+                {{-- Drop Zone for new questions --}}
+                <div id="drop-zone" class="border border-primary rounded p-4 text-center mb-4"
+                    ondragover="event.preventDefault()" ondrop="handleQuestionDrop(event)">
+                    <p class="text-muted mb-0">
+                        🧩 Drag and drop question types here or use the “+” button on the left.
+                    </p>
+                </div>
+
                 @if ($questions)
                     <div class="d-flex justify-content-end gap-2 mb-3">
                         <button type="submit" class="btn btn-primary save-button">
                             Save Survey
                         </button>
                     </div>
-                @else
-                    <h3>Please select Question to create Survey</h3>
                 @endif
             </form>
         </div>
@@ -341,4 +346,34 @@
             });
         });
     </script>
+    @push('scripts')
+        <script>
+            function handleQuestionDrop(event) {
+                event.preventDefault();
+                const questionType = event.dataTransfer.getData('question-type');
+                if (!questionType) return;
+
+                console.log('Dropped:', questionType); // ✅ Check browser console
+
+                // Dispatch a Livewire event to the CreateSurvey component
+                Livewire.dispatch('questionDropped', {
+                    type: questionType
+                });
+            }
+
+            // Optional: highlight drop zone
+            const dropZone = document.getElementById('drop-zone');
+            dropZone.addEventListener('dragover', e => {
+                e.preventDefault();
+                dropZone.classList.add('bg-light');
+            });
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.classList.remove('bg-light');
+            });
+            dropZone.addEventListener('drop', () => {
+                dropZone.classList.remove('bg-light');
+            });
+        </script>
+    @endpush
+
 </div>
