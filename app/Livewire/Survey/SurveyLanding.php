@@ -126,21 +126,9 @@ class SurveyLanding extends Component
 
             $survey->update([
                 'info_fields' => json_encode($this->fields),
-                'is_multilingual' => $this->is_multilingual,
             ]);
 
-            if ($this->is_multilingual) {
-                SurveyLanguage::where('survey_id', $this->surveyId)->delete();
-
-                foreach ($this->selected_languages as $languageId) {
-                    SurveyLanguage::create([
-                        'survey_id' => $this->surveyId,
-                        'language_id' => $languageId,
-                    ]);
-                }
-            } else {
-                SurveyLanguage::where('survey_id', $this->surveyId)->delete();
-            }
+           
         });
 
         return redirect()

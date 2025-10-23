@@ -1,0 +1,479 @@
+[2025-10-23 08:02:16] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 55 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:16.139Z"} 
+[2025-10-23 08:02:16] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(2)" null 119 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:16.139Z"} 
+[2025-10-23 08:02:16] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(3)" null 183 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:16.140Z"} 
+[2025-10-23 08:02:16] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(5)" null 283 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:16.140Z"} 
+[2025-10-23 08:02:16] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:16.140Z"} 
+[2025-10-23 08:02:16] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:16.149Z"} 
+[2025-10-23 08:02:16] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:16.149Z"} 
+[2025-10-23 08:02:16] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:16.149Z"} 
+[2025-10-23 08:02:16] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:16.149Z"} 
+[2025-10-23 08:02:16] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:16.149Z"} 
+[2025-10-23 08:02:16] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:16.149Z"} 
+[2025-10-23 08:02:16] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:16.149Z"} 
+[2025-10-23 08:02:16] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:16.149Z"} 
+[2025-10-23 08:02:24] local.DEBUG: Dropped: radio {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:23.858Z"} 
+[2025-10-23 08:02:24] local.ERROR: Uncaught Component not found: 7lfsbF9rO5flvQOiPrbx https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 4661 7  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:23.864Z"} 
+[2025-10-23 08:02:24] local.ERROR: Uncaught Component not found: 7lfsbF9rO5flvQOiPrbx https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 4661 7  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:23.864Z"} 
+[2025-10-23 08:03:12] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 1 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:03:12.211Z"} 
+[2025-10-23 08:03:12] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(2)" null 50 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:03:12.211Z"} 
+[2025-10-23 08:03:12] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(3)" null 99 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:03:12.211Z"} 
+[2025-10-23 08:03:12] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(5)" null 148 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:03:12.211Z"} 
+[2025-10-23 08:03:12] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:03:12.211Z"} 
+[2025-10-23 08:03:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:03:12.221Z"} 
+[2025-10-23 08:03:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:03:12.221Z"} 
+[2025-10-23 08:03:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:03:12.221Z"} 
+[2025-10-23 08:03:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:03:12.221Z"} 
+[2025-10-23 08:03:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:03:12.221Z"} 
+[2025-10-23 08:03:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:03:12.221Z"} 
+[2025-10-23 08:03:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:03:12.221Z"} 
+[2025-10-23 08:03:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:03:12.221Z"} 
+[2025-10-23 08:05:10] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 1 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:09.874Z"} 
+[2025-10-23 08:05:10] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(2)" null 50 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:09.874Z"} 
+[2025-10-23 08:05:10] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(3)" null 99 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:09.874Z"} 
+[2025-10-23 08:05:10] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(5)" null 148 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:09.874Z"} 
+[2025-10-23 08:05:10] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:09.875Z"} 
+[2025-10-23 08:05:10] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:09.898Z"} 
+[2025-10-23 08:05:10] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:09.898Z"} 
+[2025-10-23 08:05:10] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:09.898Z"} 
+[2025-10-23 08:05:10] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:09.898Z"} 
+[2025-10-23 08:05:10] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:09.899Z"} 
+[2025-10-23 08:05:10] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:09.899Z"} 
+[2025-10-23 08:05:10] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:09.899Z"} 
+[2025-10-23 08:05:10] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:09.899Z"} 
+[2025-10-23 08:05:33] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 1 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:33.268Z"} 
+[2025-10-23 08:05:33] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(2)" null 50 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:33.268Z"} 
+[2025-10-23 08:05:33] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(3)" null 99 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:33.268Z"} 
+[2025-10-23 08:05:33] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(5)" null 148 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:33.268Z"} 
+[2025-10-23 08:05:33] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:33.269Z"} 
+[2025-10-23 08:05:33] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:33.284Z"} 
+[2025-10-23 08:05:33] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:33.285Z"} 
+[2025-10-23 08:05:33] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:33.285Z"} 
+[2025-10-23 08:05:33] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:33.285Z"} 
+[2025-10-23 08:05:33] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:33.285Z"} 
+[2025-10-23 08:05:33] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:33.285Z"} 
+[2025-10-23 08:05:33] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:33.285Z"} 
+[2025-10-23 08:05:33] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:05:33.285Z"} 
+[2025-10-23 08:07:12] local.DEBUG: Dropped: text {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:07:11.970Z"} 
+[2025-10-23 08:07:35] local.DEBUG: Dropped: rating {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:07:34.898Z"} 
+[2025-10-23 08:07:49] local.DEBUG: Dropped: text {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:07:49.368Z"} 
+[2025-10-23 08:08:12] local.DEBUG: Dropped: matrix {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:08:12.346Z"} 
+[2025-10-23 08:09:18] local.DEBUG: Dropped: radio {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:09:18.050Z"} 
+[2025-10-23 08:10:38] local.DEBUG: Dropped: rating {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:10:37.866Z"} 
+[2025-10-23 08:10:59] local.DEBUG: Dropped: text {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:10:59.298Z"} 
+[2025-10-23 08:11:03] local.DEBUG: Dropped: text {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:03.466Z"} 
+[2025-10-23 08:11:27] local.DEBUG: Dropped: file {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:27.474Z"} 
+[2025-10-23 08:11:32] local.DEBUG: Dropped: radio {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:32.491Z"} 
+[2025-10-23 08:11:33] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(10)" null 269 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:32.814Z"} 
+[2025-10-23 08:11:33] local.ERROR: Uncaught ReferenceError: sortableOptions is not defined https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 ReferenceError sortableOptions is not defined ReferenceError: sortableOptions is not defined
+    at [Alpine] sortableOptions(10) (eval at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21), <anonymous>:3:16)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1196:23
+    at tryCatch (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1116:14)
+    at evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:34)
+    at Function.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:3564:17)
+    at flushHandlers (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1281:48)
+    at stopDeferring (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1286:7)
+    at deferHandlingDirectives (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1289:5)
+    at initTree (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1479:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1421:23 {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:32.818Z"} 
+[2025-10-23 08:11:33] local.ERROR: Uncaught ReferenceError: sortableOptions is not defined https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 ReferenceError sortableOptions is not defined ReferenceError: sortableOptions is not defined
+    at [Alpine] sortableOptions(10) (eval at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21), <anonymous>:3:16)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1196:23
+    at tryCatch (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1116:14)
+    at evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:34)
+    at Function.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:3564:17)
+    at flushHandlers (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1281:48)
+    at stopDeferring (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1286:7)
+    at deferHandlingDirectives (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1289:5)
+    at initTree (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1479:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1421:23 {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:32.822Z"} 
+[2025-10-23 08:11:43] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 1 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:43.219Z"} 
+[2025-10-23 08:11:43] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(2)" null 50 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:43.220Z"} 
+[2025-10-23 08:11:43] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(3)" null 99 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:43.220Z"} 
+[2025-10-23 08:11:43] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(5)" null 148 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:43.220Z"} 
+[2025-10-23 08:11:43] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:43.220Z"} 
+[2025-10-23 08:11:43] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:43.243Z"} 
+[2025-10-23 08:11:43] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:43.243Z"} 
+[2025-10-23 08:11:43] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:43.243Z"} 
+[2025-10-23 08:11:43] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:43.243Z"} 
+[2025-10-23 08:11:43] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:43.243Z"} 
+[2025-10-23 08:11:43] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:43.243Z"} 
+[2025-10-23 08:11:43] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:43.243Z"} 
+[2025-10-23 08:11:43] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:43.243Z"} 
+[2025-10-23 08:11:45] local.DEBUG: Dropped: rating {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:45.649Z"} 
+[2025-10-23 08:11:48] local.DEBUG: Dropped: rating {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:48.464Z"} 
+[2025-10-23 08:11:52] local.DEBUG: Dropped: matrix {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:52.569Z"} 
+[2025-10-23 08:11:55] local.DEBUG: Dropped: nps {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:55.345Z"} 
+[2025-10-23 08:11:57] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 1 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:57.624Z"} 
+[2025-10-23 08:11:57] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(2)" null 50 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:57.624Z"} 
+[2025-10-23 08:11:57] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(3)" null 99 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:57.624Z"} 
+[2025-10-23 08:11:57] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(5)" null 148 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:57.624Z"} 
+[2025-10-23 08:11:57] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:57.625Z"} 
+[2025-10-23 08:11:57] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:57.635Z"} 
+[2025-10-23 08:11:57] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:57.635Z"} 
+[2025-10-23 08:11:57] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:57.636Z"} 
+[2025-10-23 08:11:57] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:57.636Z"} 
+[2025-10-23 08:11:57] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:57.636Z"} 
+[2025-10-23 08:11:57] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:57.636Z"} 
+[2025-10-23 08:11:57] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:57.636Z"} 
+[2025-10-23 08:11:57] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:11:57.636Z"} 
+[2025-10-23 08:12:02] local.DEBUG: Dropped: matrix {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:12:01.897Z"} 
+[2025-10-23 08:12:22] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list?surveyId=33","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:12:22.179Z"} 
+[2025-10-23 08:13:29] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list?surveyId=33","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:13:29.553Z"} 
+[2025-10-23 08:13:52] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list?surveyId=33","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:13:52.399Z"} 
+[2025-10-23 08:14:18] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:14:18.316Z"} 
+[2025-10-23 08:14:22] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list?surveyId=33","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:14:22.117Z"} 
+[2025-10-23 08:15:26] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:15:26.522Z"} 
+[2025-10-23 08:16:07] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:16:06.650Z"} 
+[2025-10-23 08:17:30] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:17:30.072Z"} 
+[2025-10-23 08:17:38] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:17:38.084Z"} 
+[2025-10-23 08:17:43] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:17:43.495Z"} 
+[2025-10-23 08:18:01] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:18:00.865Z"} 
+[2025-10-23 08:18:03] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:18:02.730Z"} 
+[2025-10-23 08:18:32] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:18:32.498Z"} 
+[2025-10-23 08:19:47] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:19:47.105Z"} 
+[2025-10-23 08:20:14] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:20:14.492Z"} 
+[2025-10-23 08:20:23] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:20:23.462Z"} 
+[2025-10-23 08:20:37] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:20:37.160Z"} 
+[2025-10-23 08:21:25] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:21:24.685Z"} 
+[2025-10-23 08:25:08] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:25:07.907Z"} 
+[2025-10-23 08:25:23] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:25:22.691Z"} 
+[2025-10-23 08:26:46] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:26:46.615Z"} 
+[2025-10-23 08:27:21] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:27:20.992Z"} 
+[2025-10-23 09:28:51] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:28:51.577Z"} 
+[2025-10-23 09:31:01] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:31:00.835Z"} 
+[2025-10-23 09:31:06] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:31:05.903Z"} 
+[2025-10-23 09:33:23] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:33:22.637Z"} 
+[2025-10-23 09:33:59] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:33:59.166Z"} 
+[2025-10-23 09:36:43] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:36:43.041Z"} 
+[2025-10-23 09:45:27] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:45:26.820Z"} 
+[2025-10-23 09:47:55] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:47:55.125Z"} 
+[2025-10-23 09:49:50] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:49:49.740Z"} 
+[2025-10-23 09:50:48] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:50:48.319Z"} 
+[2025-10-23 09:51:17] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:51:17.347Z"} 
+[2025-10-23 09:51:17] local.ERROR: Uncaught TypeError: Cannot read properties of undefined (reading 'get') https://surveycxm.dev/survey-other-config/MzQ= 493 86 TypeError Cannot read properties of undefined (reading 'get') TypeError: Cannot read properties of undefined (reading 'get')
+    at initializeChoices (https://surveycxm.dev/survey-other-config/MzQ=:493:86)
+    at HTMLDocument.<anonymous> (https://surveycxm.dev/survey-other-config/MzQ=:528:13)
+    at dispatch (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:340:12)
+    at Object.start2 [as start] (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8798:5)
+    at HTMLDocument.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:10215:17) {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:51:17.348Z"} 
+[2025-10-23 09:51:17] local.ERROR: Uncaught TypeError: Cannot read properties of undefined (reading 'get') https://surveycxm.dev/survey-other-config/MzQ= 493 86 TypeError Cannot read properties of undefined (reading 'get') TypeError: Cannot read properties of undefined (reading 'get')
+    at initializeChoices (https://surveycxm.dev/survey-other-config/MzQ=:493:86)
+    at HTMLDocument.<anonymous> (https://surveycxm.dev/survey-other-config/MzQ=:528:13)
+    at dispatch (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:340:12)
+    at Object.start2 [as start] (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8798:5)
+    at HTMLDocument.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:10215:17) {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:51:17.348Z"} 
+[2025-10-23 09:51:35] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:51:35.127Z"} 
+[2025-10-23 09:52:03] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T09:52:03.480Z"} 
+[2025-10-23 10:13:33] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:13:32.881Z"} 
+[2025-10-23 10:13:52] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:13:52.148Z"} 
+[2025-10-23 10:13:52] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:13:52.612Z"} 
+[2025-10-23 10:14:21] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:14:21.176Z"} 
+[2025-10-23 10:20:06] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:20:06.432Z"} 
+[2025-10-23 10:20:28] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:20:28.258Z"} 
+[2025-10-23 10:22:03] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:22:03.028Z"} 
+[2025-10-23 10:23:17] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:23:17.415Z"} 
+[2025-10-23 10:23:40] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:23:40.043Z"} 
+[2025-10-23 10:24:32] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:24:31.809Z"} 
+[2025-10-23 10:24:40] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:24:40.541Z"} 
+[2025-10-23 10:24:55] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:24:55.345Z"} 
+[2025-10-23 10:25:54] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:25:54.504Z"} 
+[2025-10-23 10:28:24] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list?surveyId=33","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:28:24.189Z"} 
+[2025-10-23 10:28:38] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:28:37.874Z"} 
+[2025-10-23 10:29:04] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:29:04.002Z"} 
+[2025-10-23 10:29:10] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list?surveyId=33","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:29:10.001Z"} 
+[2025-10-23 10:29:23] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:29:23.427Z"} 
+[2025-10-23 10:29:44] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:29:43.973Z"} 
+[2025-10-23 10:31:40] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:31:39.751Z"} 
+[2025-10-23 10:37:06] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:37:05.686Z"} 
+[2025-10-23 10:37:07] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:37:07.481Z"} 
+[2025-10-23 10:37:25] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:37:24.889Z"} 
+[2025-10-23 10:37:27] local.DEBUG: Dropped: nps {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:37:27.024Z"} 
+[2025-10-23 10:37:30] local.DEBUG: Dropped: mcq {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:37:29.711Z"} 
+[2025-10-23 10:37:30] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 114 null null null  {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:37:30.020Z"} 
+[2025-10-23 10:37:30] local.ERROR: Uncaught ReferenceError: sortableOptions is not defined https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 ReferenceError sortableOptions is not defined ReferenceError: sortableOptions is not defined
+    at [Alpine] sortableOptions(1) (eval at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21), <anonymous>:3:16)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1196:23
+    at tryCatch (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1116:14)
+    at evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:34)
+    at Function.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:3564:17)
+    at flushHandlers (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1281:48)
+    at stopDeferring (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1286:7)
+    at deferHandlingDirectives (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1289:5)
+    at initTree (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1479:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1421:23 {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:37:30.024Z"} 
+[2025-10-23 10:37:30] local.ERROR: Uncaught ReferenceError: sortableOptions is not defined https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 ReferenceError sortableOptions is not defined ReferenceError: sortableOptions is not defined
+    at [Alpine] sortableOptions(1) (eval at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21), <anonymous>:3:16)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1196:23
+    at tryCatch (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1116:14)
+    at evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:34)
+    at Function.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:3564:17)
+    at flushHandlers (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1281:48)
+    at stopDeferring (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1286:7)
+    at deferHandlingDirectives (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1289:5)
+    at initTree (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1479:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1421:23 {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:37:30.025Z"} 
+[2025-10-23 10:37:33] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:37:33.219Z"} 
+[2025-10-23 10:37:37] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:37:36.954Z"} 
+[2025-10-23 10:37:42] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-landing/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:37:41.924Z"} 
+[2025-10-23 10:37:44] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:37:44.684Z"} 
+[2025-10-23 10:37:46] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:37:46.351Z"} 
+[2025-10-23 10:37:49] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:37:49.002Z"} 
+[2025-10-23 10:39:04] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-other-config/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:04.514Z"} 
+[2025-10-23 10:39:06] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list?surveyId=33","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:06.491Z"} 
+[2025-10-23 10:39:09] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzQ=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:09.166Z"} 
+[2025-10-23 10:39:10] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list?surveyId=33","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:10.699Z"} 
+[2025-10-23 10:39:12] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 1 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:12.312Z"} 
+[2025-10-23 10:39:12] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(2)" null 50 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:12.312Z"} 
+[2025-10-23 10:39:12] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(3)" null 99 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:12.312Z"} 
+[2025-10-23 10:39:12] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(5)" null 148 null null null  {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:12.312Z"} 
+[2025-10-23 10:39:12] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:12.312Z"} 
+[2025-10-23 10:39:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:12.344Z"} 
+[2025-10-23 10:39:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:12.344Z"} 
+[2025-10-23 10:39:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:12.344Z"} 
+[2025-10-23 10:39:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:12.344Z"} 
+[2025-10-23 10:39:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:12.345Z"} 
+[2025-10-23 10:39:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:12.345Z"} 
+[2025-10-23 10:39:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:12.345Z"} 
+[2025-10-23 10:39:12] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:12.345Z"} 
+[2025-10-23 10:39:44] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 55 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:43.788Z"} 
+[2025-10-23 10:39:44] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(2)" null 119 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:43.788Z"} 
+[2025-10-23 10:39:44] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(3)" null 183 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:43.788Z"} 
+[2025-10-23 10:39:44] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(5)" null 283 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:43.788Z"} 
+[2025-10-23 10:39:44] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:43.788Z"} 
+[2025-10-23 10:39:44] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:43.793Z"} 
+[2025-10-23 10:39:44] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:43.793Z"} 
+[2025-10-23 10:39:44] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:43.793Z"} 
+[2025-10-23 10:39:44] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:43.794Z"} 
+[2025-10-23 10:39:44] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:43.794Z"} 
+[2025-10-23 10:39:44] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:43.794Z"} 
+[2025-10-23 10:39:44] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:43.794Z"} 
+[2025-10-23 10:39:44] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:43.794Z"} 
+[2025-10-23 10:39:59] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 55 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:59.398Z"} 
+[2025-10-23 10:39:59] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(2)" null 119 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:59.398Z"} 
+[2025-10-23 10:39:59] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(3)" null 183 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:59.398Z"} 
+[2025-10-23 10:39:59] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(5)" null 283 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:59.398Z"} 
+[2025-10-23 10:39:59] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:59.399Z"} 
+[2025-10-23 10:39:59] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:59.403Z"} 
+[2025-10-23 10:39:59] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:59.403Z"} 
+[2025-10-23 10:39:59] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:59.403Z"} 
+[2025-10-23 10:39:59] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:59.403Z"} 
+[2025-10-23 10:39:59] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:59.403Z"} 
+[2025-10-23 10:39:59] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:59.403Z"} 
+[2025-10-23 10:39:59] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:59.403Z"} 
+[2025-10-23 10:39:59] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:39:59.403Z"} 
+[2025-10-23 10:40:45] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 55 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:44.751Z"} 
+[2025-10-23 10:40:45] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(2)" null 119 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:44.751Z"} 
+[2025-10-23 10:40:45] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(3)" null 183 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:44.751Z"} 
+[2025-10-23 10:40:45] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(5)" null 283 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:44.751Z"} 
+[2025-10-23 10:40:45] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:44.751Z"} 
+[2025-10-23 10:40:45] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:44.756Z"} 
+[2025-10-23 10:40:45] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:44.756Z"} 
+[2025-10-23 10:40:45] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:44.756Z"} 
+[2025-10-23 10:40:45] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:44.756Z"} 
+[2025-10-23 10:40:45] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:44.756Z"} 
+[2025-10-23 10:40:45] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:44.756Z"} 
+[2025-10-23 10:40:45] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:44.756Z"} 
+[2025-10-23 10:40:45] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:44.756Z"} 
+[2025-10-23 10:40:53] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list?surveyId=33","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:53.102Z"} 
+[2025-10-23 10:40:57] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:56.701Z"} 
+[2025-10-23 10:40:58] local.DEBUG: Dropped: nps {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:40:58.503Z"} 
+[2025-10-23 10:41:00] local.DEBUG: Dropped: radio {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:41:00.454Z"} 
+[2025-10-23 10:41:01] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 117 null null null   {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:41:00.759Z"} 
+[2025-10-23 10:41:01] local.ERROR: Uncaught ReferenceError: sortableOptions is not defined https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 ReferenceError sortableOptions is not defined ReferenceError: sortableOptions is not defined
+    at [Alpine] sortableOptions(1) (eval at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21), <anonymous>:3:16)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1196:23
+    at tryCatch (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1116:14)
+    at evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:34)
+    at Function.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:3564:17)
+    at flushHandlers (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1281:48)
+    at stopDeferring (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1286:7)
+    at deferHandlingDirectives (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1289:5)
+    at initTree (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1479:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1421:23 {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:41:00.762Z"} 
+[2025-10-23 10:41:01] local.ERROR: Uncaught ReferenceError: sortableOptions is not defined https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 ReferenceError sortableOptions is not defined ReferenceError: sortableOptions is not defined
+    at [Alpine] sortableOptions(1) (eval at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21), <anonymous>:3:16)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1196:23
+    at tryCatch (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1116:14)
+    at evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:34)
+    at Function.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:3564:17)
+    at flushHandlers (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1281:48)
+    at stopDeferring (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1286:7)
+    at deferHandlingDirectives (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1289:5)
+    at initTree (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1479:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1421:23 {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:41:00.762Z"} 
+[2025-10-23 10:41:36] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:41:35.766Z"} 
+[2025-10-23 10:41:37] local.DEBUG: Dropped: nps {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:41:37.422Z"} 
+[2025-10-23 10:41:39] local.DEBUG: Dropped: mcq {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:41:39.214Z"} 
+[2025-10-23 10:41:39] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 117 null null null   {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:41:39.520Z"} 
+[2025-10-23 10:41:39] local.ERROR: Uncaught ReferenceError: sortableOptions is not defined https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 ReferenceError sortableOptions is not defined ReferenceError: sortableOptions is not defined
+    at [Alpine] sortableOptions(1) (eval at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21), <anonymous>:3:16)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1196:23
+    at tryCatch (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1116:14)
+    at evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:34)
+    at Function.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:3564:17)
+    at flushHandlers (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1281:48)
+    at stopDeferring (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1286:7)
+    at deferHandlingDirectives (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1289:5)
+    at initTree (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1479:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1421:23 {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:41:39.524Z"} 
+[2025-10-23 10:41:39] local.ERROR: Uncaught ReferenceError: sortableOptions is not defined https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 ReferenceError sortableOptions is not defined ReferenceError: sortableOptions is not defined
+    at [Alpine] sortableOptions(1) (eval at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21), <anonymous>:3:16)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1196:23
+    at tryCatch (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1116:14)
+    at evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:34)
+    at Function.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:3564:17)
+    at flushHandlers (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1281:48)
+    at stopDeferring (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1286:7)
+    at deferHandlingDirectives (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1289:5)
+    at initTree (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1479:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1421:23 {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:41:39.524Z"} 
+[2025-10-23 10:43:50] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:43:50.135Z"} 
+[2025-10-23 10:43:52] local.DEBUG: Dropped: nps {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:43:52.581Z"} 
+[2025-10-23 10:43:54] local.DEBUG: Dropped: mcq {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:43:54.366Z"} 
+[2025-10-23 10:44:26] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:44:26.465Z"} 
+[2025-10-23 10:44:28] local.DEBUG: Dropped: nps {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:44:27.829Z"} 
+[2025-10-23 10:44:29] local.DEBUG: Dropped: mcq {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:44:29.310Z"} 
+[2025-10-23 10:44:29] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 117 null null null   {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:44:29.618Z"} 
+[2025-10-23 10:44:29] local.ERROR: Uncaught ReferenceError: sortableOptions is not defined https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 ReferenceError sortableOptions is not defined ReferenceError: sortableOptions is not defined
+    at [Alpine] sortableOptions(1) (eval at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21), <anonymous>:3:16)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1196:23
+    at tryCatch (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1116:14)
+    at evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:34)
+    at Function.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:3564:17)
+    at flushHandlers (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1281:48)
+    at stopDeferring (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1286:7)
+    at deferHandlingDirectives (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1289:5)
+    at initTree (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1479:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1421:23 {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:44:29.622Z"} 
+[2025-10-23 10:44:29] local.ERROR: Uncaught ReferenceError: sortableOptions is not defined https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 ReferenceError sortableOptions is not defined ReferenceError: sortableOptions is not defined
+    at [Alpine] sortableOptions(1) (eval at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21), <anonymous>:3:16)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1196:23
+    at tryCatch (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1116:14)
+    at evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:34)
+    at Function.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:3564:17)
+    at flushHandlers (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1281:48)
+    at stopDeferring (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1286:7)
+    at deferHandlingDirectives (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1289:5)
+    at initTree (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1479:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1421:23 {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:44:29.623Z"} 
+[2025-10-23 10:44:53] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:44:52.776Z"} 
+[2025-10-23 10:44:54] local.DEBUG: Dropped: nps {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:44:54.390Z"} 
+[2025-10-23 10:44:56] local.DEBUG: Dropped: mcq {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:44:56.172Z"} 
+[2025-10-23 10:44:56] local.WARNING: Alpine Expression Error: sortableOptions is not defined
+
+Expression: "sortableOptions(1)" null 117 null null null   {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:44:56.493Z"} 
+[2025-10-23 10:44:56] local.ERROR: Uncaught ReferenceError: sortableOptions is not defined https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 ReferenceError sortableOptions is not defined ReferenceError: sortableOptions is not defined
+    at [Alpine] sortableOptions(1) (eval at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21), <anonymous>:3:16)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1196:23
+    at tryCatch (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1116:14)
+    at evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:34)
+    at Function.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:3564:17)
+    at flushHandlers (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1281:48)
+    at stopDeferring (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1286:7)
+    at deferHandlingDirectives (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1289:5)
+    at initTree (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1479:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1421:23 {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:44:56.497Z"} 
+[2025-10-23 10:44:56] local.ERROR: Uncaught ReferenceError: sortableOptions is not defined https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 ReferenceError sortableOptions is not defined ReferenceError: sortableOptions is not defined
+    at [Alpine] sortableOptions(1) (eval at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21), <anonymous>:3:16)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1196:23
+    at tryCatch (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1116:14)
+    at evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:34)
+    at Function.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:3564:17)
+    at flushHandlers (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1281:48)
+    at stopDeferring (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1286:7)
+    at deferHandlingDirectives (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1289:5)
+    at initTree (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1479:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1421:23 {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:44:56.497Z"} 
+[2025-10-23 10:45:25] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:45:24.679Z"} 
+[2025-10-23 10:45:26] local.DEBUG: Dropped: nps {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:45:26.158Z"} 
+[2025-10-23 10:45:29] local.DEBUG: Dropped: radio {"url":"https://surveycxm.dev/create-survey/MzU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T10:45:29.613Z"} 

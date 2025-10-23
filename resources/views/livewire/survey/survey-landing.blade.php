@@ -118,33 +118,7 @@
                     </div>
 
                     <!-- Multilingual Section -->
-                    <div class="mb-5">
-                        <div class="form-check form-switch mb-3">
-                            <input class="form-check-input" type="checkbox" id="multilingualToggle"
-                                wire:model="is_multilingual" wire:change="updateMultilingual">
-                            <label class="form-check-label fw-semibold" for="multilingualToggle">
-                                Enable Multilingual Survey
-                            </label>
-                        </div>
-
-                        @if ($is_multilingual)
-                            <div class="multilingual-settings">
-                                <h5 class="fw-semibold mb-3 text-primary">Survey Languages</h5>
-                                <div class="row g-3 align-items-end">
-                                    <div class="col-md-6" wire:ignore>
-                                        <label class="form-label fw-semibold">Select Languages</label>
-                                        <select id="languageSelect" class="form-select" multiple>
-                                            @foreach ($languages as $lang)
-                                                <option value="{{ $lang->id }}">
-                                                    {{ $lang->name }} ({{ $lang->code }})
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
-                    </div>
+                   
 
                     <!-- Actions -->
                     <div class="d-flex gap-3 mt-4">
@@ -241,56 +215,4 @@
     </style>
 @endpush
 
-@push('scripts')
-    <!-- Your existing Choices.js script remains unchanged -->
-    <script>
-        document.addEventListener('livewire:init', function() {
-            let choicesInstance = null;
-            let currentSelections = [];
 
-            function initializeChoices() {
-                const element = document.getElementById('languageSelect');
-                if (!element) return;
-
-                if (choicesInstance) {
-                    currentSelections = choicesInstance.getValue(true);
-                    choicesInstance.destroy();
-                }
-
-                choicesInstance = new Choices(element, {
-                    removeItemButton: true,
-                    searchPlaceholderValue: 'Search languages...',
-                    shouldSort: false,
-                    duplicateItemsAllowed: false,
-                    classNames: {
-                        containerInner: 'choices__inner',
-                        input: 'choices__input'
-                    }
-                });
-
-                if (currentSelections.length > 0) {
-                    currentSelections.forEach(value => {
-                        const option = element.querySelector(`option[value="${value}"]`);
-                        if (option) {
-                            option.selected = true;
-                        }
-                    });
-                    choicesInstance._renderItems();
-                }
-
-                element.addEventListener('change', function() {
-                    currentSelections = Array.from(element.selectedOptions).map(option => option.value);
-                    Livewire.dispatch('languagesUpdated', {
-                        languages: currentSelections
-                    });
-                });
-            }
-
-            initializeChoices();
-
-            Livewire.hook('morph.updated', () => {
-                setTimeout(initializeChoices, 10);
-            });
-        });
-    </script>
-@endpush

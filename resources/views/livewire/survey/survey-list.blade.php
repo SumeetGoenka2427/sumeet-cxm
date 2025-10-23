@@ -317,7 +317,7 @@
                         </div>
                         <div class="modal-footer">
                             <button class="btn btn-secondary" wire:click="closeModal">Cancel</button>
-                            <button class="btn btn-success" wire:click="saveSurvey">Save</button>
+                            <button class="btn btn-success" wire:click="saveSurvey">proceed</button>
                         </div>
                     </div>
                 </div>
