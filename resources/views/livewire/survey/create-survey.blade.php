@@ -27,436 +27,305 @@
             font-size: 0.875rem;
             margin-top: 0.25rem;
         }
-
-        /* Drag and Drop Styles */
-        .sortable-ghost {
-            opacity: 0.4;
-            background: #c8ebfb;
-        }
-
-        .sortable-chosen {
-            background: #f0f9ff;
-            transform: rotate(2deg);
-        }
-
-        .sortable-drag {
-            background: #e3f2fd;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .drag-handle {
-            cursor: grab;
-            color: #6b7280;
-            transition: color 0.2s;
-        }
-
-        .drag-handle:hover {
-            color: #374151;
-        }
-
-        .dragging {
-            cursor: grabbing !important;
-        }
     </style>
 
     <div class="dashboardMain" style=" padding: 78px 10px 10px 270px;">
         <div class="container-fluid">
+
+
             <form wire:submit.prevent="saveSurvey" class="mt-4 space-y-4 text-black">
-                <div x-data="{
-                    init() {
-                        const sortable = new Sortable(this.$el, {
-                            animation: 150,
-                            ghostClass: 'sortable-ghost',
-                            chosenClass: 'sortable-chosen',
-                            dragClass: 'sortable-drag',
-                            handle: '.drag-handle',
-                            onEnd: (evt) => {
-                                const items = Array.from(this.$el.children).map((child, index) => {
-                                    return {
-                                        oldIndex: index,
-                                        element: child
-                                    };
-                                });
-                
-                                const oldIndex = evt.oldIndex;
-                                const newIndex = evt.newIndex;
-                
-                                @this.reorderQuestions(oldIndex, newIndex);
-                            }
-                        });
-                    }
-                }" class="space-y-4">
-                    @foreach ($questions as $index => $question)
-                        <div class="p-4 border rounded shadow-sm mb-4 bg-light position-relative"
-                            wire:key="question-{{ $question['id'] ?? $index }}">
+                @foreach ($questions as $index => $question)
+                    <div class="p-4 border rounded shadow-sm mb-4 bg-light">
+                        <input name="page_number" type="hidden" value={{ $question['page_number'] ?? null }}>
+                        <input name="survey_page_id" type="hidden" value={{ $question['survey_page_id'] ?? null }}>
+                        <h5 class="mb-3 text-capitalize">
+                            <i class="fas fa-question-circle text-primary me-2"></i>
+                            {{ ucfirst($question['type']) }} Question
+                        </h5>
 
-                            <!-- Drag Handle -->
+                        <textarea class="form-control mb-3 @error('questions.' . $index . '.question_text') is-invalid @enderror" rows="2"
+                            wire:model="questions.{{ $index }}.question_text" placeholder="Enter your question here..."></textarea>
+                        @error('questions.' . $index . '.question_text')
+                            <div class="error-message mb-3">{{ $message }}</div>
+                        @enderror
 
+                        @if ($question['type'] === 'nps')
+                            <div class="row align-items-center mb-3">
 
-                            <input name="page_number" type="hidden" value={{ $question['page_number'] ?? null }}>
-                            <input name="survey_page_id" type="hidden" value={{ $question['survey_page_id'] ?? null }}>
-
-                            <h5 class="mb-3 text-capitalize">
-                                <i class="fas fa-question-circle text-primary me-2"></i>
-                                {{ ucfirst($question['type']) }} Question
-                                <small class="text-muted ms-2">#{{ $index + 1 }}</small>
-                                <div class="drag-handle hover:bg-gray-100 transition-colors" title="Drag to reorder">
-                                    <i class="fas fa-grip-vertical"></i>
+                                <!-- Rating Scale Selector -->
+                                <div class="col-md-5">
+                                    <label class="form-label fw-bold">
+                                        <i class="fas fa-sliders-h me-1"></i> Rating Scale
+                                    </label>
+                                    <select wire:change="updateNPSScale({{ $index }}, $event.target.value)"
+                                        class="form-select">
+                                        <option value="1" {{ $question['rating_scale'] == 1 ? 'selected' : '' }}>
+                                            🔢 Standard (0-10)
+                                        </option>
+                                        <option value="2" {{ $question['rating_scale'] == 2 ? 'selected' : '' }}>
+                                            😊 Smiley (0-10)
+                                        </option>
+                                        <option value="3" {{ $question['rating_scale'] == 3 ? 'selected' : '' }}>
+                                            🎭 Emoji (0-10)
+                                        </option>
+                                    </select>
                                 </div>
-                            </h5>
-                            <textarea class="form-control mb-3 @error('questions.' . $index . '.question_text') is-invalid @enderror" rows="2"
-                                wire:model="questions.{{ $index }}.question_text" placeholder="Enter your question here..."></textarea>
-                            @error('questions.' . $index . '.question_text')
-                                <div class="error-message mb-3">{{ $message }}</div>
-                            @enderror
 
-                            @if ($question['type'] === 'nps')
-                                <div class="row align-items-center mb-3">
-                                    <div class="col-md-5">
+                                <!-- Reverse Rating Toggle -->
+                                <div class="col-md-4 mt-3 mt-md-0">
+                                    <label class="form-label fw-bold">
+                                        <i class="fas fa-random me-1"></i> Reverse Rating
+                                    </label>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox"
+                                            wire:change="updateNPSReverseRating({{ $index }}, $event.target.checked)"
+                                            {{ $question['rating_design'] ?? false ? 'checked' : '' }}>
+                                        <span class="ms-2 small text-muted">Flip score order</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Live Preview -->
+                            <div class="p-3 border rounded bg-white">
+                                <strong class="d-block mb-2 text-muted">
+                                    <i class="fas fa-eye me-1"></i> Live Preview
+                                </strong>
+
+                                @livewire(
+                                    'survey.nps-question',
+                                    [
+                                        'ratingScale' => $question['rating_scale'],
+                                        'reverseRating' => $question['rating_design'] ?? false,
+                                        'index' => $index,
+                                    ],
+                                    key('rating-scale-' . $index)
+                                )
+                            </div>
+                        @elseif (in_array($question['type'], ['mcq', 'radio']))
+                            <div class="p-3 border rounded shadow-sm bg-light">
+                                <div class="row g-3">
+                                    @foreach ($question['options'] as $optionIndex => $option)
+                                        <div class="col-md-4">
+                                            <div class="card position-relative shadow-sm">
+                                                @if ($optionIndex > 1)
+                                                    <button type="button"
+                                                        class="btn btn-sm btn-outline-danger position-absolute top-0 end-0 m-2"
+                                                        wire:click="removeOption({{ $index }}, {{ $optionIndex }})"
+                                                        title="Remove Option">
+                                                        Remove Option
+                                                    </button>
+                                                @endif
+
+                                                <div class="card-body">
+                                                    <label class="form-label fw-bold">Option
+                                                        {{ $optionIndex + 1 }}</label>
+                                                    <input type="text"
+                                                        class="form-control @error('questions.' . $index . '.options.' . $optionIndex . '.text') is-invalid @enderror"
+                                                        wire:model="questions.{{ $index }}.options.{{ $optionIndex }}.text"
+                                                        placeholder="Enter option text">
+                                                    @error('questions.' . $index . '.options.' . $optionIndex . '.text')
+                                                        <div class="error-message mb-3 mb-3">{{ $message }}</div>
+                                                    @enderror
+
+                                                    @if (!empty($option['image']))
+                                                        <div class="mb-2 text-center">
+                                                            <img src="{{ is_object($option['image'])
+                                                                ? $option['image']->temporaryUrl()
+                                                                : (Str::startsWith($option['image'], 'http')
+                                                                    ? $option['image']
+                                                                    : asset('storage/' . $option['image'])) }}"
+                                                                class="img-fluid rounded border"
+                                                                style="max-height: 100px; object-fit: cover;"
+                                                                alt="Option Image">
+                                                        </div>
+                                                    @endif
+                                                    <input type="hidden"
+                                                        wire:model="questions.{{ $index }}.options.{{ $optionIndex }}.id">
+                                                    <input type="file"
+                                                        wire:model="questions.{{ $index }}.options.{{ $optionIndex }}.image"
+                                                        class="form-control @error('questions.' . $index . '.options.' . $optionIndex . '.image') is-invalid @enderror">
+                                                    @error('questions.' . $index . '.options.' . $optionIndex .
+                                                        '.image')
+                                                        <div class="error-message mb-3">{{ $message }}</div>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </div>
+                                @error('questions.' . $index . '.options')
+                                    <div class="error-message mb-3 mt-2">{{ $message }}</div>
+                                @enderror
+                                <div class="text-center mt-4">
+                                    <button type="button" class="btn btn-success"
+                                        wire:click="addOption({{ $index }})">
+                                        <i class="fas fa-plus me-1"></i> Add Option
+                                    </button>
+                                </div>
+                            </div>
+                        @elseif ($question['type'] === 'rating')
+                            <div class="card shadow-sm mb-3">
+                                <div class="card-body">
+
+                                    <div class="mb-3">
                                         <label class="form-label fw-bold">
-                                            <i class="fas fa-sliders-h me-1"></i> Rating Scale
+                                            <i class="fas fa-sliders-h me-1 text-primary"></i> Select Scale
                                         </label>
-                                        <select wire:change="updateNPSScale({{ $index }}, $event.target.value)"
-                                            class="form-select">
-                                            <option value="1"
-                                                {{ $question['rating_scale'] == 1 ? 'selected' : '' }}>
-                                                🔢 Standard (0-10)
+                                        <select class="form-select"
+                                            wire:change="updateRatingScale({{ $index }}, $event.target.value)">
+                                            <option value="5"
+                                                {{ $question['rating_scale'] == 5 ? 'selected' : '' }}>1 - 5</option>
+                                            <option value="10"
+                                                {{ $question['rating_scale'] == 10 ? 'selected' : '' }}>1 - 10</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">
+                                            <i class="fas fa-paint-brush me-1 text-info"></i> Select Design
+                                        </label>
+                                        <select class="form-select"
+                                            wire:change="updateRatingDesign({{ $index }}, $event.target.value)">
+                                            <option value="buttons"
+                                                {{ $question['rating_design'] == 'buttons' ? 'selected' : '' }}>Buttons
                                             </option>
-                                            <option value="2"
-                                                {{ $question['rating_scale'] == 2 ? 'selected' : '' }}>
-                                                😊 Smiley (0-10)
+                                            <option value="slider"
+                                                {{ $question['rating_design'] == 'slider' ? 'selected' : '' }}>Slider
                                             </option>
-                                            <option value="3"
-                                                {{ $question['rating_scale'] == 3 ? 'selected' : '' }}>
-                                                🎭 Emoji (0-10)
+                                            <option value="stars"
+                                                {{ $question['rating_design'] == 'stars' ? 'selected' : '' }}>Stars
                                             </option>
                                         </select>
                                     </div>
 
-                                    <div class="col-md-4 mt-3 mt-md-0">
-                                        <label class="form-label fw-bold">
-                                            <i class="fas fa-random me-1"></i> Reverse Rating
-                                        </label>
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox"
-                                                wire:change="updateNPSReverseRating({{ $index }}, $event.target.checked)"
-                                                {{ $question['rating_design'] ?? false ? 'checked' : '' }}>
-                                            <span class="ms-2 small text-muted">Flip score order</span>
-                                        </div>
+                                    <div class="p-3 border rounded bg-light">
+                                        <strong class="text-muted d-block mb-2">
+                                            <i class="fas fa-eye me-1"></i> Live Preview
+                                        </strong>
+
+                                        @livewire(
+                                            'survey.rating-scale-component',
+                                            [
+                                                'ratingScale' => $question['rating_scale'],
+                                                'ratingDesign' => $question['rating_design'],
+                                                'index' => $index,
+                                            ],
+                                            key('rating-scale-' . $index)
+                                        )
                                     </div>
                                 </div>
+                            </div>
+                        @elseif ($question['type'] === 'matrix')
+                            <div class="card shadow-sm mb-3">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <!-- Rows Section -->
+                                        <div class="col-md-6 border-end pe-4">
+                                            <h5 class="fw-bold mb-3 text-primary">
+                                                <i class="fas fa-list me-1"></i> Rows
+                                                @error('questions.' . $index . '.rows')
+                                                    <span class="text-danger fs-6">({{ $message }})</span>
+                                                @enderror
+                                            </h5>
 
-                                <div class="p-3 border rounded bg-white">
-                                    <strong class="d-block mb-2 text-muted">
-                                        {{-- <i class="fas fa-eye me-1"></i> Live Preview --}}
-                                    </strong>
-
-                                    @livewire(
-                                        'survey.nps-question',
-                                        [
-                                            'ratingScale' => $question['rating_scale'],
-                                            'reverseRating' => $question['rating_design'] ?? false,
-                                            'index' => $index,
-                                        ],
-                                        key('rating-scale-' . $index)
-                                    )
-                                </div>
-                            @elseif (in_array($question['type'], ['mcq', 'radio']))
-                                <div class="p-3 border rounded shadow-sm bg-light">
-                                    <div x-data="{
-                                        init() {
-                                            const sortable = new Sortable(this.$el, {
-                                                animation: 150,
-                                                ghostClass: 'sortable-ghost',
-                                                handle: '.option-drag-handle',
-                                                onEnd: (evt) => {
-                                                    const oldIndex = evt.oldIndex;
-                                                    const newIndex = evt.newIndex;
-                                                    @this.reorderOptions({{ $index }}, oldIndex, newIndex);
-                                                }
-                                            });
-                                        }
-                                    }" class="row g-3">
-                                        @foreach ($question['options'] as $optionIndex => $option)
-                                            <div class="col-md-4"
-                                                wire:key="option-{{ $question['id'] ?? $index }}-{{ $optionIndex }}">
-                                                <div class="card position-relative shadow-sm">
-                                                    <!-- Option Drag Handle -->
-                                                    <div class="option-drag-handle position-absolute top-2 left-2 p-1 rounded text-muted"
-                                                        title="Drag to reorder options">
-                                                        <i class="fas fa-grip-vertical fa-xs"></i>
-                                                    </div>
-
-                                                    @if ($optionIndex > 1)
-                                                        <button type="button"
-                                                            class="btn btn-sm btn-outline-danger position-absolute top-0 end-0 m-2"
-                                                            wire:click="removeOption({{ $index }}, {{ $optionIndex }})"
-                                                            title="Remove Option">
-                                                            Remove Option
-                                                        </button>
-                                                    @endif
-
-                                                    <div class="card-body" style="padding-left: 2rem;">
-                                                        <label class="form-label fw-bold">Option
-                                                            {{ $optionIndex + 1 }}</label>
+                                            @foreach ($question['rows'] as $rowIndex => $row)
+                                                <div class="mb-3">
+                                                    <div class="input-group">
                                                         <input type="text"
-                                                            class="form-control @error('questions.' . $index . '.options.' . $optionIndex . '.text') is-invalid @enderror"
-                                                            wire:model="questions.{{ $index }}.options.{{ $optionIndex }}.text"
-                                                            placeholder="Enter option text">
-                                                        @error('questions.' . $index . '.options.' . $optionIndex .
-                                                            '.text')
-                                                            <div class="error-message mb-3 mb-3">{{ $message }}</div>
-                                                        @enderror
-
-                                                        @if (!empty($option['image']))
-                                                            <div class="mb-2 text-center">
-                                                                <img src="{{ is_object($option['image'])
-                                                                    ? $option['image']->temporaryUrl()
-                                                                    : (Str::startsWith($option['image'], 'http')
-                                                                        ? $option['image']
-                                                                        : asset('storage/' . $option['image'])) }}"
-                                                                    class="img-fluid rounded border"
-                                                                    style="max-height: 100px; object-fit: cover;"
-                                                                    alt="Option Image">
-                                                            </div>
+                                                            class="form-control @error('questions.' . $index . '.rows.' . $rowIndex . '.text') is-invalid @enderror"
+                                                            wire:model="questions.{{ $index }}.rows.{{ $rowIndex }}.text"
+                                                            placeholder="Enter row name">
+                                                        @if ($rowIndex > 0)
+                                                            <button class="btn btn-outline-danger" type="button"
+                                                                title="Remove Row"
+                                                                wire:click="removeMatrixRow({{ $index }}, {{ $rowIndex }})">
+                                                                <i class="fas fa-trash"></i>
+                                                            </button>
                                                         @endif
-                                                        <input type="hidden"
-                                                            wire:model="questions.{{ $index }}.options.{{ $optionIndex }}.id">
-                                                        <input type="file"
-                                                            wire:model="questions.{{ $index }}.options.{{ $optionIndex }}.image"
-                                                            class="form-control @error('questions.' . $index . '.options.' . $optionIndex . '.image') is-invalid @enderror">
-                                                        @error('questions.' . $index . '.options.' . $optionIndex .
-                                                            '.image')
-                                                            <div class="error-message mb-3">{{ $message }}</div>
-                                                        @enderror
                                                     </div>
-                                                </div>
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                    @error('questions.' . $index . '.options')
-                                        <div class="error-message mb-3 mt-2">{{ $message }}</div>
-                                    @enderror
-                                    <div class="text-center mt-4">
-                                        <button type="button" class="btn btn-success"
-                                            wire:click="addOption({{ $index }})">
-                                            <i class="fas fa-plus me-1"></i> Add Option
-                                        </button>
-                                    </div>
-                                </div>
-                            @elseif ($question['type'] === 'rating')
-                                <div class="card shadow-sm mb-3">
-                                    <div class="card-body">
-                                        <div class="mb-3">
-                                            <label class="form-label fw-bold">
-                                                <i class="fas fa-sliders-h me-1 text-primary"></i> Select Scale
-                                            </label>
-                                            <select class="form-select"
-                                                wire:change="updateRatingScale({{ $index }}, $event.target.value)">
-                                                <option value="5"
-                                                    {{ $question['rating_scale'] == 5 ? 'selected' : '' }}>1 - 5
-                                                </option>
-                                                <option value="10"
-                                                    {{ $question['rating_scale'] == 10 ? 'selected' : '' }}>1 - 10
-                                                </option>
-                                            </select>
-                                        </div>
-
-                                        <div class="mb-3">
-                                            <label class="form-label fw-bold">
-                                                <i class="fas fa-paint-brush me-1 text-info"></i> Select Design
-                                            </label>
-                                            <select class="form-select"
-                                                wire:change="updateRatingDesign({{ $index }}, $event.target.value)">
-                                                <option value="buttons"
-                                                    {{ $question['rating_design'] == 'buttons' ? 'selected' : '' }}>
-                                                    Buttons
-                                                </option>
-                                                <option value="slider"
-                                                    {{ $question['rating_design'] == 'slider' ? 'selected' : '' }}>
-                                                    Slider
-                                                </option>
-                                                <option value="stars"
-                                                    {{ $question['rating_design'] == 'stars' ? 'selected' : '' }}>Stars
-                                                </option>
-                                            </select>
-                                        </div>
-
-                                        <div class="p-3 border rounded bg-light">
-                                            <strong class="text-muted d-block mb-2">
-                                                <i class="fas fa-eye me-1"></i> Live Preview
-                                            </strong>
-
-                                            @livewire(
-                                                'survey.rating-scale-component',
-                                                [
-                                                    'ratingScale' => $question['rating_scale'],
-                                                    'ratingDesign' => $question['rating_design'],
-                                                    'index' => $index,
-                                                ],
-                                                key('rating-scale-' . $index)
-                                            )
-                                        </div>
-                                    </div>
-                                </div>
-                            @elseif ($question['type'] === 'matrix')
-                                <div class="card shadow-sm mb-3">
-                                    <div class="card-body">
-                                        <div class="row">
-                                            <!-- Rows Section -->
-                                            <div class="col-md-6 border-end pe-4">
-                                                <h5 class="fw-bold mb-3 text-primary">
-                                                    <i class="fas fa-list me-1"></i> Rows
-                                                    @error('questions.' . $index . '.rows')
-                                                        <span class="text-danger fs-6">({{ $message }})</span>
+                                                    @error('questions.' . $index . '.rows.' . $rowIndex . '.text')
+                                                        <div class="text-danger small mt-1">{{ $message }}</div>
                                                     @enderror
-                                                </h5>
-
-                                                <div x-data="{
-                                                    init() {
-                                                        const sortable = new Sortable(this.$el, {
-                                                            animation: 150,
-                                                            ghostClass: 'sortable-ghost',
-                                                            handle: '.row-drag-handle',
-                                                            onEnd: (evt) => {
-                                                                const oldIndex = evt.oldIndex;
-                                                                const newIndex = evt.newIndex;
-                                                                @this.reorderMatrixRows({{ $index }}, oldIndex, newIndex);
-                                                            }
-                                                        });
-                                                    }
-                                                }">
-                                                    @foreach ($question['rows'] as $rowIndex => $row)
-                                                        <div class="mb-3"
-                                                            wire:key="row-{{ $index }}-{{ $rowIndex }}">
-                                                            <div class="input-group">
-                                                                <span
-                                                                    class="row-drag-handle input-group-text bg-light border-end-0"
-                                                                    style="cursor: grab;">
-                                                                    <i class="fas fa-grip-vertical text-muted"></i>
-                                                                </span>
-                                                                <input type="text"
-                                                                    class="form-control @error('questions.' . $index . '.rows.' . $rowIndex . '.text') is-invalid @enderror"
-                                                                    wire:model="questions.{{ $index }}.rows.{{ $rowIndex }}.text"
-                                                                    placeholder="Enter row name">
-                                                                @if ($rowIndex > 0)
-                                                                    <button class="btn btn-outline-danger"
-                                                                        type="button" title="Remove Row"
-                                                                        wire:click="removeMatrixRow({{ $index }}, {{ $rowIndex }})">
-                                                                        <i class="fas fa-trash"></i>
-                                                                    </button>
-                                                                @endif
-                                                            </div>
-                                                            @error('questions.' . $index . '.rows.' . $rowIndex .
-                                                                '.text')
-                                                                <div class="text-danger small mt-1">{{ $message }}
-                                                                </div>
-                                                            @enderror
-                                                        </div>
-                                                    @endforeach
                                                 </div>
+                                            @endforeach
 
-                                                <button type="button" class="btn btn-success btn-sm mt-2"
-                                                    wire:click="addMatrixRow({{ $index }})">
-                                                    <i class="fas fa-plus me-1"></i> Add Row
-                                                </button>
-                                            </div>
+                                            <button type="button" class="btn btn-success btn-sm mt-2"
+                                                wire:click="addMatrixRow({{ $index }})">
+                                                <i class="fas fa-plus me-1"></i> Add Row
+                                            </button>
+                                        </div>
 
-                                            <!-- Columns Section -->
-                                            <div class="col-md-6 ps-4">
-                                                <h5 class="fw-bold mb-3 text-info">
-                                                    <i class="fas fa-columns me-1"></i> Columns
-                                                    @error('questions.' . $index . '.columns')
-                                                        <span class="text-danger fs-6">({{ $message }})</span>
+                                        <!-- Columns Section -->
+                                        <div class="col-md-6 ps-4">
+                                            <h5 class="fw-bold mb-3 text-info">
+                                                <i class="fas fa-columns me-1"></i> Columns
+                                                @error('questions.' . $index . '.columns')
+                                                    <span class="text-danger fs-6">({{ $message }})</span>
+                                                @enderror
+                                            </h5>
+
+                                            @foreach ($question['columns'] as $colIndex => $col)
+                                                <div class="mb-3">
+                                                    <div class="input-group">
+                                                        <input type="text"
+                                                            class="form-control @error('questions.' . $index . '.columns.' . $colIndex . '.text') is-invalid @enderror"
+                                                            wire:model="questions.{{ $index }}.columns.{{ $colIndex }}.text"
+                                                            placeholder="Enter column name">
+                                                        @if ($colIndex > 0)
+                                                            <button class="btn btn-outline-danger" type="button"
+                                                                title="Remove Column"
+                                                                wire:click="removeMatrixColumn({{ $index }}, {{ $colIndex }})">
+                                                                <i class="fas fa-trash"></i>
+                                                            </button>
+                                                        @endif
+                                                    </div>
+                                                    @error('questions.' . $index . '.columns.' . $colIndex . '.text')
+                                                        <div class="text-danger small mt-1">{{ $message }}</div>
                                                     @enderror
-                                                </h5>
-
-                                                <div x-data="{
-                                                    init() {
-                                                        const sortable = new Sortable(this.$el, {
-                                                            animation: 150,
-                                                            ghostClass: 'sortable-ghost',
-                                                            handle: '.col-drag-handle',
-                                                            onEnd: (evt) => {
-                                                                const oldIndex = evt.oldIndex;
-                                                                const newIndex = evt.newIndex;
-                                                                @this.reorderMatrixColumns({{ $index }}, oldIndex, newIndex);
-                                                            }
-                                                        });
-                                                    }
-                                                }">
-                                                    @foreach ($question['columns'] as $colIndex => $col)
-                                                        <div class="mb-3"
-                                                            wire:key="col-{{ $index }}-{{ $colIndex }}">
-                                                            <div class="input-group">
-                                                                <span
-                                                                    class="col-drag-handle input-group-text bg-light border-end-0"
-                                                                    style="cursor: grab;">
-                                                                    <i class="fas fa-grip-vertical text-muted"></i>
-                                                                </span>
-                                                                <input type="text"
-                                                                    class="form-control @error('questions.' . $index . '.columns.' . $colIndex . '.text') is-invalid @enderror"
-                                                                    wire:model="questions.{{ $index }}.columns.{{ $colIndex }}.text"
-                                                                    placeholder="Enter column name">
-                                                                @if ($colIndex > 0)
-                                                                    <button class="btn btn-outline-danger"
-                                                                        type="button" title="Remove Column"
-                                                                        wire:click="removeMatrixColumn({{ $index }}, {{ $colIndex }})">
-                                                                        <i class="fas fa-trash"></i>
-                                                                    </button>
-                                                                @endif
-                                                            </div>
-                                                            @error('questions.' . $index . '.columns.' . $colIndex .
-                                                                '.text')
-                                                                <div class="text-danger small mt-1">{{ $message }}
-                                                                </div>
-                                                            @enderror
-                                                        </div>
-                                                    @endforeach
                                                 </div>
+                                            @endforeach
 
-                                                <button type="button" class="btn btn-success btn-sm mt-2"
-                                                    wire:click="addMatrixColumn({{ $index }})">
-                                                    <i class="fas fa-plus me-1"></i> Add Column
-                                                </button>
-                                            </div>
+                                            <button type="button" class="btn btn-success btn-sm mt-2"
+                                                wire:click="addMatrixColumn({{ $index }})">
+                                                <i class="fas fa-plus me-1"></i> Add Column
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
-                            @elseif ($question['type'] === 'input')
-                                <div>
-                                    <input type="text" class="w-full p-2 border rounded mt-2"
-                                        wire:model="questions.{{ $index }}.input" placeholder="Enter Input">
-                                </div>
-                            @elseif ($question['type'] === 'file')
-                                <div class="col-md-4">
-                                    <input type="file" class="w-full p-2 border rounded mt-2 form-control">
-                                </div>
-                            @elseif ($question['type'] === 'text')
-                                <div>
-                                    <textarea class="w-full p-2 border rounded mt-2" wire:model="questions.{{ $index }}.text"
-                                        placeholder="Enter Text Here .........."></textarea>
-                                </div>
-                            @elseif ($question['type'] === 'datetime')
-                                <div class="col-md-4">
-                                    <input type="datetime-local" class="w-full border rounded mt-2 form-control"
-                                        wire:model="questions.{{ $index }}.datetime">
-                                </div>
-                            @endif
+                            </div>
+                        @elseif ($question['type'] === 'input')
+                            <div>
+                                <input type="text" class="w-full p-2 border rounded mt-2"
+                                    wire:model="questions.{{ $index }}.input" placeholder="Enter Input">
+                            </div>
+                        @elseif ($question['type'] === 'file')
+                            <div class="col-md-4">
+                                <input type="file" class="w-full p-2 border rounded mt-2 form-control">
+                            </div>
+                        @elseif ($question['type'] === 'text')
+                            <div>
+                                <textarea class="w-full p-2 border rounded mt-2" wire:model="questions.{{ $index }}.text"
+                                    placeholder="Enter Text Here .........."></textarea>
+                            </div>
+                        @elseif ($question['type'] === 'datetime')
+                            <div class="col-md-4">
+                                <input type="datetime-local" class="w-full border rounded mt-2 form-control"
+                                    wire:model="questions.{{ $index }}.datetime">
+                            </div>
+                        @endif
 
-                            <button type="button" class="remove-btn mt-2 text-red-500"
-                                wire:click="removeQuestion({{ $index }}, {{ $question['id'] ?? null }})"
-                                title="Remove {{ Str::title($question['type']) }}">
-                                <i class="fas fa-trash"></i> Remove Question
-                            </button>
-                        </div>
-                    @endforeach
-                </div>
+                        <button type="button" class="remove-btn mt-2 text-red-500"
+                            wire:click="removeQuestion({{ $index }}, {{ $question['id'] }})"
+                            title="Remove {{ Str::title($question['type']) }}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                @endforeach
 
                 @if ($questions)
                     <div class="d-flex justify-content-end gap-2 mb-3">
                         <button type="submit" class="btn btn-primary save-button">
-                            <i class="fas fa-save me-1"></i> Save Survey
+                            Save Survey
                         </button>
                     </div>
                 @else
@@ -465,27 +334,11 @@
             </form>
         </div>
     </div>
-
-    <!-- Include Sortable.js -->
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
-
     <script>
         document.addEventListener('livewire:load', function() {
             Livewire.on('toastr', (event) => {
                 toastr[event.type](event.message);
             });
-
-            // Add drag handle cursor styles
-            const style = document.createElement('style');
-            style.textContent = `
-                .drag-handle:active,
-                .option-drag-handle:active,
-                .row-drag-handle:active,
-                .col-drag-handle:active {
-                    cursor: grabbing !important;
-                }
-            `;
-            document.head.appendChild(style);
         });
     </script>
 </div>
