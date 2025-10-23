@@ -30,7 +30,7 @@ class SurveyLanding extends Component
     }
     public function updateMultilingual()
     {
-        $this->languages = MasterLanguage::get();
+        $this->languages = MasterLanguage::where('code', '!=', 'en')->get();
         $this->is_multilingual = true;
     }
     public function addField()
