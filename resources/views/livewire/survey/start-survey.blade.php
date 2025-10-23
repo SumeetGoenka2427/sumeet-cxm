@@ -172,7 +172,8 @@
                                     rel="noreferrer noopener">
                                     <img src="https://static.wixstatic.com/media/linkedin-icon.png" width="30"
                                         alt="LinkedIn">
-                                </a></li>
+                                </a>
+                            </li>
                         </ul>
                     @endif
                 @endif

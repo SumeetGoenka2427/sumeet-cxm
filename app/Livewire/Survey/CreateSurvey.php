@@ -333,6 +333,7 @@ class CreateSurvey extends Component
 
                 // Handle MCQ/Radio options
                 if (in_array($q['type'], ['mcq', 'radio'])) {
+                    // dd($q['options']);
                     foreach ($q['options'] as $option) {
                         $existingImage = !empty($option['id']) ? Option::where('id', $option['id'])->value('image') : null;
 

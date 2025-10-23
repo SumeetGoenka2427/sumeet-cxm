@@ -8,16 +8,24 @@
             <p class="mb-3">{{ $question['question_text'] }}</p>
             <div class="d-flex flex-column gap-2 radio-toolbar">
                 @foreach ($question['options'] as $option)
-                    <label class="flex items-center space-x-2 cursor-pointer">
+                    <label class="flex flex-column align-items-center cursor-pointer">
                         <input type="radio" name="question_{{ $currentQuestionIndex }}" value="{{ $option['id'] }}"
                             wire:model="currentQuestions.{{ $currentQuestionIndex }}.answer"
-                            wire:change="nextQuestion('{{ $option['id'] }}')" class="hidden">
-                        <span class="" style="background-color: {{ $survey['button_color'] }}; color: white;">
+                            wire:change="nextQuestion('{{ $option['id'] }}')" class="d-none">
+
+                        <span class="p-2 rounded"
+                            style="background-color: {{ $survey['button_color'] }}; color: white; display: inline-block;">
                             {{ $option['option'] }}
                         </span>
                     </label>
+                    @if (!empty($option['image']))
+                        <div class="p-2 border rounded shadow-sm mb-2 d-inline-block bg-white"
+                            style="border-color: #ddd; width: 160px;">
+                            <img src="{{ Storage::url($option['image']) }}" alt="Option Image"
+                                class="img-fluid rounded" style="max-height: 130px; object-fit: contain;">
+                        </div>
+                    @endif
                 @endforeach
-
                 @error("currentQuestions.{$currentQuestionIndex}.answer")
                     <div class="text-danger mt-2">{{ $message }}</div>
                 @enderror
@@ -37,7 +45,13 @@
                         </span>
                     </label>
                 @endforeach
-
+                @if (!empty($option['image']))
+                    <div class="p-2 border rounded shadow-sm mb-2 d-inline-block bg-white"
+                        style="border-color: #ddd; width: 160px;">
+                        <img src="{{ Storage::url($option['image']) }}" alt="Option Image" class="img-fluid rounded"
+                            style="max-height: 130px; object-fit: contain;">
+                    </div>
+                @endif
                 @error("currentQuestions.{$currentQuestionIndex}.selected")
                     <div class="text-danger mt-2">{{ $message }}</div>
                 @enderror
@@ -83,8 +97,6 @@
                     @endforeach
                 </div>
             @endif
-
-
         </div>
     @elseif($question['type'] === 'nps')
         <p class="mb-4">{{ $question['question_text'] }}</p>

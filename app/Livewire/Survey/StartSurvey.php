@@ -97,8 +97,7 @@ class StartSurvey extends Component
             ]);
 
             $this->otpVerificationField = true;
-            $this->otpTimer = 60; // start 1-minute countdown
-
+            $this->otpTimer = 60;
             $this->js("toastr.success('OTP sent to $number')");
         } else {
             $this->js("toastr.error('Failed to send OTP. Please try again.')");
@@ -269,7 +268,7 @@ class StartSurvey extends Component
             return [
                 'id' => $option->id,
                 'option' => $text,
-                'image' => $option->image,
+                'image' => $option->image ?? null,
             ];
         })->toArray();
     }
