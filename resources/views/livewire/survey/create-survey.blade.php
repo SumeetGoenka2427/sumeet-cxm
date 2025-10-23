@@ -48,33 +48,32 @@
 
         .drag-handle {
             cursor: grab;
-            color: #6b7280;
-            transition: all 0.2s ease;
-            padding: 8px;
-            border-radius: 4px;
+            color: #9ca3af;
+            /* subtle gray */
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            border-radius: 6px;
+            transition: all 0.2s ease-in-out;
         }
 
         .drag-handle:hover {
             color: #374151;
-            background: #f3f4f6;
+            /* darker on hover */
+            background-color: #f3f4f6;
+            /* light hover background */
+            transform: scale(1.1);
         }
 
         .drag-handle:active {
             cursor: grabbing;
+            color: #111827;
         }
 
-        .option-drag-handle,
-        .row-drag-handle,
-        .col-drag-handle {
-            cursor: grab;
-            color: #9ca3af;
-            transition: color 0.2s;
-        }
-
-        .option-drag-handle:hover,
-        .row-drag-handle:hover,
-        .col-drag-handle:hover {
-            color: #374151;
+        h5.d-flex {
+            margin-bottom: 0.75rem;
         }
 
         .dragging {
@@ -110,17 +109,19 @@
                         <div class="p-4 border rounded shadow-sm mb-4 bg-light position-relative"
                             wire:key="question-{{ $question['id'] ?? $index }}">
 
-                            <!-- Question Drag Handle -->
-                            <div class="question-drag-handle position-absolute top-3 right-12 p-2 rounded"
-                                title="Drag to reorder question">
-                                <i class="fas fa-grip-vertical text-muted"></i>
-                            </div>
-
+                            <!-- Drag Handle -->
                             <input name="page_number" type="hidden" value={{ $question['page_number'] ?? null }}>
                             <input name="survey_page_id" type="hidden" value={{ $question['survey_page_id'] ?? null }}>
-                            <h5 class="mb-3 text-capitalize">
-                                <i class="fas fa-question-circle text-primary me-2"></i>
-                                {{ ucfirst($question['type']) }} Question
+
+                            <h5 class="mb-3 text-capitalize d-flex justify-content-between align-items-center">
+                                <span>
+                                    {{ ucfirst($question['type']) }} Question
+                                    <small class="text-muted ms-2">#{{ $index + 1 }}</small>
+                                </span>
+
+                                <div class="drag-handle" title="Drag to reorder">
+                                    <i class="fas fa-grip-vertical"></i>
+                                </div>
                             </h5>
 
                             <textarea class="form-control mb-3 @error('questions.' . $index . '.question_text') is-invalid @enderror" rows="2"
