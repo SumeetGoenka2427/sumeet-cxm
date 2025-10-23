@@ -87,8 +87,7 @@ class SurveyList extends Component
 
 
         if ($this->detailedPage == '1') {
-
-            $redirectUrl = 'survey-landing';
+            $redirectUrl = 'survey-other-config';
         } else {
             $redirectUrl = 'create-survey';
         }
