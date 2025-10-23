@@ -124,7 +124,12 @@ class CreateSurvey extends Component
         $this->fontColor = $data['fontColor'];
         $this->buttonColor = $data['buttonColor'];
     }
-
+    public function reorderQuestions($oldIndex, $newIndex)
+    {
+        $question = array_splice($this->questions, $oldIndex, 1)[0];
+        array_splice($this->questions, $newIndex, 0, [$question]);
+        $this->js("toastr.info('Question order updated!')");
+    }
     public function addQuestion($type, $page)
     {
         $question = [
@@ -171,13 +176,13 @@ class CreateSurvey extends Component
     // In CreateSurvey.php
     public function handleQuestionDrop(string $type)
     {
+
         if (!$type) return;
 
         $page = [
             'id' => $this->pages[0]['id'] ?? null,
             'page_number' => $this->pages[0]['page_number'] ?? 1,
         ];
-
         $this->addQuestion($type, $page);
     }
 
@@ -216,6 +221,7 @@ class CreateSurvey extends Component
 
     public function removeOption($questionIndex, $optionIndex)
     {
+
         $removedOption = $this->questions[$questionIndex]['options'][$optionIndex] ?? null;
 
         if (!empty($removedOption['id'])) {

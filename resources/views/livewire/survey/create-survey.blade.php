@@ -31,19 +31,17 @@
         /* Drag and Drop Styles */
         .sortable-ghost {
             opacity: 0.4;
-            background: #c8ebfb !important;
-            border: 2px dashed #3b82f6 !important;
+            background: #c8ebfb;
         }
 
         .sortable-chosen {
-            background: #f0f9ff !important;
+            background: #f0f9ff;
             transform: rotate(2deg);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
         }
 
         .sortable-drag {
-            background: #e3f2fd !important;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+            background: #e3f2fd;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
         }
 
         .drag-handle {
@@ -83,8 +81,8 @@
 
     <div class="dashboardMain" style=" padding: 78px 10px 10px 270px;">
         <div class="container-fluid">
+
             <form wire:submit.prevent="saveSurvey" class="mt-4 space-y-4 text-black">
-                <!-- Questions Drag & Drop Container -->
                 <div x-data="{
                     init() {
                         const sortable = new Sortable(this.$el, {
@@ -92,19 +90,23 @@
                             ghostClass: 'sortable-ghost',
                             chosenClass: 'sortable-chosen',
                             dragClass: 'sortable-drag',
-                            handle: '.question-drag-handle',
-                            onStart: function(evt) {
-                                evt.item.classList.add('dragging');
-                            },
+                            handle: '.drag-handle',
                             onEnd: (evt) => {
-                                evt.item.classList.remove('dragging');
+                                const items = Array.from(this.$el.children).map((child, index) => {
+                                    return {
+                                        oldIndex: index,
+                                        element: child
+                                    };
+                                });
+                
                                 const oldIndex = evt.oldIndex;
                                 const newIndex = evt.newIndex;
+                
                                 @this.reorderQuestions(oldIndex, newIndex);
                             }
                         });
                     }
-                }" class="space-y-4" id="questions-container">
+                }" class="space-y-4">
                     @foreach ($questions as $index => $question)
                         <div class="p-4 border rounded shadow-sm mb-4 bg-light position-relative"
                             wire:key="question-{{ $question['id'] ?? $index }}">
@@ -132,8 +134,6 @@
 
                             @if ($question['type'] === 'nps')
                                 <div class="row align-items-center mb-3">
-
-                                    <!-- Rating Scale Selector -->
                                     <div class="col-md-5">
                                         <label class="form-label fw-bold">
                                             <i class="fas fa-sliders-h me-1"></i> Rating Scale
@@ -155,7 +155,6 @@
                                         </select>
                                     </div>
 
-                                    <!-- Reverse Rating Toggle -->
                                     <div class="col-md-4 mt-3 mt-md-0">
                                         <label class="form-label fw-bold">
                                             <i class="fas fa-random me-1"></i> Reverse Rating
@@ -169,10 +168,9 @@
                                     </div>
                                 </div>
 
-                                <!-- Live Preview -->
                                 <div class="p-3 border rounded bg-white">
                                     <strong class="d-block mb-2 text-muted">
-                                        <i class="fas fa-eye me-1"></i> Live Preview
+                                        {{-- <i class="fas fa-eye me-1"></i> Live Preview --}}
                                     </strong>
 
                                     @livewire(
@@ -187,15 +185,27 @@
                                 </div>
                             @elseif (in_array($question['type'], ['mcq', 'radio']))
                                 <div class="p-3 border rounded shadow-sm bg-light">
-                                    <!-- Options Drag & Drop Container -->
-                                    <div x-data="sortableOptions({{ $index }})" class="row g-3">
+                                    <div x-data="{
+                                        init() {
+                                            const sortable = new Sortable(this.$el, {
+                                                animation: 150,
+                                                ghostClass: 'sortable-ghost',
+                                                handle: '.option-drag-handle',
+                                                onEnd: (evt) => {
+                                                    const oldIndex = evt.oldIndex;
+                                                    const newIndex = evt.newIndex;
+                                                    @this.reorderOptions({{ $index }}, oldIndex, newIndex);
+                                                }
+                                            });
+                                        }
+                                    }" class="row g-3">
                                         @foreach ($question['options'] as $optionIndex => $option)
                                             <div class="col-md-4"
                                                 wire:key="option-{{ $question['id'] ?? $index }}-{{ $optionIndex }}">
                                                 <div class="card position-relative shadow-sm">
                                                     <!-- Option Drag Handle -->
-                                                    <div class="option-drag-handle position-absolute top-2 left-2 p-2 rounded"
-                                                        title="Drag to reorder option">
+                                                    <div class="option-drag-handle position-absolute top-2 left-2 p-1 rounded text-muted"
+                                                        title="Drag to reorder options">
                                                         <i class="fas fa-grip-vertical fa-xs"></i>
                                                     </div>
 
@@ -208,7 +218,7 @@
                                                         </button>
                                                     @endif
 
-                                                    <div class="card-body" style="padding-left: 2.5rem;">
+                                                    <div class="card-body" style="padding-left: 2rem;">
                                                         <label class="form-label fw-bold">Option
                                                             {{ $optionIndex + 1 }}</label>
                                                         <input type="text"
@@ -237,8 +247,8 @@
                                                         <input type="file"
                                                             wire:model="questions.{{ $index }}.options.{{ $optionIndex }}.image"
                                                             class="form-control @error('questions.' . $index . '.options.' . $optionIndex . '.image') is-invalid @enderror">
-                                                        @error('questions.' . $index .
-                                                            '.options.{{ $optionIndex }}.image')
+                                                        @error('questions.' . $index . '.options.' . $optionIndex .
+                                                            '.image')
                                                             <div class="error-message mb-3">{{ $message }}</div>
                                                         @enderror
                                                     </div>
@@ -259,7 +269,6 @@
                             @elseif ($question['type'] === 'rating')
                                 <div class="card shadow-sm mb-3">
                                     <div class="card-body">
-
                                         <div class="mb-3">
                                             <label class="form-label fw-bold">
                                                 <i class="fas fa-sliders-h me-1 text-primary"></i> Select Scale
@@ -316,7 +325,7 @@
                                 <div class="card shadow-sm mb-3">
                                     <div class="card-body">
                                         <div class="row">
-                                            <!-- Rows Section with Drag & Drop -->
+                                            <!-- Rows Section -->
                                             <div class="col-md-6 border-end pe-4">
                                                 <h5 class="fw-bold mb-3 text-primary">
                                                     <i class="fas fa-list me-1"></i> Rows
@@ -330,21 +339,15 @@
                                                         const sortable = new Sortable(this.$el, {
                                                             animation: 150,
                                                             ghostClass: 'sortable-ghost',
-                                                            chosenClass: 'sortable-chosen',
-                                                            dragClass: 'sortable-drag',
                                                             handle: '.row-drag-handle',
-                                                            onStart: function(evt) {
-                                                                evt.item.classList.add('dragging');
-                                                            },
                                                             onEnd: (evt) => {
-                                                                evt.item.classList.remove('dragging');
                                                                 const oldIndex = evt.oldIndex;
                                                                 const newIndex = evt.newIndex;
                                                                 @this.reorderMatrixRows({{ $index }}, oldIndex, newIndex);
                                                             }
                                                         });
                                                     }
-                                                }" id="rows-container-{{ $index }}">
+                                                }">
                                                     @foreach ($question['rows'] as $rowIndex => $row)
                                                         <div class="mb-3"
                                                             wire:key="row-{{ $index }}-{{ $rowIndex }}">
@@ -381,7 +384,7 @@
                                                 </button>
                                             </div>
 
-                                            <!-- Columns Section with Drag & Drop -->
+                                            <!-- Columns Section -->
                                             <div class="col-md-6 ps-4">
                                                 <h5 class="fw-bold mb-3 text-info">
                                                     <i class="fas fa-columns me-1"></i> Columns
@@ -395,22 +398,15 @@
                                                         const sortable = new Sortable(this.$el, {
                                                             animation: 150,
                                                             ghostClass: 'sortable-ghost',
-                                                            chosenClass: 'sortable-chosen',
-                                                            dragClass: 'sortable-drag',
                                                             handle: '.col-drag-handle',
-                                                            onStart: function(evt) {
-                                                                evt.item.classList.add('dragging');
-                                                            },
                                                             onEnd: (evt) => {
-                                                                evt.item.classList.remove('dragging');
                                                                 const oldIndex = evt.oldIndex;
                                                                 const newIndex = evt.newIndex;
                                                                 @this.reorderMatrixColumns({{ $index }}, oldIndex, newIndex);
                                                             }
                                                         });
                                                     }
-                                                }"
-                                                    id="columns-container-{{ $index }}">
+                                                }">
                                                     @foreach ($question['columns'] as $colIndex => $col)
                                                         <div class="mb-3"
                                                             wire:key="col-{{ $index }}-{{ $colIndex }}">
@@ -470,15 +466,15 @@
                                 </div>
                             @endif
 
-                            <button type="button"
-                                class="remove-btn mt-2 text-red-500 position-absolute top-3 right-3"
-                                wire:click="removeQuestion({{ $index }}, {{ $question['id'] }})"
+                            <button type="button" class="remove-btn mt-2 text-red-500"
+                                wire:click="removeQuestion({{ $index }}, {{ $question['id'] ?? null }})"
                                 title="Remove {{ Str::title($question['type']) }}">
-                                <i class="fas fa-trash"></i>
+                                <i class="fas fa-trash"></i> Remove Question
                             </button>
                         </div>
                     @endforeach
                 </div>
+
                 {{-- Drop Zone for new questions --}}
                 <div id="drop-zone" class="border border-primary rounded p-4 text-center mb-4"
                     ondragover="event.preventDefault()" ondrop="handleQuestionDrop(event)">
@@ -486,14 +482,13 @@
                         🧩 Drag and drop question types here or use the “+” button on the left.
                     </p>
                 </div>
+
                 @if ($questions)
                     <div class="d-flex justify-content-end gap-2 mb-3">
                         <button type="submit" class="btn btn-primary save-button">
-                            Save Survey
+                            <i class="fas fa-save me-1"></i> Save Survey
                         </button>
                     </div>
-                @else
-                    <h3>Please select Question to create Survey</h3>
                 @endif
             </form>
         </div>
@@ -507,19 +502,20 @@
             Livewire.on('toastr', (event) => {
                 toastr[event.type](event.message);
             });
-        });
 
-        // Prevent text selection while dragging
-        document.addEventListener('mousedown', function(e) {
-            if (e.target.closest('.drag-handle') ||
-                e.target.closest('.option-drag-handle') ||
-                e.target.closest('.row-drag-handle') ||
-                e.target.closest('.col-drag-handle')) {
-                e.preventDefault();
-            }
+            // Add drag handle cursor styles
+            const style = document.createElement('style');
+            style.textContent = `
+                .drag-handle:active,
+                .option-drag-handle:active,
+                .row-drag-handle:active,
+                .col-drag-handle:active {
+                    cursor: grabbing !important;
+                }
+            `;
+            document.head.appendChild(style);
         });
     </script>
-    
     @push('scripts')
         <script>
             function handleQuestionDrop(event) {
@@ -549,4 +545,5 @@
             });
         </script>
     @endpush
+
 </div>
