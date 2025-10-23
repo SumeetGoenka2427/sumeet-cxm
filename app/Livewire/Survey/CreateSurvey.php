@@ -45,7 +45,6 @@ class CreateSurvey extends Component
     public function mount($surveyId)
     {
         $this->surveyId = $surveyId;
-
         $survey = Survey::with('questions.options')->findOrFail($surveyId);
 
         $this->font = $survey->font ?? 'Arial';
@@ -117,6 +116,44 @@ class CreateSurvey extends Component
         })->toArray();
     }
 
+    // Drag and Drop Methods
+    public function reorderQuestions($oldIndex, $newIndex)
+    {
+        $question = array_splice($this->questions, $oldIndex, 1)[0];
+        array_splice($this->questions, $newIndex, 0, [$question]);
+
+        $this->js("toastr.info('Question order updated!')");
+    }
+
+    public function reorderOptions($questionIndex, $oldIndex, $newIndex)
+    {
+        $options = $this->questions[$questionIndex]['options'];
+        $option = array_splice($options, $oldIndex, 1)[0];
+        array_splice($options, $newIndex, 0, [$option]);
+
+        $this->questions[$questionIndex]['options'] = $options;
+        $this->js("toastr.info('Option order updated!')");
+    }
+
+    public function reorderMatrixRows($questionIndex, $oldIndex, $newIndex)
+    {
+        $rows = $this->questions[$questionIndex]['rows'];
+        $row = array_splice($rows, $oldIndex, 1)[0];
+        array_splice($rows, $newIndex, 0, [$row]);
+
+        $this->questions[$questionIndex]['rows'] = $rows;
+        $this->js("toastr.info('Matrix row order updated!')");
+    }
+
+    public function reorderMatrixColumns($questionIndex, $oldIndex, $newIndex)
+    {
+        $columns = $this->questions[$questionIndex]['columns'];
+        $column = array_splice($columns, $oldIndex, 1)[0];
+        array_splice($columns, $newIndex, 0, [$column]);
+
+        $this->questions[$questionIndex]['columns'] = $columns;
+        $this->js("toastr.info('Matrix column order updated!')");
+    }
 
     public function updateSurveyStyles($data)
     {
@@ -146,6 +183,7 @@ class CreateSurvey extends Component
             $question['rating_scale'] = 5;
             $question['rating_design'] = 'buttons';
         }
+
         if ($type === 'matrix') {
             $question['rows'] = [
                 ['id' => null, 'text' => ''],
@@ -166,6 +204,7 @@ class CreateSurvey extends Component
         }
 
         $this->questions[] = $question;
+        $this->js("toastr.success('Question added successfully!')");
     }
 
     // In CreateSurvey.php
@@ -208,10 +247,10 @@ class CreateSurvey extends Component
         $this->questions = array_values($this->questions);
     }
 
-
     public function addOption($questionIndex)
     {
         $this->questions[$questionIndex]['options'][] = ['id' => '', 'text' => '', 'image' => null];
+        $this->js("toastr.success('Option added successfully!')");
     }
 
     public function removeOption($questionIndex, $optionIndex)
@@ -230,6 +269,7 @@ class CreateSurvey extends Component
 
         unset($this->questions[$questionIndex]['options'][$optionIndex]);
         $this->questions[$questionIndex]['options'] = array_values($this->questions[$questionIndex]['options']);
+        $this->js("toastr.info('Option removed successfully!')");
     }
 
     public function updateRatingScale($index, $scale)
@@ -262,12 +302,13 @@ class CreateSurvey extends Component
             'id' => null,
             'text' => '',
         ];
+        $this->js("toastr.success('Matrix row added successfully!')");
     }
+
     public function removeMatrixRow($index, $rowIndex)
     {
         $row = $this->questions[$index]['rows'][$rowIndex];
         if (!empty($row['id'])) {
-
             Option::where('id', $row['id'])->delete();
             $this->js("toastr.info('Matrix row deleted successfully.')");
         }
@@ -281,8 +322,8 @@ class CreateSurvey extends Component
             'id' => null,
             'text' => '',
         ];
+        $this->js("toastr.success('Matrix column added successfully!')");
     }
-
 
     public function removeMatrixColumn($index, $colIndex)
     {
@@ -303,7 +344,6 @@ class CreateSurvey extends Component
             'questions.*.type' => 'required|in:text,input,file,datetime,nps,mcq,radio,rating,matrix',
             'questions.*.options' => 'required_if:questions.*.type,mcq,radio|array|min:2',
             'questions.*.options.*.text' => 'required_if:questions.*.type,mcq,radio|string|min:1',
-            // 'questions.*.options.*.image' => 'nullable|image|max:2048',
             'questions.*.rows' => 'required_if:questions.*.type,matrix|array|min:1',
             'questions.*.rows.*.text' => 'required_if:questions.*.type,matrix|string|min:1',
             'questions.*.columns' => 'required_if:questions.*.type,matrix|array|min:1',
@@ -320,23 +360,17 @@ class CreateSurvey extends Component
             'questions.*.rows.*.text.required_if' => 'Row text is required.',
             'questions.*.columns.*.text.required_if' => 'Column text is required.',
         ]);
+
         DB::beginTransaction();
 
         try {
-            // Validate the request data
-
-
-            $sort_order = 0;
-
-            foreach ($this->questions as $q) {
-                $sort_order++;
-
+            foreach ($this->questions as $sort_order => $q) {
                 $question = Question::updateOrCreate(
                     ['id' => $q['id'] ?? null],
                     [
                         'survey_id' => $this->surveyId,
                         'type' => $q['type'],
-                        'sort_order' => $sort_order,
+                        'sort_order' => $sort_order + 1, // Update sort order based on drag & drop
                         'question' => $q['question_text'],
                         'scale' => $q['rating_scale'] ?? null,
                         'design' => $q['rating_design'] ?? null,
@@ -348,8 +382,7 @@ class CreateSurvey extends Component
 
                 // Handle MCQ/Radio options
                 if (in_array($q['type'], ['mcq', 'radio'])) {
-                    // dd($q['options']);
-                    foreach ($q['options'] as $option) {
+                    foreach ($q['options'] as $optionIndex => $option) {
                         $existingImage = !empty($option['id']) ? Option::where('id', $option['id'])->value('image') : null;
 
                         $data = [
@@ -357,6 +390,7 @@ class CreateSurvey extends Component
                             'option'      => $option['text'] ?? '',
                             'option_type' => $q['type'] ?? '',
                             'image'       => $existingImage,
+                            'sort_order'  => $optionIndex, // Maintain drag & drop order
                         ];
 
                         if (isset($option['image']) && is_object($option['image'])) {
@@ -372,8 +406,7 @@ class CreateSurvey extends Component
 
                 // Handle Matrix Question
                 if ($q['type'] === 'matrix') {
-                    // dd($q);
-                    foreach ($q['rows'] as $row) {
+                    foreach ($q['rows'] as $rowIndex => $row) {
                         $rowText = is_array($row) ? $row['text'] : $row;
                         $rowId = is_array($row) ? $row['id'] ?? null : null;
 
@@ -384,11 +417,12 @@ class CreateSurvey extends Component
                                 'option'      => $rowText,
                                 'option_type' => 'matrix_row',
                                 'image'       => null,
+                                'sort_order'  => $rowIndex, // Maintain drag & drop order
                             ]
                         );
                     }
 
-                    foreach ($q['columns'] as $col) {
+                    foreach ($q['columns'] as $colIndex => $col) {
                         $colText = is_array($col) ? $col['text'] : $col;
                         $colId = is_array($col) ? $col['id'] ?? null : null;
 
@@ -399,6 +433,7 @@ class CreateSurvey extends Component
                                 'option'      => $colText,
                                 'option_type' => 'matrix_column',
                                 'image'       => null,
+                                'sort_order'  => $colIndex, // Maintain drag & drop order
                             ]
                         );
                     }
@@ -420,8 +455,6 @@ class CreateSurvey extends Component
             $this->js("toastr.error('Something went wrong while saving. Please try again.')");
         }
     }
-
-
 
     public function render()
     {
