@@ -158,17 +158,17 @@
                     @if ($socialSection)
                         <ul class="mpGTIt"
                             style="background-color: {{ $survey->otherConfig->footer_color ?? '#457d58' }}">
-                            <li><a href="{{ $survey->otherConfig->instagram }}" target="_blank"
+                            <li><a href="{{ $survey->otherConfig->instagram ?? null }}" target="_blank"
                                     rel="noreferrer noopener">
                                     <img src="https://static.wixstatic.com/media/instagram-icon.png" width="30"
                                         alt="Instagram">
                                 </a></li>
-                            <li><a href="{{ $survey->otherConfig->facebook }}" target="_blank"
+                            <li><a href="{{ $survey->otherConfig->facebook ?? null }}" target="_blank"
                                     rel="noreferrer noopener">
                                     <img src="https://static.wixstatic.com/media/facebook-icon.png" width="30"
                                         alt="Facebook">
                                 </a></li>
-                            <li><a href="{{ $survey->otherConfig->linkedin }}" target="_blank"
+                            <li><a href="{{ $survey->otherConfig->linkedin ?? null }}" target="_blank"
                                     rel="noreferrer noopener">
                                     <img src="https://static.wixstatic.com/media/linkedin-icon.png" width="30"
                                         alt="LinkedIn">
