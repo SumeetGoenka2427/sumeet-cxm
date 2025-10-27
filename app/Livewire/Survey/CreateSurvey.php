@@ -31,15 +31,17 @@ class CreateSurvey extends Component
     ];
 
     public $suggestedQuestions = [
-        'nps' => ['How likely are you to recommend us to a friend or colleague?'],
-        'mcq' => ['Which of the following services have you used?'],
-        'radio' => ['How satisfied are you with our service?'],
-        'rating' => ['Rate your overall experience.'],
-        'matrix' => ['Evaluate the following aspects of our service.'],
-        'input' => ['What is your name?'],
-        'file' => ['Please upload your resume.'],
-        'text' => ['Please share your feedback.'],
-        'datetime' => ['When would you prefer the appointment?'],
+        'nps' => ['How likely are you to recommend our company to a friend or colleague?'],
+        'mcq' => ['Which of the following services have you used from us?'],
+        'radio' => ['How satisfied are you with the quality of our products?'],
+        'rating' => ['Please rate your overall experience with our service.'],
+        'matrix' => ['Please evaluate the following aspects of our service.'],
+        'input' => ['What is your full name?'],
+        'file' => ['Please upload any supporting documents (if applicable).'],
+        'text' => ['Please share your detailed feedback or suggestions.'],
+        'datetime' => ['When would you prefer to schedule your appointment?'],
+        'csat' => ['How satisfied are you with your recent interaction or purchase?'],
+        'ces' => ['How easy was it to get your issue resolved with us today?'],
     ];
 
     public function mount($surveyId)
@@ -79,6 +81,18 @@ class CreateSurvey extends Component
             if ($question->type === 'nps') {
                 $q['rating_scale'] = $question->scale ?? 10;
                 $q['rating_design'] = $question->design ?? false;
+            }
+
+            if ($question->type === 'csat') {
+                $q['rating_scale'] = $question->scale ?? 5;
+                $q['rating_design'] = $question->design ?? 'stars';
+                $q['reverse_order'] = $question->reverse_order ?? false;
+            }
+
+            if ($question->type === 'ces') {
+                $q['rating_scale'] = $question->scale ?? 7;
+                $q['rating_design'] = $question->design ?? 'buttons';
+                $q['reverse_order'] = $question->reverse_order ?? false;
             }
 
             if ($question->type === 'matrix') {
@@ -151,6 +165,7 @@ class CreateSurvey extends Component
             $question['rating_scale'] = 5;
             $question['rating_design'] = 'buttons';
         }
+
         if ($type === 'matrix') {
             $question['rows'] = [
                 ['id' => null, 'text' => ''],
@@ -170,10 +185,19 @@ class CreateSurvey extends Component
             $question['rating_scale'] = '1';
         }
 
+        if ($type === 'csat') {
+            $question['rating_scale'] = 5;
+            $question['rating_design'] = 'emoji';
+        }
+
+        if ($type === 'ces') {
+            $question['rating_scale'] = 7;
+            $question['rating_design'] = 'buttons';
+        }
+
         $this->questions[] = $question;
     }
 
-    // In CreateSurvey.php
     public function handleQuestionDrop(string $type)
     {
 
@@ -213,7 +237,6 @@ class CreateSurvey extends Component
         $this->questions = array_values($this->questions);
     }
 
-
     public function addOption($questionIndex)
     {
         $this->questions[$questionIndex]['options'][] = ['id' => '', 'text' => '', 'image' => null];
@@ -236,6 +259,20 @@ class CreateSurvey extends Component
 
         unset($this->questions[$questionIndex]['options'][$optionIndex]);
         $this->questions[$questionIndex]['options'] = array_values($this->questions[$questionIndex]['options']);
+    }
+
+    public function updateRatingSettings($index, $field, $value)
+    {
+        if (!isset($this->questions[$index])) return;
+
+        switch ($field) {
+            case 'scale':
+                $this->questions[$index]['rating_scale'] = $value;
+                break;
+            case 'design':
+                $this->questions[$index]['rating_design'] = $value;
+                break;
+        }
     }
 
     public function updateRatingScale($index, $scale)
