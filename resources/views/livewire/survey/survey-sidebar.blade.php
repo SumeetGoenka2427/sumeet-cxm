@@ -85,7 +85,7 @@
         @endif --}}
     </div>
 
-    <script>
+    {{-- <script>
         document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.draggable-question').forEach(item => {
                 item.addEventListener('dragstart', e => {
@@ -93,5 +93,5 @@
                 });
             });
         });
-    </script>
+    </script> --}}
 </div>

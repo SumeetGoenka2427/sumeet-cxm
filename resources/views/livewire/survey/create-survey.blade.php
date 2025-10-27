@@ -78,35 +78,10 @@
             cursor: grabbing !important;
         }
     </style>
-
     <div class="dashboardMain mainSection" style=" padding: 68px 0px 10px 260px;">
         <div class="container-fluid">
-
             <form wire:submit.prevent="saveSurvey" class="space-y-4 text-black">
-                <div x-data="{
-                    init() {
-                        const sortable = new Sortable(this.$el, {
-                            animation: 150,
-                            ghostClass: 'sortable-ghost',
-                            chosenClass: 'sortable-chosen',
-                            dragClass: 'sortable-drag',
-                            handle: '.drag-handle',
-                            onEnd: (evt) => {
-                                const items = Array.from(this.$el.children).map((child, index) => {
-                                    return {
-                                        oldIndex: index,
-                                        element: child
-                                    };
-                                });
-
-                                const oldIndex = evt.oldIndex;
-                                const newIndex = evt.newIndex;
-
-                                @this.reorderQuestions(oldIndex, newIndex);
-                            }
-                        });
-                    }
-                }" class="space-y-4">
+                <div class="space-y-4">
                     @foreach ($questions as $index => $question)
                         <div class="cardBox position-relative surveyForm mb-3"
                             wire:key="question-{{ $question['id'] ?? $index }}">
@@ -115,15 +90,16 @@
                             <input name="page_number" type="hidden" value={{ $question['page_number'] ?? null }}>
                             <input name="survey_page_id" type="hidden" value={{ $question['survey_page_id'] ?? null }}>
 
-                            <h5 class="mb-3 fs-5 fw-semibold text-capitalize d-flex justify-content-between align-items-center">
+                            <h5
+                                class="mb-3 fs-5 fw-semibold text-capitalize d-flex justify-content-between align-items-center">
                                 <span>
                                     {{ ucfirst($question['type']) }} Question
                                     <small class="text-muted ms-2">#{{ $index + 1 }}</small>
                                 </span>
 
-                                <div class="drag-handle" title="Drag to reorder">
+                                {{-- <div class="drag-handle" title="Drag to reorder">
                                     <i class="fas fa-grip-vertical"></i>
-                                </div>
+                                </div> --}}
                             </h5>
 
                             <textarea class="form-control mb-3 @error('questions.' . $index . '.question_text') is-invalid @enderror" rows="2"
@@ -163,7 +139,7 @@
                                             <input class="form-check-input d-none" type="checkbox" id="flipCheck"
                                                 wire:change="updateNPSReverseRating({{ $index }}, $event.target.checked)"
                                                 {{ $question['rating_design'] ?? false ? 'checked' : '' }}>
-                                                <label for="flipCheck" class="toggleSwitch"></label>
+                                            <label for="flipCheck" class="toggleSwitch"></label>
                                             <span class="ms-2 small text-muted">Flip score order</span>
                                         </div>
                                     </div>
@@ -186,29 +162,16 @@
                                 </div>
                             @elseif (in_array($question['type'], ['mcq', 'radio']))
                                 <div class="p-3 border rounded shadow-sm bg-light">
-                                    <div x-data="{
-                                        init() {
-                                            const sortable = new Sortable(this.$el, {
-                                                animation: 150,
-                                                ghostClass: 'sortable-ghost',
-                                                handle: '.option-drag-handle',
-                                                onEnd: (evt) => {
-                                                    const oldIndex = evt.oldIndex;
-                                                    const newIndex = evt.newIndex;
-                                                    @this.reorderOptions({{ $index }}, oldIndex, newIndex);
-                                                }
-                                            });
-                                        }
-                                    }" class="row g-3">
+                                    <div class="row g-3">
                                         @foreach ($question['options'] as $optionIndex => $option)
                                             <div class="col-md-4"
                                                 wire:key="option-{{ $question['id'] ?? $index }}-{{ $optionIndex }}">
                                                 <div class="card position-relative shadow-sm">
                                                     <!-- Option Drag Handle -->
-                                                    <div class="option-drag-handle position-absolute top-2 left-2 p-1 rounded text-muted"
+                                                    {{-- <div class="option-drag-handle position-absolute top-2 left-2 p-1 rounded text-muted"
                                                         title="Drag to reorder options">
                                                         <i class="fas fa-grip-vertical fa-xs"></i>
-                                                    </div>
+                                                    </div> --}}
 
                                                     @if ($optionIndex > 1)
                                                         <button type="button"
@@ -335,20 +298,7 @@
                                                     @enderror
                                                 </h5>
 
-                                                <div x-data="{
-                                                    init() {
-                                                        const sortable = new Sortable(this.$el, {
-                                                            animation: 150,
-                                                            ghostClass: 'sortable-ghost',
-                                                            handle: '.row-drag-handle',
-                                                            onEnd: (evt) => {
-                                                                const oldIndex = evt.oldIndex;
-                                                                const newIndex = evt.newIndex;
-                                                                @this.reorderMatrixRows({{ $index }}, oldIndex, newIndex);
-                                                            }
-                                                        });
-                                                    }
-                                                }">
+                                                <div>
                                                     @foreach ($question['rows'] as $rowIndex => $row)
                                                         <div class="mb-3"
                                                             wire:key="row-{{ $index }}-{{ $rowIndex }}">
@@ -394,29 +344,16 @@
                                                     @enderror
                                                 </h5>
 
-                                                <div x-data="{
-                                                    init() {
-                                                        const sortable = new Sortable(this.$el, {
-                                                            animation: 150,
-                                                            ghostClass: 'sortable-ghost',
-                                                            handle: '.col-drag-handle',
-                                                            onEnd: (evt) => {
-                                                                const oldIndex = evt.oldIndex;
-                                                                const newIndex = evt.newIndex;
-                                                                @this.reorderMatrixColumns({{ $index }}, oldIndex, newIndex);
-                                                            }
-                                                        });
-                                                    }
-                                                }">
+                                                <div>
                                                     @foreach ($question['columns'] as $colIndex => $col)
                                                         <div class="mb-3"
                                                             wire:key="col-{{ $index }}-{{ $colIndex }}">
                                                             <div class="input-group">
-                                                                <span
+                                                                {{-- <span
                                                                     class="col-drag-handle input-group-text bg-light border-end-0"
                                                                     style="cursor: grab;">
                                                                     <i class="fas fa-grip-vertical text-muted"></i>
-                                                                </span>
+                                                                </span> --}}
                                                                 <input type="text"
                                                                     class="form-control @error('questions.' . $index . '.columns.' . $colIndex . '.text') is-invalid @enderror"
                                                                     wire:model="questions.{{ $index }}.columns.{{ $colIndex }}.text"
@@ -477,12 +414,12 @@
                 </div>
 
                 {{-- Drop Zone for new questions --}}
-                <div id="drop-zone" class="border border-primary rounded p-4 text-center mb-4"
+                {{-- <div id="drop-zone" class="border border-primary rounded p-4 text-center mb-4"
                     ondragover="event.preventDefault()" ondrop="handleQuestionDrop(event)">
                     <p class="text-muted mb-0">
                         🧩 Drag and drop question types here or use the “+” button on the left.
                     </p>
-                </div>
+                </div> --}}
 
                 @if ($questions)
                     <div class="d-flex justify-content-end gap-2 mb-3">
