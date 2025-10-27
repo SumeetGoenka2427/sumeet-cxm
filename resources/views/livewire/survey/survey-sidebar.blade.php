@@ -29,7 +29,7 @@
             @endforeach
         </ul>
 
-        @if ($showModal)
+        {{-- @if ($showModal)
             <div class="modal fade show d-block" tabindex="-1" role="dialog"
                 style="background: rgba(0,0,0,0.5); z-index: 1050;">
                 <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
@@ -82,7 +82,7 @@
                     </div>
                 </div>
             </div>
-        @endif
+        @endif --}}
     </div>
 
     <script>
