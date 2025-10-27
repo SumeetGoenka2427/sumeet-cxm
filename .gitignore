@@ -10,6 +10,7 @@
 
 # Ignore entire storage directory (includes logs, sessions, cache, etc.)
 /storage
+/storage/logs/*.log
 
 # Environment files
 .env
