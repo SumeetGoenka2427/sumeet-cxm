@@ -80,27 +80,41 @@
     </style>
     <div class="dashboardMain mainSection" style=" padding: 68px 0px 10px 260px;">
         <div class="container-fluid">
-            <form wire:submit.prevent="saveSurvey" class="space-y-4 text-black">
+            <div class="cardBox d-flex align-items-center justify-content-between mb-4">
+                <h3 class="fs-6 fw-bold mb-0">
+                    Create Survey</h3>
+
+                    <div class="d-flex gap-3 align-items-center">
+                        <a href="" class="orangeBtn px-5">Survey</a>
+                        <a href="" class="orangeOutlineBtn">Survey Preview</a>
+                    </div>
+            </div>
+            <form wire:submit.prevent="saveSurvey" class="space-y-4 text-black surveyForm">
                 <div class="space-y-4">
                     @foreach ($questions as $index => $question)
-                        <div class="cardBox position-relative surveyForm mb-3"
-                            wire:key="question-{{ $question['id'] ?? $index }}">
+                        <div class="cardBox position-relative  mb-3" wire:key="question-{{ $question['id'] ?? $index }}">
 
                             <!-- Drag Handle -->
                             <input name="page_number" type="hidden" value={{ $question['page_number'] ?? null }}>
                             <input name="survey_page_id" type="hidden" value={{ $question['survey_page_id'] ?? null }}>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5
+                                    class="mb-0 fs-5 fw-semibold text-capitalize d-flex justify-content-between align-items-center">
+                                    <span>
+                                        {{ ucfirst($question['type']) }} Question
+                                        <small class="text-muted ms-2">#{{ $index + 1 }}</small>
+                                    </span>
 
-                            <h5
-                                class="mb-3 fs-5 fw-semibold text-capitalize d-flex justify-content-between align-items-center">
-                                <span>
-                                    {{ ucfirst($question['type']) }} Question
-                                    <small class="text-muted ms-2">#{{ $index + 1 }}</small>
-                                </span>
-
-                                {{-- <div class="drag-handle" title="Drag to reorder">
+                                    {{-- <div class="drag-handle" title="Drag to reorder">
                                     <i class="fas fa-grip-vertical"></i>
                                 </div> --}}
-                            </h5>
+                                </h5>
+                                <button type="button" class="mt-0 btn btn-sm btn-outline-danger"
+                                    wire:click="removeQuestion({{ $index }}, {{ $question['id'] ?? null }})"
+                                    title="Remove {{ Str::title($question['type']) }}">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
 
                             <textarea class="form-control mb-3 @error('questions.' . $index . '.question_text') is-invalid @enderror" rows="2"
                                 wire:model="questions.{{ $index }}.question_text" placeholder="Enter your question here..."></textarea>
@@ -267,7 +281,7 @@
                                                             class="btn btn-sm btn-outline-danger position-absolute top-0 end-0 m-2"
                                                             wire:click="removeOption({{ $index }}, {{ $optionIndex }})"
                                                             title="Remove Option">
-                                                            Remove Option
+                                                            <i class="fas fa-trash"></i>
                                                         </button>
                                                     @endif
 
@@ -493,11 +507,7 @@
                                 </div>
                             @endif
 
-                            <button type="button" class="remove-btn mt-2 text-red-500"
-                                wire:click="removeQuestion({{ $index }}, {{ $question['id'] ?? null }})"
-                                title="Remove {{ Str::title($question['type']) }}">
-                                <i class="fas fa-trash"></i> Remove Question
-                            </button>
+
                         </div>
                     @endforeach
                 </div>
