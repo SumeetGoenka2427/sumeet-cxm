@@ -18,9 +18,9 @@
             font-family: var(--font-family) !important;
         }
 
-        .save-button {
+        /* .save-button {
             background-color: var(--button-color) !important;
-        }
+        } */
 
         .error-message {
             color: #e53e3e;
@@ -82,7 +82,7 @@
     <div class="dashboardMain mainSection" style=" padding: 68px 0px 10px 260px;">
         <div class="container-fluid">
 
-            <form wire:submit.prevent="saveSurvey" class="mt-4 space-y-4 text-black">
+            <form wire:submit.prevent="saveSurvey" class="space-y-4 text-black">
                 <div x-data="{
                     init() {
                         const sortable = new Sortable(this.$el, {
@@ -108,14 +108,14 @@
                     }
                 }" class="space-y-4">
                     @foreach ($questions as $index => $question)
-                        <div class="p-4 border rounded shadow-sm mb-4 bg-light position-relative"
+                        <div class="cardBox position-relative surveyForm mb-3"
                             wire:key="question-{{ $question['id'] ?? $index }}">
 
                             <!-- Drag Handle -->
                             <input name="page_number" type="hidden" value={{ $question['page_number'] ?? null }}>
                             <input name="survey_page_id" type="hidden" value={{ $question['survey_page_id'] ?? null }}>
 
-                            <h5 class="mb-3 text-capitalize d-flex justify-content-between align-items-center">
+                            <h5 class="mb-3 fs-5 fw-semibold text-capitalize d-flex justify-content-between align-items-center">
                                 <span>
                                     {{ ucfirst($question['type']) }} Question
                                     <small class="text-muted ms-2">#{{ $index + 1 }}</small>
@@ -159,10 +159,11 @@
                                         <label class="form-label fw-bold">
                                             <i class="fas fa-random me-1"></i> Reverse Rating
                                         </label>
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox"
+                                        <div class="d-flex align-items-center">
+                                            <input class="form-check-input d-none" type="checkbox" id="flipCheck"
                                                 wire:change="updateNPSReverseRating({{ $index }}, $event.target.checked)"
                                                 {{ $question['rating_design'] ?? false ? 'checked' : '' }}>
+                                                <label for="flipCheck" class="toggleSwitch"></label>
                                             <span class="ms-2 small text-muted">Flip score order</span>
                                         </div>
                                     </div>
@@ -485,7 +486,7 @@
 
                 @if ($questions)
                     <div class="d-flex justify-content-end gap-2 mb-3">
-                        <button type="submit" class="btn btn-primary save-button">
+                        <button type="submit" class="btn orangeBtn save-button">
                             <i class="fas fa-save me-1"></i> Save Survey
                         </button>
                     </div>

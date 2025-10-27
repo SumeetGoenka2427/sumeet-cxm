@@ -1118,3 +1118,12 @@ input:checked+label.toggleSwitch:after {
     border-bottom-right-radius: 0 !important;
     border-top-right-radius: 0 !important;
 }
+.createSurveyBtns .btn{
+    color: #000;
+    border: 1px solid #898989;
+}
+.createSurveyBtns .btn:hover{
+    background-color: #f47321;
+    border-color: #f47321;
+    color: #fff;
+}

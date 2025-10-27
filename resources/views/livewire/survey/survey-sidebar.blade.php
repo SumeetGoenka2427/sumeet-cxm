@@ -1,10 +1,10 @@
-<div class="sideBar p-4 bg-gray-100 rounded-lg shadow-md w-64">
+<div class="sideBar p-3 bg-gray-100 rounded-lg shadow-md w-64">
     <div class="sideBarMenu">
         <h5 class="fw-semibold mb-3 fs-6">
             Add Question
         </h5>
 
-        <ul class="list-group list-group-flush">
+        <ul class="">
             @php
                 $questionTypes = [
                     ['type' => 'nps', 'icon' => 'fas fa-chart-line text-danger', 'label' => 'NPS'],
@@ -21,9 +21,9 @@
             @foreach ($questionTypes as $q)
                 <li class="list-group-item d-flex justify-content-between align-items-center draggable-question"
                     draggable="true" data-type="{{ $q['type'] }}">
-                    <span><i class="{{ $q['icon'] }} me-2"></i> {{ $q['label'] }}</span>
-                    <button type="button" class="btn btn-sm btn-primary" wire:click="addQuestion('{{ $q['type'] }}')">
-                        <i class="fas fa-plus"></i>
+                   
+                    <button type="button" class="btn " wire:click="addQuestion('{{ $q['type'] }}')">
+                        <span><i class="{{ $q['icon'] }} me-2"></i> {{ $q['label'] }}</span>
                     </button>
                 </li>
             @endforeach

@@ -297,13 +297,14 @@
 
             {{-- ✅ Create Survey Modal --}}
             @if ($showModal)
-                <div class="custom-modal-overlay">
+                <div class="custom-modal-overlay modalDesign ">
                     <div class="custom-modal-box shadow-lg rounded">
 
                         {{-- Modal Header --}}
-                        <div class="modal-header bg-primary text-white">
+                        <div class="modal-header ">
                             <h5>Create Survey</h5>
-                            <button class="btn-close" wire:click="closeModal"></button>
+                            <button class="btn-close" wire:click="closeModal"><i
+                                    class="fa-solid fa-xmark"></i></button>
                         </div>
 
                         {{-- Modal Body --}}
@@ -311,7 +312,7 @@
                             {{-- Step 1: Choose Creation Type --}}
                             @if (!$creationType)
                                 <label class="d-block mb-3">How would you like to create your survey?</label>
-                                <div class="d-grid gap-3">
+                                <div class="d-grid gap-3 createSurveyBtns">
                                     <button class="btn btn-outline-primary"
                                         wire:click="$set('creationType', 'blank')">
                                         <strong>Blank</strong><br>
@@ -357,16 +358,14 @@
                         </div>
 
                         {{-- Modal Footer --}}
-                        <div class="modal-footer">
-                            @if ($creationType)
+                        @if ($creationType)
+                            <div class="modal-footer">
                                 <button class="btn btn-secondary"
                                     wire:click="$set('creationType', null)">Back</button>
-                            @endif
-                            <button class="btn btn-secondary" wire:click="closeModal">Cancel</button>
-                            @if ($creationType)
+
                                 <button class="btn btn-success" wire:click="saveSurvey">Proceed</button>
-                            @endif
-                        </div>
+                            </div>
+                        @endif
                     </div>
                 </div>
             @endif
