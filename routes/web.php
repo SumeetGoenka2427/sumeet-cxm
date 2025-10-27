@@ -49,7 +49,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('survey-iframe/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.iframe');
     Route::get('survey-mobile/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.mobile');
     Route::get('survey-type/{surveyId?}', [CreateSurveyController::class, 'surveyType'])->name('survey-type');
-    Route::get('survey-templates/{surveyId?}', [CreateSurveyController::class, 'surveyTemplates'])->name('survey-templates');
+    // Route::get('survey-templates/{surveyId?}', [CreateSurveyController::class, 'surveyTemplates'])->name('survey-templates');
     Route::get('survey-iframe-example', function () {
         return view('survey.iframe-example');
     })->name('survey.iframe.example');

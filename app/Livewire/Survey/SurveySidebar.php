@@ -62,16 +62,16 @@ class SurveySidebar extends Component
         $this->loadSurveyPages();
         $this->questionTypeToAdd = $type;
 
-        if ($this->firstPageQuestion) {
+        // if ($this->firstPageQuestion) {
             $page = $this->allPages->firstWhere('page_number', $this->pageNumber) ?? $this->allPages->last();
             $this->dispatch('question-added', type: $this->questionTypeToAdd, page: $page);
             return;
-        }
+        // }
 
-        if (!$this->showModal) {
-            $this->firstPageQuestion = false;
-            $this->surveyPageModel($this->surveyId);
-        }
+        // if (!$this->showModal) {
+        //     $this->firstPageQuestion = false;
+        //     $this->surveyPageModel($this->surveyId);
+        // }
     }
 
     public function surveyPageModel($surveyId): bool
