@@ -98,10 +98,10 @@
                                         element: child
                                     };
                                 });
-                
+
                                 const oldIndex = evt.oldIndex;
                                 const newIndex = evt.newIndex;
-                
+
                                 @this.reorderQuestions(oldIndex, newIndex);
                             }
                         });
@@ -227,7 +227,7 @@
                                                             placeholder="Enter option text">
                                                         @error('questions.' . $index . '.options.' . $optionIndex .
                                                             '.text')
-                                                            <div class="error-message mb-3 mb-3">{{ $message }}</div>
+                                                            <div class="error-message mb-3">{{ $message }}</div>
                                                         @enderror
 
                                                         @if (!empty($option['image']))
