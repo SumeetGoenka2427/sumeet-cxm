@@ -18,7 +18,7 @@ class SurveyList extends Component
     public $detailedPage;
     public $surveyType;
     public $isPublish = false;
-
+    public $creationType = null;
     public $showTemplateModal = false;
     public $selectedTemplate;
     public $surveyId;
@@ -197,6 +197,12 @@ class SurveyList extends Component
                 }
             }
         }
+    }
+
+    public function openTemplatesPage()
+    {
+        $this->closeModal();
+        return redirect()->route('survey.templates');
     }
 
     public function closeTemplateModal()

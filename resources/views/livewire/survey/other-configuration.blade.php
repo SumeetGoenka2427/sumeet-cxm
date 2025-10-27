@@ -225,7 +225,7 @@
                             @endif
                         </div>
                         <div class="col-12 text-end mt-3">
-                            <button type="submit" class="btn btn-success">Save</button>
+                            <button type="submit" class="btn orangeBtn">Save</button>
                         </div>
                     </div>
                 </form>

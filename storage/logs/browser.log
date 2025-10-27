@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [2025-10-23 08:02:16] local.WARNING: Alpine Expression Error: sortableOptions is not defined
 
 Expression: "sortableOptions(1)" null 55 null null null   {"url":"https://surveycxm.dev/create-survey/MzM=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-23T08:02:16.139Z"} 
@@ -1638,3 +1639,5 @@ Expression: "sortableOptions(5)" null 283 null null null   {"url":"https://surve
 [2025-10-27 06:13:59] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-add-logic/MQ==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-27T06:13:59.545Z"} 
 [2025-10-27 06:14:10] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list?surveyId=1","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-27T06:14:10.407Z"} 
 [2025-10-27 07:25:29] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list?surveyId=1","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-27T07:25:28.660Z"} 
+=======
+>>>>>>> c093f0333f3c23f4d326ab6a2c23e0d1ba592651

@@ -87,10 +87,10 @@ img {
 }
 
 .mainHeader {
-    padding: 15px 0;
+    padding: 10px 0;
     background: #ffffff;
     /* White background for contrast */
-    border-bottom: 8px solid #004182;
+    border-bottom: 1px solid #ececec;
     /* IDFC FIRST red bottom border */
     position: fixed;
     top: 0;
@@ -100,16 +100,17 @@ img {
 }
 
 .mainHeader figure img {
-    max-width: 150px;
+    max-width: 120px;
 }
 
 .sideBar {
     position: fixed;
-    top: 70px;
+    top: 48px;
     left: 0;
     width: 260px;
-    height: calc(100% - 70px);
-    box-shadow: 4px 3px 6px #00000029;
+    height: calc(100% - 48px);
+    /* box-shadow: 4px 3px 6px #00000029; */
+    border-right: 1px solid #ececec;
     background-color: #fff;
     background-image: url(../images/icon-group.svg);
     background-position: center bottom -40%;
@@ -127,12 +128,15 @@ img {
 }
 
 .sideBarMenu ul {
-    max-height: calc(100vh - 200px);
+    max-height: calc(100vh - 120px);
     overflow: hidden;
     overflow-y: auto;
     margin-bottom: 20px;
     margin-right: -20px;
-    padding-right: 20px;
+    padding-right: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .sideBarMenu ul::-webkit-scrollbar {
@@ -151,12 +155,14 @@ img {
 }
 
 .sideBarMenu ul li {
-    padding: 0px 0px 25px 20px;
+    padding: 0;
     position: relative;
     transition: 0.4s all;
+    border-bottom: 0 !important;
+    width: calc(50% - 10px);
 }
 
-.sideBarMenu ul li:after {
+/* .sideBarMenu ul li:after {
     content: "";
     position: absolute;
     left: 4px;
@@ -165,13 +171,13 @@ img {
     height: 100%;
     background: rgba(112, 112, 112, 0.4);
     transition: 0.4s all;
-}
+} */
 
-.sideBarMenu ul li.active:after {
+/* .sideBarMenu ul li.active:after {
     background: #004182;
-}
+} */
 
-.sideBarMenu ul li:last-child:after {
+/* .sideBarMenu ul li:last-child:after {
     display: none;
 }
 
@@ -188,7 +194,7 @@ img {
     outline: 3px solid #fff;
     z-index: 1;
     transition: 0.4s all;
-}
+} */
 
 .sideBarMenu ul li.current:before,
 .sideBarMenu ul li.active:before {
@@ -896,3 +902,228 @@ img {
     color: #dc3545;
 }
 
+
+/*New Css 17-10-2025*/
+.profileToggle {
+    background: none;
+    color: #000;
+    border: none;
+    outline: none;
+}
+
+.mainSection {
+    padding-top: 60px;
+}
+
+.tableDivBox thead tr th {
+    font-size: 12px;
+    line-height: 16px;
+    color: #32363A;
+    padding: 12px;
+    border-bottom: 1px solid #ededed;
+    background: #ffe7d7;
+}
+
+.tableDivBox tbody tr td {
+    font-size: 14px;
+    line-height: 20px;
+    color: #32363A;
+    border-bottom: 1px solid #EEEEEF;
+    cursor: pointer;
+}
+
+.surveylistFilter .search-input {
+    display: inline-block;
+    padding: 8px 12px;
+    line-height: 20px;
+    font-size: 14px;
+    color: #32363a;
+    caret-color: #32363a;
+    background-color: #fafafa;
+    border: 1px solid #898989;
+    border-radius: 4px;
+    outline: none;
+}
+
+.surveylistFilter select.form-select {
+    background-color: #fafafa;
+    border: 1px solid #898989;
+    border-radius: 4px;
+    color: #515559;
+    outline: none;
+    cursor: pointer;
+    height: 40px;
+    width: auto;
+    padding-right: 40px;
+    font-size: 14px;
+}
+
+.dropdownToggleBtn {
+    background: none;
+    border: none;
+    font-size: 20px;
+}
+
+.actionDropdown .dropdown-menu li a {
+    padding: 6px 12px;
+    color: #32363a;
+    font-size: 14px;
+    display: block;
+    border-radius: 3px;
+}
+
+.actionDropdown .dropdown-menu li a:hover {
+    background-color: #f47321;
+    color: #fff;
+}
+
+.surveylistFilter .btn-primary {
+    background-color: #f47321;
+}
+
+
+.toggleSwitch {
+    cursor: pointer;
+    text-indent: -9999px;
+    width: 40px;
+    height: 19px;
+    background: #d7d7d7;
+    display: block;
+    border-radius: 100px;
+    position: relative;
+}
+
+.toggleSwitch:after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 13px;
+    height: 13px;
+    background: #fff;
+    border-radius: 90px;
+    transition: 0.3s;
+}
+
+input:checked+.toggleSwitch {
+    background: #004182;
+}
+
+input:checked+label.toggleSwitch:after {
+    left: calc(100% - 3px);
+    transform: translateX(-100%);
+}
+
+.qrModal .modal-dialog {
+    max-width: 340px;
+}
+
+.modalDesign .modal-header {
+    background-color: #f47321;
+    border: none;
+    color: #fff;
+}
+
+.modalDesign .modal-header h5 {
+    font-size: 16px;
+}
+
+.modalDesign .btn-close {
+    outline: none;
+    box-shadow: none !important;
+    color: #fff;
+    opacity: 1;
+}
+
+.modalDesign .text-primary {
+    color: #004182 !important;
+}
+
+.orangeBtn {
+    font-size: 14px;
+    color: #fff !important;
+    min-width: 90px;
+    background: #f47321 !important;
+    border-radius: 4px;
+    border: none;
+    font-size: 13px;
+    padding: 10px 15px;
+}
+
+.sideBarMenu ul li .btn {
+    min-width: auto;
+    border-radius: 4px;
+    padding: 15px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    background: #f5f5f5;
+    outline: none !important;
+    border: none !important;
+    width: 100%;
+}
+
+.sideBarMenu ul li span i {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.surveyConfig {
+    background: #f5f5f5;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.surveyConfig label {
+    font-size: 13px;
+    color: #32363a;
+    font-weight: 500;
+    margin-bottom: 6px;
+    display: inline-block;
+}
+
+.surveyConfig select.form-select {
+    background-color: #fafafa;
+    border: 1px solid #898989;
+    border-radius: 4px;
+    color: #515559;
+    outline: none;
+    cursor: pointer;
+    height: 40px;
+    width: auto;
+    padding-right: 40px;
+    font-size: 14px;
+    min-width: 150px;
+}
+
+.surveyForm input,
+.surveyForm .form-control,
+.surveyForm select {
+    border: 1px solid #898989 !important;
+    border-radius: 4px !important;
+    color: #515559;
+    font-size: 14px;
+    outline: none !important;
+    box-shadow: none !important;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.surveyForm textarea.form-control {
+    height: 70px;
+}
+
+.surveyForm .input-group input {
+    margin-bottom: 0;
+    border-bottom-right-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+}
+.createSurveyBtns .btn{
+    color: #000;
+    border: 1px solid #898989;
+}
+.createSurveyBtns .btn:hover{
+    background-color: #f47321;
+    border-color: #f47321;
+    color: #fff;
+}
