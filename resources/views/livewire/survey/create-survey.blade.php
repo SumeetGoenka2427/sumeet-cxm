@@ -523,8 +523,6 @@
                 const questionType = event.dataTransfer.getData('question-type');
                 if (!questionType) return;
 
-                console.log('Dropped:', questionType); // ✅ Check browser console
-
                 // Dispatch a Livewire event to the CreateSurvey component
                 Livewire.dispatch('questionDropped', {
                     type: questionType
