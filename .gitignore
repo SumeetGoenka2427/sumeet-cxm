@@ -1,25 +1,46 @@
-# Dependencies
+# ===========================================
+# DEPENDENCIES
+# ===========================================
 /node_modules
 /vendor
 
-# Laravel specific
+# ===========================================
+# LARAVEL SPECIFIC DIRECTORIES
+# ===========================================
 /public/build
 /public/hot
 /public/storage
 /bootstrap/cache
 
-# Ignore entire storage directory (includes logs, sessions, cache, etc.)
-/storage
-/storage/logs/*.log
+# ===========================================
+# STORAGE & LOGS (PERMANENT IGNORE)
+# ===========================================
+# Ignore everything inside storage
+/storage/*
 
-# Environment files
+# Keep only the .gitignore files so Laravel structure stays intact
+!/storage/.gitignore
+!/storage/app/.gitignore
+!/storage/framework/.gitignore
+!/storage/logs/.gitignore
+
+# Explicitly ignore all log files (anywhere in project)
+*.log
+/storage/logs/*
+/storage/logs/**/*.log
+
+# ===========================================
+# ENVIRONMENT & CONFIGURATION FILES
+# ===========================================
 .env
 .env.*
 Homestead.json
 Homestead.yaml
 auth.json
 
-# OS / Editor / IDE files
+# ===========================================
+# OS / EDITOR / IDE FILES
+# ===========================================
 /.fleet
 /.idea
 /.vscode
@@ -28,13 +49,16 @@ auth.json
 *.swp
 *.swo
 
-# Logs & caches
-*.log
+# ===========================================
+# CACHE, TEMP, & BUILD FILES
+# ===========================================
 *.cache
 *.key
 .phpunit.result.cache
 
-# Package manager locks (optional)
+# ===========================================
+# PACKAGE MANAGER LOCK FILES (OPTIONAL)
+# ===========================================
 composer.lock
 package-lock.json
 yarn.lock
