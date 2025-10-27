@@ -17,6 +17,10 @@ class CreateSurveyController extends Controller
     {
         return view('survey.list');
     }
+    public function surveyTemplates()
+    {
+        return view('survey.templates');
+    }
     public function surveyLanding($surveyId)
     {
         $surveyId = base64_decode($surveyId);

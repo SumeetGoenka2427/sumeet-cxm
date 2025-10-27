@@ -2,8 +2,10 @@
 
 namespace App\Livewire\Survey;
 
+use App\Models\MasterLanguage;
 use App\Models\OtherConfig;
 use App\Models\Survey;
+use App\Models\SurveyLanguage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -22,13 +24,19 @@ class OtherConfiguration extends Component
     public $facebook;
     public $x;
     public $instagram;
+    public $languages;
+    public $is_multilingual;
     public $survey_type;
     public $header_bg_color = '#000000';
     public $header_border_color = '#006400';
     public $footer_color = '';
+    public $newLanguageId = '';
+    public $primaryLanguage = '';
 
     public $saved = false;
     public $savedData = [];
+    public $selectedLanguages = [];
+    public $set_default_language = false;
 
     protected $rules = [
         'companyName' => 'required|string|max:255',
@@ -39,10 +47,17 @@ class OtherConfiguration extends Component
         'header_border_color' => 'required|string',
         'footer_color' => 'required|string',
     ];
+
     public function mount()
     {
+        $this->languages = MasterLanguage::where('code', '!=', 'en')->get();
         $config = OtherConfig::where('survey_id', $this->surveyId)->first();
         $survey = Survey::find($this->surveyId);
+
+        $surveyLang = SurveyLanguage::where('survey_id', $this->surveyId)
+            ->pluck('language_id')
+            ->toArray();
+
         if ($config) {
             $this->companyName    = $config->name;
             $this->contactNumber  = $config->contact_number;
@@ -51,14 +66,73 @@ class OtherConfiguration extends Component
             $this->linkedin       = $config->linkedin;
             $this->facebook       = $config->facebook;
             $this->x              = $config->x;
+            $this->instagram      = $config->instagram;
             $this->header_bg_color   = $config->header_bg_color;
             $this->header_border_color   = $config->header_border_color;
             $this->footer_color   = $config->footer_color;
-            $this->instagram      = $config->instagram;
-            $this->survey_type      = $survey->type;
-            $this->savedData      = $config->toArray();
+            $this->survey_type    = $survey?->type;
+            $this->is_multilingual = $survey?->is_multilingual ?? 0;
+            $this->selectedLanguages = $surveyLang ?? [];
+            $this->savedData = $config->toArray();
         }
     }
+
+    public function updateMultilingual()
+    {
+        if (!$this->is_multilingual) {
+            $this->selectedLanguages = [];
+            $this->newLanguageId = '';
+            $this->primaryLanguage = '';
+        }
+    }
+    public function selectLang() {}
+
+    public function addLanguage()
+    {
+        $this->validate([
+            'newLanguageId' => 'required|exists:master_languages,id',
+        ]);
+
+        if (in_array($this->newLanguageId, $this->selectedLanguages)) {
+            $this->addError('newLanguageId', 'This language is already selected.');
+            return;
+        }
+
+        $this->selectedLanguages[] = $this->newLanguageId;
+
+        if (count($this->selectedLanguages) === 1) {
+            $this->primaryLanguage = $this->newLanguageId;
+        }
+
+        $this->newLanguageId = '';
+
+        $this->js("toastr.success('Language added successfully!')");
+    }
+
+    public function removeLanguage($index)
+    {
+        if (isset($this->selectedLanguages[$index])) {
+            $removedLanguage = $this->selectedLanguages[$index];
+
+            unset($this->selectedLanguages[$index]);
+            $this->selectedLanguages = array_values($this->selectedLanguages);
+
+            if ($this->primaryLanguage == $removedLanguage) {
+                $this->primaryLanguage = $this->selectedLanguages[0] ?? '';
+            }
+
+            $this->js("toastr.info('Language removed successfully!')");
+        }
+    }
+
+    public function getAvailableLanguagesProperty()
+    {
+        return $this->languages->filter(function ($language) {
+            return !in_array($language->id, $this->selectedLanguages);
+        });
+    }
+
+
     public function save()
     {
         $this->validate();
@@ -94,14 +168,27 @@ class OtherConfiguration extends Component
             ['id' => $this->surveyId],
             [
                 'type'           => $this->survey_type,
+                'is_multilingual' => $this->is_multilingual,
             ]
         );
+        if ($this->is_multilingual) {
+            SurveyLanguage::where('survey_id', $this->surveyId)->delete();
 
-        $this->js("toastr.success('Configurations saved successfully!')");
+            foreach ($this->selectedLanguages as $languageId) {
+                SurveyLanguage::create([
+                    'survey_id' => $this->surveyId,
+                    'language_id' => $languageId,
+                ]);
+            }
+        } else {
+            SurveyLanguage::where('survey_id', $this->surveyId)->delete();
+        }
+        if ($this->survey_type == 'qr') {
+            return redirect()->route('survey-landing', ['surveyId' => base64_encode($this->surveyId)]);
+        } else {
+            return redirect()->route('create-survey', ['surveyId' => base64_encode($this->surveyId)]);
+        }
     }
-
-
-
 
     public function render()
     {

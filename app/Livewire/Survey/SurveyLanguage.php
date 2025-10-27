@@ -165,6 +165,7 @@ class SurveyLanguage extends Component
 
                             if ($this->validateTranslationData($question->id, null, $langCode, $translatedText)) {
                                 SurveyQuestionsLanguage::create([
+                                    'survey_id' => $this->surveyId,
                                     'question_id' => $question->id,
                                     'language_code' => $langCode,
                                     'option_id' => null,
@@ -181,6 +182,7 @@ class SurveyLanguage extends Component
                             if (!$option || !$option->id || empty(trim($option->option))) continue;
 
                             $optionTranslation = SurveyQuestionsLanguage::where([
+                                'survey_id' => $this->surveyId,
                                 'question_id' => $question->id,
                                 'option_id' => $option->id,
                                 'language_code' => $langCode,
@@ -191,6 +193,7 @@ class SurveyLanguage extends Component
 
                                 if ($this->validateTranslationData($question->id, $option->id, $langCode, $translatedText)) {
                                     SurveyQuestionsLanguage::create([
+                                        'survey_id' => $this->surveyId,
                                         'question_id' => $question->id,
                                         'option_id' => $option->id,
                                         'language_code' => $langCode,
@@ -232,6 +235,7 @@ class SurveyLanguage extends Component
         foreach (array_keys($this->availableLanguages) as $langCode) {
             foreach ($this->questions as $question) {
                 $questionTranslation = SurveyQuestionsLanguage::where([
+                    'survey_id' => $this->surveyId,
                     'question_id' => $question->id,
                     'language_code' => $langCode,
                     'option_id' => null,
@@ -239,6 +243,7 @@ class SurveyLanguage extends Component
 
                 if (!$questionTranslation) {
                     $newContent['questions'][] = [
+                        'survey_id' => $this->surveyId,
                         'question_id' => $question->id,
                         'question_text' => $question->question,
                         'language' => $langCode
@@ -247,6 +252,7 @@ class SurveyLanguage extends Component
 
                 foreach ($question->options as $option) {
                     $optionTranslation = SurveyQuestionsLanguage::where([
+                        'survey_id' => $this->surveyId,
                         'question_id' => $question->id,
                         'option_id' => $option->id,
                         'language_code' => $langCode,
@@ -254,6 +260,7 @@ class SurveyLanguage extends Component
 
                     if (!$optionTranslation) {
                         $newContent['options'][] = [
+                            'survey_id' => $this->surveyId,
                             'option_id' => $option->id,
                             'option_text' => $option->option,
                             'question_id' => $question->id,

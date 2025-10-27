@@ -39,6 +39,7 @@ Route::get('ai-analyzer-demo', [AiController::class, 'demoAi'])->name('ai.demoAi
 Route::middleware(['auth'])->group(function () {
     //Survey Creation routes
     Route::get('survey-list', [CreateSurveyController::class, 'surveyList'])->name('surveyList');
+    Route::get('survey-templates', [CreateSurveyController::class, 'surveyTemplates'])->name('survey.templates');
     Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])->name('create-survey');
     Route::get('survey-landing/{surveyId}', [CreateSurveyController::class, 'surveyLanding'])->name('survey-landing');
     Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');

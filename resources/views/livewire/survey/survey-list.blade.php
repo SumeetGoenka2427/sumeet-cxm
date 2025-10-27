@@ -299,36 +299,78 @@
             @if ($showModal)
                 <div class="custom-modal-overlay">
                     <div class="custom-modal-box shadow-lg rounded">
+
+                        {{-- Modal Header --}}
                         <div class="modal-header bg-primary text-white">
                             <h5>Create Survey</h5>
                             <button class="btn-close" wire:click="closeModal"></button>
                         </div>
-                        <div class="modal-body">
-                            <input type="text" class="form-control mb-3" placeholder="Survey Name"
-                                wire:model="surveyName">
 
-                            <label class="d-block mb-2">Do you want a detailed form page or language select
-                                page?</label>
-                            <div>
-                                <div class="form-check form-check-inline">
-                                    <input type="radio" class="form-check-input" id="detailedYes"
-                                        name="detailedPage" wire:model="detailedPage" value="1">
-                                    <label for="detailedYes" class="form-check-label">Yes</label>
+                        {{-- Modal Body --}}
+                        <div class="modal-body">
+                            {{-- Step 1: Choose Creation Type --}}
+                            @if (!$creationType)
+                                <label class="d-block mb-3">How would you like to create your survey?</label>
+                                <div class="d-grid gap-3">
+                                    <button class="btn btn-outline-primary"
+                                        wire:click="$set('creationType', 'blank')">
+                                        <strong>Blank</strong><br>
+                                        <small>(Start from scratch)</small>
+                                    </button>
+
+                                    <button class="btn btn-outline-primary" wire:click="openTemplatesPage">
+                                        <strong>Templates</strong><br>
+                                        <small>(Select from predefined templates)</small>
+                                    </button>
+
+                                    <button class="btn btn-outline-primary" wire:click="$set('creationType', 'ai')">
+                                        <strong>Ask AI</strong><br>
+                                        <small>(Give your details and let AI do it for you)</small>
+                                    </button>
+
+                                    <button class="btn btn-outline-primary"
+                                        wire:click="$set('creationType', 'custom')">
+                                        <strong>Custom</strong><br>
+                                        <small>(Take help from our experts)</small>
+                                    </button>
                                 </div>
-                                <div class="form-check form-check-inline">
-                                    <input type="radio" class="form-check-input" id="detailedNo"
-                                        name="detailedPage" wire:model="detailedPage" value="0">
-                                    <label for="detailedNo" class="form-check-label">No</label>
+                            @else
+                                {{-- Step 2: Ask for survey name and options --}}
+                                <input type="text" class="form-control mb-3" placeholder="Survey Name"
+                                    wire:model="surveyName">
+
+                                <label class="d-block mb-2">Do you want a detailed form page or language select
+                                    page?</label>
+                                <div>
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio" class="form-check-input" id="detailedYes"
+                                            name="detailedPage" wire:model="detailedPage" value="1">
+                                        <label for="detailedYes" class="form-check-label">Yes</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio" class="form-check-input" id="detailedNo"
+                                            name="detailedPage" wire:model="detailedPage" value="0">
+                                        <label for="detailedNo" class="form-check-label">No</label>
+                                    </div>
                                 </div>
-                            </div>
+                            @endif
                         </div>
+
+                        {{-- Modal Footer --}}
                         <div class="modal-footer">
+                            @if ($creationType)
+                                <button class="btn btn-secondary"
+                                    wire:click="$set('creationType', null)">Back</button>
+                            @endif
                             <button class="btn btn-secondary" wire:click="closeModal">Cancel</button>
-                            <button class="btn btn-success" wire:click="saveSurvey">Save</button>
+                            @if ($creationType)
+                                <button class="btn btn-success" wire:click="saveSurvey">Proceed</button>
+                            @endif
                         </div>
                     </div>
                 </div>
             @endif
+
         </div>
     </div>
     <style>
