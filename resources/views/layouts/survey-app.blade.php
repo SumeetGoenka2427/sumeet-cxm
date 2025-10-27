@@ -39,14 +39,14 @@
                 <img src="{{ asset('dashboard-img/logo-old.svg') }}" alt="">
             </figure>
             <div class="dropdown">
-                <button class="btn btn-secondary dropdown-toggle" type="button" id="profileDropdown"
+                <button class=" dropdown-toggle profileToggle" type="button" id="profileDropdown"
                     data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="bi bi-person-circle"></i> {{ auth()->user()->name }}
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="profileDropdown">
                     <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profile</a></li>
                     <li>
-                        <form method="POST" action="{{ route('logout') }}">
+                        <form class="mb-0" method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="dropdown-item ">Logout</button>
                         </form>

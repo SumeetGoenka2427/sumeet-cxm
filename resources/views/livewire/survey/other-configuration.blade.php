@@ -1,11 +1,11 @@
 <div class="p-6 bg-white rounded-lg shadow-md">
-    <div class="dashboardMain" style="padding-top:120px">
-        <div class="container-fluid">
-            <div class="p-4 border rounded shadow-sm mb-4 bg-light">
-                <h2 class="text-2xl font-bold mb-4">Other Configurations</h2>
+    <div class="dashboardMain mainSection">
+        <div class="container">
+            <div class="cardBox">
+                <h2 class="fs-5 fw-semibold">Other Configurations</h2>
                 <hr class="form-divider">
 
-                <form wire:submit.prevent="save">
+                <form wire:submit.prevent="save" class="surveyForm">
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label fw-semibold">Company Name <span
@@ -150,7 +150,7 @@
                         </div>
 
                         <div class="col-12 text-end mt-3">
-                            <button type="submit" class="btn btn-success">Save</button>
+                            <button type="submit" class="btn orangeBtn">Save</button>
                         </div>
                     </div>
                 </form>

@@ -29,19 +29,26 @@
         }
     </style>
 
-    <div class="dashboardMain" style=" padding: 78px 10px 10px 270px;">
+    <div class="dashboardMain mainSection" style=" padding: 68px 0px 10px 260px;">
         <div class="container-fluid">
 
-
-            <form wire:submit.prevent="saveSurvey" class="mt-4 space-y-4 text-black">
+<livewire:survey.survey-config />
+            <form wire:submit.prevent="saveSurvey" class="space-y-4 text-black surveyForm">
                 @foreach ($questions as $index => $question)
-                    <div class="p-4 border rounded shadow-sm mb-4 bg-light">
+                    <div class="cardBox mb-4">
                         <input name="page_number" type="hidden" value={{ $question['page_number'] ?? null }}>
                         <input name="survey_page_id" type="hidden" value={{ $question['survey_page_id'] ?? null }}>
-                        <h5 class="mb-3 text-capitalize">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0 text-capitalize fs-6 fw-semibold">
                             <i class="fas fa-question-circle text-primary me-2"></i>
                             {{ ucfirst($question['type']) }} Question
                         </h5>
+                           <button type="button" class="remove-btn mt-0 border-0 text-red-500"
+                            wire:click="removeQuestion({{ $index }}, {{ $question['id'] }})"
+                            title="Remove {{ Str::title($question['type']) }}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
 
                         <textarea class="form-control mb-3 @error('questions.' . $index . '.question_text') is-invalid @enderror" rows="2"
                             wire:model="questions.{{ $index }}.question_text" placeholder="Enter your question here..."></textarea>
@@ -76,10 +83,11 @@
                                     <label class="form-label fw-bold">
                                         <i class="fas fa-random me-1"></i> Reverse Rating
                                     </label>
-                                    <div class="form-check form-switch">
-                                        <input class="form-check-input" type="checkbox"
+                                    <div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+                                        <input id="flipLabel" class="form-check-input d-none" type="checkbox"
                                             wire:change="updateNPSReverseRating({{ $index }}, $event.target.checked)"
                                             {{ $question['rating_design'] ?? false ? 'checked' : '' }}>
+                                            <label for="flipLabel" for="" class="toggleSwitch"></label>
                                         <span class="ms-2 small text-muted">Flip score order</span>
                                     </div>
                                 </div>
@@ -102,7 +110,7 @@
                                 )
                             </div>
                         @elseif (in_array($question['type'], ['mcq', 'radio']))
-                            <div class="p-3 border rounded shadow-sm bg-light">
+                            <div class="">
                                 <div class="row g-3">
                                     @foreach ($question['options'] as $optionIndex => $option)
                                         <div class="col-md-4">
@@ -112,7 +120,7 @@
                                                         class="btn btn-sm btn-outline-danger position-absolute top-0 end-0 m-2"
                                                         wire:click="removeOption({{ $index }}, {{ $optionIndex }})"
                                                         title="Remove Option">
-                                                        Remove Option
+                                                        <i class="fas fa-trash"></i>
                                                     </button>
                                                 @endif
 
@@ -157,7 +165,7 @@
                                     <div class="error-message mb-3 mt-2">{{ $message }}</div>
                                 @enderror
                                 <div class="text-center mt-4">
-                                    <button type="button" class="btn btn-success"
+                                    <button type="button" class="btn btn-success btn-sm"
                                         wire:click="addOption({{ $index }})">
                                         <i class="fas fa-plus me-1"></i> Add Option
                                     </button>
@@ -216,7 +224,7 @@
                                 </div>
                             </div>
                         @elseif ($question['type'] === 'matrix')
-                            <div class="card shadow-sm mb-3">
+                            <div class="card shadow-none mb-3">
                                 <div class="card-body">
                                     <div class="row">
                                         <!-- Rows Section -->
@@ -230,7 +238,7 @@
 
                                             @foreach ($question['rows'] as $rowIndex => $row)
                                                 <div class="mb-3">
-                                                    <div class="input-group">
+                                                    <div class="input-group d-flex flex-nowrap">
                                                         <input type="text"
                                                             class="form-control @error('questions.' . $index . '.rows.' . $rowIndex . '.text') is-invalid @enderror"
                                                             wire:model="questions.{{ $index }}.rows.{{ $rowIndex }}.text"
@@ -266,7 +274,7 @@
 
                                             @foreach ($question['columns'] as $colIndex => $col)
                                                 <div class="mb-3">
-                                                    <div class="input-group">
+                                                    <div class="input-group d-flex flex-nowrap">
                                                         <input type="text"
                                                             class="form-control @error('questions.' . $index . '.columns.' . $colIndex . '.text') is-invalid @enderror"
                                                             wire:model="questions.{{ $index }}.columns.{{ $colIndex }}.text"
@@ -295,7 +303,7 @@
                             </div>
                         @elseif ($question['type'] === 'input')
                             <div>
-                                <input type="text" class="w-full p-2 border rounded mt-2"
+                                <input type="text" class="form-control w-full p-2 border rounded mt-2"
                                     wire:model="questions.{{ $index }}.input" placeholder="Enter Input">
                             </div>
                         @elseif ($question['type'] === 'file')
@@ -304,7 +312,7 @@
                             </div>
                         @elseif ($question['type'] === 'text')
                             <div>
-                                <textarea class="w-full p-2 border rounded mt-2" wire:model="questions.{{ $index }}.text"
+                                <textarea class="form-control w-full p-2 border rounded mt-2" wire:model="questions.{{ $index }}.text"
                                     placeholder="Enter Text Here .........."></textarea>
                             </div>
                         @elseif ($question['type'] === 'datetime')
@@ -314,22 +322,18 @@
                             </div>
                         @endif
 
-                        <button type="button" class="remove-btn mt-2 text-red-500"
-                            wire:click="removeQuestion({{ $index }}, {{ $question['id'] }})"
-                            title="Remove {{ Str::title($question['type']) }}">
-                            <i class="fas fa-trash"></i>
-                        </button>
+                     
                     </div>
                 @endforeach
 
                 @if ($questions)
                     <div class="d-flex justify-content-end gap-2 mb-3">
-                        <button type="submit" class="btn btn-primary save-button">
+                        <button type="submit" class="btn orangeBtn save-button" style="background-color: #f47321  !important;">
                             Save Survey
                         </button>
                     </div>
                 @else
-                    <h3>Please select Question to create Survey</h3>
+                    <h3 class="py-5 my-4 text-center fs-5 fw-semibold">Please select Question to create Survey</h3>
                 @endif
             </form>
         </div>

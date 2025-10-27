@@ -1,7 +1,7 @@
 <div>
-    <div class="dashboardMain pt-10 ps-4">
+    <div class="dashboardMain mainSection">
         <div class="container-fluid">
-            <div class="p-4 bg-white border rounded-lg mb-4 shadow">
+            <div class="cardBox">
                 <h2 class="text-center fs-4 fw-bold mb-5">Add Logic</h2>
 
                 <div class="controls mb-4">
@@ -217,7 +217,7 @@
                     <h3 class="fs-6 fw-bold m-0">Logic Questions Listing</h3>
                 </div>
                 <div class="px-md-2">
-                    <div class="table-responsive tableDiv h-100">
+                    <div class="table-responsive tableDivBox h-100">
                         <table class="table bordered-table">
                             <thead>
                                 <tr>
@@ -262,11 +262,11 @@
                         </table>
                     </div>
                     <div class="d-flex justify-content-between mt-4">
-                        <a href="{{ route('create-survey', base64_encode($surveyId)) }}" class="btn btn-secondary">
+                        <a href="{{ route('create-survey', base64_encode($surveyId)) }}" class="btn btn-secondary btn-sm py-2 px-3">
                             <i class="fas fa-arrow-left me-1"></i> Back to Edit Questions
                         </a>
 
-                        <a href="{{ route('survey-preview', base64_encode($surveyId)) }}" class="btn btn-success">
+                        <a href="{{ route('survey-preview', base64_encode($surveyId)) }}" class="btn orangeBtn btn-sm">
                             Go to Preview Survey <i class="fas fa-arrow-right ms-1"></i>
                         </a>
                     </div>
