@@ -8,6 +8,8 @@
             @php
                 $questionTypes = [
                     ['type' => 'nps', 'icon' => 'fas fa-chart-line text-danger', 'label' => 'NPS'],
+                    ['type' => 'csat', 'icon' => 'fas fa-smile text-primary', 'label' => 'CSAT'],
+                    ['type' => 'ces', 'icon' => 'fas fa-tachometer-alt text-info', 'label' => 'CES'],
                     ['type' => 'mcq', 'icon' => 'fas fa-list-ul text-success', 'label' => 'MCQ'],
                     ['type' => 'radio', 'icon' => 'far fa-dot-circle text-warning', 'label' => 'Radio'],
                     ['type' => 'text', 'icon' => 'fas fa-align-left text-info', 'label' => 'Text'],
@@ -21,7 +23,7 @@
             @foreach ($questionTypes as $q)
                 <li class="list-group-item d-flex justify-content-between align-items-center draggable-question"
                     draggable="true" data-type="{{ $q['type'] }}">
-                   
+
                     <button type="button" class="btn " wire:click="addQuestion('{{ $q['type'] }}')">
                         <span><i class="{{ $q['icon'] }} me-2"></i> {{ $q['label'] }}</span>
                     </button>

@@ -144,7 +144,6 @@
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="p-3 border rounded bg-white">
                                     <strong class="d-block mb-2 text-muted">
                                         {{-- <i class="fas fa-eye me-1"></i> Live Preview --}}
@@ -159,6 +158,96 @@
                                         ],
                                         key('rating-scale-' . $index)
                                     )
+                                </div>
+                            @elseif (in_array($question['type'], ['csat', 'ces']))
+                                <div class="card shadow-sm border-0 mb-3">
+                                    <div class="card-body">
+                                        <div class="row align-items-center mb-3">
+                                            {{-- Rating Scale --}}
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-bold">
+                                                    <i class="fas fa-sliders-h me-1"></i>
+                                                    {{ strtoupper($question['type']) }} Scale
+                                                </label>
+
+                                                <select
+                                                    wire:change="updateRatingSettings({{ $index }}, 'scale', $event.target.value)"
+                                                    class="form-select">
+                                                    @if ($question['type'] === 'csat')
+                                                        <option value="5"
+                                                            {{ $question['rating_scale'] == 5 ? 'selected' : '' }}>
+                                                            1–5 Star Rating
+                                                        </option>
+                                                        <option value="3"
+                                                            {{ $question['rating_scale'] == 3 ? 'selected' : '' }}>
+                                                            1–3 Satisfaction Scale
+                                                        </option>
+                                                        <option value="2"
+                                                            {{ $question['rating_scale'] == 2 ? 'selected' : '' }}>
+                                                            Likert Scale (Disagree → Agree)
+                                                        </option>
+                                                    @elseif ($question['type'] === 'ces')
+                                                        <option value="7"
+                                                            {{ $question['rating_scale'] == 7 ? 'selected' : '' }}>
+                                                            1–7 Effort Scale (Difficult → Easy)
+                                                        </option>
+                                                        <option value="5"
+                                                            {{ $question['rating_scale'] == 5 ? 'selected' : '' }}>
+                                                            1–5 Effort Scale
+                                                        </option>
+                                                        <option value="3"
+                                                            {{ $question['rating_scale'] == 3 ? 'selected' : '' }}>
+                                                            Simplified 1–3 Effort
+                                                        </option>
+                                                    @endif
+                                                </select>
+                                            </div>
+
+                                            {{-- Rating Design --}}
+                                            <div class="col-md-6 mt-3 mt-md-0">
+                                                <label class="form-label fw-bold">
+                                                    <i class="fas fa-paint-brush me-1"></i> Display Style
+                                                </label>
+                                                <select
+                                                    wire:change="updateRatingSettings({{ $index }}, 'design', $event.target.value)"
+                                                    class="form-select">
+                                                    <option value="stars"
+                                                        {{ ($question['rating_design'] ?? '') == 'stars' ? 'selected' : '' }}>
+                                                        ⭐ Stars
+                                                    </option>
+                                                    <option value="buttons"
+                                                        {{ ($question['rating_design'] ?? '') == 'buttons' ? 'selected' : '' }}>
+                                                        ⬜ Buttons
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        {{-- 🔹 Live Preview Section --}}
+                                        <div class="border-top pt-3">
+                                            <label class="form-label fw-bold text-muted">
+                                                <i class="fas fa-eye me-1"></i> Preview
+                                            </label>
+
+                                            @php
+                                                $scale = (int) ($question['rating_scale'] ?? 5);
+                                                $design = $question['rating_design'] ?? 'stars';
+                                            @endphp
+
+                                            <div class="mt-2">
+                                                @if ($design === 'stars')
+                                                    @for ($i = 1; $i <= $scale; $i++)
+                                                        <i class="fas fa-star text-warning fs-5 me-1"></i>
+                                                    @endfor
+                                                @elseif ($design === 'buttons')
+                                                    @for ($i = 1; $i <= $scale; $i++)
+                                                        <button type="button"
+                                                            class="btn btn-outline-primary btn-sm me-1">{{ $i }}</button>
+                                                    @endfor
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             @elseif (in_array($question['type'], ['mcq', 'radio']))
                                 <div class="p-3 border rounded shadow-sm bg-light">
