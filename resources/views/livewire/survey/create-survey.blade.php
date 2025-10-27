@@ -84,15 +84,16 @@
                 <h3 class="fs-6 fw-bold mb-0">
                     Create Survey</h3>
 
-                    <div class="d-flex gap-3 align-items-center">
-                        <a href="" class="orangeBtn px-5">Survey</a>
-                        <a href="" class="orangeOutlineBtn">Survey Preview</a>
-                    </div>
+                <div class="d-flex gap-3 align-items-center">
+                    <a href="" class="orangeBtn px-5">Survey</a>
+                    <a href="" class="orangeOutlineBtn">Survey Preview</a>
+                </div>
             </div>
             <form wire:submit.prevent="saveSurvey" class="space-y-4 text-black surveyForm">
                 <div class="space-y-4">
                     @foreach ($questions as $index => $question)
-                        <div class="cardBox position-relative  mb-3" wire:key="question-{{ $question['id'] ?? $index }}">
+                        <div class="cardBox position-relative  mb-3"
+                            wire:key="question-{{ $question['id'] ?? $index }}">
 
                             <!-- Drag Handle -->
                             <input name="page_number" type="hidden" value={{ $question['page_number'] ?? null }}>
@@ -149,11 +150,13 @@
                                         <label class="form-label fw-bold">
                                             <i class="fas fa-random me-1"></i> Reverse Rating
                                         </label>
-                                        <div class="d-flex align-items-center">
-                                            <input class="form-check-input d-none" type="checkbox" id="flipCheck"
+                                        <div class="d-flex align-items-center"
+                                            wire:key="flipCheck-{{ $index }}">
+                                            <input class="form-check-input d-none" type="checkbox"
+                                                id="flipCheck{{ $index }}"
                                                 wire:change="updateNPSReverseRating({{ $index }}, $event.target.checked)"
                                                 {{ $question['rating_design'] ?? false ? 'checked' : '' }}>
-                                            <label for="flipCheck" class="toggleSwitch"></label>
+                                            <label for="flipCheck{{ $index }}" class="toggleSwitch"></label>
                                             <span class="ms-2 small text-muted">Flip score order</span>
                                         </div>
                                     </div>
