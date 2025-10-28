@@ -135,13 +135,17 @@
                                                 {{ $question['rating_scale'] == 1 ? 'selected' : '' }}>
                                                 🔢 Standard (0-10)
                                             </option>
-                                            <option value="2"
+                                            {{-- <option value="2"
                                                 {{ $question['rating_scale'] == 2 ? 'selected' : '' }}>
                                                 😊 Smiley (0-10)
-                                            </option>
+                                            </option> --}}
                                             <option value="3"
                                                 {{ $question['rating_scale'] == 3 ? 'selected' : '' }}>
                                                 🎭 Emoji (0-10)
+                                            </option>
+                                            <option value="4"
+                                                {{ $question['rating_scale'] == 4 ? 'selected' : '' }}>
+                                                📈 Nps Meter (0-10)
                                             </option>
                                         </select>
                                     </div>
@@ -186,7 +190,6 @@
                                                     <i class="fas fa-sliders-h me-1"></i>
                                                     {{ strtoupper($question['type']) }} Scale
                                                 </label>
-
                                                 <select
                                                     wire:change="updateRatingSettings({{ $index }}, 'scale', $event.target.value)"
                                                     class="form-select">
@@ -236,6 +239,10 @@
                                                         {{ ($question['rating_design'] ?? '') == 'buttons' ? 'selected' : '' }}>
                                                         ⬜ Buttons
                                                     </option>
+                                                    <option value="emoji"
+                                                        {{ ($question['rating_design'] ?? '') == 'emoji' ? 'selected' : '' }}>
+                                                        🎭 Emoji
+                                                    </option>
                                                 </select>
                                             </div>
                                         </div>
@@ -261,6 +268,75 @@
                                                         <button type="button"
                                                             class="btn btn-outline-primary btn-sm me-1">{{ $i }}</button>
                                                     @endfor
+                                                @elseif ($design === 'emoji')
+                                                    <div class="nps5Rating4">
+                                                        <h3>Net Promoter Score</h3>
+                                                        <div class="survey_Content">
+                                                            <ul class="ratingList">
+                                                                <li class="countNumber">
+                                                                    <input type="radio" name="count4" id="count4-0">
+                                                                    <label for="count4-0">
+                                                                        <img src="{{ asset('survey-images/terrible-img6.svg') }}"
+                                                                            alt="" width="45">
+                                                                        <div class="number">
+                                                                            <h6>Terrible</h6>
+                                                                        </div>
+                                                                    </label>
+                                                                </li>
+                                                                <li class="countNumber">
+                                                                    <input type="radio" name="count4"
+                                                                        id="count4-1">
+                                                                    <label for="count4-1">
+                                                                        <img src="{{ asset('survey-images/bad-img6.svg') }}"
+                                                                            alt="" width="45">
+                                                                        <div class="number">
+                                                                            <h6>Bad</h6>
+                                                                        </div>
+                                                                    </label>
+                                                                </li>
+                                                                <li class="countNumber">
+                                                                    <input type="radio" name="count4"
+                                                                        id="count4-2">
+                                                                    <label for="count4-2">
+                                                                        <img src="{{ asset('survey-images/okay-img6.svg') }}"
+                                                                            alt="" width="45">
+                                                                        <div class="text-center number">
+                                                                            <h6>Okay</h6>
+                                                                        </div>
+                                                                    </label>
+                                                                </li>
+                                                                <li class="countNumber">
+                                                                    <input type="radio" name="count4"
+                                                                        id="count4-3">
+                                                                    <label for="count4-3">
+                                                                        <img src="{{ asset('survey-images/good-img6.svg') }}"
+                                                                            alt="" width="45">
+                                                                        <div class="text-center number">
+                                                                            <h6>Good</h6>
+                                                                        </div>
+                                                                    </label>
+                                                                </li>
+                                                                <li class="countNumber">
+                                                                    <input type="radio" name="count4"
+                                                                        id="count4-4">
+                                                                    <label for="count4-4">
+                                                                        <img src="{{ asset('survey-images/great-img6.svg') }}"
+                                                                            alt="" width="45">
+                                                                        <div class="number">
+                                                                            <h6>Great</h6>
+                                                                        </div>
+                                                                    </label>
+                                                                </li>
+                                                            </ul>
+                                                            <div class="bottomBar">
+                                                                <span> </span>
+                                                                <span> </span>
+                                                                <span> </span>
+                                                                <span> </span>
+                                                                <span> </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 @endif
                                             </div>
                                         </div>
