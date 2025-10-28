@@ -150,11 +150,13 @@
                                         <label class="form-label fw-semibold mb-3">
                                             <i class="fas fa-random me-1"></i> Reverse Rating
                                         </label>
-                                        <div class="d-flex align-items-center">
-                                            <input class="form-check-input d-none" type="checkbox" id="flipCheck"
+                                        <div class="d-flex align-items-center"
+                                            wire:key="flipCheck-{{ $index }}">
+                                            <input class="form-check-input d-none" type="checkbox"
+                                                id="flipCheck{{ $index }}"
                                                 wire:change="updateNPSReverseRating({{ $index }}, $event.target.checked)"
                                                 {{ $question['rating_design'] ?? false ? 'checked' : '' }}>
-                                            <label for="flipCheck" class="toggleSwitch"></label>
+                                            <label for="flipCheck{{ $index }}" class="toggleSwitch"></label>
                                             <span class="ms-2 small text-muted">Flip score order</span>
                                         </div>
                                     </div>

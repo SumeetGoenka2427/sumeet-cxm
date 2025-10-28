@@ -295,6 +295,8 @@ class CreateSurvey extends Component
 
     public function updateNPSReverseRating($index, $value)
     {
+
+        // dd($index, $value);
         $this->questions[$index]['rating_design'] = (bool) $value;
         $this->dispatch('updateNPSReverseRating', index: $index, value: (bool) $value);
     }

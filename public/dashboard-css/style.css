@@ -919,7 +919,8 @@ img {
     font-size: 12px;
     line-height: 16px;
     color: #32363A;
-    padding: 12px;
+    padding-top: 12px;
+    padding-bottom: 12px;
     border-bottom: 1px solid #ededed;
     background: #ffe7d7;
 }
