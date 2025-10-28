@@ -1,11 +1,11 @@
-<div class="p-6 bg-white rounded-lg shadow-md" style="padding-top:119px">
-    <div class="container-fluid py-3">
-        <h2 class="text-2xl font-bold mb-4 text-center">Survey: {{ $survey->name }}</h2>
+<div class="dashboardMain mainSection bg-light pb-4">
+    <div class="container surveyForm">
+        <h2 class="fs-5 fw-semibold mb-4 text-center">Survey: {{ $survey->name }}</h2>
 
         @if (empty($translations))
-            <div class="p-4 border rounded shadow-sm mb-4 bg-light">
+            <div class="cardBox">
                 <div class="mb-4 flex items-center gap-3">
-                    <label class="font-semibold">Select Languages:</label>
+                    <label class="font-semibold mb-2">Select Languages:</label>
 
                     <select multiple wire:model="selectedLanguages" class="form-select w-64">
                         @foreach ($availableLanguages as $lang => $name)
@@ -13,7 +13,7 @@
                         @endforeach
                     </select>
 
-                    <button wire:click="translateQuestions" class="btn btn-primary px-4 py-2 rounded-md shadow mt-3">
+                    <button wire:click="translateQuestions" class="btn orangeBtn px-4 py-2 mt-3">
                         Convert
                     </button>
 
@@ -25,7 +25,7 @@
                 </div>
             </div>
         @else
-            <div class="p-4 border rounded shadow-sm mb-4 bg-info bg-opacity-10 border-info">
+            <div class="cardBox mb-4 ">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
                         <h6 class="mb-1 text-info">
@@ -75,7 +75,7 @@
             </div>
         @endif
         @foreach ($translations as $lang => $data)
-            <div class="p-4 border rounded shadow-sm mb-4 bg-light">
+            <div class="cardBox">
                 <h4 class="text-2xl font-bold mb-4">Language: {{ $availableLanguages[$lang] }}</h4>
 
                 <div class="table-responsive tableDiv h-100">
@@ -153,7 +153,7 @@
                     </table>
                 </div>
                 <div class="text-end mt-3">
-                    <button wire:click="saveLanguage('{{ $lang }}')" class="btn btn-success btn-sm">
+                    <button wire:click="saveLanguage('{{ $lang }}')" class="btn orangeBtn">
                         Save
                     </button>
                 </div>

@@ -1,6 +1,6 @@
 <div>
-    <div class="dashboardMain mainSection">
-        <div class="container-fluid">
+    <div class="dashboardMain mainSection bg-light pb-4">
+        <div class="container">
             <div class="cardBox">
                 <h2 class="text-center fs-4 fw-bold mb-5">Add Logic</h2>
 
