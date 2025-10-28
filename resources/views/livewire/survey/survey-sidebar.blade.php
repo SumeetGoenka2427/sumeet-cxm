@@ -25,7 +25,7 @@
                     draggable="true" data-type="{{ $q['type'] }}">
 
                     <button type="button" class="btn " wire:click="addQuestion('{{ $q['type'] }}')">
-                        <span><i class="{{ $q['icon'] }} me-2"></i> {{ $q['label'] }}</span>
+                        <span><i class="{{ $q['icon'] }}"></i> {{ $q['label'] }}</span>
                     </button>
                 </li>
             @endforeach

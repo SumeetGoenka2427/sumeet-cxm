@@ -1,4 +1,4 @@
-<div style="padding: 1rem; border: 1px solid #ccc; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+<div class="bg-light p-4 border rounded">
 
     <div style="margin-top: 1rem; display: flex; gap: 0.5rem; justify-content: center;">
         @php
