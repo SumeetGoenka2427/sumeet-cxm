@@ -48,24 +48,24 @@
                     $surveyId = request()->route('surveyId');
                 @endphp
 
-                <nav class="d-flex gap-3">
+                <nav class="d-flex gap-4 navList">
                     <a href="{{ route('survey.theming', ['surveyId' => $surveyId]) }}"
-                        class="{{ Route::is('survey.theming') ? 'fw-bold text-primary' : '' }}">
+                        class="{{ Route::is('survey.theming') ? 'fw-semibold text-primary' : '' }}">
                         Survey Theme
                     </a>
 
                     <a href="{{ route('survey.behavior', ['surveyId' => $surveyId]) }}"
-                        class="{{ Route::is('survey.behavior') ? 'fw-bold text-primary' : '' }}">
+                        class="{{ Route::is('survey.behavior') ? 'fw-semibold text-primary' : '' }}">
                         Survey Behavior
                     </a>
 
                     <a href="{{ route('survey-add-logic', ['surveyId' => $surveyId]) }}"
-                        class="{{ Route::is('survey-add-logic') ? 'fw-bold text-primary' : '' }}">
+                        class="{{ Route::is('survey-add-logic') ? 'fw-semibold text-primary' : '' }}">
                         Survey Add Logic
                     </a>
 
                     <a href="{{ route('survey-language', ['surveyId' => $surveyId]) }}"
-                        class="{{ Route::is('survey-language') ? 'fw-bold text-primary' : '' }}">
+                        class="{{ Route::is('survey-language') ? 'fw-semibold text-primary' : '' }}">
                         Survey Language
                     </a>
                 </nav>
@@ -75,7 +75,7 @@
             <div class="dropdown">
                 <button class=" dropdown-toggle profileToggle" type="button" id="profileDropdown"
                     data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="bi bi-person-circle"></i> {{ auth()->user()->name }}
+                    <span><img src="{{ asset('dashboard-img/qdegrees-fav-icon.png') }}" alt=""></span> {{ auth()->user()->name }}
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="profileDropdown">
                     <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profile</a></li>

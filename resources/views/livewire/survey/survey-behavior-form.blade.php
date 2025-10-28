@@ -1,12 +1,12 @@
-<div class="dashboardMain mainSection">
-    <div class="container-fluid">
+<div class="dashboardMain mainSection bg-light pb-4">
+    <div class="container">
         @if (session()->has('message'))
             <div class="alert alert-success">{{ session('message') }}</div>
         @endif
 
-        <form wire:submit.prevent="save">
+        <form wire:submit.prevent="save" class="surveyForm">
             {{-- Captions --}}
-            <div class="card mb-4">
+            <div class="cardBox mb-4">
                 <div class="card-header bg-light">
                     <h5 class="mb-0">Captions & Language</h5>
                 </div>
@@ -42,7 +42,7 @@
             </div>
 
             {{-- Navigation --}}
-            <div class="card mb-4">
+            <div class="cardBox mb-4">
                 <div class="card-header bg-light">
                     <h5 class="mb-0">Navigation & Incomplete Surveys</h5>
                 </div>
@@ -66,7 +66,7 @@
             </div>
 
             {{-- Messages --}}
-            <div class="card mb-4">
+            <div class="cardBox mb-4">
                 <div class="card-header bg-light">
                     <h5 class="mb-0">Messages</h5>
                 </div>
@@ -95,7 +95,7 @@
             </div>
 
             {{-- Validity & Deduplication --}}
-            <div class="card mb-4">
+            <div class="cardBox mb-4">
                 <div class="card-header bg-light">
                     <h5 class="mb-0">Survey Validity & Deduplication</h5>
                 </div>
@@ -125,6 +125,7 @@
             </div>
 
             @if ($social_enabled)
+            <div class="cardBox mb-4">
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label">LinkedIn URL</label>
@@ -147,6 +148,7 @@
                             placeholder="https://g.page/...">
                     </div>
                 </div>
+            </div>
             @endif
 
             <div class="text-end">

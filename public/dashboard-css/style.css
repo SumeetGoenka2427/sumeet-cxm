@@ -105,10 +105,10 @@ img {
 
 .sideBar {
     position: fixed;
-    top: 48px;
+    top: 60px;
     left: 0;
     width: 260px;
-    height: calc(100% - 48px);
+    height: calc(100% - 60px);
     /* box-shadow: 4px 3px 6px #00000029; */
     border-right: 1px solid #ececec;
     background-color: #fff;
@@ -909,10 +909,32 @@ img {
     color: #000;
     border: none;
     outline: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profileToggle span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background-color: #f5f5f5;
+    border-radius: 100px;
+    color: #555;
+    font-size: 20px;
+}
+
+.profileToggle span img {
+    width: 38px;
+    height: 38px;
+    border-radius: 100px;
+    object-fit: cover;
 }
 
 .mainSection {
-    padding-top: 60px;
+    padding-top: 80px !important;
 }
 
 .tableDivBox thead tr th {
@@ -1127,7 +1149,17 @@ input:checked+label.toggleSwitch:after {
 .surveyForm input[type="file"] {
     padding-top: 9px;
 }
+.surveyForm .form-label {
+    font-size: 12px;
+    color: #32363a;
+    font-weight: 500;
+}   
 
+.surveyForm .form-control-color {
+    width: 30px;
+    height: 30px;
+    padding: 1px;
+}
 .surveyForm textarea.form-control {
     height: 70px;
 }
@@ -1267,21 +1299,39 @@ input:checked+label.toggleSwitch:after {
     color: #555;
     line-height: normal;
 }
-.fileNameDiv{
+
+.fileNameDiv {
     background: #fff4ed;
-    padding:9px 15px;
+    padding: 9px 15px;
     border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-.optionImageUpload{
+.optionImageUpload {
     display: flex;
     align-items: center;
     gap: 10px;
 }
-.optionImageUpload .fileUploadCstm{
+
+.optionImageUpload .fileUploadCstm {
     width: 100px;
     height: 100px;
 }
+
+.navList a {
+    font-size: 13px;
+    color: #32363a;
+    font-weight: 500;
+
+}
+
+.navList a.text-primary {
+    color: #fd7312 !important;
+}
+
+.mainSection.bg-light {
+    background-color: #edf4fb !important;
+}
+
