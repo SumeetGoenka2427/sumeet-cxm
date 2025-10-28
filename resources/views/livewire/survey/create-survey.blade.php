@@ -181,162 +181,44 @@
                                     )
                                 </div>
                             @elseif (in_array($question['type'], ['csat', 'ces']))
-                                <div class="card shadow-sm border-0 mb-3">
-                                    <div class="card-body">
-                                        <div class="row align-items-center mb-3">
-                                            {{-- Rating Scale --}}
-                                            <div class="col-md-6">
-                                                <label class="form-label fw-bold">
-                                                    <i class="fas fa-sliders-h me-1"></i>
-                                                    {{ strtoupper($question['type']) }} Scale
-                                                </label>
-                                                <select
-                                                    wire:change="updateRatingSettings({{ $index }}, 'scale', $event.target.value)"
-                                                    class="form-select">
-                                                    @if ($question['type'] === 'csat')
-                                                        <option value="5"
-                                                            {{ $question['rating_scale'] == 5 ? 'selected' : '' }}>
-                                                            1–5 Star Rating
-                                                        </option>
-                                                        <option value="3"
-                                                            {{ $question['rating_scale'] == 3 ? 'selected' : '' }}>
-                                                            1–3 Satisfaction Scale
-                                                        </option>
-                                                        <option value="2"
-                                                            {{ $question['rating_scale'] == 2 ? 'selected' : '' }}>
-                                                            Likert Scale (Disagree → Agree)
-                                                        </option>
-                                                    @elseif ($question['type'] === 'ces')
-                                                        <option value="7"
-                                                            {{ $question['rating_scale'] == 7 ? 'selected' : '' }}>
-                                                            1–7 Effort Scale (Difficult → Easy)
-                                                        </option>
-                                                        <option value="5"
-                                                            {{ $question['rating_scale'] == 5 ? 'selected' : '' }}>
-                                                            1–5 Effort Scale
-                                                        </option>
-                                                        <option value="3"
-                                                            {{ $question['rating_scale'] == 3 ? 'selected' : '' }}>
-                                                            Simplified 1–3 Effort
-                                                        </option>
-                                                    @endif
-                                                </select>
-                                            </div>
-
-                                            {{-- Rating Design --}}
-                                            <div class="col-md-6 mt-3 mt-md-0">
-                                                <label class="form-label fw-bold">
-                                                    <i class="fas fa-paint-brush me-1"></i> Display Style
-                                                </label>
-                                                <select
-                                                    wire:change="updateRatingSettings({{ $index }}, 'design', $event.target.value)"
-                                                    class="form-select">
-                                                    <option value="stars"
-                                                        {{ ($question['rating_design'] ?? '') == 'stars' ? 'selected' : '' }}>
-                                                        ⭐ Stars
-                                                    </option>
-                                                    <option value="buttons"
-                                                        {{ ($question['rating_design'] ?? '') == 'buttons' ? 'selected' : '' }}>
-                                                        ⬜ Buttons
-                                                    </option>
-                                                    <option value="emoji"
-                                                        {{ ($question['rating_design'] ?? '') == 'emoji' ? 'selected' : '' }}>
-                                                        🎭 Emoji
-                                                    </option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                        {{-- 🔹 Live Preview Section --}}
-                                        <div class="border-top pt-3">
-                                            <label class="form-label fw-bold text-muted">
-                                                <i class="fas fa-eye me-1"></i> Preview
+                                <div class="">
+                                    <div class="row mb-3">
+                                        {{-- Rating Scale --}}
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">
+                                                <i class="fas fa-sliders-h me-1"></i>
+                                                {{ strtoupper($question['type']) }} Scale
                                             </label>
 
-                                            @php
-                                                $scale = (int) ($question['rating_scale'] ?? 5);
-                                                $design = $question['rating_design'] ?? 'stars';
-                                            @endphp
-
-                                            <div class="mt-2">
-                                                @if ($design === 'stars')
-                                                    @for ($i = 1; $i <= $scale; $i++)
-                                                        <i class="fas fa-star text-warning fs-5 me-1"></i>
-                                                    @endfor
-                                                @elseif ($design === 'buttons')
-                                                    @for ($i = 1; $i <= $scale; $i++)
-                                                        <button type="button"
-                                                            class="btn btn-outline-primary btn-sm me-1">{{ $i }}</button>
-                                                    @endfor
-                                                @elseif ($design === 'emoji')
-                                                    <div class="nps5Rating4">
-                                                        <h3>Net Promoter Score</h3>
-                                                        <div class="survey_Content">
-                                                            <ul class="ratingList">
-                                                                <li class="countNumber">
-                                                                    <input type="radio" name="count4" id="count4-0">
-                                                                    <label for="count4-0">
-                                                                        <img src="{{ asset('survey-images/terrible-img6.svg') }}"
-                                                                            alt="" width="45">
-                                                                        <div class="number">
-                                                                            <h6>Terrible</h6>
-                                                                        </div>
-                                                                    </label>
-                                                                </li>
-                                                                <li class="countNumber">
-                                                                    <input type="radio" name="count4"
-                                                                        id="count4-1">
-                                                                    <label for="count4-1">
-                                                                        <img src="{{ asset('survey-images/bad-img6.svg') }}"
-                                                                            alt="" width="45">
-                                                                        <div class="number">
-                                                                            <h6>Bad</h6>
-                                                                        </div>
-                                                                    </label>
-                                                                </li>
-                                                                <li class="countNumber">
-                                                                    <input type="radio" name="count4"
-                                                                        id="count4-2">
-                                                                    <label for="count4-2">
-                                                                        <img src="{{ asset('survey-images/okay-img6.svg') }}"
-                                                                            alt="" width="45">
-                                                                        <div class="text-center number">
-                                                                            <h6>Okay</h6>
-                                                                        </div>
-                                                                    </label>
-                                                                </li>
-                                                                <li class="countNumber">
-                                                                    <input type="radio" name="count4"
-                                                                        id="count4-3">
-                                                                    <label for="count4-3">
-                                                                        <img src="{{ asset('survey-images/good-img6.svg') }}"
-                                                                            alt="" width="45">
-                                                                        <div class="text-center number">
-                                                                            <h6>Good</h6>
-                                                                        </div>
-                                                                    </label>
-                                                                </li>
-                                                                <li class="countNumber">
-                                                                    <input type="radio" name="count4"
-                                                                        id="count4-4">
-                                                                    <label for="count4-4">
-                                                                        <img src="{{ asset('survey-images/great-img6.svg') }}"
-                                                                            alt="" width="45">
-                                                                        <div class="number">
-                                                                            <h6>Great</h6>
-                                                                        </div>
-                                                                    </label>
-                                                                </li>
-                                                            </ul>
-                                                            <div class="bottomBar">
-                                                                <span> </span>
-                                                                <span> </span>
-                                                                <span> </span>
-                                                                <span> </span>
-                                                                <span> </span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                            <select
+                                                wire:change="updateRatingSettings({{ $index }}, 'scale', $event.target.value)"
+                                                class="form-select">
+                                                @if ($question['type'] === 'csat')
+                                                    <option value="5"
+                                                        {{ $question['rating_scale'] == 5 ? 'selected' : '' }}>
+                                                        1–5 Star Rating
+                                                    </option>
+                                                    <option value="3"
+                                                        {{ $question['rating_scale'] == 3 ? 'selected' : '' }}>
+                                                        1–3 Satisfaction Scale
+                                                    </option>
+                                                    <option value="2"
+                                                        {{ $question['rating_scale'] == 2 ? 'selected' : '' }}>
+                                                        Likert Scale (Disagree → Agree)
+                                                    </option>
+                                                @elseif ($question['type'] === 'ces')
+                                                    <option value="7"
+                                                        {{ $question['rating_scale'] == 7 ? 'selected' : '' }}>
+                                                        1–7 Effort Scale (Difficult → Easy)
+                                                    </option>
+                                                    <option value="5"
+                                                        {{ $question['rating_scale'] == 5 ? 'selected' : '' }}>
+                                                        1–5 Effort Scale
+                                                    </option>
+                                                    <option value="3"
+                                                        {{ $question['rating_scale'] == 3 ? 'selected' : '' }}>
+                                                        Simplified 1–3 Effort
+                                                    </option>
                                                 @endif
                                             </select>
                                         </div>
@@ -357,6 +239,11 @@
                                                     {{ ($question['rating_design'] ?? '') == 'buttons' ? 'selected' : '' }}>
                                                     ⬜ Buttons
                                                 </option>
+                                                <option value="emoji"
+                                                    {{ ($question['rating_design'] ?? '') == 'emoji' ? 'selected' : '' }}>
+                                                    🎭 Emoji
+                                                </option>
+
                                             </select>
                                         </div>
                                     </div>
@@ -382,6 +269,71 @@
                                                     <button type="button"
                                                         class="btn btn-outline-primary btn-sm me-1">{{ $i }}</button>
                                                 @endfor
+                                            @elseif ($design === 'emoji')
+                                                <div class="nps5Rating4">
+                                                    <h3>Net Promoter Score</h3>
+                                                    <div class="survey_Content">
+                                                        <ul class="ratingList">
+                                                            <li class="countNumber">
+                                                                <input type="radio" name="count4" id="count4-0">
+                                                                <label for="count4-0">
+                                                                    <img src="{{ asset('survey-images/terrible-img6.svg') }}"
+                                                                        alt="" width="45">
+                                                                    <div class="number">
+                                                                        <h6>Terrible</h6>
+                                                                    </div>
+                                                                </label>
+                                                            </li>
+                                                            <li class="countNumber">
+                                                                <input type="radio" name="count4" id="count4-1">
+                                                                <label for="count4-1">
+                                                                    <img src="{{ asset('survey-images/bad-img6.svg') }}"
+                                                                        alt="" width="45">
+                                                                    <div class="number">
+                                                                        <h6>Bad</h6>
+                                                                    </div>
+                                                                </label>
+                                                            </li>
+                                                            <li class="countNumber">
+                                                                <input type="radio" name="count4" id="count4-2">
+                                                                <label for="count4-2">
+                                                                    <img src="{{ asset('survey-images/okay-img6.svg') }}"
+                                                                        alt="" width="45">
+                                                                    <div class="text-center number">
+                                                                        <h6>Okay</h6>
+                                                                    </div>
+                                                                </label>
+                                                            </li>
+                                                            <li class="countNumber">
+                                                                <input type="radio" name="count4" id="count4-3">
+                                                                <label for="count4-3">
+                                                                    <img src="{{ asset('survey-images/good-img6.svg') }}"
+                                                                        alt="" width="45">
+                                                                    <div class="text-center number">
+                                                                        <h6>Good</h6>
+                                                                    </div>
+                                                                </label>
+                                                            </li>
+                                                            <li class="countNumber">
+                                                                <input type="radio" name="count4" id="count4-4">
+                                                                <label for="count4-4">
+                                                                    <img src="{{ asset('survey-images/great-img6.svg') }}"
+                                                                        alt="" width="45">
+                                                                    <div class="number">
+                                                                        <h6>Great</h6>
+                                                                    </div>
+                                                                </label>
+                                                            </li>
+                                                        </ul>
+                                                        <div class="bottomBar">
+                                                            <span> </span>
+                                                            <span> </span>
+                                                            <span> </span>
+                                                            <span> </span>
+                                                            <span> </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             @endif
                                         </div>
                                     </div>
