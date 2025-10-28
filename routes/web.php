@@ -41,6 +41,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('survey-list', [CreateSurveyController::class, 'surveyList'])->name('surveyList');
     Route::get('survey-templates', [CreateSurveyController::class, 'surveyTemplates'])->name('survey.templates');
     Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])->name('create-survey');
+    Route::get('survey-theming/{surveyId}', [CreateSurveyController::class, 'surveyTheming'])->name('survey.theming');
+    Route::get('survey-behavior/{surveyId}', [CreateSurveyController::class, 'surveybehavior'])->name('survey.behavior');
     Route::get('survey-landing/{surveyId}', [CreateSurveyController::class, 'surveyLanding'])->name('survey-landing');
     Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');
     Route::get('survey-add-logic/{surveyId}', [CreateSurveyController::class, 'addLogic'])->name('survey-add-logic');

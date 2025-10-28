@@ -38,6 +38,40 @@
             <figure class="mb-0">
                 <img src="{{ asset('dashboard-img/logo-old.svg') }}" alt="">
             </figure>
+
+            @if (Route::is('create-survey') ||
+                    Route::is('survey.theming') ||
+                    Route::is('survey.behavior') ||
+                    Route::is('survey-add-logic') ||
+                    Route::is('survey-language'))
+                @php
+                    $surveyId = request()->route('surveyId');
+                @endphp
+
+                <nav class="d-flex gap-3">
+                    <a href="{{ route('survey.theming', ['surveyId' => $surveyId]) }}"
+                        class="{{ Route::is('survey.theming') ? 'fw-bold text-primary' : '' }}">
+                        Survey Theme
+                    </a>
+
+                    <a href="{{ route('survey.behavior', ['surveyId' => $surveyId]) }}"
+                        class="{{ Route::is('survey.behavior') ? 'fw-bold text-primary' : '' }}">
+                        Survey Behavior
+                    </a>
+
+                    <a href="{{ route('survey-add-logic', ['surveyId' => $surveyId]) }}"
+                        class="{{ Route::is('survey-add-logic') ? 'fw-bold text-primary' : '' }}">
+                        Survey Add Logic
+                    </a>
+
+                    <a href="{{ route('survey-language', ['surveyId' => $surveyId]) }}"
+                        class="{{ Route::is('survey-language') ? 'fw-bold text-primary' : '' }}">
+                        Survey Language
+                    </a>
+                </nav>
+            @endif
+
+
             <div class="dropdown">
                 <button class=" dropdown-toggle profileToggle" type="button" id="profileDropdown"
                     data-bs-toggle="dropdown" aria-expanded="false">
