@@ -47,6 +47,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('survey-preview/{surveyId}', [CreateSurveyController::class, 'preview'])->name('survey-preview');
     Route::get('survey-add-logic/{surveyId}', [CreateSurveyController::class, 'addLogic'])->name('survey-add-logic');
     Route::get('survey-language/{surveyId}', [CreateSurveyController::class, 'language'])->name('survey-language');
+    Route::get('survey-metadata/{surveyId}', [CreateSurveyController::class, 'surveyMetadata'])->name('survey-metadata');
     Route::get('survey-other-config/{surveyId}', [CreateSurveyController::class, 'otherConfig'])->name('survey-other-config');
     Route::get('survey-iframe/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.iframe');
     Route::get('survey-mobile/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.mobile');

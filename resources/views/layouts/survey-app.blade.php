@@ -43,7 +43,8 @@
                     Route::is('survey.theming') ||
                     Route::is('survey.behavior') ||
                     Route::is('survey-add-logic') ||
-                    Route::is('survey-language'))
+                    Route::is('survey-language') ||
+                    Route::is('survey-metadata'))
                 @php
                     $surveyId = request()->route('surveyId');
                 @endphp
@@ -68,6 +69,10 @@
                         class="{{ Route::is('survey-language') ? 'fw-semibold text-primary' : '' }}">
                         Survey Language
                     </a>
+                    <a href="{{ route('survey-metadata', ['surveyId' => $surveyId]) }}"
+                        class="{{ Route::is('survey-metadata') ? 'fw-semibold text-primary' : '' }}">
+                        Survey Metadata
+                    </a>
                 </nav>
             @endif
 
@@ -75,7 +80,8 @@
             <div class="dropdown">
                 <button class=" dropdown-toggle profileToggle" type="button" id="profileDropdown"
                     data-bs-toggle="dropdown" aria-expanded="false">
-                    <span><img src="{{ asset('dashboard-img/qdegrees-fav-icon.png') }}" alt=""></span> {{ auth()->user()->name }}
+                    <span><img src="{{ asset('dashboard-img/qdegrees-fav-icon.png') }}" alt=""></span>
+                    {{ auth()->user()->name }}
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="profileDropdown">
                     <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profile</a></li>

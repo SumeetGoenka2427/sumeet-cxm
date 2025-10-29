@@ -70,4 +70,9 @@ class CreateSurveyController extends Controller
         $surveyId = base64_decode($surveyId);
         return view('survey.survey-type', compact('surveyId'));
     }
+    public function surveyMetadata($surveyId)
+    {
+        $surveyId = base64_decode($surveyId);
+        return view('survey.survey-metadata', compact('surveyId'));
+    }
 }
