@@ -78,15 +78,15 @@
             cursor: grabbing !important;
         }
     </style>
-    <div class="dashboardMain mainSection" style=" padding: 68px 0px 10px 260px;">
+    <div class="dashboardMain mainSection bg-light">
         <div class="container-fluid">
-            <div class="cardBox d-flex align-items-center justify-content-between mb-4">
+            <div class="cardBox d-flex align-items-center justify-content-between py-2 mb-4">
                 <h3 class="fs-6 fw-bold mb-0">
                     Create Survey</h3>
 
-                <div class="d-flex gap-3 align-items-center">
-                    <a href="" class="orangeBtn px-5">Survey</a>
-                    <a href="" class="orangeOutlineBtn">Survey Preview</a>
+                <div class="d-flex align-items-center surveyChangeTb">
+                    <a href="" class="btn active"><i class="fa-regular fa-file-lines me-1"></i> Survey</a>
+                    <a href="" class="btn"><i class="fa-solid fa-magnifying-glass me-1"></i> Survey Preview</a>
                 </div>
             </div>
             <form wire:submit.prevent="saveSurvey" class="space-y-4 text-black surveyForm">
