@@ -271,7 +271,6 @@
                                                 @endfor
                                             @elseif ($design === 'emoji')
                                                 <div class="nps5Rating4">
-                                                    <h3>Net Promoter Score</h3>
                                                     <div class="survey_Content">
                                                         <ul class="ratingList">
                                                             <li class="countNumber">

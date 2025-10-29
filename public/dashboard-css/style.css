@@ -1158,8 +1158,8 @@ input:checked+label.toggleSwitch:after {
 
 .surveyForm .form-control-color {
     width: 30px;
-    height: 0px;
-    padding: 1px;
+    height: 30px;
+    padding: 2px;
 }
 
 .surveyForm textarea.form-control {
@@ -1262,7 +1262,7 @@ input:checked+label.toggleSwitch:after {
     filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%) hue-rotate(277deg) brightness(109%) contrast(101%);
 }
 
-.scoreBoard {
+/* .scoreBoard {
     max-width: 767px;
     margin: auto;
     padding: 30px 0;
@@ -1284,7 +1284,7 @@ input:checked+label.toggleSwitch:after {
 
 .scoreBoard {
     position: relative;
-}
+} */
 
 
 .rating-circle {
@@ -1295,7 +1295,7 @@ input:checked+label.toggleSwitch:after {
     font-size: 18px;
 }
 
-.centerDiv {
+.rating-circle .centerDiv {
     position: absolute;
     display: flex;
     flex-direction: column;
@@ -1316,7 +1316,7 @@ input:checked+label.toggleSwitch:after {
     transform: translate(-50%, -50%);
 }
 
-.mainCircle {
+.rating-circle .mainCircle {
     position: relative;
     width: 300px;
     height: 300px;
@@ -1328,7 +1328,7 @@ input:checked+label.toggleSwitch:after {
     overflow: hidden;
 }
 
-.countNumber {
+.rating-circle .countNumber {
     position: absolute;
     width: 25%;
     height: 25%;
@@ -1345,24 +1345,24 @@ input:checked+label.toggleSwitch:after {
 
 }
 
-.countNumber.active {
+.rating-circle .countNumber.active {
     box-shadow: inset 0 0 20px rgba(0, 0, 0, .2);
 }
 
-.countNumber.active label {
+.rating-circle .countNumber.active label {
     font-size: 20px;
     text-shadow: 0 0 10px rgba(0, 0, 0, .7);
     font-weight: 900;
 }
 
-.countNumber:hover,
-.countNumber.active {
+.rating-circle .countNumber:hover,
+.rating-circle .countNumber.active {
     transition: all 0.2s ease-in-out;
     font-weight: 600;
 
 }
 
-.countNumber label {
+.rating-circle .countNumber label {
     position: absolute;
     top: 0;
     left: 0;
@@ -1377,8 +1377,8 @@ input:checked+label.toggleSwitch:after {
     transition: 0.2s all;
 }
 
-.countNumber:hover label,
-.countNumber.active label {
+.rating-circle .countNumber:hover label,
+.rating-circle .countNumber.active label {
     color: #fff;
 }
 
@@ -1387,236 +1387,236 @@ input:checked+label.toggleSwitch:after {
 }
 
 
-.transparent {
+.rating-circle .transparent {
     background-color: #fff;
     color: #fff;
 }
 
 /*Child 1*/
-.count0 {
+.rating-circle .count0 {
     transform: rotate(130deg) translate(125px) rotate(-20deg) scale(1);
     border-top-color: #EA463D !important;
 
 
 }
 
-.count0:hover,
-.count0.active {
+.rating-circle .count0:hover,
+.rating-circle .count0.active {
     transform: rotate(130deg) translate(125px) rotate(-20deg);
 
 }
 
-.count0:hover label {
+.rating-circle .count0:hover label {
     transform: rotate(250deg);
 }
 
-.count0 label {
+.rating-circle .count0 label {
     transform: rotate(250deg);
     padding: 15px 9px 10px 20px;
 }
 
 /*Child 2*/
-.count1 {
+.rating-circle .count1 {
     transform: rotate(155deg) translate(125px) rotate(-20deg);
 }
 
-.count1:hover,
-.count1.active {
+.rating-circle .count1:hover,
+.rating-circle .count1.active {
     transform: rotate(155deg) translate(125px) rotate(-20deg);
 
 }
 
-.count1:hover label {
+.rating-circle .count1:hover label {
     transform: rotate(230deg);
 }
 
-.count1 label {
+.rating-circle .count1 label {
     transform: rotate(230deg);
 }
 
 
 /*Child 3*/
-.count2 {
+.rating-circle .count2 {
     transform: rotate(183deg) translate(125px) rotate(-20deg);
 }
 
-.count2:hover,
-.count2.active {
+.rating-circle .count2:hover,
+.rating-circle .count2.active {
     transform: rotate(183deg) translate(125px) rotate(-20deg);
 
 
 }
 
-.count2:hover label {
+.rating-circle .count2:hover label {
     transform: rotate(205deg);
 }
 
-.count2 label {
+.rating-circle .count2 label {
     transform: rotate(205deg);
 }
 
 
 /*Child 4*/
-.count3 {
+.rating-circle .count3 {
     transform: rotate(213deg) translate(125px) rotate(-20deg);
 }
 
-.count3:hover,
-.count3.active {
+.rating-circle .count3:hover,
+.rating-circle .count3.active {
     transform: rotate(213deg) translate(125px) rotate(-20deg);
 
 }
 
-.count3:hover label {
+.rating-circle .count3:hover label {
     transform: rotate(170deg);
 }
 
-.count3 label {
+.rating-circle .count3 label {
     transform: rotate(170deg);
 }
 
 /*Child 5*/
-.count4 {
+.rating-circle .count4 {
     transform: rotate(240deg) translate(125px) rotate(-20deg);
 }
 
-.count4:hover,
-.count4.active {
+.rating-circle .count4:hover,
+.rating-circle .count4.active {
     transform: rotate(240deg) translate(125px) rotate(-20deg);
 
 }
 
-.count4:hover label {
+.rating-circle .count4:hover label {
     transform: rotate(140deg);
 }
 
-.count4 label {
+.rating-circle .count4 label {
     transform: rotate(140deg);
 }
 
 /*Child 6*/
-.count5 {
+.rating-circle .count5 {
     transform: rotate(270deg) translate(125px) rotate(-20deg);
 }
 
-.count5:hover,
-.count5.active {
+.rating-circle .count5:hover,
+.rating-circle .count5.active {
     transform: rotate(270deg) translate(125px) rotate(-20deg);
 
 }
 
-.count5:hover label {
+.rating-circle .count5:hover label {
     transform: rotate(110deg);
 }
 
-.count5 label {
+.rating-circle .count5 label {
     transform: rotate(110deg);
 }
 
 /*Child 7*/
-.count6 {
+.rating-circle .count6 {
     transform: rotate(300deg) translate(125px) rotate(-20deg);
 }
 
-.count6:hover,
-.count6.active {
+.rating-circle .count6:hover,
+.rating-circle .count6.active {
     transform: rotate(300deg) translate(125px) rotate(-20deg);
 
 }
 
-.count6:hover label {
+.rating-circle .count6:hover label {
     transform: rotate(80deg);
 }
 
-.count6 label {
+.rating-circle .count6 label {
     transform: rotate(80deg);
 }
 
 /*Child 8*/
-.count7 {
+.rating-circle .count7 {
     transform: rotate(330deg) translate(125px) rotate(-20deg);
     background-color: #FBC402;
 }
 
-.count7:hover,
-.count7.active {
+.rating-circle .count7:hover,
+.rating-circle .count7.active {
     transform: rotate(330deg) translate(125px) rotate(-20deg);
 
 }
 
-.count7:hover label {
+.rating-circle .count7:hover label {
     transform: rotate(50deg);
 }
 
-.count7 label {
+.rating-circle .count7 label {
     transform: rotate(50deg);
 }
 
 /*Child 9*/
-.count8 {
+.rating-circle .count8 {
     transform: rotate(0deg) translate(125px) rotate(-20deg);
     background-color: #FBC402;
 }
 
-.count8:hover,
-.count8.active {
+.rating-circle .count8:hover,
+.rating-circle .count8.active {
     transform: rotate(0deg) translate(125px) rotate(-20deg);
 
 }
 
-.count8:hover label {
+.rating-circle .count8:hover label {
     transform: rotate(20deg);
 }
 
-.count8 label {
+.rating-circle .count8 label {
     transform: rotate(20deg);
 }
 
 /*Child 10*/
-.count9 {
+.rating-circle .count9 {
     transform: rotate(30deg) translate(125px) rotate(-20deg);
     background-color: #17d992;
 }
 
-.count9:hover,
-.count9.active {
+.rating-circle .count9:hover,
+.rating-circle .count9.active {
     transform: rotate(30deg) translate(125px) rotate(-20deg);
 
 
 }
 
-.count9:hover label {
+.rating-circle .count9:hover label {
     transform: rotate(-10deg);
 }
 
-.count9 label {
+.rating-circle .count9 label {
     transform: rotate(-10deg);
 }
 
 /*Child 11*/
-.count10 {
+.rating-circle .count10 {
     transform: rotate(60deg) translate(125px) rotate(-20deg);
     background-color: #17d992;
 }
 
-.count10:hover,
-.count10.active {
+.rating-circle .count10:hover,
+.rating-circle .count10.active {
     transform: rotate(60deg) translate(125px) rotate(-20deg);
 
 
 }
 
-.count10:hover label {
+.rating-circle .count10:hover label {
     transform: rotate(-40deg);
 }
 
-.count10 label {
+.rating-circle .count10 label {
     transform: rotate(-40deg);
     padding: 5px 10px 10px 20px;
 }
 
 /*Child 12*/
-.count11 {
+.rating-circle .count11 {
     transform: rotate(82deg) translate(125px) rotate(-10deg);
     border: 0;
     width: 40%;
@@ -1625,21 +1625,21 @@ input:checked+label.toggleSwitch:after {
     pointer-events: none;
 }
 
-.bottomLagend {
+.rating-circle .bottomLagend {
     display: flex;
     justify-content: space-between;
     gap: 20px;
     margin-top: 30px;
 }
 
-.bottomLagend span {
+.rating-circle .bottomLagend span {
     display: block;
     text-align: center;
     font-size: 13px;
     font-weight: 400;
 }
 
-.bottomLagend span img {
+.rating-circle .bottomLagend span img {
     display: block;
     text-align: center;
     margin: auto auto 6px;
