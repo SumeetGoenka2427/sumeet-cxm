@@ -273,7 +273,7 @@
                                                 @php
                                                     $emojiSets = [
                                                         3 => [
-                                                            ['img' => 'bad-img6.svg', 'label' => 'Bad'],
+                                                            ['img' => 'terrible-img6.svg', 'label' => 'Bad'],
                                                             ['img' => 'okay-img6.svg', 'label' => 'Okay'],
                                                             ['img' => 'great-img6.svg', 'label' => 'Great'],
                                                         ],
@@ -285,21 +285,22 @@
                                                             ['img' => 'great-img6.svg', 'label' => 'Great'],
                                                         ],
                                                         7 => [
-                                                            ['img' => 'worst-img6.svg', 'label' => 'Worst'],
+                                                            ['img' => 'terrible-img6.svg', 'label' => 'Worst'],
                                                             ['img' => 'terrible-img6.svg', 'label' => 'Terrible'],
                                                             ['img' => 'bad-img6.svg', 'label' => 'Bad'],
                                                             ['img' => 'okay-img6.svg', 'label' => 'Okay'],
                                                             ['img' => 'good-img6.svg', 'label' => 'Good'],
                                                             ['img' => 'great-img6.svg', 'label' => 'Great'],
-                                                            ['img' => 'excellent-img6.svg', 'label' => 'Excellent'],
+                                                            ['img' => 'great-img6.svg', 'label' => 'Excellent'],
                                                         ],
                                                     ];
 
                                                     $selectedSet = $emojiSets[$scale] ?? $emojiSets[5];
+                                                    $selectedClass = is_array($selectedSet) ? count($selectedSet) : 1;
+
                                                 @endphp
 
-                                                <div class="nps5Rating4">
-                                                    <h3>Net Promoter Score</h3>
+                                                <div class="nps5Rating4 nps{{ $selectedClass }}Rating4 ">
                                                     <div class="survey_Content">
                                                         <ul class="ratingList">
                                                             @foreach ($selectedSet as $key => $emoji)
