@@ -270,56 +270,67 @@
                                                         class="btn btn-outline-primary btn-sm me-1">{{ $i }}</button>
                                                 @endfor
                                             @elseif ($design === 'emoji')
-                                                @php
-                                                    $emojiSets = [
-                                                        3 => [
-                                                            ['img' => 'bad-img6.svg', 'label' => 'Bad'],
-                                                            ['img' => 'okay-img6.svg', 'label' => 'Okay'],
-                                                            ['img' => 'great-img6.svg', 'label' => 'Great'],
-                                                        ],
-                                                        5 => [
-                                                            ['img' => 'terrible-img6.svg', 'label' => 'Terrible'],
-                                                            ['img' => 'bad-img6.svg', 'label' => 'Bad'],
-                                                            ['img' => 'okay-img6.svg', 'label' => 'Okay'],
-                                                            ['img' => 'good-img6.svg', 'label' => 'Good'],
-                                                            ['img' => 'great-img6.svg', 'label' => 'Great'],
-                                                        ],
-                                                        7 => [
-                                                            ['img' => 'worst-img6.svg', 'label' => 'Worst'],
-                                                            ['img' => 'terrible-img6.svg', 'label' => 'Terrible'],
-                                                            ['img' => 'bad-img6.svg', 'label' => 'Bad'],
-                                                            ['img' => 'okay-img6.svg', 'label' => 'Okay'],
-                                                            ['img' => 'good-img6.svg', 'label' => 'Good'],
-                                                            ['img' => 'great-img6.svg', 'label' => 'Great'],
-                                                            ['img' => 'excellent-img6.svg', 'label' => 'Excellent'],
-                                                        ],
-                                                    ];
-
-                                                    $selectedSet = $emojiSets[$scale] ?? $emojiSets[5];
-                                                @endphp
-
                                                 <div class="nps5Rating4">
                                                     <h3>Net Promoter Score</h3>
                                                     <div class="survey_Content">
                                                         <ul class="ratingList">
-                                                            @foreach ($selectedSet as $key => $emoji)
-                                                                <li class="countNumber">
-                                                                    <input type="radio" name="count4"
-                                                                        id="count4-{{ $key }}">
-                                                                    <label for="count4-{{ $key }}">
-                                                                        <img src="{{ asset('survey-images/' . $emoji['img']) }}"
-                                                                            alt="" width="45">
-                                                                        <div class="number">
-                                                                            <h6>{{ $emoji['label'] }}</h6>
-                                                                        </div>
-                                                                    </label>
-                                                                </li>
-                                                            @endforeach
+                                                            <li class="countNumber">
+                                                                <input type="radio" name="count4" id="count4-0">
+                                                                <label for="count4-0">
+                                                                    <img src="{{ asset('survey-images/terrible-img6.svg') }}"
+                                                                        alt="" width="45">
+                                                                    <div class="number">
+                                                                        <h6>Terrible</h6>
+                                                                    </div>
+                                                                </label>
+                                                            </li>
+                                                            <li class="countNumber">
+                                                                <input type="radio" name="count4" id="count4-1">
+                                                                <label for="count4-1">
+                                                                    <img src="{{ asset('survey-images/bad-img6.svg') }}"
+                                                                        alt="" width="45">
+                                                                    <div class="number">
+                                                                        <h6>Bad</h6>
+                                                                    </div>
+                                                                </label>
+                                                            </li>
+                                                            <li class="countNumber">
+                                                                <input type="radio" name="count4" id="count4-2">
+                                                                <label for="count4-2">
+                                                                    <img src="{{ asset('survey-images/okay-img6.svg') }}"
+                                                                        alt="" width="45">
+                                                                    <div class="text-center number">
+                                                                        <h6>Okay</h6>
+                                                                    </div>
+                                                                </label>
+                                                            </li>
+                                                            <li class="countNumber">
+                                                                <input type="radio" name="count4" id="count4-3">
+                                                                <label for="count4-3">
+                                                                    <img src="{{ asset('survey-images/good-img6.svg') }}"
+                                                                        alt="" width="45">
+                                                                    <div class="text-center number">
+                                                                        <h6>Good</h6>
+                                                                    </div>
+                                                                </label>
+                                                            </li>
+                                                            <li class="countNumber">
+                                                                <input type="radio" name="count4" id="count4-4">
+                                                                <label for="count4-4">
+                                                                    <img src="{{ asset('survey-images/great-img6.svg') }}"
+                                                                        alt="" width="45">
+                                                                    <div class="number">
+                                                                        <h6>Great</h6>
+                                                                    </div>
+                                                                </label>
+                                                            </li>
                                                         </ul>
                                                         <div class="bottomBar">
-                                                            @for ($i = 1; $i <= count($selectedSet); $i++)
-                                                                <span> </span>
-                                                            @endfor
+                                                            <span> </span>
+                                                            <span> </span>
+                                                            <span> </span>
+                                                            <span> </span>
+                                                            <span> </span>
                                                         </div>
                                                     </div>
                                                 </div>
