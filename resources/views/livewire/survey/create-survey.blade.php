@@ -80,11 +80,11 @@
     </style>
     <div class="dashboardMain mainSection bg-light">
         <div class="container-fluid">
-            <div class="cardBox d-flex align-items-center justify-content-between py-2 mb-4">
-                <h3 class="fs-6 fw-bold mb-0">
-                    Create Survey</h3>
+            <div class="cardBox d-flex align-items-center justify-content-between py-2 pe-2 mb-3">
+                <h3 class="fs-7 fw-semibold mb-0 d-flex align-items-center gap-2">
+                   <a href="" class="backIconDiv"><i class="fa-solid fa-arrow-left"></i></a> Create Survey</h3>
 
-                <div class="d-flex align-items-center surveyChangeTb">
+                <div class="d-flex align-items-center surveyChangeTb left">
                     <a href="" class="btn active"><i class="fa-regular fa-file-lines me-1"></i> Survey</a>
                     <a href="" class="btn"><i class="fa-solid fa-magnifying-glass me-1"></i> Survey Preview</a>
                 </div>
@@ -382,7 +382,7 @@
                                                                             ? $option['image']
                                                                             : asset('storage/' . $option['image'])) }}"
                                                                         class="img-fluid rounded border"
-                                                                        style="max-height: 100px; object-fit: cover;"
+                                                                        style="width:100px;max-height: 100px; object-fit: cover;"
                                                                         alt="Option Image">
                                                                 </div>
                                                             @endif
@@ -600,7 +600,7 @@
                 </div> --}}
 
                 @if ($questions)
-                    <div class="d-flex justify-content-end gap-2 mb-3">
+                    <div class="d-flex justify-content-end gap-2 pb-3">
                         <button type="submit" class="btn orangeBtn save-button">
                             <i class="fas fa-save me-1"></i> Save Survey
                         </button>
