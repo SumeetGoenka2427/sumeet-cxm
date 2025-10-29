@@ -2,8 +2,10 @@
 
 namespace App\Livewire\Survey;
 
+use App\Exports\SurveyMetadataSampleExport;
 use Livewire\Component;
 use App\Models\MetadataField;
+use Maatwebsite\Excel\Facades\Excel;
 
 class SurveyMetadata extends Component
 {
@@ -19,6 +21,7 @@ class SurveyMetadata extends Component
 
     public $customFields = [''];
     public $remaining = 14;
+    public $hasMetadata = false;
 
     public function mount($surveyId)
     {
@@ -29,6 +32,7 @@ class SurveyMetadata extends Component
     public function loadSavedData()
     {
         $meta = MetadataField::where('survey_id', $this->surveyId)->first();
+        $this->hasMetadata = (bool) $meta;
 
         if ($meta) {
             $this->keyFields = [[
@@ -96,8 +100,13 @@ class SurveyMetadata extends Component
         }
 
         MetadataField::updateOrCreate(['survey_id' => $this->surveyId], $metaData);
+        $this->hasMetadata = true;
+        $this->js("toastr.success('Survey metadata saved successfully!')");
+    }
 
-        session()->flash('success', 'Survey metadata saved successfully!');
+    public function downloadSample()
+    {
+        return Excel::download(new SurveyMetadataSampleExport($this->surveyId), 'survey_metadata_sample.xlsx');
     }
 
     public function render()

@@ -50,6 +50,10 @@
                 @endphp
 
                 <nav class="d-flex gap-4 navList">
+                    <a href="{{ route('create-survey', ['surveyId' => $surveyId]) }}"
+                        class="{{ Route::is('create-survey') ? 'fw-semibold text-primary' : '' }}">
+                        Create Survey
+                    </a>
                     <a href="{{ route('survey.theming', ['surveyId' => $surveyId]) }}"
                         class="{{ Route::is('survey.theming') ? 'fw-semibold text-primary' : '' }}">
                         Survey Theme

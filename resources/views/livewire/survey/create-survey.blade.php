@@ -265,10 +265,58 @@
                                                     <i class="fas fa-star text-warning fs-5 me-1"></i>
                                                 @endfor
                                             @elseif ($design === 'buttons')
-                                                @for ($i = 1; $i <= $scale; $i++)
-                                                    <button type="button"
-                                                        class="btn btn-outline-primary btn-sm me-1">{{ $i }}</button>
-                                                @endfor
+                                                <div class="d-flex gap-2 flex-wrap justify-content-center mt-2">
+                                                    @for ($i = 1; $i <= $scale; $i++)
+                                                        @php
+                                                            $color = '#e5e7eb';
+                                                            $label = $i;
+
+                                                            if ($scale == 5) {
+                                                                if ($i <= 2) {
+                                                                    $color = '#ef4444';
+                                                                } elseif ($i == 3) {
+                                                                    $color = '#facc15';
+                                                                } else {
+                                                                    $color = '#22c55e';
+                                                                }
+                                                            } elseif ($scale == 7) {
+                                                                if ($i <= 2) {
+                                                                    $color = '#ef4444';
+                                                                } elseif ($i <= 5) {
+                                                                    $color = '#facc15';
+                                                                } else {
+                                                                    $color = '#22c55e';
+                                                                }
+                                                            } elseif ($scale == 3) {
+                                                                if ($i == 1) {
+                                                                    $color = '#ef4444';
+                                                                } elseif ($i == 2) {
+                                                                    $color = '#facc15';
+                                                                } else {
+                                                                    $color = '#22c55e';
+                                                                }
+                                                            } elseif ($scale == 2) {
+                                                                $label = $i == 1 ? 'Disagree' : 'Agree';
+                                                                $color = $i == 1 ? '#ef4444' : '#22c55e';
+                                                            }
+
+                                                            $isSelected = isset($selectedScore) && $selectedScore == $i;
+                                                            $selectedStyle = $isSelected
+                                                                ? 'box-shadow:0 0 10px rgba(0,0,0,0.3); transform:scale(1.1);'
+                                                                : '';
+                                                        @endphp
+
+                                                        <button type="button"
+                                                            wire:click="selectScore({{ $i }})"
+                                                            style="padding:0.5rem 1rem;border-radius:0.5rem;
+                                                                   transition:all 0.2s ease;background: {{ $color }};
+                                                                   color:white;border:none;cursor:pointer;{{ $selectedStyle }}"
+                                                            onmouseover="this.style.opacity='0.8';"
+                                                            onmouseout="this.style.opacity='1';">
+                                                            {{ $label }}
+                                                        </button>
+                                                    @endfor
+                                                </div>
                                             @elseif ($design === 'emoji')
                                                 @php
                                                     $emojiSets = [
