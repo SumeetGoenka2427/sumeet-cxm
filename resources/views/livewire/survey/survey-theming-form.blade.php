@@ -1,4 +1,4 @@
- <div class="dashboardMain mainSection bg-light pb-4">
+ <div class="dashboardMain mainSection bg-light pb-4 ps-3">
      <div class="container">
          @if (session()->has('message'))
              <div class="alert alert-success">

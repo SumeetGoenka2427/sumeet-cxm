@@ -1,4 +1,4 @@
-<div class="survey-container mainSection surveyListPage">
+<div class="survey-container mainSection surveyListPage px-4">
 
 
     <!-- Header -->
@@ -313,7 +313,7 @@
                                     <h5 class="fs-5 fw-bold mb-0">Create Survey</h5>
                                     <label class="d-block mb-3">How would you like to create your survey?</label>
                                 </div>
-                                <div class="d-flex align-items-center flex-wrap gap-2 createSurveyBtns">
+                                <div class="d-flex flex-wrap gap-2 createSurveyBtns">
                                     <button class="btn btn-outline-primary"
                                         wire:click="$set('creationType', 'blank')">
 
