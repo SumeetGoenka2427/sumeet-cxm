@@ -19,7 +19,7 @@ class CreateSurvey extends Component
 
     public $surveyId;
     public $surveyName;
-    public $surveyPreview = false;
+    public $togglePreview = false;
     public $questions = [];
     public string $fontColor = '#000000';
     public string $font = 'Arial';
@@ -344,10 +344,13 @@ class CreateSurvey extends Component
 
     public function previewSurvey()
     {
-        $this->surveyPreview = true;
+        $this->togglePreview = true;
         $this->saveSurvey();
     }
-
+    public function backToEdit()
+    {
+        $this->togglePreview = false;
+    }
     public function saveSurvey()
     {
         $this->validate([
@@ -465,7 +468,7 @@ class CreateSurvey extends Component
             ]);
 
             DB::commit();
-            if ($this->surveyPreview == false) {
+            if ($this->togglePreview == false) {
                 $this->js("toastr.success('Survey questions saved successfully!')");
                 return redirect()->route('survey-add-logic', base64_encode($this->surveyId));
             } else {
