@@ -1,5 +1,5 @@
 <div>
-    <div class="dashboardMain mainSection pb-4 ps-3">
+    <div class="dashboardMain mainSection bg-light pb-4 ps-3">
         <div class="container">
             <div class="cardBox">
                 <h2 class="text-center fs-4 fw-bold mb-5">Add Logic</h2>

@@ -7,8 +7,8 @@
          @endif
 
          <form wire:submit.prevent="save" class="surveyForm">
-             <div class="row">
-                 <div class="col-lg-6 mb-4">
+             <div class="row px-md-1">
+                 <div class="col-lg-6 mb-3 px-md-2">
                      <div class="cardBox h-100">
                          <h5 class="fs-6 fw-semibold mb-3">Basic Theming</h5>
                          <div class="mb-4">
@@ -54,7 +54,7 @@
 
                      </div>
                  </div>
-                 <div class="col-lg-6 mb-4">
+                 <div class="col-lg-6 mb-3 px-md-2">
                      <div class="cardBox h-100">
                          <div class="mb-2">
                              <h5 class="fs-6 fw-semibold mb-3">Fonts</h5>
@@ -91,33 +91,39 @@
                          <div class="row g-3">
                              <div class="col-md-6 d-flex align-items-center justify-content-between">
                                  <label class="form-label">Header Color</label>
-                                 <input type="color" wire:model="header_color"
-                                     class="form-control form-control-color">
+                                 <div class="colorWrapper">
+                                    <span style="background: #000"></span>
+                                     <input type="text" wire:model="header_color"
+                                         class="form-control form-control-color">
+                                 </div>
                              </div>
                              <div class="col-md-6 d-flex align-items-center justify-content-between">
                                  <label class="form-label">Footer Color</label>
-                                 <input type="color" wire:model="footer_color"
-                                     class="form-control form-control-color">
+                                 <div class="colorWrapper">
+                                    <span style="background: #000"></span>
+                                     <input type="text" wire:model="footer_color"
+                                         class="form-control form-control-color">
+                                 </div>
                              </div>
                          </div>
                      </div>
                  </div>
 
 
-                 <div class="col-lg-6 mb-4">
+                 <div class="col-lg-6 mb-3 px-md-2">
                      <div class="cardBox h-100">
                          <h5 class="fs-6 fw-semibold mb-3">Header & Footer</h5>
                          <div class="mb-3">
-                             <label class="form-label">Header Text</label>
+                             <label class="form-label">Header Content</label>
                              <textarea wire:model="header_text" class="form-control" rows="2"></textarea>
                          </div>
                          <div class="">
-                             <label class="form-label">Footer Text</label>
+                             <label class="form-label">Footer Content</label>
                              <textarea wire:model="footer_text" class="form-control" rows="2"></textarea>
                          </div>
                      </div>
                  </div>
-                 <div class="col-lg-6 mb-4">
+                 <div class="col-lg-6 mb-3 px-md-2">
                      <div class="cardBox h-100">
                          <h5 class="fs-6 fw-semibold mb-3">Custom Screens</h5>
 
@@ -131,7 +137,7 @@
                          </div>
                      </div>
                  </div>
-                 <div class="col-lg-6 mb-4">
+                 <div class="col-lg-6 mb-3 px-md-2">
                      <div class="cardBox h-100">
                          <h5 class="fs-6 fw-semibold mb-3">Logo</h5>
                          <div class="">
@@ -145,7 +151,7 @@
                      </div>
 
                  </div>
-                 <div class="col-lg-6 mb-4">
+                 <div class="col-lg-6 mb-3 px-md-2">
                      <div class="cardBox h-100">
                          <h5 class="fs-6 fw-semibold mb-3">Branding</h5>
                          <div class="">
@@ -155,7 +161,7 @@
                          </div>
                      </div>
                  </div>
-                 <div class="col-md-12">
+                 <div class="col-md-12 pt-2">
                      <div class="text-center">
                          <button type="submit" class="btn orangeBtn px-4">Save Settings</button>
                      </div>

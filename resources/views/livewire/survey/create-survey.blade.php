@@ -143,7 +143,7 @@
                                                 </label>
                                                 <select
                                                     wire:change="updateNPSScale({{ $index }}, $event.target.value)"
-                                                    class=" mb-0 border-0 ps-0 py-0 bg-transparent fs-7 fw-medium selectpicker my-select">
+                                                    class=" mb-0 border-0 ps-0 py-0 bg-transparent fs-7 fw-medium">
                                                     <option value="1"
                                                         {{ $question['rating_scale'] == 1 ? 'selected' : '' }}>
                                                         🔢 Standard (0-10)
@@ -466,7 +466,7 @@
                                     @error('questions.' . $index . '.options')
                                         <div class="error-message mb-3 mt-2">{{ $message }}</div>
                                     @enderror
-                                    <div class="text-center mt-4">
+                                    <div class="text-center mt-3">
                                         <button type="button" class="btn btn-success btn-sm"
                                             wire:click="addOption({{ $index }})">
                                             <i class="fas fa-plus me-1"></i> Add Option
@@ -684,32 +684,58 @@
                                                 <i class="fas fa-plus me-1"></i> Add Column
                                             </button>
                                         </div>
-                                    @elseif ($question['type'] === 'input')
-                                        <div>
-                                            <input type="text" class="w-full p-2 border rounded mt-2 form-control"
-                                                wire:model="questions.{{ $index }}.input"
-                                                placeholder="Enter Input">
-                                        </div>
-                                    @elseif ($question['type'] === 'file')
-                                        <div class="">
-                                            <input type="file" id="fileUploadCstm" class="d-none">
-                                            <label for="fileUploadCstm" class="fileUploadCstm">
+                                    </div>
+                                @elseif ($question['type'] === 'input')
+                                    <div>
+                                        <input type="text" class="w-full p-2 border rounded mt-2 form-control"
+                                            wire:model="questions.{{ $index }}.input"
+                                            placeholder="Enter Input">
+                                    </div>
+                                @elseif ($question['type'] === 'file')
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="card position-relative  border-0 p-2">
+                                                <input type="file" id="fileUploadCstm" class="d-none">
+                                                <label for="fileUploadCstm" class="fileUploadCstm w-100">
 
-                                                <span><i class="fa-solid fa-cloud-arrow-up"></i> Browse Files to
-                                                    upload</span>
-                                            </label>
+                                                    <span><i class="fa-solid fa-cloud-arrow-up"></i> Browse Files to
+                                                        upload</span>
+                                                </label>
+                                            </div>
                                         </div>
-                                    @elseif ($question['type'] === 'text')
-                                        <div>
-                                            <textarea class="w-full p-2 border rounded mt-2  form-control bg-secondary-subtle"
-                                                wire:model="questions.{{ $index }}.text" placeholder="Enter Text Here .........."></textarea>
-                                        </div>
-                                    @elseif ($question['type'] === 'datetime')
+                                    </div>
+                                @elseif ($question['type'] === 'text')
+                                    <div>
+                                        <textarea class="w-full p-2 border rounded mt-2  form-control bg-secondary-subtle"
+                                            wire:model="questions.{{ $index }}.text" placeholder="Enter Text Here .........."></textarea>
+                                    </div>
+                                @elseif ($question['type'] === 'datetime')
+                                    <div class="row">
                                         <div class="col-md-4">
-                                            <input type="datetime-local"
-                                                class="w-full border rounded mt-2 form-control"
-                                                wire:model="questions.{{ $index }}.datetime">
+                                            {{-- <input type="datetime-local" class="w-full border rounded mt-2 form-control"
+                                            wire:model="questions.{{ $index }}.datetime"> --}}
+
+                                            <div class="bg-white d-flex align-items-center p-1 px-4 rounded gap-2">
+                                                <label class="form-label fw-semibold  mb-0 text-nowrap">Select Date &
+                                                    Time</label>
+                                                <select class="mb-0 border-0 ps-0 py-0 bg-transparent fs-7 fw-medium">
+                                                    <option>Date & Time</option>
+                                                    <option>Date</option>
+                                                    <option>Time</option>
+                                                </select>
+                                            </div>
+
                                         </div>
+                                        <div class="col-md-4">
+                                            <div class="bg-white d-flex align-items-center p-1 px-4 rounded gap-2">
+                                                <label class="form-label fw-semibold  mb-0 text-nowrap">Time</label>
+                                                <select class="mb-0 border-0 ps-0 py-0 bg-transparent fs-7 fw-medium">
+                                                    <option>24 Hours</option>
+                                                    <option>12 Hours</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
                                 @endif
 
 
@@ -719,11 +745,11 @@
 
                     {{-- Drop Zone for new questions --}}
                     {{-- <div id="drop-zone" class="border border-primary rounded p-4 text-center mb-4"
-                    ondragover="event.preventDefault()" ondrop="handleQuestionDrop(event)">
-                    <p class="text-muted mb-0">
-                        🧩 Drag and drop question types here or use the “+” button on the left.
-                    </p>
-                </div> --}}
+                        ondragover="event.preventDefault()" ondrop="handleQuestionDrop(event)">
+                        <p class="text-muted mb-0">
+                            🧩 Drag and drop question types here or use the “+” button on the left.
+                        </p>
+                    </div> --}}
 
                     @if ($questions)
                         <div class="d-flex justify-content-end gap-2 pb-3">

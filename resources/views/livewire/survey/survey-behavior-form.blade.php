@@ -6,7 +6,7 @@
 
         <form wire:submit.prevent="save" class="surveyForm">
             {{-- Captions --}}
-            <div class="cardBox mb-4">
+            <div class="cardBox mb-3">
                 <h5 class="fs-6 fw-semibold mb-3">Captions & Language</h5>
                 <div class="row ">
                     <div class="col-md-4">
@@ -40,8 +40,8 @@
             </div>
 
             {{-- Navigation --}}
-            <div class="row ">
-                <div class="col-lg-6 mb-4">
+            <div class="row  px-md-1">
+                <div class="col-lg-6 mb-3 px-md-2">
                     <div class="cardBox h-100">
                         <h5 class="fs-6 fw-semibold mb-3">Navigation & Incomplete Surveys</h5>
                         <div class="mb-3">
@@ -60,7 +60,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 mb-4">
+                <div class="col-md-6 mb-3 px-md-2">
                     <div class="cardBox">
                         <h5 class="fs-6 fw-semibold mb-3">Survey Validity & Deduplication</h5>
                         <div class="mb-3">
@@ -82,7 +82,7 @@
             </div>
 
             {{-- Messages --}}
-            <div class="cardBox mb-4">
+            <div class="cardBox mb-3">
                 <h5 class="fs-6 fw-semibold mb-3">Messages</h5>
                 <div class="row">
                     <div class="col-md-6">

@@ -11,7 +11,7 @@
                     ['type' => 'csat', 'icon' => 'fas fa-smile text-primary', 'label' => 'CSAT'],
                     ['type' => 'ces', 'icon' => 'fas fa-tachometer-alt text-info', 'label' => 'CES'],
                     ['type' => 'mcq', 'icon' => 'fas fa-list-ul text-success', 'label' => 'MCQ'],
-                    ['type' => 'radio', 'icon' => 'far fa-dot-circle text-warning', 'label' => 'Radio'],
+                    ['type' => 'radio', 'icon' => 'fa-solid fa-square-check text-warning', 'label' => 'Checkbox'],
                     ['type' => 'text', 'icon' => 'fas fa-align-left text-info', 'label' => 'Text'],
                     ['type' => 'rating', 'icon' => 'fas fa-star text-warning', 'label' => 'Rating'],
                     ['type' => 'matrix', 'icon' => 'fas fa-th text-secondary', 'label' => 'Matrix'],
