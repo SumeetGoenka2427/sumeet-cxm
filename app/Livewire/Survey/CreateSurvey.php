@@ -347,41 +347,48 @@ class CreateSurvey extends Component
         $this->togglePreview = true;
         $this->saveSurvey();
     }
+
     public function backToEdit()
     {
         $this->togglePreview = false;
     }
+
     public function saveSurvey()
     {
-        $this->validate([
-            'questions' => 'required|array|min:1',
-            'questions.*.question_text' => 'required|string|min:3',
-            'questions.*.type' => 'required|in:text,input,file,datetime,nps,mcq,radio,rating,matrix',
-            'questions.*.options' => 'required_if:questions.*.type,mcq,radio|array|min:2',
-            'questions.*.options.*.text' => 'required_if:questions.*.type,mcq,radio|string|min:1',
-            // 'questions.*.options.*.image' => 'nullable|image|max:2048',
-            'questions.*.rows' => 'required_if:questions.*.type,matrix|array|min:1',
-            'questions.*.rows.*.text' => 'required_if:questions.*.type,matrix|string|min:1',
-            'questions.*.columns' => 'required_if:questions.*.type,matrix|array|min:1',
-            'questions.*.columns.*.text' => 'required_if:questions.*.type,matrix|string|min:1',
-        ], [
-            'questions.required' => 'At least one question is required.',
-            'questions.*.question_text.required' => 'Question text is required.',
-            'questions.*.question_text.min' => 'Question text must be at least 3 characters.',
-            'questions.*.options.required_if' => 'Options are required for MCQ/Radio questions.',
-            'questions.*.options.min' => 'At least two options are required for MCQ/Radio questions.',
-            'questions.*.options.*.text.required_if' => 'Option text is required.',
-            'questions.*.rows.required_if' => 'At least one row is required for matrix questions.',
-            'questions.*.columns.required_if' => 'At least one column is required for matrix questions.',
-            'questions.*.rows.*.text.required_if' => 'Row text is required.',
-            'questions.*.columns.*.text.required_if' => 'Column text is required.',
-        ]);
+        try {
+            $this->validate([
+                'questions' => 'required|array|min:1',
+                'questions.*.question_text' => 'required|string|min:3',
+                'questions.*.type' => 'required|in:text,input,file,datetime,nps,mcq,radio,rating,matrix,csat,ces',
+                'questions.*.options' => 'required_if:questions.*.type,mcq,radio|array|min:2',
+                'questions.*.options.*.text' => 'required_if:questions.*.type,mcq,radio|string|min:1',
+                // 'questions.*.options.*.image' => 'nullable|image|max:2048',
+                'questions.*.rows' => 'required_if:questions.*.type,matrix|array|min:1',
+                'questions.*.rows.*.text' => 'required_if:questions.*.type,matrix|string|min:1',
+                'questions.*.columns' => 'required_if:questions.*.type,matrix|array|min:1',
+                'questions.*.columns.*.text' => 'required_if:questions.*.type,matrix|string|min:1',
+            ], [
+                'questions.required' => 'At least one question is required.',
+                'questions.*.question_text.required' => 'Question text is required.',
+                'questions.*.question_text.min' => 'Question text must be at least 3 characters.',
+                'questions.*.options.required_if' => 'Options are required for MCQ/Radio questions.',
+                'questions.*.options.min' => 'At least two options are required for MCQ/Radio questions.',
+                'questions.*.options.*.text.required_if' => 'Option text is required.',
+                'questions.*.rows.required_if' => 'At least one row is required for matrix questions.',
+                'questions.*.columns.required_if' => 'At least one column is required for matrix questions.',
+                'questions.*.rows.*.text.required_if' => 'Row text is required.',
+                'questions.*.columns.*.text.required_if' => 'Column text is required.',
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            $this->togglePreview = false;
+            foreach ($e->validator->errors()->all() as $error) {
+                $this->js("toastr.error('{$error}')");
+            }
+            return;
+        }
         DB::beginTransaction();
 
         try {
-            // Validate the request data
-
-
             $sort_order = 0;
 
             foreach ($this->questions as $q) {
@@ -404,7 +411,6 @@ class CreateSurvey extends Component
 
                 // Handle MCQ/Radio options
                 if (in_array($q['type'], ['mcq', 'radio'])) {
-                    // dd($q['options']);
                     foreach ($q['options'] as $option) {
                         $existingImage = !empty($option['id']) ? Option::where('id', $option['id'])->value('image') : null;
 
@@ -428,7 +434,6 @@ class CreateSurvey extends Component
 
                 // Handle Matrix Question
                 if ($q['type'] === 'matrix') {
-                    // dd($q);
                     foreach ($q['rows'] as $row) {
                         $rowText = is_array($row) ? $row['text'] : $row;
                         $rowId = is_array($row) ? $row['id'] ?? null : null;
@@ -472,6 +477,8 @@ class CreateSurvey extends Component
                 $this->js("toastr.success('Survey questions saved successfully!')");
                 return redirect()->route('survey-add-logic', base64_encode($this->surveyId));
             } else {
+                $this->togglePreview = true;
+                $this->js("toastr.success('Previewing Loading...')");
                 $this->dispatch('openSurveyPreviewModal');
             }
             // return redirect()->route('survey-preview', base64_encode($this->surveyId));
