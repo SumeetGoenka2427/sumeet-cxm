@@ -1,6 +1,6 @@
-<div class="mt-2">
+<div >
     @if ($ratingDesign == 'buttons')
-        <div class="button-rating mt-2">
+        <div class="button-rating">
             @foreach (range(1, $ratingScale) as $score)
                 <button type="button" wire:click="setRating({{ $score }})">
                     {{ $score }}
@@ -8,7 +8,7 @@
             @endforeach
         </div>
     @elseif ($ratingDesign == 'slider')
-        <div class="slider-rating mt-2">
+        <div class="slider-rating">
             <label class="fs-7 fw-medium">Select Rating:</label>
            <div class="d-flex align-items-center gap-3">
             <input type="range" min="1" max="{{ $ratingScale }}" wire:model="selectedRating" class="range-slider">
