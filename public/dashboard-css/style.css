@@ -219,7 +219,6 @@ img {
 
 .dashboardMain {
     padding-top: 148px;
-    padding-left: 246px;
     background-color: white !important;
     background-position: right top 50px;
     background-size: 90%;
@@ -938,6 +937,8 @@ img {
 
 .mainSection {
     padding-top: 76px !important;
+    padding-left: 246px;
+
 }
 
 .tableDivBox thead tr th {
@@ -1013,7 +1014,7 @@ img {
     text-indent: -9999px;
     width: 40px;
     height: 19px;
-    background: #d7d7d7;
+    background: #e4e7ec;
     display: block;
     border-radius: 100px;
     position: relative;
@@ -1138,8 +1139,8 @@ input:checked+label.toggleSwitch:after {
 .surveyForm input,
 .surveyForm .form-control,
 .surveyForm select {
-    border: 1px solid #898989 !important;
-    border-radius: 4px !important;
+    border: 1px solid #e5e6e8;
+    border-radius: 4px;
     color: #515559;
     font-size: 14px;
     outline: none !important;
@@ -1147,6 +1148,7 @@ input:checked+label.toggleSwitch:after {
     margin-bottom: 10px;
     width: 100%;
     height: 40px;
+    background: #f4f5f7;
 }
 
 .surveyForm input[type="file"] {
@@ -1167,6 +1169,7 @@ input:checked+label.toggleSwitch:after {
 
 .surveyForm textarea.form-control {
     height: 70px;
+    resize: none;
 }
 
 .surveyForm .input-group input {
@@ -1182,6 +1185,7 @@ input:checked+label.toggleSwitch:after {
     display: flex;
     align-items: center;
     gap: 10px;
+    width: calc(50% - 4px);
 }
 
 .createSurveyBtns .btn:hover {
@@ -1218,12 +1222,13 @@ input:checked+label.toggleSwitch:after {
     box-shadow: none !important;
 }
 
-.createSurveyModal .custom-modal-box{
+.createSurveyModal .custom-modal-box {
     overflow: visible;
     position: relative;
-    max-width: 600px;
+    max-width: 660px;
 }
-.createSurveyModal  .btn-close {
+
+.createSurveyModal .btn-close {
     position: absolute;
     top: -20px;
     left: -20px;
@@ -1283,14 +1288,15 @@ input:checked+label.toggleSwitch:after {
     filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%) hue-rotate(277deg) brightness(109%) contrast(101%);
 }
 
-.createSurveyModal   .modal-body{
+.createSurveyModal .modal-body {
     padding: 45px;
 }
+
 img.topImg {
     position: absolute;
-       top: -40px;
-    right: -60px;
-    width: 200px;
+    top: -40px;
+    right: -50px;
+    width: 170px;
 }
 
 
@@ -2088,8 +2094,8 @@ img.topImg {
 .fileUploadCstm {
     width: 120px;
     height: 100px;
-    border: 1px dashed #f47321;
-    background: #f5f5f5;
+    border: 1px dashed #d1dbea;
+    background: #f4f5f7;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2102,7 +2108,7 @@ img.topImg {
 .fileUploadCstm i {
     display: block;
     font-size: 40px;
-    color: #f47321;
+    color: #d1dbea;
     margin-bottom: 10px;
 }
 
@@ -2128,10 +2134,6 @@ img.topImg {
     gap: 10px;
 }
 
-.optionImageUpload .fileUploadCstm {
-    width: 100px;
-    height: 100px;
-}
 
 .fileUploadCstm span {
     font-size: 12px;
@@ -2156,7 +2158,7 @@ img.topImg {
 }
 
 .optionImageUpload .fileUploadCstm {
-    width: 100px;
+    width: 100%;
     height: 100px;
 }
 
@@ -2172,7 +2174,7 @@ img.topImg {
 }
 
 .mainSection.bg-light {
-    background-color: #edf4fb !important;
+    background-color: #eef0f2 !important;
     min-height: 100vh;
 }
 
@@ -2393,14 +2395,16 @@ img.topImg {
     transition: .3s all;
     z-index: -1;
 }
+
 .surveyChangeTb.left:after {
-    left: 0;
+    left:7px;
 }
 
 .surveyChangeTb.right:after {
     left: 50%;
 }
-.surveyChangeTb  .btn.active{
+
+.surveyChangeTb .btn.active {
     color: #fff;
 }
 
@@ -2469,3 +2473,70 @@ img.topImg {
     cursor: pointer;
     /* Cursor on hover */
 }
+
+.lightCardBox {
+    background: #f4f5f8;
+}
+
+.optionDiv {
+    min-height: 30px;
+}
+
+.matrixTable .form-control {
+    background: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    margin: 0;
+    text-align: center;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.matrixTable .form-control:hover {
+    background: #f4f5f7;
+}
+
+.matrixTable .form-control:focus {
+    border: 1px solid #e5e6e8 !important;
+    border-radius: 4px;
+    color: #515559;
+    background: #f4f5f7;
+    font-size: 14px;
+}
+
+.matrixTable input[type="radio"] {
+    width: 15px;
+    margin: auto;
+    display: block;
+}
+ .matrixTable tbody tr:last-child td{
+    border-bottom: 0;
+ }
+
+.countNumber{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+ .countNumber .form-control{
+    min-width: 50px;
+    width: 50px;
+    max-width: 50px;
+    display: block;
+    height: auto;
+    border: none;
+    background-color: transparent;
+    text-align: center;
+    margin: 0;
+ }
+.countNumber button{
+    border: none;
+    outline: none;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+ }
