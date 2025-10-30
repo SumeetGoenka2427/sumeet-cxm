@@ -110,15 +110,17 @@ img {
     width: 260px;
     height: calc(100% - 60px);
     /* box-shadow: 4px 3px 6px #00000029; */
-    border-right: 1px solid #ececec;
-    background-color: #fff;
-    background-image: url(../images/icon-group.svg);
-    background-position: center bottom -40%;
-    background-repeat: no-repeat;
-    background-size: 200px;
-    padding: 13px 20px;
-    text-align: left;
+
     z-index: 990;
+}
+
+.sideBarMenu {
+    box-shadow: 0px 0px 6px #0000001a;
+    background: #fff;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: left;
+    height: 100%;
 }
 
 .sideBarMenu h3 {
@@ -128,12 +130,12 @@ img {
 }
 
 .sideBarMenu ul {
-    max-height: calc(100vh - 120px);
+    max-height: calc(100% - 40px);
     overflow: hidden;
     overflow-y: auto;
     margin-bottom: 20px;
-    margin-right: -20px;
-    padding-right: 10px;
+    margin-right: -15px;
+    padding-right: 3px;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -217,6 +219,7 @@ img {
 
 .dashboardMain {
     padding-top: 148px;
+    padding-left: 246px;
     background-color: white !important;
     background-position: right top 50px;
     background-size: 90%;
@@ -234,8 +237,8 @@ img {
 }
 
 .dashboardMain .container-fluid {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: 15px;
+    padding-right: 15px;
 }
 
 .countResponase {
@@ -934,7 +937,7 @@ img {
 }
 
 .mainSection {
-    padding-top: 80px !important;
+    padding-top: 76px !important;
 }
 
 .tableDivBox thead tr th {
@@ -1195,6 +1198,7 @@ input:checked+label.toggleSwitch:after {
 
 .createSurveyBtns .btn small {
     color: #555;
+    font-size: 12px;
 }
 
 .createSurveyModal .modal-footer .btn {
@@ -1212,6 +1216,25 @@ input:checked+label.toggleSwitch:after {
     border-radius: 4px;
     outline: none;
     box-shadow: none !important;
+}
+
+.createSurveyModal .custom-modal-box{
+    overflow: visible;
+    position: relative;
+    max-width: 600px;
+}
+.createSurveyModal  .btn-close {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 40px;
+    height: 40px;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    padding: 0;
 }
 
 .createSurveyBtns .btn:hover strong,
@@ -1254,13 +1277,22 @@ input:checked+label.toggleSwitch:after {
     border-radius: 100px;
 }
 
-.createSurveyModal .custom-modal-box {
-    max-width: 400px;
-}
+
 
 .createSurveyBtns .btn:hover svg {
     filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%) hue-rotate(277deg) brightness(109%) contrast(101%);
 }
+
+.createSurveyModal   .modal-body{
+    padding: 45px;
+}
+img.topImg {
+    position: absolute;
+       top: -40px;
+    right: -60px;
+    width: 200px;
+}
+
 
 /* .scoreBoard {
     max-width: 767px;
@@ -2203,27 +2235,33 @@ input:checked+label.toggleSwitch:after {
 .nps7Rating4.nps5Rating4 .ratingList>li {
     width: 14%;
 }
+
 .nps7Rating4.nps5Rating4 {
-    max-width:700px ;
+    max-width: 700px;
 }
 
 .nps7Rating4.nps5Rating4 .bottomBar span:nth-child(2) {
     background-color: #FE7C7C;
 }
+
 .nps7Rating4.nps5Rating4 .bottomBar span:nth-child(3) {
     background-color: #FDCA00;
 }
+
 .nps7Rating4.nps5Rating4 .bottomBar span:nth-child(4) {
     background-color: #FEAB23;
 }
+
 .nps7Rating4.nps5Rating4 .bottomBar span:nth-child(5) {
     border-radius: 0 0px 0;
     background-color: #7EE4DB;
 }
+
 .nps7Rating4.nps5Rating4 .bottomBar span:nth-child(6) {
     background-color: #77D7A2;
     border-radius: 0 0px 0;
 }
+
 .nps7Rating4.nps5Rating4 .bottomBar span:nth-child(7) {
     background-color: #19b55f;
     border-radius: 0 100px 100px 0;
@@ -2233,41 +2271,74 @@ input:checked+label.toggleSwitch:after {
 .nps7Rating4.nps5Rating4 .bottomBar span:nth-child(1)::after {
     background: #ee6060;
 }
+
 .nps7Rating4.nps5Rating4 .bottomBar span:nth-child(2)::after {
     background: #ef6666;
 }
+
 .nps7Rating4.nps5Rating4 .bottomBar span:nth-child(3)::after {
     background: #dab00a;
 }
+
 .nps7Rating4.nps5Rating4 .bottomBar span:nth-child(4)::after {
     background: #ee9b13;
 }
+
 .nps7Rating4.nps5Rating4 .bottomBar span:nth-child(5)::after {
     background: #1dbbad;
 }
+
 .nps7Rating4.nps5Rating4 .bottomBar span:nth-child(6)::after {
     background: #12994e;
 }
 
+.nps7Rating4 .ratingList>li:nth-child(2) input[type="radio"]:checked~label .number h6 {
+    color: #FE7C7C;
+}
+
+.nps7Rating4 .ratingList>li:nth-child(3) input[type="radio"]:checked~label .number h6 {
+    color: #FDCA00;
+}
+
+.nps7Rating4 .ratingList>li:nth-child(4) input[type="radio"]:checked~label .number h6 {
+    color: #FDCA00;
+}
+
+.nps7Rating4 .ratingList>li:nth-child(5) input[type="radio"]:checked~label .number h6 {
+    color: #7EE4DB;
+}
+
+.nps7Rating4 .ratingList>li:nth-child(6) input[type="radio"]:checked~label .number h6 {
+    color: #77D7A2;
+}
+
+.nps7Rating4 .ratingList>li:nth-child(7) input[type="radio"]:checked~label .number h6 {
+    color: #77D7A2;
+}
 
 
 
 
-.nps3Rating4.nps5Rating4{
+.nps3Rating4.nps5Rating4 {
     max-width: 300px;
 }
-.nps3Rating4 .ratingList>li{
+
+.nps3Rating4 .ratingList>li {
     width: 33.33%;
 }
-.nps3Rating4.nps5Rating4 .bottomBar span{
+
+.nps3Rating4.nps5Rating4 .bottomBar span {
     width: 33.33%;
 }
+
 .nps3Rating4.nps5Rating4 .bottomBar span:nth-child(1) {
     background-color: #FE7C7C;
 }
+
 .nps3Rating4.nps5Rating4 .bottomBar span:nth-child(2) {
     background-color: #FEAB23;
 }
+
 .nps3Rating4.nps5Rating4 .bottomBar span:nth-child(3) {
     background-color: #19b55f;
     border-radius: 0 100px 100px 0;
@@ -2284,4 +2355,117 @@ input:checked+label.toggleSwitch:after {
 
 .nps3Rating4.nps5Rating4 .bottomBar span:nth-child(3)::after {
     background: #12994e;
+}
+
+.nps3Rating4 .ratingList>li:nth-child(3) input[type="radio"]:checked~label .number h6 {
+    color: #77D7A2;
+}
+
+.surveyChangeTb {
+    background: #f0f2f4;
+    padding: 7px;
+    border-radius: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.surveyChangeTb .btn {
+    font-size: 13px;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: 500;
+    min-width: 152px;
+    display: block;
+    border: none;
+}
+
+.surveyChangeTb:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 7px;
+    width: calc(50% - 7px);
+    background: #fd7e07;
+    height: calc(100% - 14px);
+    bottom: 0;
+    margin: auto;
+    border-radius: 8px;
+    transition: .3s all;
+    z-index: -1;
+}
+.surveyChangeTb.left:after {
+    left: 0;
+}
+
+.surveyChangeTb.right:after {
+    left: 50%;
+}
+.surveyChangeTb  .btn.active{
+    color: #fff;
+}
+
+.backIconDiv {
+    width: 35px;
+    height: 35px;
+    border-radius: 100px;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fd7e07;
+}
+
+
+
+
+.slider-rating input.range-slider {
+    -webkit-appearance: none;
+    /* Override default CSS styles */
+    appearance: none;
+    width: 100%;
+    /* Full-width */
+    height: 10px;
+    border-radius: 5px;
+    /* Specified height */
+    background: #d3d3d3;
+    /* Grey background */
+    outline: none;
+    /* Remove outline */
+    opacity: 0.7;
+    /* Set transparency (for mouse-over effects on hover) */
+    -webkit-transition: 0.2s;
+    /* 0.2 seconds transition on hover */
+    transition: opacity 0.2s;
+    border: none !important;
+}
+
+.slider-rating input.range-slider:hover {
+    opacity: 1;
+    /* Fully shown on mouse-over */
+}
+
+.slider-rating input.range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    /* Override default look */
+    appearance: none;
+    width: 18px;
+    /* Set a specific slider handle width */
+    height: 18px;
+    /* Slider handle height */
+    background: #f47321;
+    /* Green background */
+    cursor: pointer;
+    /* Cursor on hover */
+    border-radius: 50%;
+}
+
+.slider-rating input.range-slider::-moz-range-thumb {
+    width: 18px;
+    /* Set a specific slider handle width */
+    height: 18px;
+    /* Slider handle height */
+    background: #f47321;
+    /* Green background */
+    cursor: pointer;
+    /* Cursor on hover */
 }
