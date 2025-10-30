@@ -2397,7 +2397,7 @@ img.topImg {
 }
 
 .surveyChangeTb.left:after {
-    left:7px;
+    left: 7px;
 }
 
 .surveyChangeTb.right:after {
@@ -2501,7 +2501,6 @@ img.topImg {
     border-radius: 4px;
     color: #515559;
     background: #f4f5f7;
-    font-size: 14px;
 }
 
 .matrixTable input[type="radio"] {
@@ -2509,17 +2508,19 @@ img.topImg {
     margin: auto;
     display: block;
 }
- .matrixTable tbody tr:last-child td{
-    border-bottom: 0;
- }
 
-.countNumber{
+.matrixTable tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.countNumber {
     display: flex;
     align-items: center;
     justify-content: center;
 
 }
- .countNumber .form-control{
+
+.countNumber .form-control {
     min-width: 50px;
     width: 50px;
     max-width: 50px;
@@ -2529,8 +2530,9 @@ img.topImg {
     background-color: transparent;
     text-align: center;
     margin: 0;
- }
-.countNumber button{
+}
+
+.countNumber button {
     border: none;
     outline: none;
     width: 25px;
@@ -2539,4 +2541,27 @@ img.topImg {
     align-items: center;
     justify-content: center;
 
- }
+}
+
+textarea.bg-secondary-subtle{
+    background: #ededee !important;
+}
+textarea.bg-secondary-subtle::-webkit-input-placeholder {
+    /* Chrome/Opera/Safari */
+    color: #cfd0d3;
+}
+
+textarea.bg-secondary-subtle::-moz-placeholder {
+    /* Firefox 19+ */
+    color: #cfd0d3;
+}
+
+textarea.bg-secondary-subtle:-ms-input-placeholder {
+    /* IE 10+ */
+    color: #cfd0d3;
+}
+
+textarea.bg-secondary-subtle:-moz-placeholder {
+    /* Firefox 18- */
+    color: #cfd0d3;
+}

@@ -88,8 +88,8 @@
 
                 <div class="d-flex align-items-center surveyChangeTb left">
                     <a href="" class="btn active"><i class="fa-regular fa-file-lines me-1"></i> Survey</a>
-                    <a href="" class="btn"><i class="fa-solid fa-magnifying-glass me-1"></i> Survey
-                        Preview</a>
+                    <button class="btn" wire:click="previewSurvey"><i class="fa-solid fa-magnifying-glass me-1"></i> Survey
+                        Preview</button>
                 </div>
             </div>
 
@@ -137,7 +137,7 @@
                                 </button>
                             </div>
 
-                            <textarea class="form-control mb-3 @error('questions.' . $index . '.question_text') is-invalid @enderror" rows="2"
+                            <textarea class="form-control mb-3 @error('questions.' . $index . '.question_text') is-invalid @enderror"
                                 wire:model="questions.{{ $index }}.question_text" placeholder="Enter your question here..."></textarea>
                             @error('questions.' . $index . '.question_text')
                                 <div class="error-message mb-3">{{ $message }}</div>
@@ -152,7 +152,7 @@
                                             </label>
                                             <select
                                                 wire:change="updateNPSScale({{ $index }}, $event.target.value)"
-                                                class=" mb-0 border-0 ps-0 py-0 bg-transparent fs-7 fw-medium">
+                                                class=" mb-0 border-0 ps-0 py-0 bg-transparent fs-7 fw-medium selectpicker my-select">
                                                 <option value="1"
                                                     {{ $question['rating_scale'] == 1 ? 'selected' : '' }}>
                                                     🔢 Standard (0-10)
@@ -688,8 +688,7 @@
                                         wire:model="questions.{{ $index }}.input" placeholder="Enter Input">
                                 </div>
                             @elseif ($question['type'] === 'file')
-                                <div class="row align-items-center">
-                                    <div class="col-md-3 col-xl-2">
+                                    <div class="">
                                         <input type="file" id="fileUploadCstm" class="d-none">
                                         <label for="fileUploadCstm" class="fileUploadCstm">
 
@@ -697,16 +696,10 @@
                                                 upload</span>
                                         </label>
                                     </div>
-                                    <div class="col-md-4">
-                                        <div class="fileNameDiv">
-                                            <span>No file chosen </span><button type="button"
-                                                class="btn text-danger p-0"><i class="fas fa-trash"></i></button>
-                                        </div>
-                                    </div>
-                                </div>
+                                    
                             @elseif ($question['type'] === 'text')
                                 <div>
-                                    <textarea class="w-full p-2 border rounded mt-2  form-control" wire:model="questions.{{ $index }}.text"
+                                    <textarea class="w-full p-2 border rounded mt-2  form-control bg-secondary-subtle" wire:model="questions.{{ $index }}.text"
                                         placeholder="Enter Text Here .........."></textarea>
                                 </div>
                             @elseif ($question['type'] === 'datetime')
