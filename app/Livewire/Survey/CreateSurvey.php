@@ -18,6 +18,8 @@ class CreateSurvey extends Component
     use WithFileUploads;
 
     public $surveyId;
+    public $surveyName;
+    public $surveyPreview = false;
     public $questions = [];
     public string $fontColor = '#000000';
     public string $font = 'Arial';
@@ -49,7 +51,7 @@ class CreateSurvey extends Component
         $this->surveyId = $surveyId;
 
         $survey = Survey::with('questions.options')->findOrFail($surveyId);
-
+        $this->surveyName = $survey->name;
         $this->font = $survey->font ?? 'Arial';
         $this->fontColor = $survey->text_color ?? '#000000';
         $this->buttonColor = $survey->button_color ?? '#007bff';
@@ -340,6 +342,12 @@ class CreateSurvey extends Component
         $this->questions[$index]['columns'] = array_values($this->questions[$index]['columns']);
     }
 
+    public function previewSurvey()
+    {
+        $this->surveyPreview = true;
+        $this->saveSurvey();
+    }
+
     public function saveSurvey()
     {
         $this->validate([
@@ -457,8 +465,13 @@ class CreateSurvey extends Component
             ]);
 
             DB::commit();
-            $this->js("toastr.success('Survey questions saved successfully!')");
-            return redirect()->route('survey-add-logic', base64_encode($this->surveyId));
+            if ($this->surveyPreview == false) {
+                $this->js("toastr.success('Survey questions saved successfully!')");
+                return redirect()->route('survey-add-logic', base64_encode($this->surveyId));
+            } else {
+                $this->dispatch('openSurveyPreviewModal');
+            }
+            // return redirect()->route('survey-preview', base64_encode($this->surveyId));
         } catch (\Exception $e) {
             DB::rollBack();
             report($e);

@@ -81,14 +81,30 @@
     <div class="dashboardMain mainSection" style=" padding: 68px 0px 10px 260px;">
         <div class="container-fluid">
             <div class="cardBox d-flex align-items-center justify-content-between mb-4">
-                <h3 class="fs-6 fw-bold mb-0">
-                    Create Survey</h3>
+                <h3 class="fs-6 fw-bold mb-0">Survey - {{ $surveyName }}</h3>
 
                 <div class="d-flex gap-3 align-items-center">
                     <a href="" class="orangeBtn px-5">Survey</a>
-                    <a href="" class="orangeOutlineBtn">Survey Preview</a>
+                    <button class="orangeOutlineBtn" wire:click="previewSurvey">Survey Preview </button>
                 </div>
             </div>
+
+            <div wire:ignore.self class="modal fade" id="surveyPreviewModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Survey Preview</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            @if ($surveyPreview)
+                                <livewire:survey.survey-preview :surveyId="$surveyId" />
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <form wire:submit.prevent="saveSurvey" class="space-y-4 text-black surveyForm">
                 <div class="space-y-4">
                     @foreach ($questions as $index => $question)
@@ -656,6 +672,12 @@
             });
             dropZone.addEventListener('drop', () => {
                 dropZone.classList.remove('bg-light');
+            });
+        </script>
+        <script>
+            window.addEventListener('openSurveyPreviewModal', () => {
+                var modal = new bootstrap.Modal(document.getElementById('surveyPreviewModal'));
+                modal.show();
             });
         </script>
     @endpush

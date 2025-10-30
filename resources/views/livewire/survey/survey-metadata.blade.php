@@ -2,7 +2,6 @@
     <div class="form-container">
         <form wire:submit.prevent="saveAll">
 
-            {{-- 🔹 Key Fields Section --}}
             <div class="form-section">
                 <h3><i class="bi bi-key"></i> Key Fields</h3>
                 <small class="info-tag">Field 1 is <strong>required</strong> and Field 2 is
@@ -19,7 +18,7 @@
 
             <div class="divider"></div>
 
-            {{-- 🔹 Filter Fields Section --}}
+
             <div class="form-section">
                 <h3><i class="bi bi-funnel"></i> Filter Fields</h3>
                 <small class="info-tag">
@@ -44,7 +43,7 @@
 
             <div class="divider"></div>
 
-            {{-- 🔹 Custom Fields Section --}}
+
             <div class="form-section">
                 <h3><i class="bi bi-sliders"></i> Custom Fields</h3>
                 <small class="info-tag">

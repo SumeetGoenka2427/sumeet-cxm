@@ -382,7 +382,7 @@
                                 <input type="text" class="form-control mb-3" placeholder="Survey Name"
                                     wire:model="surveyName">
 
-                                <label class="d-block mb-2">Do you want a detailed form page or language select
+                                {{-- <label class="d-block mb-2">Do you want a detailed form page or language select
                                     page?</label>
                                 <div class="customRadioGroup d-flex align-items-center gap-4">
                                     <div class="">
@@ -395,7 +395,7 @@
                                             name="detailedPage" wire:model="detailedPage" value="0">
                                         <label for="detailedNo" class="form-check-label">No</label>
                                     </div>
-                                </div>
+                                </div> --}}
                             @endif
                         </div>
 
