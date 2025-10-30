@@ -82,7 +82,8 @@
         <div class="container-fluid">
             <div class="cardBox d-flex align-items-center justify-content-between py-2 pe-2 mb-3">
                 <h3 class="fs-7 fw-semibold mb-0 d-flex align-items-center gap-2">
-                    <a href="" class="backIconDiv"><i class="fa-solid fa-arrow-left"></i></a> Create Survey
+                    <a href="" class="backIconDiv"><i class="fa-solid fa-arrow-left"></i></a>Survey -
+                    {{ $surveyName }}
                 </h3>
 
                 <div class="d-flex align-items-center surveyChangeTb left">
@@ -91,6 +92,23 @@
                         Preview</a>
                 </div>
             </div>
+
+            <div wire:ignore.self class="modal fade" id="surveyPreviewModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Survey Preview</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            @if ($surveyPreview)
+                                <livewire:survey.survey-preview :surveyId="$surveyId" />
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <form wire:submit.prevent="saveSurvey" class="space-y-4 text-black surveyForm">
                 <div class="space-y-4">
                     @foreach ($questions as $index => $question)
@@ -768,6 +786,12 @@
             });
             dropZone.addEventListener('drop', () => {
                 dropZone.classList.remove('bg-light');
+            });
+        </script>
+        <script>
+            window.addEventListener('openSurveyPreviewModal', () => {
+                var modal = new bootstrap.Modal(document.getElementById('surveyPreviewModal'));
+                modal.show();
             });
         </script>
     @endpush
