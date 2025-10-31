@@ -82,7 +82,7 @@
         <div class="container-fluid">
             <div class="cardBox d-flex align-items-center justify-content-between py-2 pe-2 mb-3">
                 <h3 class="fs-7 fw-semibold mb-0 d-flex align-items-center gap-2">
-                    <a href="" class="backIconDiv"><i class="fa-solid fa-arrow-left"></i></a>Survey -
+                    <a href="{{ route('surveyList') }}" class="backIconDiv"><i class="fa-solid fa-arrow-left"></i></a>Survey -
                     {{ $surveyName }}
                 </h3>
 
@@ -92,7 +92,7 @@
                     </button>
 
                     <button wire:click="previewSurvey" class="btn {{ $togglePreview ? 'active' : '' }}">
-                        <i class="fa-solid fa-magnifying-glass me-1"></i> Survey Preview
+                        <i class="fa-solid fa-eye me-1"></i> Survey Preview
                     </button>
                 </div>
             </div>
@@ -145,20 +145,20 @@
                                                     wire:change="updateNPSScale({{ $index }}, $event.target.value)"
                                                     class=" mb-0 border-0 ps-0 py-0 bg-transparent fs-7 fw-medium">
                                                     <option value="1"
-                                                        {{ $question['rating_scale'] == 1 ? 'selected' : '' }}>
-                                                        🔢 Standard (0-10)
+                                                        {{ $question['rating_scale'] == 1 ? 'selected' : '' }}>Standard
+                                                        (0-10)
                                                     </option>
                                                     {{-- <option value="2"
-                                                {{ $question['rating_scale'] == 2 ? 'selected' : '' }}>
-                                                😊 Smiley (0-10)
-                                            </option> --}}
+                                                        {{ $question['rating_scale'] == 2 ? 'selected' : '' }}>
+                                                        😊 Smiley (0-10)
+                                                    </option> --}}
                                                     <option value="3"
-                                                        {{ $question['rating_scale'] == 3 ? 'selected' : '' }}>
-                                                        🎭 Emoji (0-10)
+                                                        {{ $question['rating_scale'] == 3 ? 'selected' : '' }}>Emoji
+                                                        (0-10)
                                                     </option>
                                                     <option value="4"
-                                                        {{ $question['rating_scale'] == 4 ? 'selected' : '' }}>
-                                                        📈 Nps Meter (0-10)
+                                                        {{ $question['rating_scale'] == 4 ? 'selected' : '' }}>Nps
+                                                        Meter (0-10)
                                                     </option>
                                                 </select>
                                             </div>
@@ -247,17 +247,16 @@
                                                         class="mb-0 border-0 ps-0 py-0 bg-transparent fs-7 fw-medium">
                                                         <option value="stars"
                                                             {{ ($question['rating_design'] ?? '') == 'stars' ? 'selected' : '' }}>
-                                                            ⭐ Stars
+                                                            Stars
                                                         </option>
                                                         <option value="buttons"
                                                             {{ ($question['rating_design'] ?? '') == 'buttons' ? 'selected' : '' }}>
-                                                            ⬜ Buttons
+                                                            Buttons
                                                         </option>
                                                         <option value="emoji"
                                                             {{ ($question['rating_design'] ?? '') == 'emoji' ? 'selected' : '' }}>
-                                                            🎭 Emoji
+                                                            Emoji
                                                         </option>
-
                                                     </select>
                                                 </div>
                                             </div>
@@ -528,161 +527,84 @@
                                         )
                                     </div>
                                 @elseif ($question['type'] === 'matrix')
-                                    <div class="d-flex align-items-center justify-content-end mb-3 gap-3">
-                                        <div class="bg-white d-flex align-items-center p-1 px-2 rounded gap-3">
-                                            <label class="mb-0 fs-8 fw-medium">Number of statements</label>
-                                            <div class="countNumber">
-                                                <button type="button" class="numMinus"><i
-                                                        class="fa-solid fa-minus"></i></button>
-                                                <input type="text" class="form-control" value="1">
-                                                <button type="button" class="numAdd"><i
-                                                        class="fa-solid fa-add"></i></button>
-                                            </div>
-                                        </div>
-                                        <div class="bg-white d-flex align-items-center p-1 px-2 rounded gap-3">
-                                            <label class="mb-0 fs-8 fw-medium">Number of scale points</label>
-                                            <div class="countNumber">
-                                                <button type="button" class="numMinus"><i
-                                                        class="fa-solid fa-minus"></i></button>
-                                                <input type="text" class="form-control" value="1">
-                                                <button type="button" class="numAdd"><i
-                                                        class="fa-solid fa-add"></i></button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="bg-white rounded-2 overflow-hidden">
-                                        <div class="table-responsive matrixTable">
-                                            <table class="table mb-0">
-                                                <thead>
-                                                    <tr>
-                                                        <th class="border-end"></th>
-                                                        <th><input type="text" class="form-control"
-                                                                value="Click to write Scale Point 1"></th>
-                                                        <th><input type="text" class="form-control"
-                                                                value="Click to write Scale Point 2"></th>
-                                                        <th><input type="text" class="form-control"
-                                                                value="Click to write Scale Point 3"></th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr>
-                                                        <td class="border-end"><input type="text"
-                                                                class="form-control"
-                                                                value="Click to write Statement 1"></td>
-                                                        <td><input type="radio" name="radio"></td>
-                                                        <td><input type="radio" name="radio"></td>
-                                                        <td><input type="radio" name="radio"></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="border-end"><input type="text"
-                                                                class="form-control"
-                                                                value="Click to write Statement 2"></td>
-                                                        <td><input type="radio" name="radio"></td>
-                                                        <td><input type="radio" name="radio"></td>
-                                                        <td><input type="radio" name="radio"></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="border-end"><input type="text"
-                                                                class="form-control"
-                                                                value="Click to write Statement 3"></td>
-                                                        <td><input type="radio" name="radio"></td>
-                                                        <td><input type="radio" name="radio"></td>
-                                                        <td><input type="radio" name="radio"></td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                    <div class="row d-none">
-                                        <!-- Rows Section -->
-                                        <div class="col-md-6 border-end pe-4">
-                                            <h5 class="fw-bold mb-3 text-primary">
-                                                <i class="fas fa-list me-1"></i> Rows
-                                                @error('questions.' . $index . '.rows')
-                                                    <span class="text-danger fs-6">({{ $message }})</span>
-                                                @enderror
-                                            </h5>
-
-                                            <div>
-                                                @foreach ($question['rows'] as $rowIndex => $row)
-                                                    <div class="mb-3"
-                                                        wire:key="row-{{ $index }}-{{ $rowIndex }}">
-                                                        <div class="position-relative matrixInput">
-                                                            {{-- <span
-                                                            class="row-drag-handle input-group-text bg-light border-end-0"
-                                                            style="cursor: grab;">
-                                                            <i class="fas fa-grip-vertical text-muted"></i>
-                                                        </span> --}}
-                                                            <input type="text"
-                                                                class="form-control mb-0 @error('questions.' . $index . '.rows.' . $rowIndex . '.text') is-invalid @enderror"
-                                                                wire:model="questions.{{ $index }}.rows.{{ $rowIndex }}.text"
-                                                                placeholder="Enter row name">
-                                                            @if ($rowIndex > 0)
-                                                                <button class="btn btn-outline-danger" type="button"
-                                                                    title="Remove Row"
-                                                                    wire:click="removeMatrixRow({{ $index }}, {{ $rowIndex }})">
-                                                                    <i class="fas fa-trash"></i>
-                                                                </button>
-                                                            @endif
-                                                        </div>
-                                                        @error('questions.' . $index . '.rows.' . $rowIndex . '.text')
-                                                            <div class="text-danger small mt-1">{{ $message }}
-                                                            </div>
-                                                        @enderror
-                                                    </div>
-                                                @endforeach
+                                    <div class="mb-3">
+                                        <div class="d-flex align-items-center justify-content-end mb-3 gap-3">
+                                            <!-- Rows -->
+                                            <div class="bg-white d-flex align-items-center p-1 px-2 rounded gap-3">
+                                                <label class="mb-0 fs-8 fw-medium">Number of statements</label>
+                                                <div class="countNumber">
+                                                    <button type="button"
+                                                        wire:click="removeLastMatrixRow({{ $index }})"
+                                                        class="numMinus">
+                                                        <i class="fa-solid fa-minus"></i>
+                                                    </button>
+                                                    <input type="text" class="form-control"
+                                                        value="{{ count($question['rows']) }}" readonly>
+                                                    <button type="button"
+                                                        wire:click="addMatrixRow({{ $index }})"
+                                                        class="numAdd">
+                                                        <i class="fa-solid fa-plus"></i>
+                                                    </button>
+                                                </div>
                                             </div>
 
-                                            <button type="button" class="btn btn-success btn-sm mt-2"
-                                                wire:click="addMatrixRow({{ $index }})">
-                                                <i class="fas fa-plus me-1"></i> Add Row
-                                            </button>
+                                            <!-- Columns -->
+                                            <div class="bg-white d-flex align-items-center p-1 px-2 rounded gap-3">
+                                                <label class="mb-0 fs-8 fw-medium">Number of scale points</label>
+                                                <div class="countNumber">
+                                                    <button type="button"
+                                                        wire:click="removeLastMatrixColumn({{ $index }})"
+                                                        class="numMinus">
+                                                        <i class="fa-solid fa-minus"></i>
+                                                    </button>
+                                                    <input type="text" class="form-control"
+                                                        value="{{ count($question['columns']) }}" readonly>
+                                                    <button type="button"
+                                                        wire:click="addMatrixColumn({{ $index }})"
+                                                        class="numAdd">
+                                                        <i class="fa-solid fa-plus"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
                                         </div>
 
-                                        <!-- Columns Section -->
-                                        <div class="col-md-6 ps-4">
-                                            <h5 class="fw-bold mb-3 text-info">
-                                                <i class="fas fa-columns me-1"></i> Columns
-                                                @error('questions.' . $index . '.columns')
-                                                    <span class="text-danger fs-6">({{ $message }})</span>
-                                                @enderror
-                                            </h5>
-
-                                            <div>
-                                                @foreach ($question['columns'] as $colIndex => $col)
-                                                    <div class="mb-3"
-                                                        wire:key="col-{{ $index }}-{{ $colIndex }}">
-                                                        <div class="position-relative matrixInput">
-                                                            {{-- <span
-                                                                    class="col-drag-handle input-group-text bg-light border-end-0"
-                                                                    style="cursor: grab;">
-                                                                    <i class="fas fa-grip-vertical text-muted"></i>
-                                                                </span> --}}
-                                                            <input type="text"
-                                                                class="form-control @error('questions.' . $index . '.columns.' . $colIndex . '.text') is-invalid @enderror"
-                                                                wire:model="questions.{{ $index }}.columns.{{ $colIndex }}.text"
-                                                                placeholder="Enter column name">
-                                                            @if ($colIndex > 0)
-                                                                <button class="btn btn-outline-danger" type="button"
-                                                                    title="Remove Column"
-                                                                    wire:click="removeMatrixColumn({{ $index }}, {{ $colIndex }})">
-                                                                    <i class="fas fa-trash"></i>
-                                                                </button>
-                                                            @endif
-                                                        </div>
-                                                        @error('questions.' . $index . '.columns.' . $colIndex .
-                                                            '.text')
-                                                            <div class="text-danger small mt-1">{{ $message }}
-                                                            </div>
-                                                        @enderror
-                                                    </div>
-                                                @endforeach
+                                        <!-- Live Preview -->
+                                        <div class="bg-white rounded-2 overflow-hidden">
+                                            <div class="table-responsive matrixTable">
+                                                <table class="table mb-0 align-middle">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="border-end"></th>
+                                                            @foreach ($question['columns'] as $colIndex => $col)
+                                                                <th>
+                                                                    <input type="text"
+                                                                        wire:model.lazy="questions.{{ $index }}.columns.{{ $colIndex }}.text"
+                                                                        class="form-control"
+                                                                        placeholder="Scale Point {{ $loop->iteration }}">
+                                                                </th>
+                                                            @endforeach
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @foreach ($question['rows'] as $rowIndex => $row)
+                                                            <tr>
+                                                                <td class="border-end">
+                                                                    <input type="text"
+                                                                        wire:model.lazy="questions.{{ $index }}.rows.{{ $rowIndex }}.text"
+                                                                        class="form-control"
+                                                                        placeholder="Statement {{ $loop->iteration }}">
+                                                                </td>
+                                                                @foreach ($question['columns'] as $colIndex => $col)
+                                                                    <td>
+                                                                        <input type="radio"
+                                                                            name="matrix_{{ $index }}_{{ $rowIndex }}">
+                                                                    </td>
+                                                                @endforeach
+                                                            </tr>
+                                                        @endforeach
+                                                    </tbody>
+                                                </table>
                                             </div>
-
-                                            <button type="button" class="btn btn-success btn-sm mt-2"
-                                                wire:click="addMatrixColumn({{ $index }})">
-                                                <i class="fas fa-plus me-1"></i> Add Column
-                                            </button>
                                         </div>
                                     </div>
                                 @elseif ($question['type'] === 'input')
@@ -712,29 +634,41 @@
                                 @elseif ($question['type'] === 'datetime')
                                     <div class="row">
                                         <div class="col-md-4">
-                                            {{-- <input type="datetime-local" class="w-full border rounded mt-2 form-control"
-                                            wire:model="questions.{{ $index }}.datetime"> --}}
-
                                             <div class="bg-white d-flex align-items-center p-1 px-4 rounded gap-2">
-                                                <label class="form-label fw-semibold  mb-0 text-nowrap">Select Date &
+                                                <label class="form-label fw-semibold mb-0 text-nowrap">Select Date &
                                                     Time</label>
-                                                <select class="mb-0 border-0 ps-0 py-0 bg-transparent fs-7 fw-medium">
-                                                    <option>Date & Time</option>
-                                                    <option>Date</option>
-                                                    <option>Time</option>
+                                                <select wire:model.live="dateTimeType"
+                                                    class="mb-0 border-0 ps-0 py-0 bg-transparent fs-7 fw-medium">
+                                                    <option value="datetime">Date & Time</option>
+                                                    <option value="date">Date</option>
+                                                    <option value="time">Time</option>
                                                 </select>
                                             </div>
+                                        </div>
 
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="bg-white d-flex align-items-center p-1 px-4 rounded gap-2">
-                                                <label class="form-label fw-semibold  mb-0 text-nowrap">Time</label>
-                                                <select class="mb-0 border-0 ps-0 py-0 bg-transparent fs-7 fw-medium">
-                                                    <option>24 Hours</option>
-                                                    <option>12 Hours</option>
-                                                </select>
+                                        @if ($dateTimeType === 'time')
+                                            <div class="col-md-4">
+                                                <div class="bg-white d-flex align-items-center p-1 px-4 rounded gap-2">
+                                                    <label class="form-label fw-semibold mb-0 text-nowrap">Time</label>
+                                                    <select wire:model.live="timeFormat"
+                                                        class="mb-0 border-0 ps-0 py-0 bg-transparent fs-7 fw-medium">
+                                                        <option value="24">24 Hours</option>
+                                                        <option value="12">12 Hours</option>
+                                                    </select>
+                                                </div>
                                             </div>
-                                        </div>
+                                        @endif
+                                    </div>
+
+                                    <!-- Simple Preview -->
+                                    <div class="mt-3">
+                                        @if ($dateTimeType === 'datetime')
+                                            <input type="datetime-local" class="form-control w-auto">
+                                        @elseif($dateTimeType === 'date')
+                                            <input type="date" class="form-control w-auto">
+                                        @elseif($dateTimeType === 'time')
+                                            <input type="time" class="form-control w-auto">
+                                        @endif
                                     </div>
                                 @endif
 
@@ -815,12 +749,6 @@
             });
             dropZone.addEventListener('drop', () => {
                 dropZone.classList.remove('bg-light');
-            });
-        </script>
-        <script>
-            window.addEventListener('openSurveyPreviewModal', () => {
-                var modal = new bootstrap.Modal(document.getElementById('surveyPreviewModal'));
-                modal.show();
             });
         </script>
     @endpush
