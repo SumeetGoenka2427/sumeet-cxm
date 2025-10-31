@@ -1,6 +1,5 @@
-<div class="p-6 bg-gray-100 rounded-lg shadow-md"
+<div class=""
     style="font-family: '{{ $survey['font'] }}'; color: {{ $survey['text_color'] }};">
-    <div class="container-fluid">
         @if ($infoFields)
             <form wire:submit.prevent="saveUserInfo">
                 <div class="d-flex justify-content-center">
@@ -65,26 +64,26 @@
         @else
             {{-- Iframe-Style Survey Preview --}}
             <div class="iframe-preview-section">
-                <h2 class="text-xl font-bold mb-4 text-center">{{ __('Survey Preview') }}</h2>
+                <h2 class="fs-5 fw-bold mb-4 text-center">{{ __('Survey Preview') }}</h2>
 
                 {{-- Device Size Controls --}}
                 @if (!$onlyMobile)
                     <div class="device-controls text-center mb-4">
                         <div class="btn-group" role="group">
                             <button type="button"
-                                class="btn btn-sm {{ $previewDevice === 'mobile' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                class="btn {{ $previewDevice === 'mobile' ? 'active' : '' }}"
                                 wire:click="setPreviewDevice('mobile')">
-                                📱 Mobile (375px)
+                                <i class="fa-solid fa-mobile-screen-button"></i> Mobile (375px)
                             </button>
                             <button type="button"
-                                class="btn btn-sm {{ $previewDevice === 'tablet' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                class="btn {{ $previewDevice === 'tablet' ? 'active' : '' }}"
                                 wire:click="setPreviewDevice('tablet')">
-                                💻 Tablet (768px)
+                                <i class="fa-solid fa-tablet-screen-button"></i> Tablet (768px)
                             </button>
                             <button type="button"
-                                class="btn btn-sm {{ $previewDevice === 'desktop' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                class="btn {{ $previewDevice === 'desktop' ? 'active' : '' }}"
                                 wire:click="setPreviewDevice('desktop')">
-                                🖥️ Desktop (100%)
+                                <i class="fa-solid fa-laptop"></i> Desktop (100%)
                             </button>
                         </div>
                     </div>
@@ -146,7 +145,6 @@
                 </div>
             </div>
         @endif
-    </div>
 
 
 
