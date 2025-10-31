@@ -15,6 +15,7 @@ class SurveyPreview extends Component
 
     public int $survey_id;
     public $survey;
+    public $selectedScore;
     public $currentQuestions;
     public $currentQuestionIndex = 0;
     public $completed = false;
