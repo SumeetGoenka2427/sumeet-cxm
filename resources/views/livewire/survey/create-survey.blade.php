@@ -401,9 +401,6 @@
                                                         title="Drag to reorder options">
                                                         <i class="fas fa-grip-vertical fa-xs"></i>
                                                     </div> --}}
-
-
-
                                                     <div class="card-body p-2">
                                                         <div
                                                             class="d-flex align-items-center justify-content-between gap-2 mb-2 optionDiv">

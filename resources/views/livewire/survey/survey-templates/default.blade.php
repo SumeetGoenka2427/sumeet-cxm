@@ -1,4 +1,4 @@
-<div>
+<div>   
 
     <h6 class="text-lg font-semibold bgClr m-0">
         <strong>{{ Str::upper($question['displayType']) }} {{ __('Question') }}</strong>
@@ -62,6 +62,105 @@
                     </button>
                 </div>
             </div>
+        </div>
+    @elseif (in_array($question['type'], ['csat', 'ces']))
+        <div wire:key="rating-question-{{ $currentQuestionIndex }}">
+            <p class="mb-3 fw-semibold">{{ $question['question_text'] }}</p>
+
+            @php
+                $scale = (int) ($question['scale'] ?? 5);
+                $design = $question['design'] ?? 'stars';
+            @endphp
+
+            @if ($design === 'stars')
+                <div class="d-flex justify-content-center mt-3 rating">
+                    @for ($i = 1; $i <= $scale; $i++)
+                        <i class="fa-regular fa-star fs-3 mx-1 text-warning cursor-pointer"
+                            wire:click="nextQuestion({{ $currentQuestionIndex }}, {{ $i }})"
+                            style="{{ isset($question['selected']) && $question['selected'] >= $i ? 'color:#ffc107;' : '' }}"></i>
+                    @endfor
+                </div>
+            @elseif ($design === 'buttons')
+                <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+                    @for ($i = 1; $i <= $scale; $i++)
+                        @php
+                            $color = '#e5e7eb';
+                            $label = $i;
+
+                            if ($scale == 5) {
+                                $color = $i <= 2 ? '#ef4444' : ($i == 3 ? '#facc15' : '#22c55e');
+                            } elseif ($scale == 7) {
+                                $color = $i <= 2 ? '#ef4444' : ($i <= 5 ? '#facc15' : '#22c55e');
+                            } elseif ($scale == 3) {
+                                $color = $i == 1 ? '#ef4444' : ($i == 2 ? '#facc15' : '#22c55e');
+                            } elseif ($scale == 2) {
+                                $label = $i == 1 ? 'Disagree' : 'Agree';
+                                $color = $i == 1 ? '#ef4444' : '#22c55e';
+                            }
+                        @endphp
+
+                        <button type="button"
+                            wire:click="nextQuestion({{ $currentQuestionIndex }}, {{ $i }})" class="btn"
+                            style="background: {{ isset($question['selected']) && $question['selected'] == $i ? darken_color($color, 0.2) : $color }};
+                               color:white; border:none; border-radius:0.5rem; padding:0.5rem 1.2rem;
+                               transition:all 0.2s ease;">
+                            {{ $label }}
+                        </button>
+                    @endfor
+                </div>
+            @elseif ($design === 'emoji')
+                @php
+                    $emojiSets = [
+                        3 => [
+                            ['img' => 'terrible-img6.svg', 'label' => 'Bad'],
+                            ['img' => 'okay-img6.svg', 'label' => 'Okay'],
+                            ['img' => 'great-img6.svg', 'label' => 'Great'],
+                        ],
+                        5 => [
+                            ['img' => 'terrible-img6.svg', 'label' => 'Terrible'],
+                            ['img' => 'bad-img6.svg', 'label' => 'Bad'],
+                            ['img' => 'okay-img6.svg', 'label' => 'Okay'],
+                            ['img' => 'good-img6.svg', 'label' => 'Good'],
+                            ['img' => 'great-img6.svg', 'label' => 'Great'],
+                        ],
+                        7 => [
+                            ['img' => 'terrible-img6.svg', 'label' => 'Worst'],
+                            ['img' => 'terrible-img6.svg', 'label' => 'Terrible'],
+                            ['img' => 'bad-img6.svg', 'label' => 'Bad'],
+                            ['img' => 'okay-img6.svg', 'label' => 'Okay'],
+                            ['img' => 'good-img6.svg', 'label' => 'Good'],
+                            ['img' => 'great-img6.svg', 'label' => 'Great'],
+                            ['img' => 'great-img6.svg', 'label' => 'Excellent'],
+                        ],
+                    ];
+                    $selectedSet = $emojiSets[$scale] ?? $emojiSets[5];
+                    $selectedValue = $currentQuestions[$currentQuestionIndex]['selected'] ?? null;
+                @endphp
+
+                <div class="d-flex justify-content-center gap-3 mt-3 flex-wrap">
+                    @foreach ($selectedSet as $key => $emoji)
+                        <label class="text-center cursor-pointer">
+                            <input type="radio" name="emoji_{{ $currentQuestionIndex }}" value="{{ $key + 1 }}"
+                                class="d-none"
+                                wire:click="nextQuestion({{ $currentQuestionIndex }}, {{ $key + 1 }})">
+
+                            <img src="{{ asset('survey-images/' . $emoji['img']) }}" alt="{{ $emoji['label'] }}"
+                                width="55" style="cursor: pointer; transition: transform 0.2s ease;"
+                                onmouseover="this.style.transform='scale(1.1)'"
+                                onmouseout="this.style.transform='scale(1)'">
+                            <div class="small mt-1">{{ $emoji['label'] }}</div>
+                        </label>
+                    @endforeach
+                </div>
+
+            @endif
+
+
+            {{-- <div class="mt-4 text-center">
+                <button class="btn btn-success btn-sm" wire:click="nextQuestion">
+                    {{ __('Submit') }}
+                </button>
+            </div> --}}
         </div>
     @elseif ($question['type'] === 'rating')
         <p class="mb-3">{{ $question['question_text'] }}</p>
