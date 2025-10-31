@@ -90,7 +90,7 @@
                          <h5 class="fs-6 fw-semibold mb-1">Colors</h5>
                          <div class="row g-3">
                              <div class="col-md-6 d-flex align-items-center justify-content-between">
-                                 <label class="form-label">Header Color</label>
+                                 <label class="form-label mb-0">Header Color</label>
                                  <div class="colorWrapper">
                                     <span style="background: #000"></span>
                                      <input type="text" wire:model="header_color"
@@ -98,7 +98,7 @@
                                  </div>
                              </div>
                              <div class="col-md-6 d-flex align-items-center justify-content-between">
-                                 <label class="form-label">Footer Color</label>
+                                 <label class="form-label mb-0">Footer Color</label>
                                  <div class="colorWrapper">
                                     <span style="background: #000"></span>
                                      <input type="text" wire:model="footer_color"
