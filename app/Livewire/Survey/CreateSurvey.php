@@ -19,7 +19,7 @@ class CreateSurvey extends Component
 
     public $surveyId;
     public $surveyName;
-    public $togglePreview = false;
+    public $togglePreview = true;
     public $questions = [];
     public string $fontColor = '#000000';
     public string $font = 'Arial';

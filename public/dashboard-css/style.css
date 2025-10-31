@@ -757,9 +757,11 @@ img {
     cursor: pointer;
     border: 1px solid #f5f5f5;
 }
-.button-rating button.active{
+
+.button-rating button.active {
     background: #004182;
 }
+
 .button-rating button:hover {
     background-color: #004182;
     color: #fff;
@@ -2423,9 +2425,6 @@ img.topImg {
     color: #fd7e07;
 }
 
-
-
-
 .slider-rating input.range-slider {
     -webkit-appearance: none;
     /* Override default CSS styles */
@@ -2517,6 +2516,11 @@ img.topImg {
     border-bottom: 0;
 }
 
+.matrixTable tr th,
+.matrixTable tr td {
+    vertical-align: middle;
+}
+
 .countNumber {
     display: flex;
     align-items: center;
@@ -2547,9 +2551,10 @@ img.topImg {
 
 }
 
-textarea.bg-secondary-subtle{
+textarea.bg-secondary-subtle {
     background: #ededee !important;
 }
+
 textarea.bg-secondary-subtle::-webkit-input-placeholder {
     /* Chrome/Opera/Safari */
     color: #cfd0d3;
@@ -2570,15 +2575,17 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     color: #cfd0d3;
 }
 
-.colorWrapper{
+.colorWrapper {
     position: relative;
 }
-.colorWrapper .form-control{
-    width:130px;
+
+.colorWrapper .form-control {
+    width: 130px;
     padding-left: 40px;
     margin-bottom: 0;
 }
-.colorWrapper span{
+
+.colorWrapper span {
     position: absolute;
     top: 5px;
     left: 5px;
@@ -2587,6 +2594,94 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     border-radius: 4px;
 }
 
-.surveyForm .progress-bar{
+.surveyForm .progress-bar {
     background: #004182;
+}
+
+.device-controls .btn {
+    color: #7a7a7a;
+    border: 1px solid #e8e5e5;
+    font-size: 14px;
+    padding: 8px 20px;
+    background-color: #fff;
+    font-size: 16px;
+}
+
+.device-controls .btn.active {
+    background-color: #004182;
+    color: #fff;
+    border-color: #004182;
+}
+
+.device-controls .btn:first-child {
+    border-radius: 4px 0 0 4px;
+}
+
+.device-controls .btn:last-child {
+    border-radius: 0 4px 4px 0;
+}
+
+.mcqQuestionPreview .cstmCheckbox {
+    max-width: 350px;
+    margin: auto;
+    text-align: left;
+}
+
+.mcqQuestionPreview .cstmCheckbox label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #555 !important;
+}
+
+.radioPreview .customRadioGroup {
+    max-width: 350px;
+    margin: auto;
+    text-align: left;
+
+}
+
+.radioPreview .customRadioGroup label{
+    font-size: 13px;
+    font-weight: 500;
+    color: #555 !important;
+}
+
+.freeTextPreview {
+    max-width: 650px;
+    margin: auto;
+}
+
+.freeTextPreview .form-control {
+    border: 1px solid #e5e6e8;
+    border-radius: 4px;
+    color: #515559;
+    font-size: 14px;
+    outline: none !important;
+    box-shadow: none !important;
+    margin-bottom: 10px;
+    background-color: #f4f5f7;
+
+}
+
+.filePreview .optionImageUpload {
+    max-width: 600px;
+    margin: auto;
+}
+
+.dateTimePreview .form-control {
+    border: 1px solid #e5e6e8;
+    border-radius: 4px;
+    color: #515559;
+    font-size: 14px;
+    outline: none !important;
+    box-shadow: none !important;
+    margin-bottom: 10px;
+    height: 40px;
+    background-color: #f4f5f7;
+}
+
+@media (max-width:575px) {
+    .ratimgs {
+        display: none !important;
+    }
 }

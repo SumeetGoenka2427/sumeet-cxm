@@ -147,7 +147,7 @@
             @endif
 
             <div class="text-center">
-                <button type="submit" class="btn btn-primary px-4">Save Settings</button>
+                <button type="submit" class="btn orangeBtn px-4">Save Settings</button>
             </div>
         </form>
     </div>

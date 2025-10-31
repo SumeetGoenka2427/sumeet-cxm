@@ -62,21 +62,21 @@
                                     </button>
                                     <ul class="dropdown-menu">
                                         <li><a href="{{ route('create-survey', ['surveyId' => base64_encode($survey->id)]) }}"
-                                                class="">
+                                                class="" wire:navigate>
                                                 Survey Edit
                                             </a></li>
 
                                         <li><a href="{{ route('survey-preview', ['surveyId' => base64_encode($survey->id)]) }}"
-                                                class="" title="Preview">
+                                                class="" title="Preview" wire:navigate>
                                                 Survey Preview
                                             </a></li>
 
                                         <li> <a href="{{ route('survey-add-logic', ['surveyId' => base64_encode($survey->id)]) }}"
-                                                class="" title="Logic">
+                                                class="" title="Logic" wire:navigate>
                                                 Logic
                                             </a></li>
                                         <li> <a href="{{ route('survey-other-config', ['surveyId' => base64_encode($survey->id)]) }}"
-                                                class="">Config</a></li>
+                                                class="" wire:navigate>Config</a></li>
                                         <li><a href="javascript:void(0);"
                                                 wire:click="openTemplateModal({{ $survey->id }})"
                                                 class="">Template</a></li>
@@ -84,14 +84,14 @@
                                             <li>
 
                                                 <a href="{{ route('survey-type', ['surveyId' => base64_encode($survey->id)]) }}"
-                                                    class="">Type</a>
+                                                    class="" wire:navigate>Type</a>
 
                                             </li>
                                         @endif
                                         @if ($survey->is_multilingual == 1)
                                             <li>
                                                 <a href="{{ route('survey-language', ['surveyId' => base64_encode($survey->id)]) }}"
-                                                    class="">Lang</a>
+                                                    class=""  wire:navigate>Lang</a>
                                             </li>
                                         @endif
                                         <li><a class="" data-bs-toggle="modal"
