@@ -156,12 +156,12 @@
                      </div>
                  </div>
                  <div class="col-lg-6 mb-3 px-md-2">
-                     <div class="surveyPreview position-sticky" style="top: 90px; z-index: 9;">
+
+                     <div class="surveyPreview position-sticky" style="top: 70px;">
                          <livewire:survey.survey-preview :surveyId="$surveyId" :onlyMobile="true" />
                      </div>
                  </div>
-
-                 <div class="col-md-12 pt-2">
+                 <div class="col-md-12 pt-4">
                      <div class="text-center">
                          <button type="submit" class="btn orangeBtn px-4">Save Settings</button>
                      </div>
