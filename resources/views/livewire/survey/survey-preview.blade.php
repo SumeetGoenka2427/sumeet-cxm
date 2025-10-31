@@ -138,14 +138,10 @@
                         </div>
                     </div>
                 </div>
-
                 {{-- Dimensions Display --}}
                 <div class="dimensions-info text-center mt-3">
                     <span class="badge bg-secondary">{{ $this->getDeviceDisplayText() }}</span>
                 </div>
             </div>
         @endif
-
-
-
 </div>
