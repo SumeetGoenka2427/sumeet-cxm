@@ -6,6 +6,7 @@ use App\Models\Question;
 use App\Models\Survey;
 use App\Models\SurveyQuestionLogic;
 use App\Models\SurveyQuestionsLanguage;
+use App\Models\SurveyThemingSetting;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -29,7 +30,10 @@ class SurveyPreview extends Component
     public $infoFields = false;
     public $infoFieldsData;
     public $userInfo = [];
+    public $theme;
     public bool $onlyMobile = false;
+
+    protected $listeners = ['refreshPreview' => 'reloadPreview'];
 
     public function startSurvey()
     {
@@ -89,7 +93,14 @@ class SurveyPreview extends Component
         }
 
         $this->loadQuestions();
+        $this->theme = SurveyThemingSetting::where('survey_id', $this->survey_id)->first();
     }
+
+    public function reloadPreview()
+    {
+        $this->mount($this->survey_id,true);
+    }
+
     public function changeTemplate($template)
     {
         $this->selectedTemplate = $template;
