@@ -2519,6 +2519,11 @@ img.topImg {
     border-bottom: 0;
 }
 
+.matrixTable tr th,
+.matrixTable tr td {
+    vertical-align: middle;
+}
+
 .countNumber {
     display: flex;
     align-items: center;
@@ -2595,21 +2600,91 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .surveyForm .progress-bar {
     background: #004182;
 }
-.device-controls .btn{
-    color: #000;
-    border: 1px solid #ccc;
+
+.device-controls .btn {
+    color: #7a7a7a;
+    border: 1px solid #e8e5e5;
     font-size: 14px;
     padding: 8px 20px;
+    background-color: #fff;
+    font-size: 16px;
 }
-.device-controls .btn.active{
+
+.device-controls .btn.active {
     background-color: #004182;
     color: #fff;
     border-color: #004182;
 }
+
 .device-controls .btn:first-child {
-    border-radius: 100px 0 0 100px;
+    border-radius: 4px 0 0 4px;
 }
 
 .device-controls .btn:last-child {
-    border-radius: 0 100px 100px 0;
+    border-radius: 0 4px 4px 0;
+}
+
+.mcqQuestionPreview .cstmCheckbox {
+    max-width: 350px;
+    margin: auto;
+    text-align: left;
+}
+
+.mcqQuestionPreview .cstmCheckbox label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #555 !important;
+}
+
+.radioPreview .customRadioGroup {
+    max-width: 350px;
+    margin: auto;
+    text-align: left;
+
+}
+
+.radioPreview .customRadioGroup label{
+    font-size: 13px;
+    font-weight: 500;
+    color: #555 !important;
+}
+
+.freeTextPreview {
+    max-width: 650px;
+    margin: auto;
+}
+
+.freeTextPreview .form-control {
+    border: 1px solid #e5e6e8;
+    border-radius: 4px;
+    color: #515559;
+    font-size: 14px;
+    outline: none !important;
+    box-shadow: none !important;
+    margin-bottom: 10px;
+    background-color: #f4f5f7;
+
+}
+
+.filePreview .optionImageUpload {
+    max-width: 600px;
+    margin: auto;
+}
+
+.dateTimePreview .form-control {
+    border: 1px solid #e5e6e8;
+    border-radius: 4px;
+    color: #515559;
+    font-size: 14px;
+    outline: none !important;
+    box-shadow: none !important;
+    margin-bottom: 10px;
+    height: 40px;
+    background-color: #f4f5f7;
+}
+
+@media (max-width:575px) {
+    .ratimgs {
+        display: none !important;
+    }
 }

@@ -1,105 +1,98 @@
-<div class=""
-    style="font-family: '{{ $survey['font'] }}'; color: {{ $survey['text_color'] }};">
-        @if ($infoFields)
-            <form wire:submit.prevent="saveUserInfo">
-                <div class="d-flex justify-content-center">
-                    <div class="card border-0 shadow-sm p-3 mb-3" style="width: 600px;">
-                        <h5 class="fw-semibold text-primary mb-3 text-center">User Information</h5>
+<div class="" style="font-family: '{{ $survey['font'] }}'; color: {{ $survey['text_color'] }};">
+    @if ($infoFields)
+        <form wire:submit.prevent="saveUserInfo">
+            <div class="d-flex justify-content-center">
+                <div class="card border-0 shadow-sm p-3 mb-3" style="width: 600px;">
+                    <h5 class="fw-semibold text-primary mb-3 text-center">User Information</h5>
 
-                        @foreach ($infoFieldsData as $index => $field)
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold">
-                                    {{ $field->label }}
-                                    @if (isset($field->is_required))
-                                        <span class="text-danger">*</span>
-                                    @endif
-                                </label>
-
-                                @if ($field->type === 'text')
-                                    <input type="text" class="form-control" placeholder="{{ $field->label }}"
-                                        wire:model.lazy="userInfo.{{ $index }}">
-                                @elseif ($field->type === 'number')
-                                    <input type="number" class="form-control" placeholder="{{ $field->label }}"
-                                        wire:model.lazy="userInfo.{{ $index }}">
-                                @elseif ($field->type === 'email')
-                                    <input type="email" class="form-control" placeholder="{{ $field->label }}"
-                                        wire:model.lazy="userInfo.{{ $index }}">
-                                @elseif ($field->type === 'date')
-                                    <input type="date" class="form-control"
-                                        wire:model.lazy="userInfo.{{ $index }}">
-                                @elseif ($field->type === 'select')
-                                    <select class="form-select" wire:model.lazy="userInfo.{{ $index }}">
-                                        <option value="">Select {{ $field->label }}</option>
-                                        @foreach ($field->options as $option)
-                                            <option value="{{ $option }}">{{ $option }}</option>
-                                        @endforeach
-                                    </select>
-                                @elseif ($field->type === 'radio')
-                                    <div>
-                                        @foreach ($field->options as $option)
-                                            <div class="form-check form-check-inline">
-                                                <input class="form-check-input" type="radio"
-                                                    wire:model.lazy="userInfo.{{ $index }}"
-                                                    value="{{ $option }}">
-                                                <label class="form-check-label">{{ $option }}</label>
-                                            </div>
-                                        @endforeach
-                                    </div>
+                    @foreach ($infoFieldsData as $index => $field)
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                {{ $field->label }}
+                                @if (isset($field->is_required))
+                                    <span class="text-danger">*</span>
                                 @endif
+                            </label>
 
-                                @error("userInfo.$index")
-                                    <div class="text-danger small mt-1">{{ $message }}</div>
-                                @enderror
-                            </div>
-                        @endforeach
+                            @if ($field->type === 'text')
+                                <input type="text" class="form-control" placeholder="{{ $field->label }}"
+                                    wire:model.lazy="userInfo.{{ $index }}">
+                            @elseif ($field->type === 'number')
+                                <input type="number" class="form-control" placeholder="{{ $field->label }}"
+                                    wire:model.lazy="userInfo.{{ $index }}">
+                            @elseif ($field->type === 'email')
+                                <input type="email" class="form-control" placeholder="{{ $field->label }}"
+                                    wire:model.lazy="userInfo.{{ $index }}">
+                            @elseif ($field->type === 'date')
+                                <input type="date" class="form-control"
+                                    wire:model.lazy="userInfo.{{ $index }}">
+                            @elseif ($field->type === 'select')
+                                <select class="form-select" wire:model.lazy="userInfo.{{ $index }}">
+                                    <option value="">Select {{ $field->label }}</option>
+                                    @foreach ($field->options as $option)
+                                        <option value="{{ $option }}">{{ $option }}</option>
+                                    @endforeach
+                                </select>
+                            @elseif ($field->type === 'radio')
+                                <div>
+                                    @foreach ($field->options as $option)
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio"
+                                                wire:model.lazy="userInfo.{{ $index }}"
+                                                value="{{ $option }}">
+                                            <label class="form-check-label">{{ $option }}</label>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endif
 
-                        <div class="text-end mt-3">
-                            <button type="submit" class="btn btn-success">
-                                Save
-                            </button>
+                            @error("userInfo.$index")
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
                         </div>
+                    @endforeach
+
+                    <div class="text-end mt-3">
+                        <button type="submit" class="btn btn-success">
+                            Save
+                        </button>
                     </div>
                 </div>
-            </form>
-        @else
-            {{-- Iframe-Style Survey Preview --}}
-            <div class="iframe-preview-section">
-                <h2 class="fs-5 fw-bold mb-4 text-center">{{ __('Survey Preview') }}</h2>
+            </div>
+        </form>
+    @else
+        {{-- Iframe-Style Survey Preview --}}
+        <div class="iframe-preview-section">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fs-5 fw-bold mb-0 text-center">{{ __('Survey Preview') }}</h2>
 
                 {{-- Device Size Controls --}}
                 @if (!$onlyMobile)
-                    <div class="device-controls text-center mb-4">
+                    <div class="device-controls text-center">
                         <div class="btn-group" role="group">
-                            <button type="button"
-                                class="btn {{ $previewDevice === 'mobile' ? 'active' : '' }}"
-                                wire:click="setPreviewDevice('mobile')">
-                                <i class="fa-solid fa-mobile-screen-button"></i> Mobile (375px)
+                            <button type="button" class="btn {{ $previewDevice === 'mobile' ? 'active' : '' }}"
+                                wire:click="setPreviewDevice('mobile')" title="Mobile View (375px)">
+                                <i class="fa-solid fa-mobile-screen-button"></i> 
                             </button>
-                            <button type="button"
-                                class="btn {{ $previewDevice === 'tablet' ? 'active' : '' }}"
-                                wire:click="setPreviewDevice('tablet')">
-                                <i class="fa-solid fa-tablet-screen-button"></i> Tablet (768px)
+                            <button type="button" class="btn {{ $previewDevice === 'tablet' ? 'active' : '' }}"
+                                wire:click="setPreviewDevice('tablet')" title="Tablet View (768px)">
+                                <i class="fa-solid fa-tablet-screen-button"></i> 
                             </button>
-                            <button type="button"
-                                class="btn {{ $previewDevice === 'desktop' ? 'active' : '' }}"
-                                wire:click="setPreviewDevice('desktop')">
-                                <i class="fa-solid fa-laptop"></i> Desktop (100%)
+                            <button type="button" class="btn {{ $previewDevice === 'desktop' ? 'active' : '' }}"
+                                wire:click="setPreviewDevice('desktop')" title="Desktop View (100%)">
+                                <i class="fa-solid fa-laptop"></i> 
                             </button>
                         </div>
                     </div>
                 @endif
-
-                {{-- Preview Container --}}
-                <div class="preview-container" style="display: flex; justify-content: center; margin: 0 auto;">
-                    <div class="iframe-simulator" wire:key="iframe-{{ $previewDevice }}"
-                        style="
+            </div>
+            {{-- Preview Container --}}
+            <div class="preview-container" style="display: flex; justify-content: center; margin: 0 auto;">
+                <div class="iframe-simulator cardBox" wire:key="iframe-{{ $previewDevice }}"
+                    style="
                                 width: {{ $previewWidth }};
                                 max-width: {{ $previewMaxWidth }};
                                 height: {{ $previewHeight }};
-                                border: 3px solid #dee2e6;
-                                border-radius: 12px;
-                                background: #ffffff;
-                                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
                                 overflow: hidden;
                                 transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
                                 position: relative;
@@ -107,44 +100,44 @@
                             ">
 
 
-                        {{-- Survey Content Area --}}
-                        <div class="survey-content-area"
-                            style="
+                    {{-- Survey Content Area --}}
+                    <div class="survey-content-area"
+                        style="
                                 width: 100%;
                                 height: 100%;
                                 overflow-y: auto;
                                 padding: 20px;
                                 box-sizing: border-box;
                             ">
-                            @if (!$completed)
-                                @php
-                                    $question = $currentQuestions[$currentQuestionIndex] ?? null;
-                                @endphp
+                        @if (!$completed)
+                            @php
+                                $question = $currentQuestions[$currentQuestionIndex] ?? null;
+                            @endphp
 
-                                @if ($question)
-                                    @include($templateView, [
-                                        'question' => $question,
-                                        'survey' => $survey,
-                                        'currentQuestionIndex' => $currentQuestionIndex,
-                                    ])
-                                @endif
-                            @else
-                                <div class="text-center py-5 pb-3">
-                                    <lottie-player src="{{ asset('dashboard-img/thank-you.json') }}" loop autoplay
-                                        style="width: 200px;height: 200px; margin: auto"></lottie-player>
-                                    <p class="text-muted">Thank you for completing the survey!</p>
-                                </div>
+                            @if ($question)
+                                @include($templateView, [
+                                    'question' => $question,
+                                    'survey' => $survey,
+                                    'currentQuestionIndex' => $currentQuestionIndex,
+                                ])
                             @endif
-                        </div>
+                        @else
+                            <div class="text-center py-5 pb-3">
+                                <lottie-player src="{{ asset('dashboard-img/thank-you.json') }}" loop autoplay
+                                    style="width: 200px;height: 200px; margin: auto"></lottie-player>
+                                <p class="text-muted">Thank you for completing the survey!</p>
+                            </div>
+                        @endif
                     </div>
                 </div>
-
-                {{-- Dimensions Display --}}
-                <div class="dimensions-info text-center mt-3">
-                    <span class="badge bg-secondary">{{ $this->getDeviceDisplayText() }}</span>
-                </div>
             </div>
-        @endif
+
+            {{-- Dimensions Display --}}
+            <div class="dimensions-info text-center mt-3">
+                <span class="badge bg-secondary">{{ $this->getDeviceDisplayText() }}</span>
+            </div>
+        </div>
+    @endif
 
 
 
