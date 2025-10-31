@@ -29,7 +29,7 @@ class SurveyPreview extends Component
     public $infoFields = false;
     public $infoFieldsData;
     public $userInfo = [];
-
+    public bool $onlyMobile = false;
 
     public function startSurvey()
     {
@@ -77,10 +77,16 @@ class SurveyPreview extends Component
         }
     }
 
-    public function mount($surveyId)
+    public function mount($surveyId, $onlyMobile = false)
     {
         $this->survey_id = $surveyId;
+        $this->onlyMobile = $onlyMobile;
+
         $this->selectedLanguage = session('locale', 'en');
+        if ($this->onlyMobile) {
+            $this->previewDevice = 'mobile';
+            $this->previewWidth = '375px';
+        }
 
         $this->loadQuestions();
     }
