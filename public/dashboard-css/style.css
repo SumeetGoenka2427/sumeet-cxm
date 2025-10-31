@@ -2605,6 +2605,8 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     padding: 8px 20px;
     background-color: #fff;
     font-size: 16px;
+    min-width: 60px;
+    text-align: center;
 }
 
 .device-controls .btn.active {
