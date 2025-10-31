@@ -82,3 +82,922 @@
 [2025-10-31 04:20:18] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') http://127.0.0.1:8000/create-survey/NDU= 562 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
     at http://127.0.0.1:8000/create-survey/NDU=:562:22 {"url":"http://127.0.0.1:8000/create-survey/NDU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T04:20:17.690Z"} 
 [2025-10-31 04:20:18] local.WARNING: Detected multiple instances of Alpine running {"url":"http://127.0.0.1:8000/create-survey/NDU=","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T04:20:17.692Z"} 
+[2025-10-31 07:15:53] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1174 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1174:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:15:51.995Z"} 
+[2025-10-31 07:15:53] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1174 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1174:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:15:51.995Z"} 
+[2025-10-31 07:15:53] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:15:51.998Z"} 
+[2025-10-31 07:15:59] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:15:59.354Z"} 
+[2025-10-31 07:16:01] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1174 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1174:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:16:00.980Z"} 
+[2025-10-31 07:16:01] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1174 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1174:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:16:00.980Z"} 
+[2025-10-31 07:16:01] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:16:00.981Z"} 
+[2025-10-31 07:17:52] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:17:52.290Z"} 
+[2025-10-31 07:17:53] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:17:53.358Z"} 
+[2025-10-31 07:17:58] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 15 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at <anonymous>:15:22
+    at swapCurrentPageWithNewHtml (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7754:19)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7949:11
+    at preventAlpineFromPickingUpDomChanges (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8026:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7939:9
+    at prefetches.<computed>.whenFinished (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7484:9)
+    at storeThePrefetchedHtmlForWhenALinkIsClicked (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7468:11)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7917:11
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7460:7
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7447:7 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:17:56.862Z"} 
+[2025-10-31 07:17:58] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 15 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at <anonymous>:15:22
+    at swapCurrentPageWithNewHtml (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7754:19)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7949:11
+    at preventAlpineFromPickingUpDomChanges (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8026:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7939:9
+    at prefetches.<computed>.whenFinished (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7484:9)
+    at storeThePrefetchedHtmlForWhenALinkIsClicked (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7468:11)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7917:11
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7460:7
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7447:7 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:17:56.862Z"} 
+[2025-10-31 07:18:01] local.ERROR: Uncaught SyntaxError: Failed to execute 'replaceWith' on 'Element': Identifier 'countNumbers' has already been declared https://surveycxm.dev/create-survey/Mw== 1 1 SyntaxError Failed to execute 'replaceWith' on 'Element': Identifier 'countNumbers' has already been declared SyntaxError: Identifier 'countNumbers' has already been declared
+    at swapCurrentPageWithNewHtml (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7754:19)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7999:9
+    at preventAlpineFromPickingUpDomChanges (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8026:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7994:7
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7329:9 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:18:00.111Z"} 
+[2025-10-31 07:18:01] local.ERROR: Uncaught SyntaxError: Failed to execute 'replaceWith' on 'Element': Identifier 'countNumbers' has already been declared https://surveycxm.dev/create-survey/Mw== 1 1 SyntaxError Failed to execute 'replaceWith' on 'Element': Identifier 'countNumbers' has already been declared SyntaxError: Identifier 'countNumbers' has already been declared
+    at swapCurrentPageWithNewHtml (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7754:19)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7999:9
+    at preventAlpineFromPickingUpDomChanges (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8026:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7994:7
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7329:9 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:18:00.111Z"} 
+[2025-10-31 07:18:01] local.ERROR: Uncaught SyntaxError: Failed to execute 'replaceWith' on 'Element': Identifier 'dropZone' has already been declared https://surveycxm.dev/create-survey/Mw== 1 1 SyntaxError Failed to execute 'replaceWith' on 'Element': Identifier 'dropZone' has already been declared SyntaxError: Identifier 'dropZone' has already been declared
+    at swapCurrentPageWithNewHtml (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7754:19)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7999:9
+    at preventAlpineFromPickingUpDomChanges (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8026:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7994:7
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7329:9 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:18:00.111Z"} 
+[2025-10-31 07:18:01] local.ERROR: Uncaught SyntaxError: Failed to execute 'replaceWith' on 'Element': Identifier 'dropZone' has already been declared https://surveycxm.dev/create-survey/Mw== 1 1 SyntaxError Failed to execute 'replaceWith' on 'Element': Identifier 'dropZone' has already been declared SyntaxError: Identifier 'dropZone' has already been declared
+    at swapCurrentPageWithNewHtml (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7754:19)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7999:9
+    at preventAlpineFromPickingUpDomChanges (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8026:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7994:7
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7329:9 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:18:00.111Z"} 
+[2025-10-31 07:18:04] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1174 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1174:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:18:03.201Z"} 
+[2025-10-31 07:18:04] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1174 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1174:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:18:03.201Z"} 
+[2025-10-31 07:18:04] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:18:03.202Z"} 
+[2025-10-31 07:18:05] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:18:05.507Z"} 
+[2025-10-31 07:18:07] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/survey-list","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:18:06.847Z"} 
+[2025-10-31 07:18:10] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 15 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at <anonymous>:15:22
+    at swapCurrentPageWithNewHtml (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7754:19)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7949:11
+    at preventAlpineFromPickingUpDomChanges (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8026:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7939:9
+    at prefetches.<computed>.whenFinished (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7484:9)
+    at storeThePrefetchedHtmlForWhenALinkIsClicked (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7468:11)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7917:11
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7460:7
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7447:7 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:18:09.266Z"} 
+[2025-10-31 07:18:10] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 15 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at <anonymous>:15:22
+    at swapCurrentPageWithNewHtml (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7754:19)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7949:11
+    at preventAlpineFromPickingUpDomChanges (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8026:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7939:9
+    at prefetches.<computed>.whenFinished (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7484:9)
+    at storeThePrefetchedHtmlForWhenALinkIsClicked (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7468:11)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7917:11
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7460:7
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:7447:7 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:18:09.266Z"} 
+[2025-10-31 07:18:53] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1174 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1174:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:18:52.874Z"} 
+[2025-10-31 07:18:53] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1174 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1174:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:18:52.874Z"} 
+[2025-10-31 07:18:53] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:18:52.876Z"} 
+[2025-10-31 07:32:43] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1168 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1168:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:32:43.181Z"} 
+[2025-10-31 07:32:43] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1168 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1168:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:32:43.181Z"} 
+[2025-10-31 07:32:43] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:32:43.183Z"} 
+[2025-10-31 07:34:35] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1114 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1114:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:34:35.399Z"} 
+[2025-10-31 07:34:35] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1114 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1114:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:34:35.399Z"} 
+[2025-10-31 07:34:35] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:34:35.401Z"} 
+[2025-10-31 07:35:49] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1120 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1120:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:35:49.529Z"} 
+[2025-10-31 07:35:49] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1120 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1120:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:35:49.529Z"} 
+[2025-10-31 07:35:49] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:35:49.532Z"} 
+[2025-10-31 07:35:49] local.WARNING: Alpine Expression Error: Unexpected token 'const'
+
+Expression: "// Get all countNumber elements
+            const countNumbers = document.querySelectorAll('.countNumber');
+            const img1 = document.querySelector('.img1');
+            const img2 = document.querySelector('.img2');
+            const img3 = document.querySelector('.img3');
+
+            // Get the centerDiv
+            const centerDiv = document.querySelector('.centerDiv');
+            const strongElement = centerDiv.querySelector('.ratingValue');
+
+            // Function to update the display based on the selected radio input
+            function updateDisplay(selectedValue) {
+                strongElement.textContent = selectedValue;
+                if (selectedValue >= 0 && selectedValue < 7) {
+                    img1.style.display = 'block';
+                    img2.style.display = 'none';
+                    img3.style.display = 'none';
+                } else if (selectedValue >= 7 && selectedValue < 9) {
+                    img1.style.display = 'none';
+                    img2.style.display = 'block';
+                    img3.style.display = 'none';
+                } else if (selectedValue >= 9) {
+                    img1.style.display = 'none';
+                    img2.style.display = 'none';
+                    img3.style.display = 'block';
+                }
+            }
+
+            // Loop through each countNumber element
+            countNumbers.forEach((countNumber) => {
+                countNumber.addEventListener('click', () => {
+                    // Display the centerDiv
+                    strongElement.style.display = 'flex';
+                    // Get the value of the clicked input[type="radio"]
+                    const radioInput = countNumber.querySelector('input[type="radio"]');
+                    if (radioInput) {
+                        const radioValue = radioInput.value;
+                        updateDisplay(radioValue);
+
+                        // Remove 'active' class from all elements
+                        countNumbers.forEach((el) => {
+                            el.classList.remove('active');
+                        });
+
+                        // Add 'active' class to the clicked countNumber element
+                        countNumber.classList.add('active');
+                    }
+                });
+            });" [Circular] jwUkv16A7EOfofitk0a5 jwUkv16A7EOfofitk0a5 {"data":{"index":3,"ratingScale":"4","selectedScore":null,"reverseRating":"0","selectedRating":null},"memo":{"id":"jwUkv16A7EOfofitk0a5","name":"survey.nps-question","path":"create-survey\/Mw==","method":"GET","children":[],"scripts":["510343860-0"],"assets":[],"errors":[],"locale":"en"},"checksum":"8dd1b5a4c6cb4bc354e4e101d19df5608ae7a1dd6dfbc5fbba2d4cceb51d0327"} 3 4 null 0 null jwUkv16A7EOfofitk0a5 survey.nps-question create-survey/Mw== GET  510343860-0   en 8dd1b5a4c6cb4bc354e4e101d19df5608ae7a1dd6dfbc5fbba2d4cceb51d0327 survey.nps-question <script>
+            // Get all countNumber elements
+            const countNumbers = document.querySelectorAll('.countNumber');
+            const img1 = document.querySelector('.img1');
+            const img2 = document.querySelector('.img2');
+            const img3 = document.querySelector('.img3');
+
+            // Get the centerDiv
+            const centerDiv = document.querySelector('.centerDiv');
+            const strongElement = centerDiv.querySelector('.ratingValue');
+
+            // Function to update the display based on the selected radio input
+            function updateDisplay(selectedValue) {
+                strongElement.textContent = selectedValue;
+                if (selectedValue >= 0 && selectedValue < 7) {
+                    img1.style.display = 'block';
+                    img2.style.display = 'none';
+                    img3.style.display = 'none';
+                } else if (selectedValue >= 7 && selectedValue < 9) {
+                    img1.style.display = 'none';
+                    img2.style.display = 'block';
+                    img3.style.display = 'none';
+                } else if (selectedValue >= 9) {
+                    img1.style.display = 'none';
+                    img2.style.display = 'none';
+                    img3.style.display = 'block';
+                }
+            }
+
+            // Loop through each countNumber element
+            countNumbers.forEach((countNumber) => {
+                countNumber.addEventListener('click', () => {
+                    // Display the centerDiv
+                    strongElement.style.display = 'flex';
+                    // Get the value of the clicked input[type="radio"]
+                    const radioInput = countNumber.querySelector('input[type="radio"]');
+                    if (radioInput) {
+                        const radioValue = radioInput.value;
+                        updateDisplay(radioValue);
+
+                        // Remove 'active' class from all elements
+                        countNumbers.forEach((el) => {
+                            el.classList.remove('active');
+                        });
+
+                        // Add 'active' class to the clicked countNumber element
+                        countNumber.classList.add('active');
+                    }
+                });
+            });
+        </script> updateNPSScale updateNPSReverseRating updateSelectedRating <script>
+            // Get all countNumber elements
+            const countNumbers = document.querySelectorAll('.countNumber');
+            const img1 = document.querySelector('.img1');
+            const img2 = document.querySelector('.img2');
+            const img3 = document.querySelector('.img3');
+
+            // Get the centerDiv
+            const centerDiv = document.querySelector('.centerDiv');
+            const strongElement = centerDiv.querySelector('.ratingValue');
+
+            // Function to update the display based on the selected radio input
+            function updateDisplay(selectedValue) {
+                strongElement.textContent = selectedValue;
+                if (selectedValue >= 0 && selectedValue < 7) {
+                    img1.style.display = 'block';
+                    img2.style.display = 'none';
+                    img3.style.display = 'none';
+                } else if (selectedValue >= 7 && selectedValue < 9) {
+                    img1.style.display = 'none';
+                    img2.style.display = 'block';
+                    img3.style.display = 'none';
+                } else if (selectedValue >= 9) {
+                    img1.style.display = 'none';
+                    img2.style.display = 'none';
+                    img3.style.display = 'block';
+                }
+            }
+
+            // Loop through each countNumber element
+            countNumbers.forEach((countNumber) => {
+                countNumber.addEventListener('click', () => {
+                    // Display the centerDiv
+                    strongElement.style.display = 'flex';
+                    // Get the value of the clicked input[type="radio"]
+                    const radioInput = countNumber.querySelector('input[type="radio"]');
+                    if (radioInput) {
+                        const radioValue = radioInput.value;
+                        updateDisplay(radioValue);
+
+                        // Remove 'active' class from all elements
+                        countNumbers.forEach((el) => {
+                            el.classList.remove('active');
+                        });
+
+                        // Add 'active' class to the clicked countNumber element
+                        countNumber.classList.add('active');
+                    }
+                });
+            });
+        </script> updateNPSScale updateNPSReverseRating updateSelectedRating 3 4 null 0 null 3 4 null 0 null 3 4 null 0 null    null null null null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:35:49.545Z"} 
+[2025-10-31 07:35:49] local.ERROR: Uncaught SyntaxError: Unexpected token 'const' https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1174 21 SyntaxError Unexpected token 'const' SyntaxError: Unexpected token 'const'
+    at new AsyncFunction (<anonymous>)
+    at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21)
+    at generateFunctionFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1184:16)
+    at generateEvaluatorFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1189:16)
+    at normalEvaluator (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1154:111)
+    at evaluateLater (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1144:12)
+    at Object.evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8919:28
+    at Object.dontAutoEvaluateFunctions (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1134:18)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8918:26 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:35:49.559Z"} 
+[2025-10-31 07:35:49] local.ERROR: Uncaught SyntaxError: Unexpected token 'const' https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1174 21 SyntaxError Unexpected token 'const' SyntaxError: Unexpected token 'const'
+    at new AsyncFunction (<anonymous>)
+    at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21)
+    at generateFunctionFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1184:16)
+    at generateEvaluatorFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1189:16)
+    at normalEvaluator (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1154:111)
+    at evaluateLater (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1144:12)
+    at Object.evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8919:28
+    at Object.dontAutoEvaluateFunctions (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1134:18)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8918:26 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:35:49.560Z"} 
+[2025-10-31 07:36:21] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1114 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1114:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:36:21.136Z"} 
+[2025-10-31 07:36:21] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1114 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1114:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:36:21.136Z"} 
+[2025-10-31 07:36:21] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:36:21.137Z"} 
+[2025-10-31 07:36:21] local.WARNING: Alpine Expression Error: Unexpected token '}' [Circular] YM4GmjK2DU0Qf834ltEW YM4GmjK2DU0Qf834ltEW {"data":{"index":3,"ratingScale":"4","selectedScore":null,"reverseRating":"0","selectedRating":null},"memo":{"id":"YM4GmjK2DU0Qf834ltEW","name":"survey.nps-question","path":"create-survey\/Mw==","method":"GET","children":[],"scripts":["510343860-0"],"assets":[],"errors":[],"locale":"en"},"checksum":"9b874cab6d3a2114253deca7b50bd437a6b93e4d8b007c2bda7564e1b3646b98"} 3 4 null 0 null YM4GmjK2DU0Qf834ltEW survey.nps-question create-survey/Mw== GET  510343860-0   en 9b874cab6d3a2114253deca7b50bd437a6b93e4d8b007c2bda7564e1b3646b98 survey.nps-question <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous">
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+            integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous">
+        </script>
+        <script>
+            // Get all countNumber elements
+            const countNumbers = document.querySelectorAll('.countNumber');
+            const img1 = document.querySelector('.img1');
+            const img2 = document.querySelector('.img2');
+            const img3 = document.querySelector('.img3');
+
+            // Get the centerDiv
+            const centerDiv = document.querySelector('.centerDiv');
+            const strongElement = centerDiv.querySelector('.ratingValue');
+
+            // Function to update the display based on the selected radio input
+            function updateDisplay(selectedValue) {
+                strongElement.textContent = selectedValue;
+                if (selectedValue >= 0 && selectedValue < 7) {
+                    img1.style.display = 'block';
+                    img2.style.display = 'none';
+                    img3.style.display = 'none';
+                } else if (selectedValue >= 7 && selectedValue < 9) {
+                    img1.style.display = 'none';
+                    img2.style.display = 'block';
+                    img3.style.display = 'none';
+                } else if (selectedValue >= 9) {
+                    img1.style.display = 'none';
+                    img2.style.display = 'none';
+                    img3.style.display = 'block';
+                }
+            }
+
+            // Loop through each countNumber element
+            countNumbers.forEach((countNumber) => {
+                countNumber.addEventListener('click', () => {
+                    // Display the centerDiv
+                    strongElement.style.display = 'flex';
+                    // Get the value of the clicked input[type="radio"]
+                    const radioInput = countNumber.querySelector('input[type="radio"]');
+                    if (radioInput) {
+                        const radioValue = radioInput.value;
+                        updateDisplay(radioValue);
+
+                        // Remove 'active' class from all elements
+                        countNumbers.forEach((el) => {
+                            el.classList.remove('active');
+                        });
+
+                        // Add 'active' class to the clicked countNumber element
+                        countNumber.classList.add('active');
+                    }
+                });
+            });
+        </script> updateNPSScale updateNPSReverseRating updateSelectedRating <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous">
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+            integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous">
+        </script>
+        <script>
+            // Get all countNumber elements
+            const countNumbers = document.querySelectorAll('.countNumber');
+            const img1 = document.querySelector('.img1');
+            const img2 = document.querySelector('.img2');
+            const img3 = document.querySelector('.img3');
+
+            // Get the centerDiv
+            const centerDiv = document.querySelector('.centerDiv');
+            const strongElement = centerDiv.querySelector('.ratingValue');
+
+            // Function to update the display based on the selected radio input
+            function updateDisplay(selectedValue) {
+                strongElement.textContent = selectedValue;
+                if (selectedValue >= 0 && selectedValue < 7) {
+                    img1.style.display = 'block';
+                    img2.style.display = 'none';
+                    img3.style.display = 'none';
+                } else if (selectedValue >= 7 && selectedValue < 9) {
+                    img1.style.display = 'none';
+                    img2.style.display = 'block';
+                    img3.style.display = 'none';
+                } else if (selectedValue >= 9) {
+                    img1.style.display = 'none';
+                    img2.style.display = 'none';
+                    img3.style.display = 'block';
+                }
+            }
+
+            // Loop through each countNumber element
+            countNumbers.forEach((countNumber) => {
+                countNumber.addEventListener('click', () => {
+                    // Display the centerDiv
+                    strongElement.style.display = 'flex';
+                    // Get the value of the clicked input[type="radio"]
+                    const radioInput = countNumber.querySelector('input[type="radio"]');
+                    if (radioInput) {
+                        const radioValue = radioInput.value;
+                        updateDisplay(radioValue);
+
+                        // Remove 'active' class from all elements
+                        countNumbers.forEach((el) => {
+                            el.classList.remove('active');
+                        });
+
+                        // Add 'active' class to the clicked countNumber element
+                        countNumber.classList.add('active');
+                    }
+                });
+            });
+        </script> updateNPSScale updateNPSReverseRating updateSelectedRating 3 4 null 0 null 3 4 null 0 null 3 4 null 0 null    null null null null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:36:21.145Z"} 
+[2025-10-31 07:36:21] local.ERROR: Uncaught SyntaxError: Unexpected token '}' https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 SyntaxError Unexpected token '}' SyntaxError: Unexpected token '}'
+    at new AsyncFunction (<anonymous>)
+    at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21)
+    at generateFunctionFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1184:16)
+    at generateEvaluatorFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1189:16)
+    at normalEvaluator (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1154:111)
+    at evaluateLater (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1144:12)
+    at Object.evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8919:28
+    at Object.dontAutoEvaluateFunctions (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1134:18)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8918:26 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:36:21.155Z"} 
+[2025-10-31 07:36:21] local.ERROR: Uncaught SyntaxError: Unexpected token '}' https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 SyntaxError Unexpected token '}' SyntaxError: Unexpected token '}'
+    at new AsyncFunction (<anonymous>)
+    at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21)
+    at generateFunctionFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1184:16)
+    at generateEvaluatorFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1189:16)
+    at normalEvaluator (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1154:111)
+    at evaluateLater (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1144:12)
+    at Object.evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8919:28
+    at Object.dontAutoEvaluateFunctions (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1134:18)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8918:26 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:36:21.155Z"} 
+[2025-10-31 07:36:37] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1084 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1084:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:36:36.798Z"} 
+[2025-10-31 07:36:37] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1084 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1084:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:36:36.798Z"} 
+[2025-10-31 07:36:37] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:36:36.799Z"} 
+[2025-10-31 07:37:43] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1121 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1121:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:37:43.024Z"} 
+[2025-10-31 07:37:43] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1121 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1121:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:37:43.024Z"} 
+[2025-10-31 07:37:43] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:37:43.027Z"} 
+[2025-10-31 07:39:08] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1122 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1122:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:39:08.156Z"} 
+[2025-10-31 07:39:08] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1122 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1122:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:39:08.156Z"} 
+[2025-10-31 07:39:08] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:39:08.158Z"} 
+[2025-10-31 07:41:28] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1136 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1136:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:41:28.375Z"} 
+[2025-10-31 07:41:28] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1136 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1136:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:41:28.375Z"} 
+[2025-10-31 07:41:28] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:41:28.378Z"} 
+[2025-10-31 07:41:50] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1130 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1130:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:41:49.740Z"} 
+[2025-10-31 07:41:50] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1130 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1130:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:41:49.740Z"} 
+[2025-10-31 07:41:50] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:41:49.741Z"} 
+[2025-10-31 07:41:50] local.WARNING: Alpine Expression Error: Unexpected token '}' [Circular] 6l40RGjDiCtPbKyEPzqt 6l40RGjDiCtPbKyEPzqt {"data":{"index":3,"ratingScale":"4","selectedScore":null,"reverseRating":"0","selectedRating":null},"memo":{"id":"6l40RGjDiCtPbKyEPzqt","name":"survey.nps-question","path":"create-survey\/Mw==","method":"GET","children":[],"scripts":["510343860-0"],"assets":[],"errors":[],"locale":"en"},"checksum":"c5c82d6a473e15a765e68442c770a64b93b3aa451169ef8528edab4eb2598a2b"} 3 4 null 0 null 6l40RGjDiCtPbKyEPzqt survey.nps-question create-survey/Mw== GET  510343860-0   en c5c82d6a473e15a765e68442c770a64b93b3aa451169ef8528edab4eb2598a2b survey.nps-question <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous">
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+            integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous">
+        </script>
+        <script>
+            document.addEventListener('livewire:load', () => {
+                function initCountNumberHandlers() {
+                    const countNumbers = document.querySelectorAll('.countNumber');
+                    const centerDiv = document.querySelector('.centerDiv');
+                    const img1 = document.querySelector('.img1');
+                    const img2 = document.querySelector('.img2');
+                    const img3 = document.querySelector('.img3');
+
+                    if (!countNumbers.length || !centerDiv) return;
+
+                    const strongElement = centerDiv.querySelector('.ratingValue');
+                    if (!strongElement) return;
+
+                    function updateDisplay(selectedValue) {
+                        strongElement.textContent = selectedValue;
+                        img1.style.display = (selectedValue >= 0 && selectedValue < 7) ? 'block' : 'none';
+                        img2.style.display = (selectedValue >= 7 && selectedValue < 9) ? 'block' : 'none';
+                        img3.style.display = (selectedValue >= 9) ? 'block' : 'none';
+                    }
+
+                    countNumbers.forEach((countNumber) => {
+                        countNumber.addEventListener('click', () => {
+                            strongElement.style.display = 'flex';
+                            const radioInput = countNumber.querySelector('input[type="radio"]');
+                            if (!radioInput) return;
+
+                            const radioValue = radioInput.value;
+                            updateDisplay(radioValue);
+
+                            countNumbers.forEach((el) => el.classList.remove('active'));
+                            countNumber.classList.add('active');
+
+                            Livewire.dispatch('ratingSelected', {
+                                rating: radioValue
+                            });
+                        });
+                    });
+                }
+
+                initCountNumberHandlers();
+
+                Livewire.hook('message.processed', () => {
+                    initCountNumberHandlers();
+                });
+            });
+        </script> updateNPSScale updateNPSReverseRating updateSelectedRating <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous">
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+            integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous">
+        </script>
+        <script>
+            document.addEventListener('livewire:load', () => {
+                function initCountNumberHandlers() {
+                    const countNumbers = document.querySelectorAll('.countNumber');
+                    const centerDiv = document.querySelector('.centerDiv');
+                    const img1 = document.querySelector('.img1');
+                    const img2 = document.querySelector('.img2');
+                    const img3 = document.querySelector('.img3');
+
+                    if (!countNumbers.length || !centerDiv) return;
+
+                    const strongElement = centerDiv.querySelector('.ratingValue');
+                    if (!strongElement) return;
+
+                    function updateDisplay(selectedValue) {
+                        strongElement.textContent = selectedValue;
+                        img1.style.display = (selectedValue >= 0 && selectedValue < 7) ? 'block' : 'none';
+                        img2.style.display = (selectedValue >= 7 && selectedValue < 9) ? 'block' : 'none';
+                        img3.style.display = (selectedValue >= 9) ? 'block' : 'none';
+                    }
+
+                    countNumbers.forEach((countNumber) => {
+                        countNumber.addEventListener('click', () => {
+                            strongElement.style.display = 'flex';
+                            const radioInput = countNumber.querySelector('input[type="radio"]');
+                            if (!radioInput) return;
+
+                            const radioValue = radioInput.value;
+                            updateDisplay(radioValue);
+
+                            countNumbers.forEach((el) => el.classList.remove('active'));
+                            countNumber.classList.add('active');
+
+                            Livewire.dispatch('ratingSelected', {
+                                rating: radioValue
+                            });
+                        });
+                    });
+                }
+
+                initCountNumberHandlers();
+
+                Livewire.hook('message.processed', () => {
+                    initCountNumberHandlers();
+                });
+            });
+        </script> updateNPSScale updateNPSReverseRating updateSelectedRating 3 4 null 0 null 3 4 null 0 null 3 4 null 0 null    null null null null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:41:49.750Z"} 
+[2025-10-31 07:41:50] local.ERROR: Uncaught SyntaxError: Unexpected token '}' https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 SyntaxError Unexpected token '}' SyntaxError: Unexpected token '}'
+    at new AsyncFunction (<anonymous>)
+    at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21)
+    at generateFunctionFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1184:16)
+    at generateEvaluatorFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1189:16)
+    at normalEvaluator (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1154:111)
+    at evaluateLater (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1144:12)
+    at Object.evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8919:28
+    at Object.dontAutoEvaluateFunctions (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1134:18)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8918:26 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:41:49.760Z"} 
+[2025-10-31 07:41:50] local.ERROR: Uncaught SyntaxError: Unexpected token '}' https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 SyntaxError Unexpected token '}' SyntaxError: Unexpected token '}'
+    at new AsyncFunction (<anonymous>)
+    at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21)
+    at generateFunctionFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1184:16)
+    at generateEvaluatorFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1189:16)
+    at normalEvaluator (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1154:111)
+    at evaluateLater (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1144:12)
+    at Object.evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8919:28
+    at Object.dontAutoEvaluateFunctions (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1134:18)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8918:26 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:41:49.760Z"} 
+[2025-10-31 07:45:34] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1133 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1133:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:45:33.932Z"} 
+[2025-10-31 07:45:34] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1133 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1133:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:45:33.932Z"} 
+[2025-10-31 07:45:34] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:45:33.933Z"} 
+[2025-10-31 07:45:34] local.WARNING: Alpine Expression Error: Unexpected token '}' [Circular] pzMMHyCYcTDaCJ3eMSEw pzMMHyCYcTDaCJ3eMSEw {"data":{"index":3,"ratingScale":"4","selectedScore":null,"reverseRating":"0","selectedRating":null},"memo":{"id":"pzMMHyCYcTDaCJ3eMSEw","name":"survey.nps-question","path":"create-survey\/Mw==","method":"GET","children":[],"scripts":["510343860-0"],"assets":[],"errors":[],"locale":"en"},"checksum":"5c546e7eb2a05c63a6a08b6f67ff02e55a8499f159eb613572fa58a64e1ca172"} 3 4 null 0 null pzMMHyCYcTDaCJ3eMSEw survey.nps-question create-survey/Mw== GET  510343860-0   en 5c546e7eb2a05c63a6a08b6f67ff02e55a8499f159eb613572fa58a64e1ca172 survey.nps-question <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous">
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+            integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous">
+        </script>
+        <script>
+            document.addEventListener('livewire:load', () => {
+                function initCountNumberHandlers() {
+                    const countNumbers = document.querySelectorAll('.countNumber');
+                    const centerDiv = document.querySelector('.centerDiv');
+                    const img1 = document.querySelector('.img1');
+                    const img2 = document.querySelector('.img2');
+                    const img3 = document.querySelector('.img3');
+
+                    if (!countNumbers.length || !centerDiv) return;
+
+                    const strongElement = centerDiv.querySelector('.ratingValue');
+                    if (!strongElement) return;
+
+                    function updateDisplay(selectedValue) {
+                        strongElement.textContent = selectedValue;
+                        img1.style.display = (selectedValue >= 0 && selectedValue < 7) ? 'block' : 'none';
+                        img2.style.display = (selectedValue >= 7 && selectedValue < 9) ? 'block' : 'none';
+                        img3.style.display = (selectedValue >= 9) ? 'block' : 'none';
+                    }
+
+                    countNumbers.forEach((countNumber) => {
+                        countNumber.addEventListener('click', () => {
+                            strongElement.style.display = 'flex';
+                            const radioInput = countNumber.querySelector('input[type="radio"]');
+                            if (!radioInput) return;
+
+                            const radioValue = radioInput.value;
+                            updateDisplay(radioValue);
+
+                            countNumbers.forEach((el) => el.classList.remove('active'));
+                            countNumber.classList.add('active');
+
+                            Livewire.dispatch('ratingSelected', {
+                                rating: radioValue
+                            });
+                        });
+                    });
+                }
+
+                initCountNumberHandlers();
+
+                Livewire.hook('message.processed', () => {
+                    initCountNumberHandlers();
+                });
+            });
+        </script> updateNPSScale updateNPSReverseRating updateSelectedRating <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous">
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+            integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous">
+        </script>
+        <script>
+            document.addEventListener('livewire:load', () => {
+                function initCountNumberHandlers() {
+                    const countNumbers = document.querySelectorAll('.countNumber');
+                    const centerDiv = document.querySelector('.centerDiv');
+                    const img1 = document.querySelector('.img1');
+                    const img2 = document.querySelector('.img2');
+                    const img3 = document.querySelector('.img3');
+
+                    if (!countNumbers.length || !centerDiv) return;
+
+                    const strongElement = centerDiv.querySelector('.ratingValue');
+                    if (!strongElement) return;
+
+                    function updateDisplay(selectedValue) {
+                        strongElement.textContent = selectedValue;
+                        img1.style.display = (selectedValue >= 0 && selectedValue < 7) ? 'block' : 'none';
+                        img2.style.display = (selectedValue >= 7 && selectedValue < 9) ? 'block' : 'none';
+                        img3.style.display = (selectedValue >= 9) ? 'block' : 'none';
+                    }
+
+                    countNumbers.forEach((countNumber) => {
+                        countNumber.addEventListener('click', () => {
+                            strongElement.style.display = 'flex';
+                            const radioInput = countNumber.querySelector('input[type="radio"]');
+                            if (!radioInput) return;
+
+                            const radioValue = radioInput.value;
+                            updateDisplay(radioValue);
+
+                            countNumbers.forEach((el) => el.classList.remove('active'));
+                            countNumber.classList.add('active');
+
+                            Livewire.dispatch('ratingSelected', {
+                                rating: radioValue
+                            });
+                        });
+                    });
+                }
+
+                initCountNumberHandlers();
+
+                Livewire.hook('message.processed', () => {
+                    initCountNumberHandlers();
+                });
+            });
+        </script> updateNPSScale updateNPSReverseRating updateSelectedRating 3 4 null 0 null 3 4 null 0 null 3 4 null 0 null    null null null null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:45:33.938Z"} 
+[2025-10-31 07:45:34] local.ERROR: Uncaught SyntaxError: Unexpected token '}' https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 SyntaxError Unexpected token '}' SyntaxError: Unexpected token '}'
+    at new AsyncFunction (<anonymous>)
+    at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21)
+    at generateFunctionFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1184:16)
+    at generateEvaluatorFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1189:16)
+    at normalEvaluator (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1154:111)
+    at evaluateLater (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1144:12)
+    at Object.evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8919:28
+    at Object.dontAutoEvaluateFunctions (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1134:18)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8918:26 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:45:33.945Z"} 
+[2025-10-31 07:45:34] local.ERROR: Uncaught SyntaxError: Unexpected token '}' https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 1127 7 SyntaxError Unexpected token '}' SyntaxError: Unexpected token '}'
+    at new AsyncFunction (<anonymous>)
+    at safeAsyncFunction (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1174:21)
+    at generateFunctionFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1184:16)
+    at generateEvaluatorFromString (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1189:16)
+    at normalEvaluator (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1154:111)
+    at evaluateLater (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1144:12)
+    at Object.evaluate (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1140:5)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8919:28
+    at Object.dontAutoEvaluateFunctions (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:1134:18)
+    at https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:8918:26 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:45:33.945Z"} 
+[2025-10-31 07:48:40] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1193 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1193:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:48:40.237Z"} 
+[2025-10-31 07:48:40] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1193 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1193:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:48:40.237Z"} 
+[2025-10-31 07:48:40] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T07:48:40.240Z"} 
+[2025-10-31 08:02:51] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1176 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1176:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:02:51.549Z"} 
+[2025-10-31 08:02:51] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1176 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1176:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:02:51.549Z"} 
+[2025-10-31 08:02:51] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:02:51.550Z"} 
+[2025-10-31 08:10:15] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1179 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1179:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:10:15.182Z"} 
+[2025-10-31 08:10:15] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1179 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1179:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:10:15.182Z"} 
+[2025-10-31 08:10:15] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:10:15.183Z"} 
+[2025-10-31 08:12:09] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1179 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1179:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:12:08.904Z"} 
+[2025-10-31 08:12:09] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1179 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1179:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:12:08.904Z"} 
+[2025-10-31 08:12:09] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:12:08.906Z"} 
+[2025-10-31 08:16:06] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1179 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1179:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:16:06.113Z"} 
+[2025-10-31 08:16:06] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1179 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1179:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:16:06.113Z"} 
+[2025-10-31 08:16:06] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:16:06.115Z"} 
+[2025-10-31 08:17:39] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1154 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1154:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.374Z"} 
+[2025-10-31 08:17:39] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 1154 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:1154:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.374Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: ratingHandler is not defined
+
+Expression: "ratingHandler()" null null 1 null null null null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.385Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: init is not defined
+
+Expression: "init()" null null 1 null null null null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.385Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: selected is not defined
+
+Expression: "{ 'active': selected === 0 }" null { 'active': selected === 0 } false 4 null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.385Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: selected is not defined
+
+Expression: "{ 'active': selected === 1 }" null { 'active': selected === 1 } false 7 null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.386Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: selected is not defined
+
+Expression: "{ 'active': selected === 2 }" null { 'active': selected === 2 } false 10 null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.386Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: selected is not defined
+
+Expression: "{ 'active': selected === 3 }" null { 'active': selected === 3 } false 13 null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.386Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: selected is not defined
+
+Expression: "{ 'active': selected === 4 }" null { 'active': selected === 4 } false 16 null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.386Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: selected is not defined
+
+Expression: "{ 'active': selected === 5 }" null { 'active': selected === 5 } false 19 null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.386Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: selected is not defined
+
+Expression: "{ 'active': selected === 6 }" null { 'active': selected === 6 } false 22 null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.386Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: selected is not defined
+
+Expression: "{ 'active': selected === 7 }" null { 'active': selected === 7 } false 25 null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.386Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: selected is not defined
+
+Expression: "{ 'active': selected === 8 }" null { 'active': selected === 8 } false 28 null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.387Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: selected is not defined
+
+Expression: "{ 'active': selected === 9 }" null { 'active': selected === 9 } false 31 null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.387Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: selected is not defined
+
+Expression: "{ 'active': selected === 10 }" null { 'active': selected === 10 } false 34 null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.387Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: mood is not defined
+
+Expression: "mood === 'sad'" null 39 null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.387Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: mood is not defined
+
+Expression: "mood === 'neutral'" null 40 null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.387Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: mood is not defined
+
+Expression: "mood === 'happy'" null 41 null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.387Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: selected is not defined
+
+Expression: "selected !== null" null null 42 null null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.387Z"} 
+[2025-10-31 08:17:39] local.WARNING: Alpine Expression Error: selected is not defined
+
+Expression: "selected" null null 42 null null  {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.387Z"} 
+[2025-10-31 08:17:39] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.389Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.411Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.411Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.412Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.412Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.413Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.413Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.413Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.413Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.413Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.413Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.413Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.413Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.413Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.413Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.413Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.413Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.414Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.415Z"} 
+[2025-10-31 08:17:39] local.ERROR: Script error. null 0 0 null {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:17:39.415Z"} 
+[2025-10-31 08:47:11] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 647 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:647:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:47:11.423Z"} 
+[2025-10-31 08:47:11] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 647 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:647:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:47:11.423Z"} 
+[2025-10-31 08:47:11] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:47:11.425Z"} 
+[2025-10-31 08:48:11] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 647 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:647:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:48:10.922Z"} 
+[2025-10-31 08:48:11] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 647 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:647:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:48:10.922Z"} 
+[2025-10-31 08:48:11] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T08:48:10.923Z"} 
+[2025-10-31 09:01:01] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:01:01.670Z"} 
+[2025-10-31 09:01:01] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:01:01.670Z"} 
+[2025-10-31 09:01:01] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:01:01.673Z"} 
+[2025-10-31 09:09:07] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:09:07.040Z"} 
+[2025-10-31 09:09:07] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:09:07.040Z"} 
+[2025-10-31 09:09:07] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:09:07.041Z"} 
+[2025-10-31 09:12:34] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 647 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:647:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:12:34.178Z"} 
+[2025-10-31 09:12:34] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 647 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:647:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:12:34.178Z"} 
+[2025-10-31 09:12:34] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:12:34.179Z"} 
+[2025-10-31 09:21:49] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:21:48.554Z"} 
+[2025-10-31 09:21:49] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:21:48.554Z"} 
+[2025-10-31 09:21:49] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:21:48.555Z"} 
+[2025-10-31 09:24:36] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:24:36.404Z"} 
+[2025-10-31 09:24:36] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:24:36.404Z"} 
+[2025-10-31 09:24:36] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:24:36.406Z"} 
+[2025-10-31 09:25:42] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:25:42.199Z"} 
+[2025-10-31 09:25:42] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:25:42.199Z"} 
+[2025-10-31 09:25:42] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:25:42.199Z"} 
+[2025-10-31 09:25:48] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:25:48.576Z"} 
+[2025-10-31 09:25:48] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:25:48.576Z"} 
+[2025-10-31 09:25:48] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:25:48.577Z"} 
+[2025-10-31 09:26:48] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:26:48.559Z"} 
+[2025-10-31 09:26:48] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:26:48.559Z"} 
+[2025-10-31 09:26:48] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:26:48.560Z"} 
+[2025-10-31 09:28:41] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:28:41.667Z"} 
+[2025-10-31 09:28:42] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:28:41.667Z"} 
+[2025-10-31 09:28:42] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:28:41.668Z"} 
+[2025-10-31 09:29:01] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:29:00.623Z"} 
+[2025-10-31 09:29:01] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:29:00.623Z"} 
+[2025-10-31 09:29:01] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:29:00.624Z"} 
+[2025-10-31 09:29:34] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:29:34.062Z"} 
+[2025-10-31 09:29:34] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:29:34.062Z"} 
+[2025-10-31 09:29:34] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:29:34.063Z"} 
+[2025-10-31 09:30:23] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:30:22.687Z"} 
+[2025-10-31 09:30:23] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:30:22.687Z"} 
+[2025-10-31 09:30:23] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:30:22.688Z"} 
+[2025-10-31 09:30:49] local.ERROR: Uncaught NoModificationAllowedError: Failed to set the 'outerHTML' property on 'Element': This element has no parent node. https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 4028 21 NoModificationAllowedError Failed to set the 'outerHTML' property on 'Element': This element has no parent node. NoModificationAllowedError: Failed to set the 'outerHTML' property on 'Element': This element has no parent node.
+    at HTMLDivElement.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:4019:43) {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:30:49.149Z"} 
+[2025-10-31 09:30:49] local.ERROR: Uncaught NoModificationAllowedError: Failed to set the 'outerHTML' property on 'Element': This element has no parent node. https://surveycxm.dev/livewire/livewire.js?id=df3a17f2 4028 21 NoModificationAllowedError Failed to set the 'outerHTML' property on 'Element': This element has no parent node. NoModificationAllowedError: Failed to set the 'outerHTML' property on 'Element': This element has no parent node.
+    at HTMLDivElement.<anonymous> (https://surveycxm.dev/livewire/livewire.js?id=df3a17f2:4019:43) {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:30:49.149Z"} 
+[2025-10-31 09:30:50] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:30:50.190Z"} 
+[2025-10-31 09:30:50] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:30:50.190Z"} 
+[2025-10-31 09:30:50] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:30:50.191Z"} 
+[2025-10-31 09:33:51] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:33:51.271Z"} 
+[2025-10-31 09:33:51] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:33:51.271Z"} 
+[2025-10-31 09:33:51] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:33:51.272Z"} 
+[2025-10-31 09:35:23] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:35:22.873Z"} 
+[2025-10-31 09:35:23] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:35:22.873Z"} 
+[2025-10-31 09:35:23] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:35:22.874Z"} 
+[2025-10-31 09:35:37] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:35:37.289Z"} 
+[2025-10-31 09:35:37] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surveycxm.dev/create-survey/Mw== 654 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surveycxm.dev/create-survey/Mw==:654:22 {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:35:37.289Z"} 
+[2025-10-31 09:35:37] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surveycxm.dev/create-survey/Mw==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-10-31T09:35:37.290Z"} 

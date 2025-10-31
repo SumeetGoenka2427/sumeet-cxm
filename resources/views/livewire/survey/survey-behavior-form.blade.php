@@ -63,22 +63,25 @@
                 <div class="col-md-6 mb-3 px-md-2">
                     <div class="cardBox">
                         <h5 class="fs-6 fw-semibold mb-3">Survey Validity & Deduplication</h5>
+
                         <div class="mb-3">
                             <label class="form-label">Survey Validity (Days)</label>
                             <input type="number" wire:model="validity_days" class="form-control" placeholder="e.g. 30">
                         </div>
+
                         <div class="d-flex align-items-center justify-content-between">
                             <span class="fs-8 fw-medium">Enable Deduplication</span>
-                            <input type="checkbox" class="form-check-input d-none" wire:model="dedupe_enabled"
-                                id="dedupeCheck">
-                            <label class="form-check-label toggleSwitch" for="dedupeCheck"></label>
+
+                            <label class="form-check-label toggleSwitch" wire:click="toggleDedupe"></label>
                         </div>
+
                         @if ($dedupe_enabled)
                             <label class="form-label mt-2">Deduplication Period (Days)</label>
                             <input type="number" wire:model="dedupe_days" class="form-control" placeholder="e.g. 7">
                         @endif
                     </div>
                 </div>
+
             </div>
 
             {{-- Messages --}}
@@ -112,8 +115,7 @@
 
             {{-- Social Media --}}
             <div class="cstmCheckbox mb-3">
-                <input type="checkbox" class="form-check-input d-none" wire:model="social_enabled" wire:change="showSocial"
-                    id="socialToggle">
+                <input type="checkbox" class="form-check-input d-none" wire:click="showSocial" id="socialToggle">
                 <label class="form-check-label" for="socialToggle">Enable Social Media Links</label>
             </div>
 
