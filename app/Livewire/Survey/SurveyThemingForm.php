@@ -39,6 +39,12 @@ class SurveyThemingForm extends Component
         }
     }
 
+    public function preview()
+    {
+        $this->save();
+        $this->dispatch('refreshPreview', $this->surveyId);
+    }
+
     public function save()
     {
         $rules = [
@@ -76,7 +82,7 @@ class SurveyThemingForm extends Component
             array_merge($data, ['survey_id' => $this->surveyId])
         );
 
-        session()->flash('message', 'Theming settings saved successfully!');
+        $this->js("toastr.success('Theming settings saved successfully!')");
     }
 
     public function render()

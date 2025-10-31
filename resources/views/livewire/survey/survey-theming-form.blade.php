@@ -1,13 +1,16 @@
  <div class="dashboardMain mainSection bg-light pb-4 ps-3">
      <div class="container">
-         @if (session()->has('message'))
-             <div class="alert alert-success">
-                 {{ session('message') }}
-             </div>
-         @endif
-
          <form wire:submit.prevent="save" class="surveyForm">
              <div class="row">
+                 <div class="col-12 mb-3">
+                     <div class="d-flex justify-content-end">
+                         <button type="button" class="btn orangeBtn d-flex align-items-center gap-2" wire:click="preview">
+                             <i class="fa-solid fa-eye"></i>
+                             <span>Preview</span>
+                         </button>
+                     </div>
+                 </div>
+
                  <div class="col-lg-6 px-md-2">
                      <div class="cardBox mb-3">
                          <h5 class="fs-6 fw-semibold mb-3">Basic Theming</h5>
@@ -98,23 +101,27 @@
 
                          <h5 class="fs-6 fw-semibold mb-1">Colors</h5>
                          <div class="row g-3">
-                             <div class="col-md-6 d-flex align-items-center justify-content-between">
-                                 <label class="form-label">Header Color</label>
-                                 <div class="colorWrapper">
-                                     <span style="background: #000"></span>
-                                     <input type="text" wire:model="header_color"
-                                         class="form-control form-control-color">
+                             {{-- Header Color --}}
+                             <div class="col-md-6">
+                                 <label class="form-label d-block mb-1">Header Color</label>
+                                 <div class="input-group">
+                                     <input type="color" wire:model="header_color"
+                                         class="form-control form-control-color" title="Choose Header Color">
+                                     <span class="input-group-text">{{ $header_color }}</span>
                                  </div>
                              </div>
-                             <div class="col-md-6 d-flex align-items-center justify-content-between">
-                                 <label class="form-label">Footer Color</label>
-                                 <div class="colorWrapper">
-                                     <span style="background: #000"></span>
-                                     <input type="text" wire:model="footer_color"
-                                         class="form-control form-control-color">
+
+                             {{-- Footer Color --}}
+                             <div class="col-md-6">
+                                 <label class="form-label d-block mb-1">Footer Color</label>
+                                 <div class="input-group">
+                                     <input type="color" wire:model="footer_color"
+                                         class="form-control form-control-color" title="Choose Footer Color">
+                                     <span class="input-group-text">{{ $footer_color }}</span>
                                  </div>
                              </div>
                          </div>
+
                      </div>
                      <div class="cardBox mb-3">
                          <h5 class="fs-6 fw-semibold mb-3">Custom Screens</h5>
