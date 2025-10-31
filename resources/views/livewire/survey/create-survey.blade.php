@@ -82,7 +82,8 @@
         <div class="container-fluid">
             <div class="cardBox d-flex align-items-center justify-content-between py-2 pe-2 mb-3">
                 <h3 class="fs-7 fw-semibold mb-0 d-flex align-items-center gap-2">
-                    <a href="{{ route('surveyList') }}" class="backIconDiv"><i class="fa-solid fa-arrow-left"></i></a>Survey -
+                    <a href="{{ route('surveyList') }}" class="backIconDiv"><i
+                            class="fa-solid fa-arrow-left"></i></a>Survey -
                     {{ $surveyName }}
                 </h3>
 
@@ -181,15 +182,12 @@
                                     </div>
                                     <div class="">
 
-                                        @livewire(
-                                            'survey.nps-question',
-                                            [
-                                                'ratingScale' => $question['rating_scale'],
-                                                'reverseRating' => $question['rating_design'] ?? false,
-                                                'index' => $index,
-                                            ],
-                                            key('rating-scale-' . $index)
-                                        )
+                                        @include('livewire.survey.nps-question', [
+                                            'ratingScale' => $question['rating_scale'],
+                                            'reverseRating' => $question['rating_design'] ?? false,
+                                            'index' => $index,
+                                        ])
+
                                     </div>
                                 @elseif (in_array($question['type'], ['csat', 'ces']))
                                     <div class="">
