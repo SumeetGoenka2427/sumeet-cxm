@@ -2679,9 +2679,17 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     height: 40px;
     background-color: #f4f5f7;
 }
+.starRatingPreview .fa-regular{
+    cursor: pointer;
+}
+.starRatingPreview .fa-regular:hover:before{
+    font-weight: bold;
+    line-height: 20px;
+}
 
 @media (max-width:575px) {
     .ratimgs {
         display: none !important;
     }
 }
+
