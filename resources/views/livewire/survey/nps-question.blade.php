@@ -104,66 +104,43 @@
     @elseif ($ratingScale == 4)
         <div class="rating-circle">
             <div class="mainCircle">
-                <span class="countNumber count0">
-                    <input type="radio" value="0" name="count" id="count0">
-                    <label for="count0">0</label>
-                </span>
-                <span class="countNumber count1 ">
-                    <input type="radio" value="1" name="count" id="count1">
-                    <label for="count1">1</label>
-                </span>
-                <span class="countNumber count2">
-                    <input type="radio" value="2" name="count" id="count2">
-                    <label for="count2">2</label>
-                </span>
-                <span class="countNumber count3">
-                    <input type="radio" value="3" name="count" id="count3">
-                    <label for="count3">3</label>
-                </span>
-                <span class="countNumber count4">
-                    <input type="radio" value="4" name="count" id="count4">
-                    <label for="count4">4</label>
-                </span>
-                <span class="countNumber count5">
-                    <input type="radio" value="5" name="count" id="count5">
-                    <label for="count5">5</label>
-                </span>
-                <span class="countNumber count6">
-                    <input type="radio" value="6" name="count" id="count6">
-                    <label for="count6">6</label>
-                </span><span class="countNumber count7">
-                    <input type="radio" value="7" name="count" id="count7">
-                    <label for="count7">7</label>
-                </span><span class="countNumber count8">
-                    <input type="radio" value="8" name="count" id="count8">
-                    <label for="count8">8</label>
-                </span><span class="countNumber count9">
-                    <input type="radio" value="9" name="count" id="count9">
-                    <label for="count9">9</label>
-                </span><span class="countNumber count10">
-                    <input type="radio" value="10" name="count" id="count10">
-                    <label for="count10">10</label>
-                </span>
-                <div class="countNumber count11 transparent"></div>
-                <div class="centerDiv">
-                    <img class="img1" src="images/sad.svg" width="70" style="display: none;">
-                    <img class="img2" src="images/neutral.svg" width="70" style="display: none;">
-                    <img class="img3" src="images/happy.svg" width="70" style="display: none;">
-                    <strong class="ratingValue" style="display: none;">1</strong>
-                </div>
+                @for ($i = 0; $i <= 10; $i++)
+                    <span class="countNumber count{{ $i }} @if ($selectedRating === $i) active @endif">
+                        <input type="radio" value="{{ $i }}" name="count" id="count{{ $i }}"
+                            wire:click="selectRating({{ $i }})">
+                        <label for="count{{ $i }}">{{ $i }}</label>
+                    </span>
+                @endfor
 
+                <div class="countNumber count11 transparent"></div>
+
+                <div class="centerDiv">
+                    @if ($selectedRating !== null)
+                        @if ($selectedRating < 7)
+                            <img class="img1" src="{{ asset('survey-images/sad.svg') }}" width="70">
+                        @elseif ($selectedRating < 9)
+                            <img class="img2" src="{{ asset('survey-images/neutral.svg') }}" width="70">
+                        @else
+                            <img class="img3" src="{{ asset('survey-images/happy.svg') }}" width="70">
+                        @endif
+                        <strong class="ratingValue">{{ $selectedRating }}</strong>
+                    @endif
+                </div>
             </div>
+
             <div class="bottomLagend">
                 <span class="text-danger">
                     <img class="img1" src="{{ asset('survey-images/sad.svg') }}" width="25">
                     Not at all likely
                 </span>
-                <span class="text-warning"> <img class="img1" src="{{ asset('survey-images/neutral.svg') }}"
-                        width="25">
-                    Maybe</span>
-                <span class="text-success"> <img class="img1" src="{{ asset('survey-images/happy.svg') }}"
-                        width="25 "> Extremely
-                    likely</span>
+                <span class="text-warning">
+                    <img class="img1" src="{{ asset('survey-images/neutral.svg') }}" width="25">
+                    Maybe
+                </span>
+                <span class="text-success">
+                    <img class="img1" src="{{ asset('survey-images/happy.svg') }}" width="25">
+                    Extremely likely
+                </span>
             </div>
         </div>
     @elseif ($ratingScale == 3)
@@ -286,64 +263,7 @@
             });
         }
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous">
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
-        integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous">
-    </script>
 
-    <script>
-        // Get all countNumber elements
-        const countNumbers = document.querySelectorAll('.countNumber');
-        const img1 = document.querySelector('.img1');
-        const img2 = document.querySelector('.img2');
-        const img3 = document.querySelector('.img3');
-
-        // Get the centerDiv
-        const centerDiv = document.querySelector('.centerDiv');
-        const strongElement = centerDiv.querySelector('.ratingValue');
-
-        // Function to update the display based on the selected radio input
-        function updateDisplay(selectedValue) {
-            strongElement.textContent = selectedValue;
-            if (selectedValue >= 0 && selectedValue < 7) {
-                img1.style.display = 'block';
-                img2.style.display = 'none';
-                img3.style.display = 'none';
-            } else if (selectedValue >= 7 && selectedValue < 9) {
-                img1.style.display = 'none';
-                img2.style.display = 'block';
-                img3.style.display = 'none';
-            } else if (selectedValue >= 9) {
-                img1.style.display = 'none';
-                img2.style.display = 'none';
-                img3.style.display = 'block';
-            }
-        }
-
-        // Loop through each countNumber element
-        countNumbers.forEach((countNumber) => {
-            countNumber.addEventListener('click', () => {
-                // Display the centerDiv
-                strongElement.style.display = 'flex';
-                // Get the value of the clicked input[type="radio"]
-                const radioInput = countNumber.querySelector('input[type="radio"]');
-                if (radioInput) {
-                    const radioValue = radioInput.value;
-                    updateDisplay(radioValue);
-
-                    // Remove 'active' class from all elements
-                    countNumbers.forEach((el) => {
-                        el.classList.remove('active');
-                    });
-
-                    // Add 'active' class to the clicked countNumber element
-                    countNumber.classList.add('active');
-                }
-            });
-        });
-    </script>
 
 
 

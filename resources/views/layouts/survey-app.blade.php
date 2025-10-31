@@ -39,48 +39,6 @@
                 <img src="{{ asset('dashboard-img/logo-old.svg') }}" alt="">
             </figure>
 
-            @if (Route::is('create-survey') ||
-                    Route::is('survey.theming') ||
-                    Route::is('survey.behavior') ||
-                    Route::is('survey-add-logic') ||
-                    Route::is('survey-language') ||
-                    Route::is('survey-metadata'))
-                @php
-                    $surveyId = request()->route('surveyId');
-                @endphp
-
-                <nav class="d-flex gap-4 navList">
-                    <a href="{{ route('create-survey', ['surveyId' => $surveyId]) }}"
-                        class="{{ Route::is('create-survey') ? 'fw-semibold text-primary' : '' }}">
-                        Create Survey
-                    </a>
-                    <a href="{{ route('survey.theming', ['surveyId' => $surveyId]) }}"
-                        class="{{ Route::is('survey.theming') ? 'fw-semibold text-primary' : '' }}">
-                        Survey Theme
-                    </a>
-
-                    <a href="{{ route('survey.behavior', ['surveyId' => $surveyId]) }}"
-                        class="{{ Route::is('survey.behavior') ? 'fw-semibold text-primary' : '' }}">
-                        Survey Behavior
-                    </a>
-
-                    <a href="{{ route('survey-add-logic', ['surveyId' => $surveyId]) }}"
-                        class="{{ Route::is('survey-add-logic') ? 'fw-semibold text-primary' : '' }}">
-                        Survey Add Logic
-                    </a>
-
-                    <a href="{{ route('survey-language', ['surveyId' => $surveyId]) }}"
-                        class="{{ Route::is('survey-language') ? 'fw-semibold text-primary' : '' }}">
-                        Survey Language
-                    </a>
-                    <a href="{{ route('survey-metadata', ['surveyId' => $surveyId]) }}"
-                        class="{{ Route::is('survey-metadata') ? 'fw-semibold text-primary' : '' }}">
-                        Survey Metadata
-                    </a>
-                </nav>
-            @endif
-
-
             <div class="dropdown">
                 <button class=" dropdown-toggle profileToggle" type="button" id="profileDropdown"
                     data-bs-toggle="dropdown" aria-expanded="false">
@@ -102,6 +60,15 @@
 
     @include('layouts.toasts')
 
+    @if (Route::is(
+            'create-survey',
+            'survey.theming',
+            'survey.behavior',
+            'survey-add-logic',
+            'survey-language',
+            'survey-metadata'))
+        @include('layouts.survey-nav', ['surveyId' => request()->route('surveyId')])
+    @endif
     <main>
         @yield('content')
     </main>

@@ -16,6 +16,9 @@ use Illuminate\Support\Facades\DB;
 class CreateSurvey extends Component
 {
     use WithFileUploads;
+    public $selectedRating = null;
+
+
 
     public $surveyId;
     public $surveyName;
@@ -47,7 +50,10 @@ class CreateSurvey extends Component
         'csat' => ['How satisfied are you with your recent interaction or purchase?'],
         'ces' => ['How easy was it to get your issue resolved with us today?'],
     ];
-
+    public function selectRating($value)
+    {
+        $this->selectedRating = (int) $value;
+    }
     public function mount($surveyId)
     {
         $this->surveyId = $surveyId;
