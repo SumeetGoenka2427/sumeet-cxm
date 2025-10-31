@@ -64,7 +64,7 @@
         {{-- Iframe-Style Survey Preview --}}
         <div class="iframe-preview-section">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="fs-5 fw-bold mb-0 text-center">{{ __('Survey Preview') }}</h2>
+                <h2 class="fs-6 fw-semibold mb-0 text-center">{{ __('Survey Preview') }}</h2>
 
                 {{-- Device Size Controls --}}
                 @if (!$onlyMobile)
@@ -106,7 +106,6 @@
                                 width: 100%;
                                 height: 100%;
                                 overflow-y: auto;
-                                padding: 20px;
                                 box-sizing: border-box;
                             ">
                         @if (!$completed)

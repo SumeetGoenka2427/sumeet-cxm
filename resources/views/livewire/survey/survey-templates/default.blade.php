@@ -6,20 +6,53 @@
     @if ($question['type'] === 'radio')
         <div wire:key="radio-question-{{ $currentQuestionIndex }}" class="radioPreview">
             <p class="mb-4 text-secondary text-center border-bottom pb-3">{{ $question['question_text'] }}</p>
-            <div class="d-flex flex-column gap-2 radio-toolbar customRadioGroup">
-                @foreach ($question['options'] as $option)
-                    <div class="flex flex-column align-items-center cursor-pointer">
-                        <input type="radio" name="question_{{ $currentQuestionIndex }}" value="{{ $option['id'] }}"
-                            wire:model="currentQuestions.{{ $currentQuestionIndex }}.answer"
-                            wire:change="nextQuestion('{{ $option['id'] }}')" class="d-none"
-                            id="radioCheck{{ $currentQuestionIndex }}">
-                        <label class="start mb-2 fw-medium"
-                            for="radioCheck{{ $currentQuestionIndex }}">{{ $option['option'] }}</label>
-                        {{-- <span class="p-2 rounded"
+            <div class="bg-light p-3 py-5">
+                <div class="d-flex flex-column gap-2 radio-toolbar customRadioGroup">
+                    @foreach ($question['options'] as $option)
+                        <div class="flex flex-column align-items-center cursor-pointer">
+                            <input type="radio" name="question_{{ $currentQuestionIndex }}" value="{{ $option['id'] }}"
+                                wire:model="currentQuestions.{{ $currentQuestionIndex }}.answer"
+                                wire:change="nextQuestion('{{ $option['id'] }}')" class="d-none"
+                                id="radioCheck{{ $currentQuestionIndex }}">
+                            <label class="start mb-2 fw-medium"
+                                for="radioCheck{{ $currentQuestionIndex }}">{{ $option['option'] }}</label>
+                            {{-- <span class="p-2 rounded"
                             style="background-color: {{ $survey['button_color'] }}; color: white; display: inline-block;">
                             {{ $option['option'] }}
                         </span> --}}
-                    </div>
+                        </div>
+                        @if (!empty($option['image']))
+                            <div class="p-2 border rounded shadow-sm mb-2 d-inline-block bg-white"
+                                style="border-color: #ddd; width: 160px;">
+                                <img src="{{ Storage::url($option['image']) }}" alt="Option Image"
+                                    class="img-fluid rounded" style="max-height: 130px; object-fit: contain;">
+                            </div>
+                        @endif
+                    @endforeach
+                    @error("currentQuestions.{$currentQuestionIndex}.answer")
+                        <div class="text-danger mt-2">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+        </div>
+    @elseif ($question['type'] === 'mcq')
+        <div wire:key="mcq-question-{{ $currentQuestionIndex }}" class="mcqQuestionPreview">
+            <p class="mb-4 text-secondary text-center border-bottom pb-3">{{ $question['question_text'] }}</p>
+            <div class="bg-light p-3 py-5">
+                <div class="flex flex-wrap gap-2 radio-toolbar text-center cstmCheckbox">
+                    @foreach ($question['options'] as $optionIndex => $option)
+                        <div class=" space-x-2 cursor-pointer">
+                            <input id="mcQcheck{{ $optionIndex }}" type="checkbox" value="{{ $option['id'] }}"
+                                wire:model="currentQuestions.{{ $currentQuestionIndex }}.selected"
+                                class="hidden d-none">
+                            <label class="d-block text-start mb-2"
+                                for="mcQcheck{{ $optionIndex }}">{{ $option['option'] }}</label>
+                            {{-- <span class="px-4 py-2 border rounded hover:bg-gray-300 transition"
+                            style="background-color: {{ $survey['button_color'] }}; color: white;">
+                            
+                        </span> --}}
+                        </div>
+                    @endforeach
                     @if (!empty($option['image']))
                         <div class="p-2 border rounded shadow-sm mb-2 d-inline-block bg-white"
                             style="border-color: #ddd; width: 160px;">
@@ -27,43 +60,15 @@
                                 class="img-fluid rounded" style="max-height: 130px; object-fit: contain;">
                         </div>
                     @endif
-                @endforeach
-                @error("currentQuestions.{$currentQuestionIndex}.answer")
-                    <div class="text-danger mt-2">{{ $message }}</div>
-                @enderror
-            </div>
-        </div>
-    @elseif ($question['type'] === 'mcq')
-        <div wire:key="mcq-question-{{ $currentQuestionIndex }}" class="mcqQuestionPreview">
-            <p class="mb-4 text-secondary text-center border-bottom pb-3">{{ $question['question_text'] }}</p>
-            <div class="flex flex-wrap gap-2 radio-toolbar text-center cstmCheckbox">
-                @foreach ($question['options'] as $optionIndex => $option)
-                    <div class=" space-x-2 cursor-pointer">
-                        <input id="mcQcheck{{ $optionIndex }}" type="checkbox" value="{{ $option['id'] }}"
-                            wire:model="currentQuestions.{{ $currentQuestionIndex }}.selected" class="hidden d-none">
-                        <label class="d-block text-start mb-2"
-                            for="mcQcheck{{ $optionIndex }}">{{ $option['option'] }}</label>
-                        {{-- <span class="px-4 py-2 border rounded hover:bg-gray-300 transition"
-                            style="background-color: {{ $survey['button_color'] }}; color: white;">
-                            
-                        </span> --}}
-                    </div>
-                @endforeach
-                @if (!empty($option['image']))
-                    <div class="p-2 border rounded shadow-sm mb-2 d-inline-block bg-white"
-                        style="border-color: #ddd; width: 160px;">
-                        <img src="{{ Storage::url($option['image']) }}" alt="Option Image" class="img-fluid rounded"
-                            style="max-height: 130px; object-fit: contain;">
-                    </div>
-                @endif
-                @error("currentQuestions.{$currentQuestionIndex}.selected")
-                    <div class="text-danger mt-2">{{ $message }}</div>
-                @enderror
+                    @error("currentQuestions.{$currentQuestionIndex}.selected")
+                        <div class="text-danger mt-2">{{ $message }}</div>
+                    @enderror
 
-                <div class="mt-4">
-                    <button class="btn orangeBtn btn-sm" wire:click="nextQuestion">
-                        {{ __('Submit') }}
-                    </button>
+                    <div class="mt-4">
+                        <button class="btn orangeBtn btn-sm" wire:click="nextQuestion">
+                            {{ __('Submit') }}
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -77,7 +82,7 @@
                 @endphp
 
                 @if ($design === 'stars')
-                    <div class="d-flex mt-3 rating">
+                    <div class="d-flex mt-3 rating justify-content-center">
                         @for ($i = 1; $i <= $scale; $i++)
                             <i class="fa-regular fa-star fs-3 mx-1 text-warning cursor-pointer"
                                 wire:click="nextQuestion({{ $currentQuestionIndex }}, {{ $i }})"
@@ -301,8 +306,8 @@
     @elseif ($question['type'] === 'datetime')
         <p class="mb-4 text-secondary text-center border-bottom pb-3">{{ $question['question_text'] }}</p>
         <div class="bg-light p-3 py-5 dateTimePreview">
-            <div class="col-md-4 mx-auto text-center">
-                <input type="datetime-local" class="form-control mt-2 mx-auto" style="max-width: 250px;"
+            <div class=" mx-auto text-center"  style="max-width: 300px;">
+                <input type="datetime-local" class="form-control mt-2 mx-auto"
                     wire:model="currentQuestions.{{ $currentQuestionIndex }}.datetime">
                 @error("currentQuestions.$currentQuestionIndex.datetime")
                     <div class="text-danger">{{ $message }}</div>
@@ -399,7 +404,7 @@
                         </table>
                     </div>
                 </div>
-                <button class="btn orangeBtn btn-sm mt-2" wire:click="nextQuestion">
+                <button class="btn orangeBtn btn-sm mt-4" wire:click="nextQuestion">
                     {{ __('Submit') }}
                 </button>
             </div>
