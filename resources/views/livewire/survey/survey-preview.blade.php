@@ -68,25 +68,27 @@
                 <h2 class="text-xl font-bold mb-4 text-center">{{ __('Survey Preview') }}</h2>
 
                 {{-- Device Size Controls --}}
-                <div class="device-controls text-center mb-4">
-                    <div class="btn-group" role="group">
-                        <button type="button"
-                            class="btn btn-sm {{ $previewDevice === 'mobile' ? 'btn-primary' : 'btn-outline-primary' }}"
-                            wire:click="setPreviewDevice('mobile')">
-                            📱 Mobile (375px)
-                        </button>
-                        <button type="button"
-                            class="btn btn-sm {{ $previewDevice === 'tablet' ? 'btn-primary' : 'btn-outline-primary' }}"
-                            wire:click="setPreviewDevice('tablet')">
-                            📱 Tablet (768px)
-                        </button>
-                        <button type="button"
-                            class="btn btn-sm {{ $previewDevice === 'desktop' ? 'btn-primary' : 'btn-outline-primary' }}"
-                            wire:click="setPreviewDevice('desktop')">
-                            🖥️ Desktop (100%)
-                        </button>
+                @if (!$onlyMobile)
+                    <div class="device-controls text-center mb-4">
+                        <div class="btn-group" role="group">
+                            <button type="button"
+                                class="btn btn-sm {{ $previewDevice === 'mobile' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                wire:click="setPreviewDevice('mobile')">
+                                📱 Mobile (375px)
+                            </button>
+                            <button type="button"
+                                class="btn btn-sm {{ $previewDevice === 'tablet' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                wire:click="setPreviewDevice('tablet')">
+                                💻 Tablet (768px)
+                            </button>
+                            <button type="button"
+                                class="btn btn-sm {{ $previewDevice === 'desktop' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                wire:click="setPreviewDevice('desktop')">
+                                🖥️ Desktop (100%)
+                            </button>
+                        </div>
                     </div>
-                </div>
+                @endif
 
                 {{-- Preview Container --}}
                 <div class="preview-container" style="display: flex; justify-content: center; margin: 0 auto;">

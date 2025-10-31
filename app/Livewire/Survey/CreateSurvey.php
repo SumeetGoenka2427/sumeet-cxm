@@ -24,6 +24,8 @@ class CreateSurvey extends Component
     public string $fontColor = '#000000';
     public string $font = 'Arial';
     public string $buttonColor = '#007bff';
+    public $dateTimeType = 'datetime';
+    public $timeFormat = '24';
     public $removedOptions = [];
 
     protected $listeners = [
@@ -310,17 +312,6 @@ class CreateSurvey extends Component
             'text' => '',
         ];
     }
-    public function removeMatrixRow($index, $rowIndex)
-    {
-        $row = $this->questions[$index]['rows'][$rowIndex];
-        if (!empty($row['id'])) {
-
-            Option::where('id', $row['id'])->delete();
-            $this->js("toastr.info('Matrix row deleted successfully.')");
-        }
-        unset($this->questions[$index]['rows'][$rowIndex]);
-        $this->questions[$index]['rows'] = array_values($this->questions[$index]['rows']);
-    }
 
     public function addMatrixColumn($index)
     {
@@ -330,16 +321,73 @@ class CreateSurvey extends Component
         ];
     }
 
+    public function removeMatrixRow($index, $rowIndex)
+    {
+        if (!isset($this->questions[$index]['rows'][$rowIndex])) {
+            $this->js("toastr.warning('No row found to remove.')");
+            return;
+        }
+
+        $row = $this->questions[$index]['rows'][$rowIndex];
+
+        if (!empty($row['id'])) {
+            Option::where('id', $row['id'])->delete();
+            $this->js("toastr.info('Matrix row deleted successfully.')");
+        }
+
+        unset($this->questions[$index]['rows'][$rowIndex]);
+        $this->questions[$index]['rows'] = array_values($this->questions[$index]['rows']);
+
+        if (count($this->questions[$index]['rows']) < 1) {
+            $this->questions[$index]['rows'][] = ['id' => null, 'text' => ''];
+        }
+    }
+
 
     public function removeMatrixColumn($index, $colIndex)
     {
+        if (!isset($this->questions[$index]['columns'][$colIndex])) {
+            $this->js("toastr.warning('No column found to remove.')");
+            return;
+        }
+
         $column = $this->questions[$index]['columns'][$colIndex];
+
         if (!empty($column['id'])) {
             Option::where('id', $column['id'])->delete();
             $this->js("toastr.info('Matrix column deleted successfully.')");
         }
+
         unset($this->questions[$index]['columns'][$colIndex]);
         $this->questions[$index]['columns'] = array_values($this->questions[$index]['columns']);
+
+        if (count($this->questions[$index]['columns']) < 1) {
+            $this->questions[$index]['columns'][] = ['id' => null, 'text' => ''];
+        }
+    }
+
+    public function removeLastMatrixRow($index)
+    {
+        $lastRowIndex = count($this->questions[$index]['rows']) - 1;
+
+        if ($lastRowIndex < 0) {
+            $this->js("toastr.warning('No rows to remove')");
+            return;
+        }
+
+        $this->removeMatrixRow($index, $lastRowIndex);
+    }
+
+    public function removeLastMatrixColumn($index)
+    {
+        $lastColIndex = count($this->questions[$index]['columns']) - 1;
+
+        if ($lastColIndex < 0) {
+            $this->js("toastr.warning('No columns to remove')");
+            return;
+        }
+
+        $this->removeMatrixColumn($index, $lastColIndex);
     }
 
     public function previewSurvey()
