@@ -32,7 +32,12 @@ class SurveyBehaviorForm extends Component
 
     public function showSocial()
     {
-        $this->social_enabled = true;
+        $this->social_enabled = !$this->social_enabled;
+    }
+
+    public function toggleDedupe()
+    {
+        $this->dedupe_enabled = !$this->dedupe_enabled;
     }
 
     public function save()
