@@ -84,43 +84,70 @@
 
                 {{-- ⭐ STAR DESIGN --}}
                 @if ($design === 'stars')
-                    <div class="d-flex justify-content-center rating star-rating gap-2  starRatingPreview">
+                    <div class="d-flex justify-content-center rating star-rating gap-2 starRatingPreview">
                         @for ($i = 1; $i <= $scale; $i++)
-                            <span class="fs-4">
-                                <i class="fa-regular fa-star fs-4 text-warning cursor-pointer"
-                                    wire:click="nextQuestion({{ $currentQuestionIndex }}, {{ $i }})"
-                                    style="{{ isset($question['selected']) && $question['selected'] >= $i ? 'color:#ffc107;' : '' }}">
-                                </i>
-                            </span>
+                            <i class="fas fa-star fs-4 text-warning cursor-pointer"
+                                wire:click="nextQuestion({{ $currentQuestionIndex }}, {{ $i }})"
+                                style="{{ isset($question['selected']) && $question['selected'] >= $i ? 'color:#ffc107;' : '' }}">
+                            </i>
                         @endfor
                     </div>
 
                     {{-- 🔘 BUTTON DESIGN --}}
                 @elseif ($design === 'buttons')
-                    <div class="d-flex flex-wrap justify-content-center gap-2 mt-2 csatButton">
+                    <div class="bg-white d-flex align-items-center p-1 px-4 rounded gap-2">
+                        <label class="form-label fw-semibold mb-0 text-nowrap">
+                            <i class="fas fa-paint-brush me-1"></i> Display Style
+                        </label>
+                    </div>
+
+                    <div class="d-flex gap-2 flex-wrap justify-content-center mt-2">
                         @for ($i = 1; $i <= $scale; $i++)
                             @php
                                 $color = '#e5e7eb';
                                 $label = $i;
 
                                 if ($scale == 5) {
-                                    $color = $i <= 2 ? '#ef4444' : ($i == 3 ? '#facc15' : '#22c55e');
+                                    if ($i <= 2) {
+                                        $color = '#ef4444';
+                                    } elseif ($i == 3) {
+                                        $color = '#facc15';
+                                    } else {
+                                        $color = '#22c55e';
+                                    }
                                 } elseif ($scale == 7) {
-                                    $color = $i <= 2 ? '#ef4444' : ($i <= 5 ? '#facc15' : '#22c55e');
+                                    if ($i <= 2) {
+                                        $color = '#ef4444';
+                                    } elseif ($i <= 5) {
+                                        $color = '#facc15';
+                                    } else {
+                                        $color = '#22c55e';
+                                    }
                                 } elseif ($scale == 3) {
-                                    $color = $i == 1 ? '#ef4444' : ($i == 2 ? '#facc15' : '#22c55e');
+                                    if ($i == 1) {
+                                        $color = '#ef4444';
+                                    } elseif ($i == 2) {
+                                        $color = '#facc15';
+                                    } else {
+                                        $color = '#22c55e';
+                                    }
                                 } elseif ($scale == 2) {
                                     $label = $i == 1 ? 'Disagree' : 'Agree';
                                     $color = $i == 1 ? '#ef4444' : '#22c55e';
                                 }
+
+                                $isSelected = isset($question['selected']) && $question['selected'] == $i;
+                                $selectedStyle = $isSelected
+                                    ? 'box-shadow:0 0 10px rgba(0,0,0,0.3); transform:scale(1.1);'
+                                    : '';
                             @endphp
 
                             <button type="button"
                                 wire:click="nextQuestion({{ $currentQuestionIndex }}, {{ $i }})"
-                                class="btn"
-                                style="background: {{ isset($question['selected']) && $question['selected'] == $i ? darken_color($color, 0.2) : $color }};
-                               color:white; border:none; border-radius:0.5rem; padding:0.5rem 1.2rem;
-                               transition:all 0.2s ease;">
+                                style="padding:0.5rem 1rem;border-radius:0.5rem;
+                                transition:all 0.2s ease;background: {{ $color }};
+                                color:white;border:none;cursor:pointer;{{ $selectedStyle }}"
+                                onmouseover="this.style.opacity='0.8';" onmouseout="this.style.opacity='1';">
                                 {{ $label }}
                             </button>
                         @endfor
@@ -152,27 +179,41 @@
                                 ['img' => 'great-img6.svg', 'label' => 'Excellent'],
                             ],
                         ];
+
                         $selectedSet = $emojiSets[$scale] ?? $emojiSets[5];
-                        $selectedValue = $currentQuestions[$currentQuestionIndex]['selected'] ?? null;
+                        $selectedClass = is_array($selectedSet) ? count($selectedSet) : 1;
                     @endphp
 
-                    <div class="d-flex justify-content-center gap-3 mt-3 flex-wrap">
-                        @foreach ($selectedSet as $key => $emoji)
-                            <label class="text-center cursor-pointer">
-                                <input type="radio" name="emoji_{{ $currentQuestionIndex }}"
-                                    value="{{ $key + 1 }}" class="d-none"
-                                    wire:click="nextQuestion({{ $currentQuestionIndex }}, {{ $key + 1 }})">
-                                <img src="{{ asset('survey-images/' . $emoji['img']) }}" alt="{{ $emoji['label'] }}"
-                                    width="55" style="cursor: pointer; transition: transform 0.2s ease;"
-                                    onmouseover="this.style.transform='scale(1.1)'"
-                                    onmouseout="this.style.transform='scale(1)'">
-                                <div class="small mt-1">{{ $emoji['label'] }}</div>
-                            </label>
-                        @endforeach
+                    <div class="nps5Rating4 nps{{ $selectedClass }}Rating4 ">
+                        <div class="survey_Content">
+                            <ul class="ratingList">
+                                @foreach ($selectedSet as $key => $emoji)
+                                    <li class="countNumber">
+                                        <input type="radio" name="count4"
+                                            id="count4-{{ $currentQuestionIndex }}-{{ $key }}">
+                                        <label for="count4-{{ $currentQuestionIndex }}-{{ $key }}"
+                                            wire:click="nextQuestion({{ $currentQuestionIndex }}, {{ $key + 1 }})"
+                                            style="cursor: pointer;">
+                                            <img src="{{ asset('survey-images/' . $emoji['img']) }}" alt=""
+                                                width="45">
+                                            <div class="number">
+                                                <h6>{{ $emoji['label'] }}</h6>
+                                            </div>
+                                        </label>
+                                    </li>
+                                @endforeach
+                            </ul>
+                            <div class="bottomBar">
+                                @for ($i = 1; $i <= count($selectedSet); $i++)
+                                    <span> </span>
+                                @endfor
+                            </div>
+                        </div>
                     </div>
                 @endif
             </div>
         </div>
+
 
         {{-- ============================================================= --}}
         {{-- RATING TYPE --}}
@@ -201,12 +242,12 @@
                         <input type="range" min="1" max="{{ $question['scale'] }}" wire:model="selectedRating"
                             class="form-range mt-0">
                         <span class="fw-bold">{{ $selectedRating ?? 1 }}</span>
-                        
+
                     </div>
                     <button type="button" wire:click="nextQuestion({{ $selectedRating ?? 1 }})"
-                            class="mt-4 px-4 py-2 orangeBtn">
-                            {{ __('Next') }}
-                        </button>
+                        class="mt-4 px-4 py-2 orangeBtn">
+                        {{ __('Next') }}
+                    </button>
                 </div>
 
                 {{-- ⭐ Stars --}}
