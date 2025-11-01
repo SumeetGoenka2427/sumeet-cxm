@@ -2601,6 +2601,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .device-controls .btn {
     color: #7a7a7a;
     border: 1px solid #e8e5e5;
+    border-right: 0;
     font-size: 14px;
     padding: 8px 20px;
     background-color: #fff;
@@ -2608,11 +2609,13 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     min-width: 60px;
     text-align: center;
 }
+.device-controls .btn:last-child {
+    border-right: 1px solid #e8e5e5;
+}
 
 .device-controls .btn.active {
     background-color: #004182;
     color: #fff;
-    border-color: #004182;
 }
 
 .device-controls .btn:first-child {
@@ -2622,7 +2625,10 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .device-controls .btn:last-child {
     border-radius: 0 4px 4px 0;
 }
-
+.device-controls .btn:focus{
+    outline: none;
+    border: 0;
+}
 .mcqQuestionPreview .cstmCheckbox {
     max-width: 350px;
     margin: auto;
@@ -2642,7 +2648,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 
 }
 
-.radioPreview .customRadioGroup label{
+.radioPreview .customRadioGroup label {
     font-size: 13px;
     font-weight: 500;
     color: #555 !important;
@@ -2681,23 +2687,29 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     height: 40px;
     background-color: #f4f5f7;
 }
-.starRatingPreview .fa-regular{
+
+.starRatingPreview .fa-regular {
     cursor: pointer;
 }
-.starRatingPreview .fa-regular:hover:before{
+
+.starRatingPreview .fa-regular:hover:before {
     font-weight: bold;
     line-height: 20px;
+}
+
+.iframe-simulator[wire:key="iframe-mobile"] {
+    .survey-content-area {
+        padding: 15px !important;
+    }
+
+    .iframe-simulator.cardBox {
+        padding: 10px;
+    }
 }
 
 @media (max-width:768px) {
     .ratimgs {
         display: none !important;
     }
-    .survey-content-area{
-        padding: 15px !important;
-    }
-    .iframe-simulator.cardBox{
-        padding: 10px;
-    }
-}
 
+}
