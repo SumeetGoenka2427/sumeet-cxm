@@ -17,7 +17,7 @@ class CreateSurvey extends Component
 {
     use WithFileUploads;
     public $selectedRating = null;
-
+public $selectedScore;
 
 
     public $surveyId;

@@ -28,50 +28,71 @@
 </header>
 
 <style>
-/* --- Survey Navigation Header Styles --- */
-.surveyNavHeader {
-    background-color: #f8f9fa; /* Light gray background */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    position: sticky;
-    top: 80px;
-}
-
-.surveyNavHeader .navList {
-    margin: 0 auto;
-    max-width: 1200px;
-}
-
-.surveyNavLink {
-    color: #555;
-    font-weight: 500;
-    text-decoration: none;
-    padding: 6px 10px;
-    border-bottom: 2px solid transparent;
-    transition: all 0.2s ease;
-}
-
-.surveyNavLink:hover {
-    color: #0d6efd; /* Bootstrap primary */
-    border-color: #0d6efd;
-}
-
-.surveyNavLink.active {
-    color: #0d6efd;
-    border-color: #0d6efd;
-    font-weight: 600;
-}
-
-/* Responsive (mobile) adjustments */
-@media (max-width: 768px) {
-    .surveyNavHeader nav {
-        flex-wrap: wrap;
-        gap: 0.75rem;
-        text-align: center;
+    /* --- Survey Navigation Header Styles --- */
+    .surveyNavHeader {
+        background-color: #f8f9fa;
+        /* Light gray background */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 60px;
+        z-index: 10
     }
+
+    .surveyNavHeader .navList {
+        margin: 0 auto;
+        max-width: 1200px;
+    }
+
     .surveyNavLink {
-        display: inline-block;
-        padding: 8px 5px;
-        font-size: 0.95rem;
+        color: #555;
+        font-weight: 500;
+        text-decoration: none;
+        padding: 6px 10px;
+        transition: all 0.2s ease;
+        position: relative;
     }
-}
+
+    .surveyNavLink::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #004182;
+        transition: width 0.3s ease;
+        width: 0;
+        margin: auto;
+    }
+
+    .surveyNavLink:hover {
+        color: #004182;
+        /* Bootstrap primary */
+    }
+
+    .surveyNavLink.active:after,
+    .surveyNavLink:hover:after {
+        width: 100%;
+    }
+
+    .surveyNavLink.active {
+        color: #004182;
+        border-color: #004182;
+        font-weight: 600;
+    }
+
+    /* Responsive (mobile) adjustments */
+    @media (max-width: 768px) {
+        .surveyNavHeader nav {
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            text-align: center;
+        }
+
+        .surveyNavLink {
+            display: inline-block;
+            padding: 8px 5px;
+            font-size: 0.95rem;
+        }
+    }
 </style>

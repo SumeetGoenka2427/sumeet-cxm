@@ -1,8 +1,8 @@
 <div class="" style="font-family: '{{ $survey['font'] }}'; color: {{ $survey['text_color'] }};">
     {{-- Iframe-Style Survey Preview --}}
     <div class="iframe-preview-section">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="fs-5 fw-bold mb-0 text-center">{{ __('Survey Preview') }}</h2>
+        <div class="d-flex justify-content-end align-items-center mb-3">
+            {{-- <h2 class="fs-5 fw-bold mb-0 text-center">{{ __('Survey Preview') }}</h2> --}}
 
             {{-- Device Size Controls --}}
             @if (!$onlyMobile)

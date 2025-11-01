@@ -105,10 +105,10 @@ img {
 
 .sideBar {
     position: fixed;
-    top: 60px;
+    top: 110px;
     left: 0;
     width: 260px;
-    height: calc(100% - 60px);
+    height: calc(100% - 110px);
     /* box-shadow: 4px 3px 6px #00000029; */
 
     z-index: 990;
@@ -2689,9 +2689,15 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     line-height: 20px;
 }
 
-@media (max-width:575px) {
+@media (max-width:768px) {
     .ratimgs {
         display: none !important;
+    }
+    .survey-content-area{
+        padding: 15px !important;
+    }
+    .iframe-simulator.cardBox{
+        padding: 10px;
     }
 }
 
