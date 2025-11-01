@@ -86,18 +86,18 @@
                 @if ($design === 'stars')
                     <div class="d-flex justify-content-center rating star-rating gap-2  starRatingPreview">
                         @for ($i = 1; $i <= $scale; $i++)
-                        <span class="fs-4">
-                            <i class="fa-regular fa-star fs-4 text-warning cursor-pointer"
-                                wire:click="nextQuestion({{ $currentQuestionIndex }}, {{ $i }})"
-                                style="{{ isset($question['selected']) && $question['selected'] >= $i ? 'color:#ffc107;' : '' }}">
-                            </i>
+                            <span class="fs-4">
+                                <i class="fa-regular fa-star fs-4 text-warning cursor-pointer"
+                                    wire:click="nextQuestion({{ $currentQuestionIndex }}, {{ $i }})"
+                                    style="{{ isset($question['selected']) && $question['selected'] >= $i ? 'color:#ffc107;' : '' }}">
+                                </i>
                             </span>
                         @endfor
                     </div>
 
                     {{-- 🔘 BUTTON DESIGN --}}
                 @elseif ($design === 'buttons')
-                    <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+                    <div class="d-flex flex-wrap justify-content-center gap-2 mt-2 csatButton">
                         @for ($i = 1; $i <= $scale; $i++)
                             @php
                                 $color = '#e5e7eb';
@@ -186,7 +186,7 @@
                 <div class="button-rating d-flex justify-content-center gap-2">
                     @foreach (range(1, $question['scale']) as $score)
                         <button type="button" wire:click="nextQuestion({{ $score }})"
-                            class="px-3 py-2 rounded border  {{ ($selectedRating ?? 0) == $score ? 'bg-primary text-white' : 'bg-white' }}">
+                            class="px-3 py-2 rounded border  {{ ($selectedRating ?? 0) == $score ? 'bg-primary text-white' : '' }}">
                             {{ $score }}
                         </button>
                     @endforeach
@@ -194,23 +194,27 @@
 
                 {{-- 🎚️ Slider --}}
             @elseif ($question['design'] === 'slider')
-                <div class="slider-rating d-flex flex-column align-items-center gap-2">
-                    <label class="mb-2 font-medium">{{ __('Select Rating') }}:</label>
-                    <input type="range" min="1" max="{{ $question['scale'] }}" wire:model="selectedRating"
-                        class="form-range w-50">
-                    <span class="fw-bold">{{ $selectedRating ?? 1 }}</span>
+                <div class="slider-rating ">
+                    <label class="mb-2 font-medium text-start">{{ __('Select Rating') }}:</label>
+                    <div class="slider-rating d-flex align-items-center gap-3">
+
+                        <input type="range" min="1" max="{{ $question['scale'] }}" wire:model="selectedRating"
+                            class="form-range mt-0">
+                        <span class="fw-bold">{{ $selectedRating ?? 1 }}</span>
+                        
+                    </div>
                     <button type="button" wire:click="nextQuestion({{ $selectedRating ?? 1 }})"
-                        class="mt-2 px-4 py-2 bg-success text-white rounded hover:bg-success-dark transition">
-                        {{ __('Next') }}
-                    </button>
+                            class="mt-4 px-4 py-2 orangeBtn">
+                            {{ __('Next') }}
+                        </button>
                 </div>
 
                 {{-- ⭐ Stars --}}
             @elseif ($question['design'] === 'stars')
                 <div class="star-rating d-flex justify-content-center gap-2">
                     @foreach (range(1, $question['scale']) as $score)
-                        <span wire:click="nextQuestion({{ $score }})" class="fs-4 text-warning starRatingPreview"
-                            style="cursor:pointer;">
+                        <span wire:click="nextQuestion({{ $score }})"
+                            class="fs-4 text-warning starRatingPreview" style="cursor:pointer;">
                             {!! ($selectedRating ?? 0) >= $score ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>' !!}
                         </span>
                     @endforeach
@@ -243,14 +247,14 @@
                             </button>
                         @endif
                         @if ($score >= 7)
-                        @php
-                            $color = $score <= 8 ? '#facc15' : '#22c55e';
-                        @endphp
-                        <button type="button" wire:click="nextQuestion({{ $score }})"
-                            style="padding:0.5rem 1rem; border-radius:0.5rem; background:{{ $color }}; color:white; border:none; cursor:pointer;">
-                            {{ $score }}
-                        </button>
-                    @endif
+                            @php
+                                $color = $score <= 8 ? '#facc15' : '#22c55e';
+                            @endphp
+                            <button type="button" wire:click="nextQuestion({{ $score }})"
+                                style="padding:0.5rem 1rem; border-radius:0.5rem; background:{{ $color }}; color:white; border:none; cursor:pointer;">
+                                {{ $score }}
+                            </button>
+                        @endif
                     @endforeach
                 </div>
 

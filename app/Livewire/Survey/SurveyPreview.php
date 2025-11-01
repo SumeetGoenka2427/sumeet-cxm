@@ -24,7 +24,7 @@ class SurveyPreview extends Component
     public string $selectedLanguage = 'en';
     public $showQuestions = false;
 
-    public $previewDevice = 'desktop';
+    public $previewDevice = 'mobile';
     public $previewWidth = '100%';
     public $previewHeight = '600px';
     public $previewMaxWidth = '1200px';
@@ -94,6 +94,7 @@ class SurveyPreview extends Component
         }
 
         $this->loadQuestions();
+        $this->setPreviewDevice('mobile');
         $this->theme = SurveyThemingSetting::where('survey_id', $this->survey_id)->first();
     }
 
