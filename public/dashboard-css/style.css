@@ -2601,6 +2601,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .device-controls .btn {
     color: #7a7a7a;
     border: 1px solid #e8e5e5;
+    border-right: 0;
     font-size: 14px;
     padding: 8px 20px;
     background-color: #fff;
@@ -2609,10 +2610,13 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     text-align: center;
 }
 
+.device-controls .btn:last-child {
+    border-right: 1px solid #e8e5e5;
+}
+
 .device-controls .btn.active {
     background-color: #004182;
     color: #fff;
-    border-color: #004182;
 }
 
 .device-controls .btn:first-child {
@@ -2621,6 +2625,11 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 
 .device-controls .btn:last-child {
     border-radius: 0 4px 4px 0;
+}
+
+.device-controls .btn:focus {
+    outline: none;
+    border: 0;
 }
 
 .mcqQuestionPreview .cstmCheckbox {
@@ -2642,7 +2651,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 
 }
 
-.radioPreview .customRadioGroup label{
+.radioPreview .customRadioGroup label {
     font-size: 13px;
     font-weight: 500;
     color: #555 !important;
@@ -2681,23 +2690,76 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     height: 40px;
     background-color: #f4f5f7;
 }
-.starRatingPreview .fa-regular{
+
+.starRatingPreview .fa-regular {
     cursor: pointer;
 }
-.starRatingPreview .fa-regular:hover:before{
+
+.starRatingPreview .fa-regular:hover:before {
     font-weight: bold;
     line-height: 20px;
 }
+
+.iframe-mobile .pt-md-5 {
+    padding-top: 20px !important;
+}
+.iframe-mobile .survey-content-area {
+    padding: 15px 0 !important;
+}
+.iframe-mobile .rating-circle .bottomLagend span{
+    font-size: 12px;
+}
+.iframe-mobile .bg-light.p-3.py-5{
+    padding: 13px !important;
+}
+.iframe-mobile .starRatingPreview span i,
+.iframe-mobile .star-rating span{
+font-size: 18px !important;
+}
+.iframe-simulator.cardBox {
+    padding: 10px;
+}
+
+
+.iframe-mobile .npsRating1 .countNumber label img {
+        max-width: 25px;
+    }
+
+.iframe-mobile  .npsRating1 .countNumber b {
+        font-size: 10px;
+    }
+
+.iframe-mobile  .npsRating1 .bottomLagend span {
+        min-height: 60px;
+        font-size: 10px;
+    }
+
+.iframe-mobile .npsRating1 .ratingList>li {
+        padding-top: 13px;
+    }
+
+.iframe-mobile .npsRating1 .ratingList>li::after {
+        height: calc(100% - 19px);
+    }
+
+.iframe-mobile .npsRating1 .countNumber figure {
+        margin-bottom: 13px;
+}
+.iframe-mobile .topRating ,
+.iframe-mobile .button-rating{
+    gap: 2px !important;
+}
+.iframe-mobile .csatButton button, 
+.iframe-mobile .topRating button, 
+.iframe-mobile .button-rating button{
+        padding: 5px 10px !important;
+    font-size: 12px !important;
+}
+
 
 @media (max-width:768px) {
     .ratimgs {
         display: none !important;
     }
-    .survey-content-area{
-        padding: 15px !important;
-    }
-    .iframe-simulator.cardBox{
-        padding: 10px;
-    }
-}
 
+}

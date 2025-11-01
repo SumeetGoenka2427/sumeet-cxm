@@ -27,7 +27,7 @@
 
         {{-- Preview Container --}}
         <div class="preview-container" style="display: flex; justify-content: center; margin: 0 auto;">
-            <div class="iframe-simulator cardBox" wire:key="iframe-{{ $previewDevice }}"
+            <div class="iframe-simulator cardBox iframe-{{ $previewDevice }}" wire:key="iframe-{{ $previewDevice }}"
                 style="
             width: {{ $previewWidth }};
             max-width: {{ $previewMaxWidth }};

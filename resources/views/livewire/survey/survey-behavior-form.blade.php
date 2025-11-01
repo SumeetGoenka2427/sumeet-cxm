@@ -66,7 +66,7 @@
 
                         <div class="mb-3">
                             <label class="form-label">Survey Validity (Days)</label>
-                            <input type="number" wire:model="validity_days" class="form-control" placeholder="e.g. 30">
+                            <input type="number" wire:model="validity_days" class="form-control" placeholder="e.g. 7">
                         </div>
 
                         <div class="d-flex align-items-center justify-content-between">
@@ -77,7 +77,7 @@
 
                         @if ($dedupe_enabled)
                             <label class="form-label mt-2">Deduplication Period (Days)</label>
-                            <input type="number" wire:model="dedupe_days" class="form-control" placeholder="e.g. 7">
+                            <input type="number" wire:model="dedupe_days" class="form-control" placeholder="e.g. 30">
                         @endif
                     </div>
                 </div>
