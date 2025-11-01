@@ -122,11 +122,11 @@
                                     <i class="fas fa-grip-vertical"></i>
                                 </div> --}}
                                     </h5>
-                                    <button type="button" class="mt-0 btn btn-sm bg-white text-danger"
-                                        wire:click="removeQuestion({{ $index }}, {{ $question['id'] ?? null }})"
-                                        title="Remove {{ Str::title($question['type']) }}">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
+                                        <button type="button" class="mt-0 btn btn-sm bg-white text-danger"
+                                            wire:click="removeQuestion({{ $index }}, {{ $question['id']  }})"
+                                            title="Remove {{ Str::title($question['type']) }}">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
                                 </div>
 
                                 <textarea class="form-control mb-3 @error('questions.' . $index . '.question_text') is-invalid @enderror"
@@ -699,7 +699,7 @@
     </div>
 
     <!-- Include Sortable.js -->
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    {{-- <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 
     <script>
         document.addEventListener('livewire:load', function() {
@@ -719,7 +719,7 @@
             `;
             document.head.appendChild(style);
         });
-    </script>
+    </script> --}}
     @push('scripts')
         <script>
             function handleQuestionDrop(event) {

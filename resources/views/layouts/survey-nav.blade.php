@@ -1,26 +1,26 @@
 <header class="surveyNavHeader">
     <nav class="d-flex flex-wrap justify-content-center align-items-center gap-4 navList py-2 border-bottom">
-        <a href="{{ route('create-survey', ['surveyId' => $surveyId]) }}"
+        <a href="{{ route('create-survey', ['surveyId' => $surveyId]) }}" wire:navigate
             class="surveyNavLink {{ Route::is('create-survey') ? 'active' : '' }}">
             Create Survey
         </a>
-        <a href="{{ route('survey.theming', ['surveyId' => $surveyId]) }}"
+        <a href="{{ route('survey.theming', ['surveyId' => $surveyId]) }}" wire:navigate
             class="surveyNavLink {{ Route::is('survey.theming') ? 'active' : '' }}">
             Survey Theme
         </a>
-        <a href="{{ route('survey.behavior', ['surveyId' => $surveyId]) }}"
+        <a href="{{ route('survey.behavior', ['surveyId' => $surveyId]) }}" wire:navigate
             class="surveyNavLink {{ Route::is('survey.behavior') ? 'active' : '' }}">
             Survey Behavior
         </a>
-        <a href="{{ route('survey-add-logic', ['surveyId' => $surveyId]) }}"
+        <a href="{{ route('survey-add-logic', ['surveyId' => $surveyId]) }}" wire:navigate
             class="surveyNavLink {{ Route::is('survey-add-logic') ? 'active' : '' }}">
             Survey Add Logic
         </a>
-        <a href="{{ route('survey-language', ['surveyId' => $surveyId]) }}"
+        <a href="{{ route('survey-language', ['surveyId' => $surveyId]) }}" wire:navigate
             class="surveyNavLink {{ Route::is('survey-language') ? 'active' : '' }}">
             Survey Language
         </a>
-        <a href="{{ route('survey-metadata', ['surveyId' => $surveyId]) }}"
+        <a href="{{ route('survey-metadata', ['surveyId' => $surveyId]) }}" wire:navigate
             class="surveyNavLink {{ Route::is('survey-metadata') ? 'active' : '' }}">
             Survey Metadata
         </a>

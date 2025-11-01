@@ -17,12 +17,13 @@ class CreateSurvey extends Component
 {
     use WithFileUploads;
     public $selectedRating = null;
-public $selectedScore;
+    public $selectedScore;
 
 
     public $surveyId;
+    public $survey;
     public $surveyName;
-    public $togglePreview = true;
+    public $togglePreview = false;
     public $questions = [];
     public string $fontColor = '#000000';
     public string $font = 'Arial';
@@ -58,13 +59,16 @@ public $selectedScore;
     {
         $this->surveyId = $surveyId;
 
-        $survey = Survey::with('questions.options')->findOrFail($surveyId);
-        $this->surveyName = $survey->name;
-        $this->font = $survey->font ?? 'Arial';
-        $this->fontColor = $survey->text_color ?? '#000000';
-        $this->buttonColor = $survey->button_color ?? '#007bff';
-
-        $this->questions = $survey->questions->map(function ($question) {
+        $this->survey = Survey::with('questions.options')->findOrFail($surveyId);
+        $this->surveyName = $this->survey->name;
+        $this->font =  $this->survey->font ?? 'Arial';
+        $this->fontColor =  $this->survey->text_color ?? '#000000';
+        $this->buttonColor =  $this->survey->button_color ?? '#007bff';
+        $this->loadQuestions();
+    }
+    public function loadQuestions()
+    {
+        $this->questions =  $this->survey->questions->map(function ($question) {
             $q = [
                 'id' => $question->id,
                 'type' => $question->type,
@@ -140,7 +144,6 @@ public $selectedScore;
             return $q;
         })->toArray();
     }
-
 
     public function updateSurveyStyles($data)
     {
@@ -244,7 +247,7 @@ public $selectedScore;
         }
 
         unset($this->questions[$index]);
-        $this->questions = array_values($this->questions);
+    
     }
 
     public function addOption($questionIndex)
