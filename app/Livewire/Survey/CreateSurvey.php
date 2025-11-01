@@ -17,12 +17,10 @@ class CreateSurvey extends Component
 {
     use WithFileUploads;
     public $selectedRating = null;
-public $selectedScore;
-
-
+    public $selectedScore;
     public $surveyId;
     public $surveyName;
-    public $togglePreview = true;
+    public $togglePreview = false;
     public $questions = [];
     public string $fontColor = '#000000';
     public string $font = 'Arial';

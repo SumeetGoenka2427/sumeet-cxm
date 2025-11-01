@@ -34,7 +34,7 @@ class SurveyThemingForm extends Component
         $settings = SurveyThemingSetting::where('survey_id', $surveyId)->first();
 
         if ($settings) {
-            $this->fill($settings->toArray());
+            $this->fill(collect($settings->toArray())->except('logo')->toArray());
             $this->existing_logo = $settings->logo ?? null;
         }
     }
@@ -71,15 +71,10 @@ class SurveyThemingForm extends Component
 
             $validated = $this->validate($rules);
 
-            // if ($this->logo) {
-            //     try {
-            //         $path = $this->logo->store('logos', 'public');
-            //         $validated['logo'] = $path;
-            //     } catch (\Exception $uploadError) {
-            //         $this->js("toastr.error('Logo upload failed. Please try again.')");
-            //         return;
-            //     }
-            // }
+            if ($this->logo instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile) {
+                $path = $this->logo->store('logos', 'public');
+                $validated['logo'] = $path;
+            }
 
             $data = collect($validated)->except('surveyId')->toArray();
 
