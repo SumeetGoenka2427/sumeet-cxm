@@ -10,7 +10,7 @@
         </a>
         <a href="{{ route('survey.behavior', ['surveyId' => $surveyId]) }}" wire:navigate
             class="surveyNavLink {{ Route::is('survey.behavior') ? 'active' : '' }}">
-            Survey Behavior
+            Survey Setting
         </a>
         <a href="{{ route('survey-add-logic', ['surveyId' => $surveyId]) }}" wire:navigate
             class="surveyNavLink {{ Route::is('survey-add-logic') ? 'active' : '' }}">

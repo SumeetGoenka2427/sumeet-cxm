@@ -1,0 +1,64 @@
+[2025-11-01 11:01:29] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surevycxm-main.dev/create-survey/Ng== 609 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surevycxm-main.dev/create-survey/Ng==:609:22 {"url":"https://surevycxm-main.dev/create-survey/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:01:28.091Z"} 
+[2025-11-01 11:01:29] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surevycxm-main.dev/create-survey/Ng== 609 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surevycxm-main.dev/create-survey/Ng==:609:22 {"url":"https://surevycxm-main.dev/create-survey/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:01:28.091Z"} 
+[2025-11-01 11:01:29] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surevycxm-main.dev/create-survey/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:01:28.093Z"} 
+[2025-11-01 11:09:04] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surevycxm-main.dev/create-survey/Ng== 609 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surevycxm-main.dev/create-survey/Ng==:609:22 {"url":"https://surevycxm-main.dev/create-survey/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:09:03.861Z"} 
+[2025-11-01 11:09:04] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surevycxm-main.dev/create-survey/Ng== 609 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surevycxm-main.dev/create-survey/Ng==:609:22 {"url":"https://surevycxm-main.dev/create-survey/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:09:03.861Z"} 
+[2025-11-01 11:09:04] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surevycxm-main.dev/create-survey/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:09:03.865Z"} 
+[2025-11-01 11:09:23] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surevycxm-main.dev/survey-behavior/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:09:23.131Z"} 
+[2025-11-01 11:22:11] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surevycxm-main.dev/survey-behavior/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:22:10.604Z"} 
+[2025-11-01 11:22:16] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surevycxm-main.dev/create-survey/Ng== 609 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surevycxm-main.dev/create-survey/Ng==:609:22 {"url":"https://surevycxm-main.dev/create-survey/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:22:16.415Z"} 
+[2025-11-01 11:22:16] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surevycxm-main.dev/create-survey/Ng== 609 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at https://surevycxm-main.dev/create-survey/Ng==:609:22 {"url":"https://surevycxm-main.dev/create-survey/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:22:16.415Z"} 
+[2025-11-01 11:22:16] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surevycxm-main.dev/create-survey/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:22:16.434Z"} 
+[2025-11-01 11:24:50] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surevycxm-main.dev/survey-theming/Ng==?","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:24:50.353Z"} 
+[2025-11-01 11:25:10] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surevycxm-main.dev/survey-theming/Ng==?","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:25:09.606Z"} 
+[2025-11-01 11:25:37] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surevycxm-main.dev/create-survey/Ng== 15 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at <anonymous>:15:22
+    at swapCurrentPageWithNewHtml (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7754:19)
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7949:11
+    at preventAlpineFromPickingUpDomChanges (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:8026:5)
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7939:9
+    at prefetches.<computed>.whenFinished (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7484:9)
+    at storeThePrefetchedHtmlForWhenALinkIsClicked (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7468:11)
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7917:11
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7460:7
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7447:7 {"url":"https://surevycxm-main.dev/create-survey/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:25:37.410Z"} 
+[2025-11-01 11:25:37] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surevycxm-main.dev/create-survey/Ng== 15 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at <anonymous>:15:22
+    at swapCurrentPageWithNewHtml (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7754:19)
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7949:11
+    at preventAlpineFromPickingUpDomChanges (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:8026:5)
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7939:9
+    at prefetches.<computed>.whenFinished (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7484:9)
+    at storeThePrefetchedHtmlForWhenALinkIsClicked (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7468:11)
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7917:11
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7460:7
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7447:7 {"url":"https://surevycxm-main.dev/create-survey/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:25:37.410Z"} 
+[2025-11-01 11:25:45] local.WARNING: Detected multiple instances of Alpine running {"url":"https://surevycxm-main.dev/survey-add-logic/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:25:44.822Z"} 
+[2025-11-01 11:25:49] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surevycxm-main.dev/create-survey/Ng== 15 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at <anonymous>:15:22
+    at swapCurrentPageWithNewHtml (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7754:19)
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7949:11
+    at preventAlpineFromPickingUpDomChanges (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:8026:5)
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7939:9
+    at getPretchedHtmlOr (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7478:14)
+    at fetchHtmlOrUsePrefetchedHtml (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:8020:5)
+    at navigateTo (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7933:7)
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7927:11
+    at HTMLAnchorElement.handler4 (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7386:11) {"url":"https://surevycxm-main.dev/create-survey/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:25:49.153Z"} 
+[2025-11-01 11:25:49] local.ERROR: Uncaught TypeError: Cannot read properties of null (reading 'addEventListener') https://surevycxm-main.dev/create-survey/Ng== 15 22 TypeError Cannot read properties of null (reading 'addEventListener') TypeError: Cannot read properties of null (reading 'addEventListener')
+    at <anonymous>:15:22
+    at swapCurrentPageWithNewHtml (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7754:19)
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7949:11
+    at preventAlpineFromPickingUpDomChanges (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:8026:5)
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7939:9
+    at getPretchedHtmlOr (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7478:14)
+    at fetchHtmlOrUsePrefetchedHtml (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:8020:5)
+    at navigateTo (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7933:7)
+    at https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7927:11
+    at HTMLAnchorElement.handler4 (https://surevycxm-main.dev/livewire/livewire.js?id=df3a17f2:7386:11) {"url":"https://surevycxm-main.dev/create-survey/Ng==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","timestamp":"2025-11-01T11:25:49.153Z"} 
