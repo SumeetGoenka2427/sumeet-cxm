@@ -28,6 +28,7 @@ class AddLogic extends Component
     public $logicToDelete = null;
     public $tableLightQuestion = null;
     public $logicQuestions = [];
+    public array $selectedRatingGroups = [];
 
     // Add All functionality
     public $addAllChecked = false;
@@ -40,18 +41,17 @@ class AddLogic extends Component
         $this->surveyId = $surveyId;
 
         $this->questions = Question::where('survey_id', $surveyId)
-            ->whereIn('type', ['nps', 'radio'])
+            ->whereIn('type', ['nps', 'radio', 'csat', 'ces', 'rating', 'mcq'])
             ->get();
         if ($this->questions->isNotEmpty()) {
             $this->currentQuestion = $this->questions->first();
-            if ($this->currentQuestion->type === 'radio') {
+            if (in_array($this->currentQuestion->type, ['radio', 'mcq'])) {
                 $this->options = Option::where('question_id', $this->currentQuestion->id)->get();
             }
             $this->loadLogicQuestionList();
             $this->loadTable();
         }
     }
-
 
     public function loadLogicData()
     {
@@ -60,12 +60,14 @@ class AddLogic extends Component
             ->get()
             ->toArray();
     }
+
     public function loadTable()
     {
         $this->questionIndex = SurveyQuestionLogic::with(['nextQuestion', 'question', 'option'])->where('survey_id',  $this->surveyId)
             ->get();
         $this->tableLightQuestion =  $this->currentQuestion->id;
     }
+
     public function loadQuestion()
     {
         $this->resetLogicState();
@@ -106,13 +108,11 @@ class AddLogic extends Component
         $this->nextQuestionsListing = Question::where('survey_id', $this->surveyId)->get();
     }
 
-
     public function loadLogicQuestion($optionText = null, $type = null)
     {
         $this->selectedOptionText = $optionText;
         $normalQuestionIds = collect($this->questionIndex)->pluck('question_id')->toArray();
         $logicQuestionIds = collect($this->questionIndex)->pluck('next_question_id')->toArray();
-     
 
         $this->nextQuestionsListing = Question::where('survey_id', $this->surveyId)
             ->whereNot('id', $this->currentQuestion->id)
@@ -122,12 +122,11 @@ class AddLogic extends Component
         $this->logicQuestion = true;
     }
 
-
-
     public function submitLogic()
     {
-        $option = $this->currentQuestion->type === 'radio' ? $this->selectedOptionId : $this->selectedOptionText;
-       
+        $option = in_array($this->currentQuestion->type, ['radio', 'mcq'])
+            ? $this->selectedOptionId
+            : $this->selectedOptionText;
 
         SurveyQuestionLogic::create(
             [
@@ -171,6 +170,20 @@ class AddLogic extends Component
     /**
      * Submit logic for all options
      */
+
+    public function selectRatingGroup($values, $label, $type)
+    {
+        if (in_array($label, $this->selectedRatingGroups)) {
+            $this->selectedRatingGroups = array_diff($this->selectedRatingGroups, [$label]);
+        } else {
+            $this->selectedRatingGroups[] = $label;
+        }
+
+        $this->selectedOptionText = $label;
+        $this->currentQuestion->type = $type;
+        $this->logicQuestion = true;
+    }
+
     public function submitAddAllLogic()
     {
         if (!$this->selectedAllLogicQuestion || $this->selectAllRequired === null) {
@@ -178,42 +191,47 @@ class AddLogic extends Component
             return;
         }
 
-        $createdCount = 0;
-        $skippedCount = 0;
         $triggerOptions = [];
 
-        // Handle different question types
-        if ($this->currentQuestion->type === 'radio') {
-            if (!$this->options || $this->options->isEmpty()) {
-                $this->js("toastr.warning('No options available for this question.')");
-                return;
-            }
+        switch ($this->currentQuestion->type) {
+            case 'radio':
+            case 'mcq':
+                if ($this->options && $this->options->isNotEmpty()) {
+                    foreach ($this->options as $opt) {
+                        $triggerOptions[] = ['value' => $opt->id, 'label' => $opt->option];
+                    }
+                }
+                break;
 
-            // For radio questions, use actual option IDs
-            foreach ($this->options as $option) {
-                $triggerOptions[] = [
-                    'value' => $option->id,
-                    'label' => $option->option
+            case 'nps':
+                $triggerOptions = [
+                    ['value' => 'Promoter(9-10)', 'label' => 'Promoter (9-10)'],
+                    ['value' => 'Passive(7-8)', 'label' => 'Passive (7-8)'],
+                    ['value' => 'Detractor(0-6)', 'label' => 'Detractor (0-6)'],
                 ];
-            }
-        } elseif ($this->currentQuestion->type === 'nps') {
-            // For NPS questions, use predefined categories
-            $triggerOptions = [
-                ['value' => 'Promoter(9-10)', 'label' => 'Promoter (9-10)'],
-                ['value' => 'Passive(7-8)', 'label' => 'Passive (7-8)'],
-                ['value' => 'Detractor(0-6)', 'label' => 'Detractor (0-6)']
-            ];
+                break;
+
+            case 'csat':
+            case 'ces':
+            case 'rating':
+                $scale = (int)($this->currentQuestion->scale ?? 5);
+                for ($i = 1; $i <= $scale; $i++) {
+                    $triggerOptions[] = ['value' => (string)$i, 'label' => "Rating {$i}"];
+                }
+                break;
         }
 
+        $createdCount = 0;
+        $skippedCount = 0;
+
         foreach ($triggerOptions as $triggerOption) {
-            // Check if logic already exists for this option
-            $existingLogic = SurveyQuestionLogic::where('survey_id', $this->surveyId)
+            $exists = SurveyQuestionLogic::where('survey_id', $this->surveyId)
                 ->where('question_id', $this->currentQuestion->id)
                 ->where('trigger_option', $triggerOption['value'])
                 ->where('next_question_id', $this->selectedAllLogicQuestion)
                 ->first();
 
-            if (!$existingLogic) {
+            if (!$exists) {
                 SurveyQuestionLogic::create([
                     'survey_id' => $this->surveyId,
                     'question_id' => $this->currentQuestion->id,
@@ -227,19 +245,16 @@ class AddLogic extends Component
             }
         }
 
-        if ($createdCount > 0) {
-            $questionType = $this->currentQuestion->type === 'nps' ? 'NPS categories' : 'options';
-            $this->js("toastr.success('Logic saved for {$createdCount} {$questionType} successfully.')");
-        }
+        if ($createdCount > 0)
+            $this->js("toastr.success('Logic added for {$createdCount} options successfully.')");
 
-        if ($skippedCount > 0) {
-            $questionType = $this->currentQuestion->type === 'nps' ? 'NPS categories' : 'options';
-            $this->js("toastr.info('{$skippedCount} {$questionType} already had logic rules and were skipped.')");
-        }
+        if ($skippedCount > 0)
+            $this->js("toastr.info('{$skippedCount} options already had logic and were skipped.')");
 
         $this->loadTable();
         $this->resetAddAllState();
     }
+
 
     /**
      * Reset Add All state
@@ -251,10 +266,10 @@ class AddLogic extends Component
         $this->selectedAllLogicQuestion = null;
         $this->selectAllRequired = null;
     }
+
     protected $listeners = [
         'deleteConfirmed' => 'deleteLogic'
     ];
-
 
     public function confirmDelete($logicId)
     {

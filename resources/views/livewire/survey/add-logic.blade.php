@@ -128,6 +128,167 @@
                             @endforeach
                         </div>
                     @endif
+
+                    @if (!empty($currentQuestion) && in_array($currentQuestion->type, ['csat', 'ces', 'rating']))
+                        @php
+                            $scale = (int) ($currentQuestion->scale ?? 5);
+                            $typeLabel = strtoupper($currentQuestion->type);
+
+                            // Define scale labels and sentiment groups
+                            $ratingGroups = [];
+
+                            switch ($scale) {
+                                case 2:
+                                    $ratingGroups = [
+                                        ['label' => 'Negative (Disagree)', 'values' => [1], 'color' => 'danger'],
+                                        ['label' => 'Positive (Agree)', 'values' => [2], 'color' => 'success'],
+                                    ];
+                                    break;
+
+                                case 3:
+                                    $ratingGroups = [
+                                        ['label' => 'Negative', 'values' => [1], 'color' => 'danger'],
+                                        ['label' => 'Neutral', 'values' => [2], 'color' => 'warning'],
+                                        ['label' => 'Positive', 'values' => [3], 'color' => 'success'],
+                                    ];
+                                    break;
+
+                                case 5:
+                                    $ratingGroups = [
+                                        ['label' => 'Negative', 'values' => [1, 2], 'color' => 'danger'],
+                                        ['label' => 'Neutral', 'values' => [3], 'color' => 'warning'],
+                                        ['label' => 'Positive', 'values' => [4, 5], 'color' => 'success'],
+                                    ];
+                                    break;
+
+                                case 7:
+                                    $ratingGroups = [
+                                        ['label' => 'Negative', 'values' => [1, 2, 3], 'color' => 'danger'],
+                                        ['label' => 'Neutral', 'values' => [4], 'color' => 'warning'],
+                                        ['label' => 'Positive', 'values' => [5, 6, 7], 'color' => 'success'],
+                                    ];
+                                    break;
+                                case 10:
+                                    $ratingGroups = [
+                                        ['label' => 'Negative', 'values' => [1, 2, 3, 4, 5, 6], 'color' => 'danger'],
+                                        ['label' => 'Neutral', 'values' => [7, 8], 'color' => 'warning'],
+                                        ['label' => 'Positive', 'values' => [9, 10], 'color' => 'success'],
+                                    ];
+                                    break;
+
+                                default:
+                                    // fallback for any scale (acts like 5-point)
+                                    $ratingGroups = [
+                                        ['label' => 'Negative', 'values' => [1, 2], 'color' => 'danger'],
+                                        ['label' => 'Passive', 'values' => [3], 'color' => 'warning'],
+                                        ['label' => 'Positive', 'values' => [4, 5], 'color' => 'success'],
+                                    ];
+                                    break;
+                            }
+                        @endphp
+
+                        <div class="text-center mb-3">
+                            <span class="badge bg-primary">{{ $typeLabel }} Scale ({{ $scale }})</span>
+                        </div>
+
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            @foreach ($ratingGroups as $group)
+                                @php
+                                    $groupValue = implode(',', $group['values']);
+                                @endphp
+                                <div class="card border-{{ $group['color'] }}" style="min-width: 180px;">
+                                    <div class="card-body text-center">
+                                        <input type="checkbox" class="form-check-input mb-2"
+                                            id="rating_{{ $group['label'] }}" value="{{ $groupValue }}"
+                                            wire:click="selectRatingGroup('{{ $groupValue }}', '{{ $group['label'] }}', '{{ $currentQuestion->type }}')"
+                                            {{ in_array($group['label'], $selectedRatingGroups ?? []) ? 'checked' : '' }}>
+                                        <label for="rating_{{ $group['label'] }}">
+                                            <h5 class="text-{{ $group['color'] }}">{{ $group['label'] }}</h5>
+                                            <small class="text-muted">Values: {{ $groupValue }}</small>
+                                        </label>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+
+                        {{-- Add-All Checkbox Section --}}
+                        <div class="d-flex justify-content-center mt-4">
+                            <div class="card add-all-card" style="max-width: 400px;">
+                                <div class="card-body text-center">
+                                    <div class="form-check d-inline-block">
+                                        <input class="form-check-input add-all-checkbox" type="checkbox"
+                                            id="addAllCheckbox_{{ $currentQuestion->id }}"
+                                            wire:model.live="addAllChecked" wire:change="toggleAddAll">
+                                        <label class="form-check-label fw-bold text-info"
+                                            for="addAllCheckbox_{{ $currentQuestion->id }}">
+                                            <i class="fas fa-list-check me-2"></i>Add Logic for All Rating Categories
+                                        </label>
+                                    </div>
+                                    <div class="mt-2">
+                                        <small class="text-muted">
+                                            Check this to apply the same logic rule to all rating categories
+                                            (Negative, Passive, Positive — depending on scale {{ $scale }}).
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
+                    @if (!empty($currentQuestion) && $currentQuestion->type === 'mcq')
+                        <div class="d-flex justify-content-center">
+                            <div class="w-100" style="max-width: 500px;">
+                                <div class="row g-3">
+                                    @if (!empty($options) && count($options))
+                                        @foreach ($options as $index => $data)
+                                            <div class="col-6">
+                                                <div class="form-check p-3 text-center border rounded h-100 option-card
+                                {{ in_array($data->id, (array) $selectedOptionId) ? 'bg-primary text-white' : 'bg-light' }}"
+                                                    wire:key="option-{{ $currentQuestion->id }}-{{ $data->id }}"
+                                                    wire:click="$toggle('selectedOptionId.{{ $data->id }}')"
+                                                    style="cursor: pointer;">
+                                                    <input class="form-check-input d-none" type="checkbox"
+                                                        id="option{{ $currentQuestion->id }}_{{ $index }}"
+                                                        name="selectedOption[]" value="{{ $data->id }}"
+                                                        {{ in_array($data->id, (array) $selectedOptionId) ? 'checked' : '' }}>
+                                                    <label class="form-check-label"
+                                                        for="option{{ $currentQuestion->id }}_{{ $index }}">
+                                                        {{ $index + 1 }}. {{ $data->option }}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    @else
+                                        <div class="text-center text-muted">No options available.</div>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Add-All Checkbox Section --}}
+                        <div class="d-flex justify-content-center mt-4">
+                            <div class="card add-all-card" style="max-width: 400px;">
+                                <div class="card-body text-center">
+                                    <div class="form-check d-inline-block">
+                                        <input class="form-check-input add-all-checkbox" type="checkbox"
+                                            id="addAllCheckbox_{{ $currentQuestion->id }}"
+                                            wire:model.live="addAllChecked" wire:change="toggleAddAll">
+                                        <label class="form-check-label fw-bold text-info"
+                                            for="addAllCheckbox_{{ $currentQuestion->id }}">
+                                            <i class="fas fa-list-check me-2"></i>Add Logic for All MCQ Options
+                                        </label>
+                                    </div>
+                                    <div class="mt-2">
+                                        <small class="text-muted">
+                                            Check this to apply the same logic rule to all multiple-choice options.
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
+
                 </div>
 
                 {{-- Unified Logic Question Selection --}}
@@ -237,7 +398,8 @@
                                         <td class="text-center border">
                                             {{ $data->option->option ?? $data->trigger_option }}
                                         </td>
-                                        <td class="text-center border">{{ $data->nextQuestion->question ?? null }}</td>
+                                        <td class="text-center border">{{ $data->nextQuestion->question ?? null }}
+                                        </td>
                                         <td class="text-center border">
                                             @if ($data->is_required)
                                                 <span class="badge bg-success">Yes</span>
@@ -262,11 +424,13 @@
                         </table>
                     </div>
                     <div class="d-flex justify-content-between mt-4">
-                        <a href="{{ route('create-survey', base64_encode($surveyId)) }}" class="btn btn-secondary btn-sm py-2 px-3">
+                        <a href="{{ route('create-survey', base64_encode($surveyId)) }}"
+                            class="btn btn-secondary btn-sm py-2 px-3">
                             <i class="fas fa-arrow-left me-1"></i> Back to Edit Questions
                         </a>
 
-                        <a href="{{ route('survey-preview', base64_encode($surveyId)) }}" class="btn orangeBtn btn-sm">
+                        <a href="{{ route('survey-preview', base64_encode($surveyId)) }}"
+                            class="btn orangeBtn btn-sm">
                             Go to Preview Survey <i class="fas fa-arrow-right ms-1"></i>
                         </a>
                     </div>
