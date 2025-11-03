@@ -21,7 +21,7 @@ class CreateSurvey extends Component
     public $surveyId;
     public $survey;
     public $surveyName;
-    public $togglePreview = true;
+    public $togglePreview = false;
     public $questions = [];
     public string $fontColor = '#000000';
     public string $font = 'Arial';
@@ -49,10 +49,12 @@ class CreateSurvey extends Component
         'csat' => ['How satisfied are you with your recent interaction or purchase?'],
         'ces' => ['How easy was it to get your issue resolved with us today?'],
     ];
+
     public function selectRating($value)
     {
         $this->selectedRating = (int) $value;
     }
+
     public function mount($surveyId)
     {
         $this->surveyId = $surveyId;
@@ -64,6 +66,7 @@ class CreateSurvey extends Component
         $this->buttonColor =  $this->survey->button_color ?? '#007bff';
         $this->loadQuestions();
     }
+
     public function loadQuestions()
     {
         $this->questions =  $this->survey->questions->map(function ($question) {
@@ -149,12 +152,14 @@ class CreateSurvey extends Component
         $this->fontColor = $data['fontColor'];
         $this->buttonColor = $data['buttonColor'];
     }
+
     public function reorderQuestions($oldIndex, $newIndex)
     {
         $question = array_splice($this->questions, $oldIndex, 1)[0];
         array_splice($this->questions, $newIndex, 0, [$question]);
         $this->js("toastr.info('Question order updated!')");
     }
+
     public function addQuestion($type, $page)
     {
         $question = [
@@ -221,7 +226,6 @@ class CreateSurvey extends Component
         $this->addQuestion($type, $page);
     }
 
-
     public function removeQuestion($index, $questionId = null)
     {
         if ($questionId) {
@@ -245,7 +249,7 @@ class CreateSurvey extends Component
         }
 
         unset($this->questions[$index]);
-    
+
     }
 
     public function addOption($questionIndex)
@@ -349,7 +353,6 @@ class CreateSurvey extends Component
             $this->questions[$index]['rows'][] = ['id' => null, 'text' => ''];
         }
     }
-
 
     public function removeMatrixColumn($index, $colIndex)
     {

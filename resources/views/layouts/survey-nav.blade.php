@@ -1,28 +1,28 @@
 <header class="surveyNavHeader">
     <nav class="d-flex flex-wrap justify-content-center align-items-center gap-4 navList py-2 border-bottom">
-        <a href="{{ route('create-survey', ['surveyId' => $surveyId]) }}" wire:navigate
+        <a href="{{ route('create-survey', ['surveyId' => $surveyId]) }}"
             class="surveyNavLink {{ Route::is('create-survey') ? 'active' : '' }}">
-            Create Survey
+            Create
         </a>
-        <a href="{{ route('survey.theming', ['surveyId' => $surveyId]) }}" wire:navigate
+        <a href="{{ route('survey.theming', ['surveyId' => $surveyId]) }}"
             class="surveyNavLink {{ Route::is('survey.theming') ? 'active' : '' }}">
-            Survey Theme
+            Theme
         </a>
-        <a href="{{ route('survey.behavior', ['surveyId' => $surveyId]) }}" wire:navigate
+        <a href="{{ route('survey.behavior', ['surveyId' => $surveyId]) }}"
             class="surveyNavLink {{ Route::is('survey.behavior') ? 'active' : '' }}">
-            Survey Behavior
+            Setting
         </a>
-        <a href="{{ route('survey-add-logic', ['surveyId' => $surveyId]) }}" wire:navigate
+        <a href="{{ route('survey-add-logic', ['surveyId' => $surveyId]) }}"
             class="surveyNavLink {{ Route::is('survey-add-logic') ? 'active' : '' }}">
-            Survey Add Logic
+            Add Logic
         </a>
-        <a href="{{ route('survey-language', ['surveyId' => $surveyId]) }}" wire:navigate
+        <a href="{{ route('survey-language', ['surveyId' => $surveyId]) }}"
             class="surveyNavLink {{ Route::is('survey-language') ? 'active' : '' }}">
-            Survey Language
+            Language
         </a>
-        <a href="{{ route('survey-metadata', ['surveyId' => $surveyId]) }}" wire:navigate
+        <a href="{{ route('survey-metadata', ['surveyId' => $surveyId]) }}"
             class="surveyNavLink {{ Route::is('survey-metadata') ? 'active' : '' }}">
-            Survey Metadata
+            Metadata
         </a>
     </nav>
 </header>
