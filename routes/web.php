@@ -58,7 +58,6 @@ Route::middleware(['auth'])->group(function () {
     })->name('survey.iframe.example');
     //Survey Creation routess
 
-
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
     Route::get('geographical-drilldown', [DemoController::class, 'index'])->name('demo.dashboard');
     Route::get('state-wise-analysis', [DemoController::class, 'index'])->name('demo.dashboard');
