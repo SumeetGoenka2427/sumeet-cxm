@@ -77,7 +77,7 @@
                         {{-- Header Content --}}
                         @if (!empty($theme['header_text']))
                             <p class="m-0" style="color: {{ $theme['header_text_color'] ?? '#fff' }}">
-                                {{ $theme['header_text'] }}
+                                {!! $theme['header_text'] !!}
                             </p>
                         @endif
                     </div>
