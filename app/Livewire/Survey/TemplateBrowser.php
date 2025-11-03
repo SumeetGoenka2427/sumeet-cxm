@@ -33,6 +33,14 @@ class TemplateBrowser extends Component
                     ['id' => 3, 'name' => 'Soft Pastel', 'thumbnail' => 'dashboard-img/nps-1.png'],
                 ],
             ],
+            'Bank Feedback' => [
+                'Service Feedback NPS' => [
+                    ['id' => 10, 'name' => 'Modern Blue', 'thumbnail' => 'dashboard-img/nps-1.png'],
+                ],
+                'Service Feedback CSAT' => [
+                    ['id' => 12, 'name' => 'Classic Survey', 'thumbnail' => 'dashboard-img/nps-1.png'],
+                ],
+            ],
         ];
     }
 
