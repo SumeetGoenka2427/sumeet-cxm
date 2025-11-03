@@ -8,26 +8,68 @@
             {{-- Captions --}}
             <div class="cardBox mb-3">
                 <h5 class="fs-6 fw-semibold mb-3">Language</h5>
-                <div class="row ">
-                    <div class="col-md-4">
-                        <label class="form-label">Language</label>
-                        <select wire:model="language" class="form-select">
-                            <option value="">Select Language</option>
-                            <option>English</option>
-                            <option>Hindi</option>
-                            <option>Bengali</option>
-                            <option>Telugu</option>
-                            <option>Marathi</option>
-                            <option>Tamil</option>
-                            <option>Gujarati</option>
-                            <option>Urdu</option>
-                            <option>Kannada</option>
-                            <option>Odia</option>
-                            <option>Malayalam</option>
-                            <option>Punjabi</option>
-                        </select>
+                <div class="mb-5">
+                    <div class="cstmCheckbox mb-3">
+                        <input class="form-check-input" type="checkbox" id="multilingualToggle"
+                            wire:model="is_multilingual" wire:change="updateMultilingual" @checked($is_multilingual)>
+                        <label class="form-check-label fw-semibold ms-2" for="multilingualToggle">
+                            Enable Multilingual Survey
+                        </label>
                     </div>
 
+                    @if ($is_multilingual)
+                        <div class="multilingual-settings">
+                            <h5 class="fw-semibold mb-3 text-primary">Survey Languages</h5>
+
+                            @if (count($selectedLanguages) > 0)
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Selected Languages:</label>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach ($selectedLanguages as $index => $langId)
+                                            @php
+                                                $language = $languages->firstWhere('id', $langId);
+                                            @endphp
+                                            @if ($language)
+                                                <div class="badge bg-primary d-flex align-items-center gap-2 p-2">
+                                                    <span>{{ $language->name }} ({{ $language->code }})</span>
+                                                    <button type="button" class="btn-close btn-close-white"
+                                                        wire:click="removeLanguage({{ $index }})"
+                                                        style="font-size: 0.7rem;"></button>
+                                                </div>
+                                            @endif
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endif
+
+                            <div class="row g-3 align-items-end">
+                                <div class="col-md-3">
+                                    <label class="form-label fw-semibold">Add Language</label>
+                                    <select class="form-select" wire:model="newLanguageId" wire:change='selectLang'>
+                                        <option value="">-- Select a Language --</option>
+                                        @foreach ($this->availableLanguages as $lang)
+                                            <option value="{{ $lang->id }}">
+                                                {{ $lang->name }} ({{ $lang->code }})
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    @error('newLanguageId')
+                                        <div class="text-danger small mt-1">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6">
+                                    <button type="button" class="btn btn-primary" wire:click="addLanguage"
+                                        wire:loading.attr="disabled" wire:target="addLanguage"
+                                        @disabled(!$newLanguageId)>
+                                        <i class="fas fa-plus me-1"></i>
+                                        <span wire:loading.remove wire:target="addLanguage">Add Language</span>
+                                        <span wire:loading wire:target="addLanguage">Adding...</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -44,12 +86,12 @@
                                 <option value="remind_later">Remind Later</option>
                             </select>
                         </div>
-                        <div class="d-flex align-items-center justify-content-between">
+                        {{-- <div class="d-flex align-items-center justify-content-between">
                             <span class="fs-8 fw-medium">Show Back/Next Buttons</span>
                             <input type="checkbox" class="form-check-input d-none" wire:model="show_back_next_buttons"
                                 id="showNav">
                             <label class="form-check-label toggleSwitch" for="showNav"></label>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
                 <div class="col-md-6 mb-3 px-md-2">
@@ -61,24 +103,30 @@
                             <input type="number" wire:model="validity_days" class="form-control" placeholder="e.g. 7">
                         </div>
 
-                        <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center justify-content-between align-items-center">
                             <span class="fs-8 fw-medium">Enable Deduplication</span>
 
-                            <label class="form-check-label toggleSwitch" wire:click="toggleDedupe"></label>
+                            <input type="checkbox" class="form-check-input d-none" id="dedupeToggle"
+                                wire:model="dedupe_enabled" wire:change="toggleDedupe" @checked($dedupe_enabled)>
+                            <label for="dedupeToggle" class="form-check-label toggleSwitch">
+                                <span class="switchKnob"></span>
+                            </label>
                         </div>
 
                         @if ($dedupe_enabled)
                             <label class="form-label mt-2">Deduplication Period (Days)</label>
                             <input type="number" wire:model="dedupe_days" class="form-control" placeholder="e.g. 30">
                         @endif
+
+
                     </div>
                 </div>
-
             </div>
 
             {{-- Social Media --}}
             <div class="cstmCheckbox mb-3">
-                <input type="checkbox" class="form-check-input d-none" wire:click="showSocial" id="socialToggle">
+                <input type="checkbox" class="form-check-input d-none" wire:click="showSocial" id="socialToggle"
+                    @checked($is_multilingual)>
                 <label class="form-check-label" for="socialToggle">
                     Enable Social Media Push for Promoters (NPS rating 9–10)
                 </label>
