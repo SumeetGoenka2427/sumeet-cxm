@@ -6,7 +6,7 @@
             <div class="col-md-3">
                 <div class="cardBox tamplateCategories">
                     <div class="card-header pb-3 mb-3 bg-white border-bottom">
-                        <h5 class="mb-0 fw-semibold fs-6">📂 Categories</h5>
+                        <h5 class="mb-0 fw-semibold fs-6">Categories</h5>
                     </div>
                     <div class="card-body p-0">
                         <ul class="list-group list-group-flush tamplateListing">

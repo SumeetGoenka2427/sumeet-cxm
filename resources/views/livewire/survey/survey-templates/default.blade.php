@@ -86,17 +86,19 @@
                 @if ($design === 'stars')
                     <div class="d-flex justify-content-center rating star-rating gap-2 starRatingPreview">
                         @for ($i = 1; $i <= $scale; $i++)
-                            <i class="fas fa-star fs-4 text-warning cursor-pointer"
+                            {{-- <i class="fas fa-star fs-4 text-warning cursor-pointer"
                                 wire:click="nextQuestion({{ $currentQuestionIndex }}, {{ $i }})"
                                 style="{{ isset($question['selected']) && $question['selected'] >= $i ? 'color:#ffc107;' : '' }}">
-                            </i>
+                            </i> --}}
+                            <span wire:click="nextQuestion({{ $currentQuestionIndex }}, {{ $i }})"
+                                class="fs-4 text-warning">
+                                {!! $question['score'] >= $i ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>' !!}
+                            </span>
                         @endfor
                     </div>
 
                     {{-- 🔘 BUTTON DESIGN --}}
                 @elseif ($design === 'buttons')
-       
-
                     <div class="d-flex gap-2 flex-wrap justify-content-center csatButton">
                         @for ($i = 1; $i <= $scale; $i++)
                             @php

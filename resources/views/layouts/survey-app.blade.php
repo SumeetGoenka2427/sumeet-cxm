@@ -16,7 +16,8 @@
 
     <!-- Font Awesome Icons CDN -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
+    <link href="{{ asset('quill/quill.snow.css') }}" rel="stylesheet">
+    <link href="{{ asset('quill/quill.bubble.css') }}" rel="stylesheet">
     <!-- Custom CSS -->
     <link href="{{ asset('dashboard-css/style.css') }}" rel="stylesheet">
 
@@ -85,6 +86,8 @@
     <!-- Flatpickr (Date Picker) -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
+    <script src="{{ asset('quill/quill.min.js') }}"></script>
+    <script src="{{ asset('js/main.js') }}"></script>
 
     <!-- Before closing body tag -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>

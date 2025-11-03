@@ -205,6 +205,7 @@ class SurveyPreview extends Component
                     'nextJumpQuestion' => $question->nextJumpQuestion,
                     'is_required' => $requiredByQuestionId[$question->id] ?? false,
                     'selected' => [],
+                    'score' => null,
                 ];
                 if ($question->type === 'matrix') {
                     $formatted['rows'] = $question->options->where('option_type', 'row')->pluck('option')->toArray();

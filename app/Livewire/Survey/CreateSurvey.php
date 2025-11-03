@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 class CreateSurvey extends Component
 {
     use WithFileUploads;
-    public $selectedRating = null;
+    public $selectedRating = 1;
     public $selectedScore;
     public $surveyId;
     public $survey;
@@ -102,12 +102,14 @@ class CreateSurvey extends Component
                 $q['rating_scale'] = $question->scale ?? 5;
                 $q['rating_design'] = $question->design ?? 'stars';
                 $q['reverse_order'] = $question->reverse_order ?? false;
+                $q['score'] = 1;
             }
 
             if ($question->type === 'ces') {
                 $q['rating_scale'] = $question->scale ?? 7;
                 $q['rating_design'] = $question->design ?? 'buttons';
                 $q['reverse_order'] = $question->reverse_order ?? false;
+                $q['score'] = 1;
             }
 
             if ($question->type === 'matrix') {
@@ -249,7 +251,6 @@ class CreateSurvey extends Component
         }
 
         unset($this->questions[$index]);
-
     }
 
     public function addOption($questionIndex)
@@ -307,7 +308,10 @@ class CreateSurvey extends Component
         $this->questions[$index]['rating_scale'] = (int) $scale;
         $this->dispatch('updateNPSScale', index: $index, scale: (int) $scale);
     }
-
+    public function setRating($score, $index)
+    {
+        $this->questions[$index]['score'] = $score;
+    }
     public function updateNPSReverseRating($index, $value)
     {
 
