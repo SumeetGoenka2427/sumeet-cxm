@@ -104,13 +104,13 @@
     @elseif ($ratingScale == 4)
         <div class="rating-circle">
             <div class="mainCircle">
-                @for ($i = 0; $i <= 10; $i++)
+                @foreach ($scores as $i)
                     <span class="countNumber count{{ $i }} @if ($selectedRating === $i) active @endif">
                         <input type="radio" value="{{ $i }}" name="count" id="count{{ $i }}"
                             wire:click="selectRating({{ $i }})">
                         <label for="count{{ $i }}">{{ $i }}</label>
                     </span>
-                @endfor
+                @endforeach
 
                 <div class="countNumber count11 transparent"></div>
 
@@ -146,94 +146,57 @@
     @elseif ($ratingScale == 3)
         <div class="npsRating1">
             <ul class="ratingList">
-                <li class="countNumber sademoji">
-                    <input type="radio" value="0" name="count" id="count0">
-                    <label for="count0">
-                        <figure><img src="{{ asset('survey-images/img1.png') }}" width="60"></figure>
-                        <b>0</b>
-                    </label>
-                </li>
-                <li class="countNumber sademoji">
-                    <input type="radio" value="1" name="count" id="count1">
-                    <label for="count1">
-                        <figure><img src="{{ asset('survey-images/img1.png') }}" width="60"></figure>
-                        <b>1</b>
-                    </label>
-                </li>
-                <li class="countNumber sademoji">
-                    <input type="radio" value="2" name="count" id="count2">
-                    <label for="count2">
-                        <figure><img src="{{ asset('survey-images/img2.png') }}" width="60"></figure>
-                        <b>2</b>
-                    </label>
-                </li>
-                <li class="countNumber sademoji">
-                    <input type="radio" value="3" name="count" id="count3">
-                    <label for="count3">
-                        <figure><img src="{{ asset('survey-images/img3.png') }}" width="60"></figure>
-                        <b>3</b>
-                    </label>
-                </li>
-                <li class="countNumber sademoji">
-                    <input type="radio" value="4" name="count" id="count4">
-                    <label for="count4">
-                        <figure><img src="{{ asset('survey-images/img4.png') }}" width="60"></figure>
-                        <b>4</b>
-                    </label>
-                </li>
-                <li class="countNumber sademoji">
-                    <input type="radio" value="5" name="count" id="count5">
-                    <label for="count5">
-                        <figure><img src="{{ asset('survey-images/img5.png') }}" width="60"></figure>
-                        <b>5</b>
-                    </label>
-                </li>
-                <li class="countNumber sademoji">
-                    <input type="radio" value="6" name="count" id="count6">
-                    <label for="count6">
-                        <figure><img src="{{ asset('survey-images/img6.png') }}" width="60"></figure>
-                        <b>6</b>
-                    </label>
-                </li>
-                <li class="countNumber nuturalemoji">
-                    <input type="radio" value="7" name="count" id="count7">
-                    <label for="count7">
-                        <figure><img src="{{ asset('survey-images/img7.png') }}" width="60"></figure>
-                        <b>7</b>
-                    </label>
-                </li>
-                <li class="countNumber nuturalemoji">
-                    <input type="radio" value="8" name="count" id="count8">
-                    <label for="count8">
-                        <figure><img src="{{ asset('survey-images/img8.png') }}" width="60"></figure>
-                        <b>8</b>
-                    </label>
-                </li>
-                <li class="countNumber happyemoji">
-                    <input type="radio" value="9" name="count" id="count9">
-                    <label for="count9">
-                        <figure><img src="{{ asset('survey-images/img9.png') }}" width="60"></figure>
-                        <b>9</b>
-                    </label>
-                </li>
-                <li class="countNumber happyemoji">
-                    <input type="radio" value="10" name="count" id="count10">
-                    <label for="count10">
-                        <figure><img src="{{ asset('survey-images/img10.png') }}" width="60"></figure>
-                        <b>10</b>
-                    </label>
-                </li>
+                @foreach ($scores as $i)
+                    @php
+                        $imageNumber =
+                            $i <= 1
+                                ? 1
+                                : ($i <= 2
+                                    ? 2
+                                    : ($i <= 3
+                                        ? 3
+                                        : ($i <= 4
+                                            ? 4
+                                            : ($i <= 5
+                                                ? 5
+                                                : ($i <= 6
+                                                    ? 6
+                                                    : ($i <= 7
+                                                        ? 7
+                                                        : ($i <= 8
+                                                            ? 8
+                                                            : ($i <= 9
+                                                                ? 9
+                                                                : 10))))))));
+                        $emojiClass = $i <= 6 ? 'sademoji' : ($i <= 8 ? 'nuturalemoji' : 'happyemoji');
+                    @endphp
+                    <li class="countNumber {{ $emojiClass }}">
+                        <input type="radio" value="{{ $i }}" name="count"
+                            id="count{{ $i }}">
+                        <label for="count{{ $i }}">
+                            <figure><img src="{{ asset('survey-images/img' . $imageNumber . '.png') }}" width="60">
+                            </figure>
+                            <b>{{ $i }}</b>
+                        </label>
+                    </li>
+                @endforeach
             </ul>
 
             <div class="bottomLagend">
-                <span class="text-danger">Detractors</span>
-                <span class="text-warning">Passive</span>
-                <span class="text-success">Promoters</span>
+                @if ($reverseRating)
+                    <span class="text-success">Promoters</span>
+                    <span class="text-warning">Passive</span>
+                    <span class="text-danger">Detractors</span>
+                @else
+                    <span class="text-danger">Detractors</span>
+                    <span class="text-warning">Passive</span>
+                    <span class="text-success">Promoters</span>
+                @endif
             </div>
         </div>
 
     @endif
-    <script>
+    {{-- <script>
         function enlargeEmoji(button) {
             const buttons = button.parentNode.querySelectorAll('button');
             buttons.forEach(btn => {
@@ -262,7 +225,7 @@
                 rating: score
             });
         }
-    </script>
+    </script> --}}
 
 
 
