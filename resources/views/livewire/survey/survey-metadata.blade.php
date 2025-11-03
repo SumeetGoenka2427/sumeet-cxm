@@ -1,7 +1,8 @@
-<div class="dashboardMain  mainSection bg-light pb-4 ps-0">
+<div class="dashboardMain mainSection bg-light pb-4 ps-0">
     <div class="container">
         <div class="container">
             <form wire:submit.prevent="saveAll" class="surveyForm">
+
                 {{-- 🔑 Key Fields --}}
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 fw-semibold mb-3">Key Fields</h5>
@@ -11,19 +12,38 @@
 
                     <div class="row g-3">
                         @foreach ($keyFields as $index => $field)
-                            <div class="col-md-6">
+                            <div class="col-md-6 d-flex align-items-center gap-2">
                                 <input type="text" class="form-control" placeholder="Field 1"
                                     wire:model.defer="keyFields.{{ $index }}.key_field_1" required>
+
+                                <select class="form-select"
+                                    wire:model.defer="keyFields.{{ $index }}.validation_1"
+                                    style="max-width: 130px;">
+                                    <option value="">Validation</option>
+                                    <option value="string">String</option>
+                                    <option value="number">Number</option>
+                                    <option value="email">Email</option>
+                                    <option value="phone">Phone</option>
+                                </select>
                             </div>
-                            <div class="col-md-6">
+
+                            <div class="col-md-6 d-flex align-items-center gap-2">
                                 <input type="text" class="form-control" placeholder="Field 2"
                                     wire:model.defer="keyFields.{{ $index }}.key_field_2">
+
+                                <select class="form-select"
+                                    wire:model.defer="keyFields.{{ $index }}.validation_2"
+                                    style="max-width: 130px;">
+                                    <option value="">Validation</option>
+                                    <option value="string">String</option>
+                                    <option value="number">Number</option>
+                                    <option value="email">Email</option>
+                                    <option value="phone">Phone</option>
+                                </select>
                             </div>
                         @endforeach
                     </div>
                 </div>
-
-
 
                 {{-- 🧭 Filter Fields --}}
                 <div class="cardBox mb-3">
@@ -36,16 +56,24 @@
                     <div class="row g-3">
                         @foreach ($filterFields as $index => $field)
                             @for ($i = 1; $i <= 5; $i++)
-                                <div class="col-md-4 col-lg-2">
+                                <div class="col-md-5 col-lg-2 d-flex align-items-center gap-2">
                                     <input type="text" class="form-control" placeholder="Field {{ $i }}"
                                         wire:model.defer="filterFields.{{ $index }}.filter_{{ $i }}">
+
+                                    <select class="form-select"
+                                        wire:model.defer="filterFields.{{ $index }}.validation_{{ $i }}"
+                                        style="max-width: 130px;">
+                                        <option value="">Validation</option>
+                                        <option value="string">String</option>
+                                        <option value="number">Number</option>
+                                        <option value="email">Email</option>
+                                        <option value="phone">Phone</option>
+                                    </select>
                                 </div>
                             @endfor
                         @endforeach
                     </div>
                 </div>
-
-
 
                 {{-- ⚙️ Custom Fields --}}
                 <div class="cardBox mb-3">
@@ -56,10 +84,20 @@
                     </small>
 
                     <div class="row g-2 mb-3">
-                        @foreach ($customFields as $index => $value)
-                            <div class="col-md-6 col-lg-4">
+                        @foreach ($customFields as $index => $field)
+                            <div class="col-md-6 col-lg-4 d-flex align-items-center gap-2">
                                 <input type="text" class="form-control" placeholder="Enter Custom Field"
-                                    wire:model.defer="customFields.{{ $index }}">
+                                    wire:model.defer="customFields.{{ $index }}.name">
+
+                                <select class="form-select"
+                                    wire:model.defer="customFields.{{ $index }}.validation"
+                                    style="max-width: 130px;">
+                                    <option value="">Validation</option>
+                                    <option value="string">String</option>
+                                    <option value="number">Number</option>
+                                    <option value="email">Email</option>
+                                    <option value="phone">Phone</option>
+                                </select>
                             </div>
                         @endforeach
                     </div>
@@ -81,6 +119,8 @@
                     </div>
                 </div>
 
+
+
                 {{-- 💾 Footer --}}
                 <div class="mt-4 d-flex gap-2 justify-content-center">
                     <button type="submit" class="btn orangeBtn">Save All</button>
@@ -91,6 +131,7 @@
                         </button>
                     @endif
                 </div>
+
             </form>
         </div>
     </div>

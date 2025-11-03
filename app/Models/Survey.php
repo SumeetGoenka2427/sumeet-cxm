@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
+use Illuminate\Database\Eloquent\Builder;
 class Survey extends Model
 {
     use HasFactory;
@@ -14,6 +14,13 @@ class Survey extends Model
     protected $table = 'surveys';
 
     protected $guarded = [];
+
+    protected static function booted()
+    {
+        static::addGlobalScope('excludeTemplates', function (Builder $builder) {
+            $builder->where('is_template', '!=', 'Y');
+        });
+    }
 
     public function questions()
     {
