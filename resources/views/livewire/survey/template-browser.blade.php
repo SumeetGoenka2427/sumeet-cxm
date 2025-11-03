@@ -1,60 +1,95 @@
-<div class="dashboardMain" style=" padding: 78px 10px 10px 270px;">
-    <div class="container-fluid py-4">
-        <div class="row">
+<div class="dashboardMain" style="padding: 78px 10px 10px 30px;">
+    <div class="container-fluid">
+        <div class="row g-4">
 
-            {{-- Left Sidebar: Categories --}}
-            <div class="col-md-3 border-end">
-                <h5 class="mb-3">Categories</h5>
-                <ul class="list-group">
-                    @foreach (array_keys($categories) as $index => $cat)
-                        <li wire:key="category-{{ $index }}"
-                            class="list-group-item {{ $selectedCategory === $cat ? 'active' : '' }}"
-                            wire:click="selectCategory('{{ $cat }}')" style="cursor:pointer;">
-                            {{ $cat }}
-                        </li>
-                    @endforeach
-                </ul>
+            {{-- Left Sidebar --}}
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-bottom">
+                        <h5 class="mb-0 fw-bold text-primary">📂 Categories</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush">
+                            @foreach (array_keys($categories) as $index => $cat)
+                                <li wire:key="category-{{ $index }}"
+                                    wire:click="selectCategory('{{ $cat }}')"
+                                    class="list-group-item list-group-item-action {{ $selectedCategory === $cat ? 'active' : '' }}"
+                                    style="cursor:pointer;">
+                                    {{ $cat }}
+                                </li>
+
+                                @if ($selectedCategory === $cat)
+                                    <ul class="list-group list-group-flush ms-3 mb-2">
+                                        @foreach (array_keys($categories[$cat]) as $i => $sub)
+                                            <li wire:key="subcategory-{{ $cat }}-{{ $i }}"
+                                                wire:click="selectSubcategory('{{ $sub }}')"
+                                                class="list-group-item list-group-item-action py-1 small {{ $selectedSubcategory === $sub ? 'active bg-secondary text-white' : '' }}"
+                                                style="cursor:pointer;">
+                                                {{ $sub }}
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            @endforeach
+                        </ul>
+                    </div>
+                </div>
             </div>
 
-            {{-- Middle Panel: Subcategories --}}
-            <div class="col-md-3 border-end">
-                @if ($selectedCategory)
-                    <h5 class="mb-3">{{ $selectedCategory }} Subcategories</h5>
-                    <ul class="list-group">
-                        @foreach ($subcategories as $i => $sub)
-                            <li wire:key="subcategory-{{ $selectedCategory }}-{{ $i }}"
-                                class="list-group-item {{ $selectedSubcategory === $sub ? 'active' : '' }}"
-                                wire:click="selectSubcategory('{{ $sub }}')" style="cursor:pointer;">
-                                {{ $sub }}
-                            </li>
-                        @endforeach
-                    </ul>
-                @else
-                    <p class="text-muted mt-4">Select a category to view subcategories.</p>
-                @endif
-            </div>
-
-            {{-- Right Panel: Surveys --}}
+            {{-- Center: Template Designs --}}
             <div class="col-md-6">
-                @if ($selectedSubcategory && count($surveys))
-                    <h5 class="mb-3">{{ $selectedSubcategory }} Surveys</h5>
-                    <div class="list-group">
-                        @foreach ($surveys as $key => $survey)
-                            <div wire:key="survey-{{ $selectedSubcategory }}-{{ $key }}"
-                                class="list-group-item d-flex justify-content-between align-items-center">
-                                <span>{{ $survey }}</span>
-                                <button class="btn btn-sm btn-success">Use Template</button>
+                @if ($designs)
+                    <div class="row g-3">
+                        @foreach ($designs as $design)
+                            <div class="col-md-4">
+                                <div wire:click="selectDesign({{ $design['id'] }})"
+                                    class="card h-100 shadow-sm border-0 {{ $selectedDesign === $design['id'] ? 'border border-primary' : '' }}"
+                                    style="cursor:pointer;">
+                                    <img src="{{ $design['thumbnail'] }}" class="card-img-top"
+                                        alt="{{ $design['name'] }}">
+                                    <div class="card-body text-center p-2">
+                                        <small class="fw-semibold text-muted">{{ $design['name'] }}</small>
+                                    </div>
+                                </div>
                             </div>
                         @endforeach
                     </div>
-                @elseif ($selectedCategory)
-                    <p class="text-muted mt-4">Select a subcategory to view surveys.</p>
+                @elseif ($selectedSubcategory)
+                    <p class="text-muted mt-4 text-center">No designs found in this subcategory.</p>
                 @else
-                    <p class="text-muted mt-4">Choose a category to start browsing.</p>
+                    <p class="text-muted mt-4 text-center">Select a subcategory to view available designs.</p>
                 @endif
             </div>
 
+            {{-- Right: Preview Panel --}}
+            <div class="col-md-3">
+                @if ($previewSurveyId)
+                    <div class="card shadow-sm border-0">
+                        <div
+                            class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0 fw-semibold">Preview</h6>
+                            <button wire:click="useTemplate({{ $previewSurveyId }})" class="btn btn-success btn-sm">
+                                Use Template
+                            </button>
+                        </div>
+
+                        {{-- Optional: show a spinner while reloading --}}
+                        <div wire:loading wire:target="previewSurveyId, selectDesign" class="text-center py-3">
+                            <div class="spinner-border text-secondary" role="status"></div>
+                            <div class="small text-muted mt-2">Loading preview…</div>
+                        </div>
+
+                        <div class="card-body bg-light p-2">
+                            {{-- ✅ Use @livewire() with a unique key to force full remount on ID change --}}
+                            @livewire('survey.survey-preview', ['surveyId' => $previewSurveyId, 'onlyMobile' => true], key('preview-' . $previewSurveyId))
+                        </div>
+                    </div>
+                @elseif ($selectedDesign)
+                    <p class="text-muted text-center mt-4">No preview available for this design.</p>
+                @else
+                    <p class="text-muted text-center mt-4">Select a design to preview it.</p>
+                @endif
+            </div>
         </div>
     </div>
-
 </div>

@@ -100,7 +100,7 @@ class SurveyPreview extends Component
 
     public function reloadPreview()
     {
-        $this->mount($this->survey_id,true);
+        $this->mount($this->survey_id, true);
     }
 
     public function changeTemplate($template)
@@ -120,9 +120,10 @@ class SurveyPreview extends Component
 
         $this->loadQuestions();
     }
+
     public function loadQuestions()
     {
-        $this->survey = Survey::with('languages')->find($this->survey_id);
+        $this->survey = Survey::withoutGlobalScope('excludeTemplates')->with('languages')->find($this->survey_id);
         if ($this->survey->info_fields != null && empty($this->userInfo)) {
             $this->infoFields = true;
             $this->infoFieldsData = json_decode($this->survey->info_fields);
@@ -216,8 +217,6 @@ class SurveyPreview extends Component
             ->toArray();
 
         $this->currentQuestions = $allQuestions;
-
-
         $this->currentQuestionIndex = 0;
         $this->completed = false;
     }

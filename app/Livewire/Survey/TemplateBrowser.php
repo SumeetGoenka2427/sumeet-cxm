@@ -2,6 +2,11 @@
 
 namespace App\Livewire\Survey;
 
+use App\Models\Survey;
+use App\Models\Question;
+use App\Models\SurveyQuestionLogic;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class TemplateBrowser extends Component
@@ -10,40 +15,23 @@ class TemplateBrowser extends Component
     public $selectedCategory = null;
     public $selectedSubcategory = null;
     public $subcategories = [];
-    public $surveys = [];
+    public $designs = [];
+    public $selectedDesign = null;
+    public $previewSurveyId = null;
 
     public function mount()
     {
         $this->categories = [
             'Customer Feedback' => [
-                'Product Feedback' => ['New Product Launch', 'Customer Satisfaction', 'Feature Request', 'Usability Test'],
-                'Service Feedback' => ['Support Experience', 'After-Sales Feedback', 'Repair Satisfaction'],
-                'Website Experience' => ['Homepage Experience', 'Checkout Process', 'Overall Website Usability'],
-                'Net Promoter Score' => ['NPS - Post Purchase', 'NPS - Free Trial'],
-            ],
-            'Employee Insights' => [
-                'Engagement' => ['Workplace Satisfaction', 'Motivation Check', 'Team Culture'],
-                'Exit Interviews' => ['Employee Exit Form', 'Resignation Insights', 'Feedback on Management'],
-                'Recruitment' => ['Candidate Experience', 'Interview Feedback'],
-                'Training' => ['Training Feedback', 'Skill Gap Assessment'],
-            ],
-            'Education & Training' => [
-                'Course Feedback' => ['Post-Course Evaluation', 'Trainer Performance', 'Learning Experience'],
-                'Student Engagement' => ['Class Participation', 'Online Course Usability'],
-                'Institution Feedback' => ['Campus Facilities', 'Student Support', 'Faculty Feedback'],
-                'Admissions' => ['Application Experience', 'Admission Process Feedback'],
-            ],
-            'Event Management' => [
-                'Pre-Event Planning' => ['Event Expectations', 'Attendee Preferences'],
-                'Post-Event Feedback' => ['Event Satisfaction', 'Speaker Ratings', 'Venue Feedback'],
-                'Sponsorship' => ['Sponsor Experience', 'ROI Feedback'],
-                'Volunteer Feedback' => ['Volunteer Satisfaction', 'Volunteer Onboarding'],
-            ],
-            'Market Research' => [
-                'Brand Awareness' => ['Brand Recall', 'Market Positioning', 'Competitor Comparison'],
-                'Product Research' => ['Concept Testing', 'Prototype Feedback', 'Pricing Study'],
-                'Advertising Effectiveness' => ['Ad Recall', 'Campaign Impact', 'Audience Sentiment'],
-                'Segmentation' => ['Audience Profiling', 'Customer Personas'],
+                'Service Feedback NPS' => [
+                    ['id' => 1, 'name' => 'Modern Blue', 'thumbnail' => '/images/templates/nps-1.png'],
+                    ['id' => 5, 'name' => 'Minimal White', 'thumbnail' => '/images/templates/nps-2.png'],
+                    ['id' => 7, 'name' => 'Gradient Glow', 'thumbnail' => '/images/templates/nps-3.png'],
+                ],
+                'Service Feedback CSAT' => [
+                    ['id' => 2, 'name' => 'Classic Survey', 'thumbnail' => '/images/templates/csat-1.png'],
+                    ['id' => 3, 'name' => 'Soft Pastel', 'thumbnail' => '/images/templates/csat-2.png'],
+                ],
             ],
         ];
     }
@@ -52,18 +40,82 @@ class TemplateBrowser extends Component
     {
         $this->selectedCategory = $category;
         $this->selectedSubcategory = null;
-        $this->subcategories = array_keys($this->categories[$category]);
-        $this->surveys = [];
+        $this->designs = [];
+        $this->previewSurveyId = null;
+    }
 
-        $this->dispatch('$refresh');
+    public function updatedSurveyId($value)
+    {
+        $this->loadSurvey();
     }
 
     public function selectSubcategory($subcategory)
     {
         $this->selectedSubcategory = $subcategory;
-        $this->surveys = $this->categories[$this->selectedCategory][$subcategory] ?? [];
+        $this->designs = $this->categories[$this->selectedCategory][$subcategory] ?? [];
+        $this->previewSurveyId = null;
+        $this->selectedDesign = null;
+    }
 
-        $this->dispatch('$refresh');
+    public function selectDesign($designId)
+    {
+        $this->selectedDesign = $designId;
+
+        $survey = Survey::withoutGlobalScope('excludeTemplates')->find($designId);
+        $this->previewSurveyId = $survey?->id ?? null;
+    }
+
+    public function useTemplate($surveyId)
+    {
+        DB::beginTransaction();
+
+        try {
+            $templateSurvey = Survey::withoutGlobalScope('excludeTemplates')
+                ->findOrFail($surveyId);
+
+            $userId = Auth::id();
+            $newSurvey = Survey::create([
+                'name' => $templateSurvey->name . ' (Copy)',
+                'client_id' => $userId,
+                'detailed_page' => $templateSurvey->detailed_page,
+            ]);
+
+            $questionMap = [];
+
+            $templateQuestions = $templateSurvey->questions()->with('options')->orderBy('sort_order')->get();
+
+            foreach ($templateQuestions as $question) {
+                $newQuestion = $question->replicate(['survey_id']);
+                $newQuestion->survey_id = $newSurvey->id;
+                $newQuestion->save();
+
+                $questionMap[$question->id] = $newQuestion->id;
+
+                foreach ($question->options as $option) {
+                    $newOption = $option->replicate(['question_id']);
+                    $newOption->question_id = $newQuestion->id;
+                    $newOption->save();
+                }
+            }
+
+            $templateLogic = SurveyQuestionLogic::whereIn('question_id', array_keys($questionMap))
+                ->orWhereIn('next_question_id', array_keys($questionMap))
+                ->get();
+
+            foreach ($templateLogic as $logic) {
+                $newLogic = $logic->replicate();
+                $newLogic->survey_id = $newSurvey->id;
+                $newLogic->question_id = $questionMap[$logic->question_id] ?? null;
+                $newLogic->next_question_id = $questionMap[$logic->next_question_id] ?? null;
+                $newLogic->save();
+            }
+
+            DB::commit();
+            return redirect()->route('create-survey', ['surveyId' => base64_encode($newSurvey->id)]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            report($e);
+        }
     }
 
     public function render()
