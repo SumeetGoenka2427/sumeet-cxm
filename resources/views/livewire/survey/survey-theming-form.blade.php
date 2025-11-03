@@ -1,5 +1,5 @@
  <div class="dashboardMain mainSection bg-light pb-4 ps-3">
-    
+
      <div class="container">
          <form wire:submit.prevent="save" class="surveyForm">
              <div class="row">
@@ -101,10 +101,10 @@
                          </div>
 
                          <h5 class="fs-6 fw-semibold mb-1">Colors</h5>
-                         <div class="row g-3">
+                         <div class="row g-3 colorOption">
                              {{-- Header Color --}}
-                             <div class="col-md-6">
-                                 <label class="form-label d-block mb-1">Header Color</label>
+                             <div class="col-md-6 ">
+                                 <label class="form-label d-block mb-1">Header Background Color</label>
                                  <div class="input-group">
                                      <input type="color" wire:model="header_color"
                                          class="form-control form-control-color" title="Choose Header Color">
@@ -114,7 +114,26 @@
 
                              {{-- Footer Color --}}
                              <div class="col-md-6">
-                                 <label class="form-label d-block mb-1">Footer Color</label>
+                                 <label class="form-label d-block mb-1">Footer Background Color</label>
+                                 <div class="input-group">
+                                     <input type="color" wire:model="footer_color"
+                                         class="form-control form-control-color" title="Choose Footer Color">
+                                     <span class="input-group-text">{{ $footer_color }}</span>
+                                 </div>
+                             </div>
+                             {{-- Header Color --}}
+                             <div class="col-md-6">
+                                 <label class="form-label d-block mb-1">Header Text Color</label>
+                                 <div class="input-group">
+                                     <input type="color" wire:model="header_color"
+                                         class="form-control form-control-color" title="Choose Header Color">
+                                     <span class="input-group-text">{{ $header_color }}</span>
+                                 </div>
+                             </div>
+
+                             {{-- Footer Color --}}
+                             <div class="col-md-6">
+                                 <label class="form-label d-block mb-1">Footer Text Color</label>
                                  <div class="input-group">
                                      <input type="color" wire:model="footer_color"
                                          class="form-control form-control-color" title="Choose Footer Color">
@@ -149,9 +168,22 @@
                              <label class="form-label">Branding Logo</label>
                              <input type="file" wire:model="logo" class="form-control mb-3">
                              @if ($existing_logo)
-                                 <div>Current Logo:</div>
-                                 <img src="{{ Storage::url($existing_logo) }}" width="100"
-                                     class="img-thumbnail mt-2" alt="Logo">
+                                 <div class="row">
+                                     <div class="col-md-6">
+                                         <div>Current Logo:</div>
+                                         <img src="{{ Storage::url($existing_logo) }}" width="100"
+                                             class="img-thumbnail mt-2" alt="Logo">
+                                     </div>
+                                     <div class="col-md-6">
+                                         <label class="form-label">Logo Alignment</label>
+                                         <select wire:model="font_size" class="form-select">
+                                             <option value="">Left</option>
+                                             <option value="">Center</option>
+                                             <option value="">Right</option>
+                                            
+                                         </select>
+                                     </div>
+                                 </div>
                              @endif
                          </div>
                      </div>

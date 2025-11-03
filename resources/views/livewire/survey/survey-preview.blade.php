@@ -44,17 +44,15 @@
 
                 {{-- Header --}}
                 @if (!empty($theme['header_text']) || !empty($theme['logo']))
-                    <div class="survey-header text-center py-3"
-                        style="background-color: {{ $theme['header_color'] ?? '#000000' }}; color: #fff;">
+                    <div class="survey-header text-center"
+                        style="background-color: {{ $theme['header_color'] ?? '#000000' }}; color: #fff;    border-bottom: 4px solid #004182;">
                         @if (!empty($theme['logo']))
-                            <div class="mb-2">
                                 <img src="{{ Storage::url($theme['logo']) }}" alt="Logo"
-                                    style="max-height: 60px;">
-                            </div>
+                                    style="max-height: 25px;">
                         @endif
 
                         @if (!empty($theme['header_text']))
-                            <h5 class="m-0">{{ $theme['header_text'] }}</h5>
+                            <span class="m-0 mt-1 d-block" style="color: #000">{{ $theme['header_text'] }}</span>
                         @endif
                     </div>
                 @endif
@@ -63,7 +61,7 @@
                 <div class="survey-content-area"
                     style="
                 width: 100%;
-                height: calc(100% - 120px);
+                height: calc(100% - 100px);
                 overflow-y: auto;
                 padding: 20px;
                 box-sizing: border-box;
@@ -94,13 +92,13 @@
 
                 {{-- Footer --}}
                 @if (!empty($theme['footer_text']) || !empty($theme['branding_text']))
-                    <div class="survey-footer text-center py-3"
+                    <div class="survey-footer text-center d-flex align-items-center gap-2 justify-content-between position-absolute bottom-0 w-100 start-0"
                         style="background-color: {{ $theme['footer_color'] ?? '#000000' }}; color: #fff;">
                         @if (!empty($theme['footer_text']))
                             <div>{{ $theme['footer_text'] }}</div>
                         @endif
                         @if (!empty($theme['branding_text']))
-                            <small class="d-block mt-1">{{ $theme['branding_text'] }}</small>
+                            <small class="d-block">{{ $theme['branding_text'] }}</small>
                         @endif
                     </div>
                 @endif

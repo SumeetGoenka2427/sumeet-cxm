@@ -2745,27 +2745,34 @@ font-size: 18px !important;
 .iframe-mobile .npsRating1 .countNumber figure {
         margin-bottom: 13px;
 }
-.iframe-mobile .topRating ,
-.iframe-mobile .button-rating{
+.iframe-mobile .topRating {
     gap: 2px !important;
+}
+
+.iframe-mobile .button-rating{
+    gap: 5px !important;
 }
 .iframe-mobile .csatButton button, 
 .iframe-mobile .topRating button, 
 .iframe-mobile .button-rating button{
-        padding: 5px 10px !important;
+        padding: 5px 8px !important;
     font-size: 12px !important;
+    min-width: 28px;
+    text-align: center;
 }
+
 .iframe-mobile .nps5Rating4 .bottomBar span{
     height: 8px !important;
 }
 .iframe-mobile .nps5Rating4 .bottomBar span::after {
    
-    right: -5px;
+    right: -4px;
     width: 8px;
     height: 8px;
 }
-.iframe-mobile .nps5Rating4 {
-    padding: 0 10px;
+.iframe-mobile .nps5Rating4 .ratingList{
+    padding-left:20px;
+    padding-right:20px;
 }
 .iframe-mobile .nps5Rating4 ul li .number h6{
     font-size: 10px;
@@ -2773,9 +2780,7 @@ font-size: 18px !important;
 .iframe-mobile .nps5Rating4 ul li .number {
     bottom: -50px;
 }
-.iframe-mobile  .nps5Rating4 {
-    /* padding: 20px 0 10px; */
-}
+
 .iframe-mobile .nps5Rating4 .bottomBar{
         padding: 0 20px;
 }
@@ -2786,8 +2791,7 @@ font-size: 18px !important;
         background-size: 9px;
 }
 .iframe-mobile .nps5Rating4 .countNumber label{
-    padding-left: 4px;
-    padding-right: 4px;
+    padding: 0;
 }
 .iframe-mobile .nps5Rating4 .countNumber label{
     width: 25px;
@@ -2796,7 +2800,24 @@ font-size: 18px !important;
 .iframe-mobile .npsRating1 .bottomLagend{
         margin-top: -30px;
 }
+.iframe-mobile  .radioPreview .customRadioGroup label,
+.iframe-mobile .mcqQuestionPreview .cstmCheckbox label{
+    font-size: 12px;
+}
 
+.survey-header{
+    padding: 12px;
+}
+.colorOption .form-control {
+    width: 40px;
+}
+.colorOption .input-group-text {
+    width: calc(100% - 40px);
+    font-size: 14px;
+}
+.survey-footer{
+    padding: 10px;
+}
 
 @media (max-width:768px) {
     .ratimgs {

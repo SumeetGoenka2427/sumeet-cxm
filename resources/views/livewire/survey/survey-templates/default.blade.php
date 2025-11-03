@@ -95,13 +95,9 @@
 
                     {{-- 🔘 BUTTON DESIGN --}}
                 @elseif ($design === 'buttons')
-                    <div class="bg-white d-flex align-items-center p-1 px-4 rounded gap-2">
-                        <label class="form-label fw-semibold mb-0 text-nowrap">
-                            <i class="fas fa-paint-brush me-1"></i> Display Style
-                        </label>
-                    </div>
+       
 
-                    <div class="d-flex gap-2 flex-wrap justify-content-center mt-2">
+                    <div class="d-flex gap-2 flex-wrap justify-content-center csatButton">
                         @for ($i = 1; $i <= $scale; $i++)
                             @php
                                 $color = '#e5e7eb';
