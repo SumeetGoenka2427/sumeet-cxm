@@ -1,13 +1,11 @@
 <div class=""
     style="font-family: '{{ $theme['font_family'] ?? 'Arial, sans-serif' }}';
            font-size: {{ $theme['font_size'] ?? 16 }}px;
-           color: {{ $theme['footer_text_color'] ?? '#000000' }};">
+           color: {{ $theme['header_text_color'] ?? '#000000' }};">
 
-    {{-- Iframe-Style Survey Preview --}}
     <div class="iframe-preview-section">
         <div class="d-flex justify-content-end align-items-center mb-3">
 
-            {{-- Device Size Controls --}}
             @if (!$onlyMobile)
                 <div class="device-controls text-center">
                     <div class="btn-group" role="group">
@@ -28,7 +26,6 @@
             @endif
         </div>
 
-        {{-- Preview Container --}}
         <div class="preview-container" style="display: flex; justify-content: center; margin: 0 auto;">
             <div class="iframe-simulator cardBox iframe-{{ $previewDevice }}" wire:key="iframe-{{ $previewDevice }}"
                 style="
@@ -44,8 +41,7 @@
                 ">
 
                 {{-- Header --}}
-                @if (!empty($theme['header_text']) || !empty($theme['logo']) || !empty($theme['caption']))
-
+                @if (!empty($theme['header_text']) || !empty($theme['logo']))
                     {{-- Logo --}}
                     @if (!empty($theme['logo']))
                         <div class="d-flex justify-content-{{ $theme['logo_alignment'] ?? 'left' }}">
@@ -61,22 +57,9 @@
                             padding: 10px;
                         ">
 
-                        {{-- Caption & Sub Caption --}}
-                        @if (!empty($theme['caption']))
-                            <h5 class="mb-1 fw-semibold" style="color: {{ $theme['header_text_color'] ?? '#fff' }}">
-                                {{ $theme['caption'] }}
-                            </h5>
-                        @endif
-
-                        @if (!empty($theme['sub_caption']))
-                            <small class="d-block mb-2" style="color: {{ $theme['header_text_color'] ?? '#fff' }}">
-                                {{ $theme['sub_caption'] }}
-                            </small>
-                        @endif
-
-                        {{-- Header Content --}}
+                        {{-- Header Text --}}
                         @if (!empty($theme['header_text']))
-                            <p class="m-0" style="color: {{ $theme['header_text_color'] ?? '#fff' }}">
+                            <p class="m-0 fw-semibold" style="color: {{ $theme['header_text_color'] ?? '#fff' }}">
                                 {{ $theme['header_text'] }}
                             </p>
                         @endif
@@ -92,6 +75,25 @@
                         padding: 20px;
                         box-sizing: border-box;
                     ">
+
+                    {{-- Caption & Sub-Caption (Moved outside header) --}}
+                    @if (!empty($theme['caption']) || !empty($theme['sub_caption']))
+                        <div class="text-center mb-3">
+                            @if (!empty($theme['caption']))
+                                <h6 class="mb-1 fw-semibold">
+                                    {{ $theme['caption'] }}
+                                </h6>
+                            @endif
+                            @if (!empty($theme['sub_caption']))
+                                <small class="d-block">
+                                    {{ $theme['sub_caption'] }}
+                                </small>
+                            @endif
+
+                        </div>
+                    @endif
+
+                    {{-- Question or Completion --}}
                     @if (!$completed)
                         @php
                             $question = $currentQuestions[$currentQuestionIndex] ?? null;
