@@ -37,8 +37,8 @@ class SurveyBehaviorForm extends Component
         $settings = SurveyBehaviorSetting::where('survey_id', $surveyId)->first();
         $surveyData = Survey::find($this->surveyId);
         $this->is_multilingual = $surveyData->is_multilingual ?? 0;
-        $this->social_enabled = $settings->social_enabled ?? 0;
-        $this->dedupe_enabled = $settings->value('dedupe_enabled') ?? false;
+        $this->social_enabled = $settings->social_enabled ?? false;
+        $this->dedupe_enabled = $settings->dedupe_enabled ?? false;
         $surveyLang = SurveyLanguage::where('survey_id', $this->surveyId)
             ->pluck('language_id')
             ->toArray();
