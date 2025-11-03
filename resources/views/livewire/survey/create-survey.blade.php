@@ -122,11 +122,11 @@
                                     <i class="fas fa-grip-vertical"></i>
                                 </div> --}}
                                     </h5>
-                                        <button type="button" class="mt-0 btn btn-sm bg-white text-danger"
-                                            wire:click="removeQuestion({{ $index }}, {{ $question['id']  }})"
-                                            title="Remove {{ Str::title($question['type']) }}">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
+                                    <button type="button" class="mt-0 btn btn-sm bg-white text-danger"
+                                        wire:click="removeQuestion({{ $index }}, {{ $question['id'] }})"
+                                        title="Remove {{ Str::title($question['type']) }}">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
                                 </div>
 
                                 <textarea class="form-control mb-3 @error('questions.' . $index . '.question_text') is-invalid @enderror"
@@ -182,11 +182,16 @@
                                     </div>
                                     <div class="">
 
-                                        @include('livewire.survey.nps-question', [
-                                            'ratingScale' => $question['rating_scale'],
-                                            'reverseRating' => $question['rating_design'] ?? false,
-                                            'index' => $index,
-                                        ])
+                                        @livewire(
+                                            'survey.nps-question',
+                                            [
+                                                'ratingScale' => $question['rating_scale'],
+                                                'reverseRating' => $question['rating_design'] ?? false,
+                                                'index' => $index,
+                                            ],
+                                            key('nps-' . $index)
+                                        )
+
 
                                     </div>
                                 @elseif (in_array($question['type'], ['csat', 'ces']))
@@ -268,10 +273,14 @@
                                                 $design = $question['rating_design'] ?? 'stars';
                                             @endphp
 
-                                            <div class="mt-2">
+                                            <div class="star-rating mt-2">
                                                 @if ($design === 'stars')
                                                     @for ($i = 1; $i <= $scale; $i++)
-                                                        <i class="fas fa-star text-warning fs-5 me-1"></i>
+                                                        <span
+                                                            wire:click="setRating({{ $i }},{{ $index }})"
+                                                            class="fs-4 text-warning">
+                                                            {!! $question['score'] >= $i ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>' !!}
+                                                        </span>
                                                     @endfor
                                                 @elseif ($design === 'buttons')
                                                     <div class="d-flex gap-2 flex-wrap justify-content-center mt-2">
@@ -317,7 +326,7 @@
                                                             @endphp
 
                                                             <button type="button"
-                                                                wire:click="selectScore({{ $i }})"
+                                                                wire:click="selectRating({{ $i }})"
                                                                 style="padding:0.5rem 1rem;border-radius:0.5rem;
                                                                    transition:all 0.2s ease;background: {{ $color }};
                                                                    color:white;border:none;cursor:pointer;{{ $selectedStyle }}"

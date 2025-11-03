@@ -33,7 +33,10 @@ class NpsQuestion extends Component
             $this->ratingScale = (int) $scale;
         }
     }
-
+    public function selectRating($value)
+    {
+        $this->selectedRating = (int) $value;
+    }
     public function updateNPSReverseRating($index, $value)
     {
         if ($index == $this->index) {
