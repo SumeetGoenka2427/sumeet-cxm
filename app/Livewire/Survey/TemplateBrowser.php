@@ -24,13 +24,13 @@ class TemplateBrowser extends Component
         $this->categories = [
             'Customer Feedback' => [
                 'Service Feedback NPS' => [
-                    ['id' => 1, 'name' => 'Modern Blue', 'thumbnail' => '/images/templates/nps-1.png'],
-                    ['id' => 5, 'name' => 'Minimal White', 'thumbnail' => '/images/templates/nps-2.png'],
-                    ['id' => 7, 'name' => 'Gradient Glow', 'thumbnail' => '/images/templates/nps-3.png'],
+                    ['id' => 1, 'name' => 'Modern Blue', 'thumbnail' => 'dashboard-img/nps-1.png'],
+                    ['id' => 5, 'name' => 'Minimal White', 'thumbnail' => 'dashboard-img/nps-1.png'],
+                    ['id' => 7, 'name' => 'Gradient Glow', 'thumbnail' => 'dashboard-img/nps-1.png'],
                 ],
                 'Service Feedback CSAT' => [
-                    ['id' => 2, 'name' => 'Classic Survey', 'thumbnail' => '/images/templates/csat-1.png'],
-                    ['id' => 3, 'name' => 'Soft Pastel', 'thumbnail' => '/images/templates/csat-2.png'],
+                    ['id' => 2, 'name' => 'Classic Survey', 'thumbnail' => 'dashboard-img/nps-1.png'],
+                    ['id' => 3, 'name' => 'Soft Pastel', 'thumbnail' => 'dashboard-img/nps-1.png'],
                 ],
             ],
         ];

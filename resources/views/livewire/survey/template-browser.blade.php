@@ -1,15 +1,15 @@
-<div class="dashboardMain" style="padding: 78px 10px 10px 30px;">
+<div class="dashboardMain mainSection bg-light ps-0">
     <div class="container-fluid">
         <div class="row g-4">
 
             {{-- Left Sidebar --}}
             <div class="col-md-3">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-header bg-white border-bottom">
-                        <h5 class="mb-0 fw-bold text-primary">📂 Categories</h5>
+                <div class="cardBox tamplateCategories">
+                    <div class="card-header pb-3 mb-3 bg-white border-bottom">
+                        <h5 class="mb-0 fw-semibold fs-6">📂 Categories</h5>
                     </div>
                     <div class="card-body p-0">
-                        <ul class="list-group list-group-flush">
+                        <ul class="list-group list-group-flush tamplateListing">
                             @foreach (array_keys($categories) as $index => $cat)
                                 <li wire:key="category-{{ $index }}"
                                     wire:click="selectCategory('{{ $cat }}')"
@@ -19,11 +19,11 @@
                                 </li>
 
                                 @if ($selectedCategory === $cat)
-                                    <ul class="list-group list-group-flush ms-3 mb-2">
+                                    <ul class="tamplateSubCat list-group list-group-flush mb-2">
                                         @foreach (array_keys($categories[$cat]) as $i => $sub)
                                             <li wire:key="subcategory-{{ $cat }}-{{ $i }}"
                                                 wire:click="selectSubcategory('{{ $sub }}')"
-                                                class="list-group-item list-group-item-action py-1 small {{ $selectedSubcategory === $sub ? 'active bg-secondary text-white' : '' }}"
+                                                class="list-group-item list-group-item-action  {{ $selectedSubcategory === $sub ? ' sub-active' : '' }}"
                                                 style="cursor:pointer;">
                                                 {{ $sub }}
                                             </li>
@@ -37,11 +37,11 @@
             </div>
 
             {{-- Center: Template Designs --}}
-            <div class="col-md-6">
+            <div class="col-md-5">
                 @if ($designs)
                     <div class="row g-3">
                         @foreach ($designs as $design)
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <div wire:click="selectDesign({{ $design['id'] }})"
                                     class="card h-100 shadow-sm border-0 {{ $selectedDesign === $design['id'] ? 'border border-primary' : '' }}"
                                     style="cursor:pointer;">
@@ -62,13 +62,13 @@
             </div>
 
             {{-- Right: Preview Panel --}}
-            <div class="col-md-3">
+            <div class="col-md-4">
                 @if ($previewSurveyId)
                     <div class="card shadow-sm border-0">
                         <div
                             class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
                             <h6 class="mb-0 fw-semibold">Preview</h6>
-                            <button wire:click="useTemplate({{ $previewSurveyId }})" class="btn btn-success btn-sm">
+                            <button wire:click="useTemplate({{ $previewSurveyId }})" class="btn btn-success fs-8 btn-sm">
                                 Use Template
                             </button>
                         </div>
