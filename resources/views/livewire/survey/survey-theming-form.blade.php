@@ -1,5 +1,5 @@
  <div class="dashboardMain mainSection bg-light pb-4 ps-3">
-    
+
      <div class="container">
          <form wire:submit.prevent="save" class="surveyForm">
              <div class="row">
@@ -91,6 +91,14 @@
                      </div>
                      <div class="cardBox mb-3">
                          <h5 class="fs-6 fw-semibold mb-3">Header & Footer</h5>
+                         <div class="col-md-4">
+                             <label class="form-label">Caption</label>
+                             <input type="text" wire:model="caption" class="form-control">
+                         </div>
+                         <div class="col-md-4">
+                             <label class="form-label">Sub Caption</label>
+                             <input type="text" wire:model="sub_caption" class="form-control">
+                         </div>
                          <div class="mb-3">
                              <label class="form-label">Header Content</label>
                              <textarea wire:model="header_text" class="form-control" rows="2"></textarea>

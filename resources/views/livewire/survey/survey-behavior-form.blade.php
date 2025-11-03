@@ -7,16 +7,8 @@
         <form wire:submit.prevent="save" class="surveyForm">
             {{-- Captions --}}
             <div class="cardBox mb-3">
-                <h5 class="fs-6 fw-semibold mb-3">Captions & Language</h5>
+                <h5 class="fs-6 fw-semibold mb-3">Language</h5>
                 <div class="row ">
-                    <div class="col-md-4">
-                        <label class="form-label">Caption</label>
-                        <input type="text" wire:model="caption" class="form-control">
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label">Sub Caption</label>
-                        <input type="text" wire:model="sub_caption" class="form-control">
-                    </div>
                     <div class="col-md-4">
                         <label class="form-label">Language</label>
                         <select wire:model="language" class="form-select">
@@ -84,39 +76,12 @@
 
             </div>
 
-            {{-- Messages --}}
-            <div class="cardBox mb-3">
-                <h5 class="fs-6 fw-semibold mb-3">Messages</h5>
-                <div class="row">
-                    <div class="col-md-6">
-                        <label class="form-label">Error - Required</label>
-                        <input type="text" wire:model="error_required" class="form-control"
-                            placeholder="Required field missing">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Error - Expired</label>
-                        <input type="text" wire:model="error_expired" class="form-control"
-                            placeholder="Survey expired">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Error - Invalid Survey</label>
-                        <input type="text" wire:model="error_invalid" class="form-control"
-                            placeholder="Invalid survey link">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Success Message</label>
-                        <input type="text" wire:model="success_message" class="form-control"
-                            placeholder="Thank you for completing the survey!">
-                    </div>
-                </div>
-            </div>
-
-
-
             {{-- Social Media --}}
             <div class="cstmCheckbox mb-3">
                 <input type="checkbox" class="form-check-input d-none" wire:click="showSocial" id="socialToggle">
-                <label class="form-check-label" for="socialToggle">Enable Social Media Links</label>
+                <label class="form-check-label" for="socialToggle">
+                    Enable Social Media Push for Promoters (NPS rating 9–10)
+                </label>
             </div>
 
             @if ($social_enabled)
