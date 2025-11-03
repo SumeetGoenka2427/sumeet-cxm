@@ -1,8 +1,11 @@
-<div class="" style="font-family: '{{ $survey['font'] }}'; color: {{ $survey['text_color'] }};">
+<div class=""
+    style="font-family: '{{ $theme['font_family'] ?? 'Arial, sans-serif' }}';
+           font-size: {{ $theme['font_size'] ?? 16 }}px;
+           color: {{ $theme['footer_text_color'] ?? '#000000' }};">
+
     {{-- Iframe-Style Survey Preview --}}
     <div class="iframe-preview-section">
         <div class="d-flex justify-content-end align-items-center mb-3">
-            {{-- <h2 class="fs-5 fw-bold mb-0 text-center">{{ __('Survey Preview') }}</h2> --}}
 
             {{-- Device Size Controls --}}
             @if (!$onlyMobile)
@@ -29,30 +32,53 @@
         <div class="preview-container" style="display: flex; justify-content: center; margin: 0 auto;">
             <div class="iframe-simulator cardBox iframe-{{ $previewDevice }}" wire:key="iframe-{{ $previewDevice }}"
                 style="
-            width: {{ $previewWidth }};
-            max-width: {{ $previewMaxWidth }};
-            height: {{ $previewHeight }};
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            margin: 0 auto;
-            font-family: '{{ $theme['font_family'] ?? 'Arial, sans-serif' }}';
-            font-size: {{ $theme['font_size'] ?? 16 }}px;
-            background-color: {{ $theme['background_color'] ?? '#ffffff' }};
-            color: {{ $theme['text_color'] ?? '#000000' }};
-        ">
+                    width: {{ $previewWidth }};
+                    max-width: {{ $previewMaxWidth }};
+                    height: {{ $previewHeight }};
+                    overflow: hidden;
+                    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                    position: relative;
+                    margin: 0 auto;
+                    background-color: {{ $theme['background_color'] ?? '#ffffff' }};
+                    color: {{ $theme['footer_text_color'] ?? '#000000' }};
+                ">
 
                 {{-- Header --}}
-                @if (!empty($theme['header_text']) || !empty($theme['logo']))
+                @if (!empty($theme['header_text']) || !empty($theme['logo']) || !empty($theme['caption']))
+
+                    {{-- Logo --}}
+                    @if (!empty($theme['logo']))
+                        <div class="d-flex justify-content-{{ $theme['logo_alignment'] ?? 'left' }}">
+                            <img src="{{ Storage::url($theme['logo']) }}" alt="Logo"
+                                style="max-height: 40px; margin-bottom: 8px;">
+                        </div>
+                    @endif
                     <div class="survey-header text-center"
-                        style="background-color: {{ $theme['header_color'] ?? '#000000' }}; color: #fff;    border-bottom: 4px solid #004182;">
-                        @if (!empty($theme['logo']))
-                                <img src="{{ Storage::url($theme['logo']) }}" alt="Logo"
-                                    style="max-height: 25px;">
+                        style="
+                            background-color: {{ $theme['header_color'] ?? '#004182' }};
+                            color: {{ $theme['header_text_color'] ?? '#ffffff' }};
+                            border-bottom: 4px solid #004182;
+                            padding: 10px;
+                        ">
+
+                        {{-- Caption & Sub Caption --}}
+                        @if (!empty($theme['caption']))
+                            <h5 class="mb-1 fw-semibold" style="color: {{ $theme['header_text_color'] ?? '#fff' }}">
+                                {{ $theme['caption'] }}
+                            </h5>
                         @endif
 
+                        @if (!empty($theme['sub_caption']))
+                            <small class="d-block mb-2" style="color: {{ $theme['header_text_color'] ?? '#fff' }}">
+                                {{ $theme['sub_caption'] }}
+                            </small>
+                        @endif
+
+                        {{-- Header Content --}}
                         @if (!empty($theme['header_text']))
-                            <span class="m-0 mt-1 d-block" style="color: #000">{{ $theme['header_text'] }}</span>
+                            <p class="m-0" style="color: {{ $theme['header_text_color'] ?? '#fff' }}">
+                                {{ $theme['header_text'] }}
+                            </p>
                         @endif
                     </div>
                 @endif
@@ -60,12 +86,12 @@
                 {{-- Survey Content Area --}}
                 <div class="survey-content-area"
                     style="
-                width: 100%;
-                height: calc(100% - 100px);
-                overflow-y: auto;
-                padding: 20px;
-                box-sizing: border-box;
-            ">
+                        width: 100%;
+                        height: calc(100% - 100px);
+                        overflow-y: auto;
+                        padding: 20px;
+                        box-sizing: border-box;
+                    ">
                     @if (!$completed)
                         @php
                             $question = $currentQuestions[$currentQuestionIndex] ?? null;
@@ -83,8 +109,8 @@
                             <lottie-player src="{{ asset('dashboard-img/thank-you.json') }}" loop autoplay
                                 style="width: 200px;height: 200px; margin: auto">
                             </lottie-player>
-                            <p class="fw-semibold mt-3" style="color: {{ $survey['header_color'] ?? '#000' }}">
-                                {{ $survey['thankyou_screen_text'] ?? 'Thank you for completing the survey!' }}
+                            <p class="fw-semibold mt-3" style="color: {{ $theme['header_color'] ?? '#000' }}">
+                                {{ $theme['thankyou_screen_text'] ?? 'Thank you for completing the survey!' }}
                             </p>
                         </div>
                     @endif
@@ -93,7 +119,11 @@
                 {{-- Footer --}}
                 @if (!empty($theme['footer_text']) || !empty($theme['branding_text']))
                     <div class="survey-footer text-center d-flex align-items-center gap-2 justify-content-between position-absolute bottom-0 w-100 start-0"
-                        style="background-color: {{ $theme['footer_color'] ?? '#000000' }}; color: #fff;">
+                        style="
+                            background-color: {{ $theme['footer_color'] ?? '#000000' }};
+                            color: {{ $theme['footer_text_color'] ?? '#ffffff' }};
+                            padding: 8px 12px;
+                        ">
                         @if (!empty($theme['footer_text']))
                             <div>{{ $theme['footer_text'] }}</div>
                         @endif
@@ -104,7 +134,6 @@
                 @endif
             </div>
         </div>
-
 
         {{-- Dimensions Display --}}
         <div class="dimensions-info text-center mt-3">
