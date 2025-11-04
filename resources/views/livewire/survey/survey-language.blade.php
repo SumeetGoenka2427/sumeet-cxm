@@ -3,26 +3,17 @@
         <h2 class="fs-5 fw-semibold mb-4 text-center">Survey: {{ $survey->name }}</h2>
         
         @if (empty($translations))
-            <div class="cardBox">
-                <div class="mb-4 flex items-center gap-3">
-                    <label class="font-semibold mb-2">Select Languages:</label>
+            <div class="alert alert-warning d-flex justify-content-between align-items-center" role="alert">
+                <span>Please add languages from settings.</span>
 
-                    <select multiple wire:model="selectedLanguages" class="form-select w-64">
-                        @foreach ($availableLanguages as $lang => $name)
-                            <option value="{{ $lang }}">{{ $name }}</option>
-                        @endforeach
-                    </select>
-
-                    <button wire:click="translateQuestions" class="btn orangeBtn px-4 py-2 mt-3">
-                        Convert
-                    </button>
-
-                    <div wire:loading wire:target="translateQuestions"
-                        class="flex items-center gap-2 text-blue-600 mt-1">
-                        <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
-                        <span>Translating...</span>
-                    </div>
-                </div>
+                @if (!empty($surveyId))
+                    <a href="{{ route('survey.behavior', ['surveyId' => base64_encode($surveyId)]) }}"
+                        class="btn btn-sm btn-primary">
+                        Go to Settings
+                    </a>
+                @else
+                    <button class="btn btn-sm btn-secondary" disabled>Go to Settings</button>
+                @endif
             </div>
         @else
             <div class="cardBox mb-4 ">
