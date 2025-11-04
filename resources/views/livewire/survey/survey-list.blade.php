@@ -25,9 +25,8 @@
             </button>
         </div>
     </div>
-    <div class="survey-card cardBox">
-        <div class="survey-table-wrapper">
-            <div class="table-responsive surveyListTable">
+    <div class="survey-card cardBox overflow-visible">
+        <div class="survey-table-wrapper overflow-visible">
                 <table class="table align-middle tableDivBox">
                     <thead class="table-light">
                         <tr class="text-center">
@@ -144,7 +143,6 @@
                         @endforelse
                     </tbody>
                 </table>
-            </div>
             <!-- Custom Pagination Component -->
             @if ($surveys->hasPages())
                 <div class="custom-pagination-wrapper mt-4">
@@ -307,10 +305,10 @@
 
                         {{-- Modal Body --}}
                         <div class="modal-body">
-                            <img class="topImg" src="{{ asset('dashboard-img/rocket.png') }}">
+                          
                             {{-- Step 1: Choose Creation Type --}}
                             @if (!$creationType)
-                                <div class="w-50">
+                                <div class="">
                                     <h5 class="fs-5 fw-bold mb-0">Create Survey</h5>
                                     <label class="d-block mb-3">How would you like to create your survey?</label>
                                 </div>

@@ -172,22 +172,23 @@
                         <div class="">
                             <label class="form-label">Branding Logo</label>
                             <input type="file" wire:model="logo" class="form-control mb-3">
-                            @if ($existing_logo)
-                                <div class="row">
+                            <div class="row">
+                                @if ($existing_logo)
                                     <div class="col-md-6">
                                         <div>Current Logo:</div>
                                         <img src="{{ Storage::url($existing_logo) }}" width="100"
                                             class="img-thumbnail mt-2" alt="Logo">
                                     </div>
+                                @endif
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Logo Alignment</label>
+                                    <select wire:model="logo_alignment" class="form-select">
+                                        <option value="left">Left</option>
+                                        <option value="center">Center</option>
+                                        <option value="right">Right</option>
+                                    </select>
                                 </div>
-                            @endif
-                            <div class="col-md-6">
-                                <label class="form-label">Logo Alignment</label>
-                                <select wire:model="logo_alignment" class="form-select">
-                                    <option value="left">Left</option>
-                                    <option value="center">Center</option>
-                                    <option value="right">Right</option>
-                                </select>
                             </div>
                         </div>
                     </div>

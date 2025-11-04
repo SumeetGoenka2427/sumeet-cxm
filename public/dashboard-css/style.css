@@ -1298,12 +1298,13 @@ input:checked+label.toggleSwitch:after {
     padding: 45px;
 }
 
+/* 
 img.topImg {
     position: absolute;
     top: -40px;
     right: -50px;
     width: 170px;
-}
+} */
 
 
 /* .scoreBoard {
@@ -2825,6 +2826,10 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     padding: 12px;
 }
 
+.survey-header p {
+    margin: 0;
+}
+
 .colorOption .form-control {
     width: 40px;
 }
@@ -2836,6 +2841,10 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 
 .survey-footer {
     padding: 10px;
+}
+
+.survey-footer small.border-top {
+    border-top: 1px solid rgba(255, 255, 255, .2) !important;
 }
 
 .tamplateListing>.list-group-item {
@@ -2887,9 +2896,165 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     top: 75px;
     left: 0;
 }
-.surveyListTable{
+
+.surveyListTable {
     min-height: 350px;
 }
+
+.languageFilter {
+    position: sticky;
+    top: 124px;
+    left: 0;
+}
+
+.languageFilter .tamplateListing {
+    max-height: calc(100vh - 220px);
+    overflow: auto;
+    margin-right: -14px;
+    padding-right: 14px;
+}
+
+.languageFilter .tamplateListing::-webkit-scrollbar {
+    width: 5px;
+
+}
+
+.languageFilter .tamplateListing::-webkit-scrollbar-track {
+    background: #e9e8e8;
+    border-radius: 100px;
+}
+
+.languageFilter .tamplateListing::-webkit-scrollbar-thumb {
+    background-color: darkgrey;
+    border-radius: 100px;
+}
+
+.languageFilter .tamplateListing>.list-group-item:after {
+    content: "\F285" !important;
+}
+
+.tree {
+    display: flex;
+    justify-content: center;
+}
+
+.tree>ul {
+    overflow: auto;
+}
+
+.tree ul {
+    position: relative;
+    padding-top: 20px;
+    list-style-type: none;
+    display: flex;
+    transition: all 0.3s ease;
+}
+
+.tree li {
+    position: relative;
+    text-align: center;
+    padding: 20px 10px 0 10px;
+}
+
+.tree li figure {
+    display: block;
+    margin: -50px 0 0;
+    text-align: center;
+}
+
+/* connectors */
+.tree li::before,
+.tree li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    border-top: 1px solid #ccc;
+    width: 50%;
+    height: 20px;
+}
+
+.tree li::before {
+    left: 0;
+}
+
+.tree li::after {
+    right: 0;
+    border-left: 1px solid #ccc;
+}
+
+/* remove connectors for single nodes */
+.tree li:only-child::before,
+.tree li:only-child::after {
+    display: none;
+}
+
+.tree li:only-child {
+    padding-top: 0;
+}
+
+.tree li:first-child::before {
+    border: none;
+}
+
+.tree li:last-child::after {
+    border-top: none;
+}
+
+/* node box */
+.tree li .cardBox {
+    display: inline-block;
+    background: #f1f1f1;
+    cursor: pointer;
+    transition: background 0.3s, box-shadow 0.3s;
+    width: 200px;
+    box-shadow: none;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.tree li .cardBox.mainRoot {
+    width: 350px;
+    margin-top: 20px;
+}
+
+.tree li .cardBox.mainRoot figure {
+    width: 70px;
+    height: 70px;
+    background: #fff;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tree li div:hover {
+    background: #e9f1ff;
+    border-color: #007bff;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+}
+
+/* vertical connectors from parent to children */
+.tree ul ul::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-left: 1px solid #ccc;
+    height: 20px;
+}
+
+/* hidden children */
+.hidden {
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    display: none !important;
+}
+
 
 @media (max-width:768px) {
     .ratimgs {
