@@ -2887,6 +2887,9 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     top: 75px;
     left: 0;
 }
+.surveyListTable{
+    min-height: 350px;
+}
 
 @media (max-width:768px) {
     .ratimgs {

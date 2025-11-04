@@ -1,7 +1,7 @@
 <div class="dashboardMain mainSection bg-light pb-4 ps-3">
     <div class="container surveyForm">
         <h2 class="fs-5 fw-semibold mb-4 text-center">Survey: {{ $survey->name }}</h2>
-
+        
         @if (empty($translations))
             <div class="cardBox">
                 <div class="mb-4 flex items-center gap-3">
