@@ -20,9 +20,12 @@ class SurveyTemplateCategory extends Component
 
     public function mount()
     {
+        $this->loadCategory();
+    }
+    public function loadCategory()
+    {
         $this->categories = Category::whereNull('deleted_at')->latest()->get();
     }
-
     public function save()
     {
         $this->validate();
@@ -39,7 +42,7 @@ class SurveyTemplateCategory extends Component
                 'parent_id' => $this->parent_id,
             ]);
         }
-
+ $this->loadCategory();
         $this->resetInput();
     }
 
@@ -56,6 +59,9 @@ class SurveyTemplateCategory extends Component
     {
         $category = Category::findOrFail($id);
         $category->update(['deleted_at' => Carbon::now()]);
+         $this->loadCategory();
+                 $this->resetInput();
+
     }
 
     public function resetInput()

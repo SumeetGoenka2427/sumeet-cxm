@@ -15,7 +15,7 @@
                     </div>
 
                     <div class="col-md-5">
-                        <input type="text" wire:model="name" class="form-control mb-0"
+                        <input type="text" wire:model="name" class="form-control mb-0" wire:key="{{ $name }}"
                             placeholder="Enter category name">
                         @error('name')
                             <small class="text-danger">{{ $message }}</small>
