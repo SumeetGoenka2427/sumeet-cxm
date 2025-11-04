@@ -1,6 +1,4 @@
 <div class="survey-container mainSection surveyListPage px-4">
-
-
     <!-- Header -->
     <div class="survey-card-header surveylistFilter mb-3 border-0">
         <h3 class="fs-5">Survey List</h3>

@@ -1,7 +1,10 @@
 <div class="dashboardMain mainSection bg-light ps-0">
     <div class="container-fluid">
         <div class="row g-4">
-
+            <div class="">
+                <a href="{{ route('survey.templates.category') }}" class="btn btn-success" type="button"> Add
+                    Category</a>
+            </div>
             {{-- Left Sidebar --}}
             <div class="col-md-3">
                 <div class="cardBox tamplateCategories">
@@ -68,7 +71,8 @@
                         <div
                             class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
                             <h6 class="mb-0 fw-semibold">Preview</h6>
-                            <button wire:click="useTemplate({{ $previewSurveyId }})" class="btn btn-success fs-8 btn-sm">
+                            <button wire:click="useTemplate({{ $previewSurveyId }})"
+                                class="btn btn-success fs-8 btn-sm">
                                 Use Template
                             </button>
                         </div>

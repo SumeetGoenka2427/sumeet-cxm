@@ -44,7 +44,7 @@
                 @if (!empty($theme['header_text']) || !empty($theme['logo']))
                     {{-- Logo --}}
                     @if (!empty($theme['logo']))
-                        <div class="d-flex justify-content-{{ $theme['logo_alignment'] ?? 'left' }}">
+                        <div class="d-flex justify-content-{{ $theme['logo_alignment'] ?? 'start' }}">
                             <img src="{{ Storage::url($theme['logo']) }}" alt="Logo"
                                 style="max-height: 40px; margin-bottom: 8px;">
                         </div>

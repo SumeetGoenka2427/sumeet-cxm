@@ -184,9 +184,9 @@
                             <div class="col-md-6">
                                 <label class="form-label">Logo Alignment</label>
                                 <select wire:model="logo_alignment" class="form-select">
-                                    <option value="left">Left</option>
+                                    <option value="start">Left</option>
                                     <option value="center">Center</option>
-                                    <option value="right">Right</option>
+                                    <option value="end">Right</option>
                                 </select>
                             </div>
                         </div>

@@ -71,7 +71,7 @@ class SurveyThemingForm extends Component
                 'already_attempted_screen' => 'nullable|string',
                 'expired_screen' => 'nullable|string',
                 'thankyou_screen_text' => 'nullable|string',
-                'logo_alignment' => 'nullable|string|in:left,center,right',
+                'logo_alignment' => 'nullable|string|in:start,center,end',
                 // 'logo' => 'nullable|image|max:2048',
             ];
 
