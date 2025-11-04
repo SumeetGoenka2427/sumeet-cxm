@@ -21,6 +21,7 @@ class SurveyLanguage extends Component
     public $translations = [];
     public $loading = false;
     public $newContent = [];
+    public $selectedLanguage = null;
 
     protected $listeners = ['refreshSurveyContent' => 'refreshContent'];
 
@@ -39,6 +40,7 @@ class SurveyLanguage extends Component
         $languages = ModelsSurveyLanguage::where('survey_id', $this->surveyId)->pluck('language_id')->toArray();
         $this->availableLanguages = MasterLanguage::whereIn('id', $languages)->pluck('name', 'code')->toArray();
         $this->selectedLanguages = array_keys($this->availableLanguages);
+        $this->selectedLanguage = array_key_first($this->availableLanguages);
 
         $savedTranslations = SurveyQuestionsLanguage::whereHas('question', function ($query) {
             $query->where('survey_id', $this->surveyId);
