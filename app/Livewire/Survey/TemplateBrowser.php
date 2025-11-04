@@ -12,11 +12,11 @@ use Livewire\Component;
 class TemplateBrowser extends Component
 {
     public $categories = [];
-    public $selectedCategory = null;
-    public $selectedSubcategory = null;
+    public $selectedCategory = 'Customer Feedback';
+    public $selectedSubcategory = 'Service Feedback NPS';
     public $subcategories = [];
     public $designs = [];
-    public $selectedDesign = null;
+    public $selectedDesign = 1;
     public $previewSurveyId = null;
 
     public function mount()
@@ -42,9 +42,17 @@ class TemplateBrowser extends Component
                 ],
             ],
         ];
+
+        // Default: first category and subcategory
+        $this->selectedCategory = array_key_first($this->categories);
+        $firstSubcategory = array_key_first($this->categories[$this->selectedCategory]);
+
+        // Call existing method to apply logic
+        $this->selectSubcategory($firstSubcategory);
     }
 
-    public function selectCategory($category)
+
+    public function selectCategory($category = null)
     {
         $this->selectedCategory = $category;
         $this->selectedSubcategory = null;

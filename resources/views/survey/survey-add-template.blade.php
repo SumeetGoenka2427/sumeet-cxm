@@ -2,5 +2,5 @@
 <link href="{{ asset('survey-creation-css/survey-list.css') }}" rel="stylesheet">
 
 @section('content')
-    <livewire:survey.survey-add-template :surveyId="$surveyId" />
+    <livewire:survey.survey-add-template :category_id="$category_id" />
 @endsection

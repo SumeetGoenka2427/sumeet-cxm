@@ -13,20 +13,20 @@
                     </div>
                     <div class="card-body p-0">
                         <ul class="list-group list-group-flush tamplateListing">
-                            @foreach (array_keys($categories) as $index => $cat)
-                                <li wire:key="category-{{ $index }}"
+                            @foreach (array_keys($categories) as $catIndex => $cat)
+                                <li wire:key="cat-{{ $catIndex }}"
                                     wire:click="selectCategory('{{ $cat }}')"
-                                    class="list-group-item list-group-item-action {{ $selectedCategory === $cat ? 'active' : '' }}"
+                                    class="list-group-item list-group-item-action {{ $selectedCategory == $cat ? 'active' : '' }}"
                                     style="cursor:pointer;">
                                     {{ $cat }}
                                 </li>
 
                                 @if ($selectedCategory === $cat)
                                     <ul class="tamplateSubCat list-group list-group-flush mb-2">
-                                        @foreach (array_keys($categories[$cat]) as $i => $sub)
-                                            <li wire:key="subcategory-{{ $cat }}-{{ $i }}"
-                                                wire:click="selectSubcategory('{{ $sub }}')"
-                                                class="list-group-item list-group-item-action  {{ $selectedSubcategory === $sub ? ' sub-active' : '' }}"
+                                        @foreach (array_keys($categories[$cat]) as $subIndex => $sub)
+                                            <li wire:key="subcat-{{ $catIndex }}-{{ $subIndex }}"
+                                                wire:click.stop="selectSubcategory('{{ $sub }}')"
+                                                class="list-group-item list-group-item-action {{ $selectedSubcategory === $sub ? 'sub-active' : '' }}"
                                                 style="cursor:pointer;">
                                                 {{ $sub }}
                                             </li>
@@ -35,6 +35,7 @@
                                 @endif
                             @endforeach
                         </ul>
+
                     </div>
                 </div>
             </div>
@@ -43,8 +44,9 @@
             <div class="col-md-5">
                 @if ($designs)
                     <div class="row g-3">
-                        @foreach ($designs as $design)
-                            <div class="col-md-6">
+                        @foreach ($designs as $index => $design)
+                            <div class="col-md-6"
+                                wire:key="design-{{ $selectedCategory }}-{{ $selectedSubcategory }}-{{ $design['id'] }}">
                                 <div wire:click="selectDesign({{ $design['id'] }})"
                                     class="card h-100 shadow-sm border-0 {{ $selectedDesign === $design['id'] ? 'border border-primary' : '' }}"
                                     style="cursor:pointer;">

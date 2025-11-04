@@ -79,9 +79,9 @@ class CreateSurveyController extends Controller
     {
         return view('survey.survey-template-category');
     }
-    public function surveyAddTemplates($surveyId)
+    public function surveyAddTemplates($category_id)
     {
-        $surveyId = base64_decode($surveyId);
-        return view('survey.survey-add-template', compact('surveyId'));
+        $category_id = base64_decode($category_id);
+        return view('survey.survey-add-template', compact('category_id'));
     }
 }

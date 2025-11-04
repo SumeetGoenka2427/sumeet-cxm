@@ -11,6 +11,7 @@ class SurveyTemplateCategory extends Component
     public $name, $categoryId, $parent_id = null;
     public $isEdit = false;
     public $categories;
+    public $surveyId;
 
     protected $rules = [
         // 'name' => 'required|string|max:255',
