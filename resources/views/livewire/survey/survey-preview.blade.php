@@ -43,7 +43,7 @@
                 {{-- Header --}}
                 @if (!empty($theme['header_text']) || !empty($theme['logo']))
                     {{-- Logo --}}
-                
+
                     <div class="survey-header text-{{ $theme['logo_alignment'] ?? 'start' }}"
                         style="
                             background-color: {{ $theme['header_color'] ?? '#004182' }};
@@ -51,12 +51,12 @@
                             border-bottom: 4px solid #004182;
                             padding: 10px;
                         ">
-    @if (!empty($theme['logo']))
-                        <div class="">
-                            <img src="{{ Storage::url($theme['logo']) }}" alt="Logo"
-                                style="max-height: 25px; margin-bottom: 4px;">
-                        </div>
-                    @endif
+                        @if (!empty($theme['logo']))
+                            <div class="">
+                                <img src="{{ Storage::url($theme['logo']) }}" alt="Logo"
+                                    style="max-height: 25px; margin-bottom: 4px;">
+                            </div>
+                        @endif
                         {{-- Header Text --}}
                         @if (!empty($theme['header_text']))
                             <p class="m-0 fw-semibold" style="color: {{ $theme['header_text_color'] ?? '#fff' }}">
