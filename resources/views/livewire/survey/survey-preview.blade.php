@@ -43,20 +43,20 @@
                 {{-- Header --}}
                 @if (!empty($theme['header_text']) || !empty($theme['logo']))
                     {{-- Logo --}}
-                    @if (!empty($theme['logo']))
-                        <div class="d-flex justify-content-{{ $theme['logo_alignment'] ?? 'start' }}">
-                            <img src="{{ Storage::url($theme['logo']) }}" alt="Logo"
-                                style="max-height: 40px; margin-bottom: 8px;">
-                        </div>
-                    @endif
-                    <div class="survey-header text-center"
+
+                    <div class="survey-header text-{{ $theme['logo_alignment'] ?? 'start' }}"
                         style="
                             background-color: {{ $theme['header_color'] ?? '#004182' }};
                             color: {{ $theme['header_text_color'] ?? '#ffffff' }};
                             border-bottom: 4px solid #004182;
                             padding: 10px;
                         ">
-
+                        @if (!empty($theme['logo']))
+                            <div class="">
+                                <img src="{{ Storage::url($theme['logo']) }}" alt="Logo"
+                                    style="max-height: 25px; margin-bottom: 4px;">
+                            </div>
+                        @endif
                         {{-- Header Text --}}
                         @if (!empty($theme['header_text']))
                             <p class="m-0 fw-semibold" style="color: {{ $theme['header_text_color'] ?? '#fff' }}">
@@ -120,7 +120,7 @@
 
                 {{-- Footer --}}
                 @if (!empty($theme['footer_text']) || !empty($theme['branding_text']))
-                    <div class="survey-footer text-center d-flex align-items-center gap-2 justify-content-between position-absolute bottom-0 w-100 start-0"
+                    <div class="survey-footer text-center justify-content-between position-absolute bottom-0 w-100 start-0"
                         style="
                             background-color: {{ $theme['footer_color'] ?? '#000000' }};
                             color: {{ $theme['footer_text_color'] ?? '#ffffff' }};
@@ -130,7 +130,7 @@
                             <div>{{ $theme['footer_text'] }}</div>
                         @endif
                         @if (!empty($theme['branding_text']))
-                            <small class="d-block">{{ $theme['branding_text'] }}</small>
+                            <small class="d-block fs-8 pt-2 mt-2 border-top">{{ $theme['branding_text'] }}</small>
                         @endif
                     </div>
                 @endif

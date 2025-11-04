@@ -377,6 +377,50 @@
                 <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
                     <h3 class="fs-6 fw-bold m-0">Logic Questions Listing</h3>
                 </div>
+
+                <div class="tree">
+                    <ul>
+                        <li>
+                            <div class="cardBox mainRoot" onclick="toggleChildren(this)">
+                                <figure class="mb-2"><img src="{{ asset('dashboard-img/overall-nps.svg') }}" alt="" width="40"></figure>
+                                <strong class="d-block mb-1 fs-5">NPS</strong>
+                                <p>Q. On a scale of 0 to 10, how likely are you to recommend Company to other businesses seeking alternative Debt / financial solutions? (10 being Extremely Likely and 0 being Not Likely at all)</p>
+                            </div>
+                            <ul>
+                                <li>
+                                    <div class="cardBox" onclick="toggleChildren(this)"><figure class="mt-0 mb-2"><img src="{{ asset('dashboard-img/angry_mini.svg') }}" alt="" width="35"></figure>Detractor(0-6)</div>
+                                    <ul>
+                                        <li>
+                                            <div class="cardBox">Grand Child</div>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <div class="cardBox" onclick="toggleChildren(this)"> <figure class="mt-0 mb-2"><img src="{{ asset('dashboard-img/neutral_mini.svg') }}" alt="" width="35"></figure> Passive(7-8) </div>
+                                    <ul>
+                                        <li>
+                                            <div class="cardBox" onclick="toggleChildren(this)">Grand Child</div>
+                                        
+                                        <li>
+                                            <div class="cardBox">Grand Child</div>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <div class="cardBox" onclick="toggleChildren(this)"><figure class="mt-0 mb-2"><img src="{{ asset('dashboard-img/happy_mini.svg') }}" alt="" width="35"></figure> Promoter(9-10)</div>
+                                    <ul>
+                                        <li>
+                                            <div class="cardBox">
+                                                Thankyou
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
                 <div class="px-md-2">
                     <div class="table-responsive tableDivBox h-100">
                         <table class="table bordered-table">
@@ -521,5 +565,13 @@
             const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
             tooltipTriggerList.map(t => new bootstrap.Tooltip(t));
         });
+    </script>
+    <script>
+        function toggleChildren(el) {
+            const ul = el.parentElement.querySelector(':scope > ul');
+            if (ul) {
+                ul.classList.toggle('hidden');
+            }
+        }
     </script>
 </div>
