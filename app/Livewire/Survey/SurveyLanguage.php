@@ -63,7 +63,6 @@ class SurveyLanguage extends Component
                 }
             }
         }
-
         $this->newContent = $this->detectNewContent();
     }
 

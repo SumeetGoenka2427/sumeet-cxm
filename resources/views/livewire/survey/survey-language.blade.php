@@ -136,9 +136,9 @@
                                                 <input type="text"
                                                     wire:model="translations.{{ $lang }}.questions.{{ $q->id }}"
                                                     class="form-control text-center {{ $isNewQuestion ? 'border-warning' : '' }}"
-                                                    placeholder="{{ $isNewQuestion ? 'Auto-translate or enter manually' : '' }}" />
+                                                    placeholder="{{ $isNewQuestion ? 'Auto-translate or enter manually' : '' }}"
+                                                    data-bs-toggle="tooltip" title="{{ $q->question ?? null }}" />
                                             </td>
-
                                             <td class="text-center border">
                                                 <ul class="list-unstyled">
                                                     @foreach ($q->options as $opt)
@@ -185,4 +185,13 @@
             </div>
         </div>
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function(tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+
 </div>
