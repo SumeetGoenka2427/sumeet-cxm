@@ -104,7 +104,8 @@
 
                         <div class="d-flex justify-content-between align-items-center mb-4">
                             <h4 class="fs-6 font-bold mb-4">Language: {{ $availableLanguages[$lang] }}</h4>
-                            <button class="orangeBtn mb-4" type="button" wire:click="surveyPreview">Preview</button>
+                            <button class="orangeBtn mb-4" type="button" wire:click="surveyPreview"
+                                data-bs-toggle="modal" data-bs-target="#surveyPreviewModal">Preview</button>
                         </div>
 
                         <div class="table-responsive tableDivBox h-100">
@@ -187,9 +188,29 @@
                     <div class="alert alert-info">Please select a language to view translations.</div>
                 @endif
             </div>
-            @if ($preview)
-                <livewire:survey.survey-preview :surveyId="$surveyId" :onlyLanguage="$previewLanguage" />
-            @endif
+            <div wire:ignore.self class="modal fade" id="surveyPreviewModal" tabindex="-1"
+                aria-labelledby="surveyPreviewModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered modalDesign">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="surveyPreviewModalLabel">Survey Preview</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            @if ($preview)
+                                <livewire:survey.survey-preview :surveyId="$surveyId" :onlyLanguage="$previewLanguage" :onlyMobile="true"
+                                    wire:key="survey-preview-{{ $surveyId }}" />
+                            @else
+                                <div class="text-center py-4">
+                                    <div class="spinner-border" role="status"></div>
+                                    <p>Loading preview...</p>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     <script>

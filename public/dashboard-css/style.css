@@ -65,8 +65,11 @@ img {
     font-size: 13px;
     padding: 10px 15px;
 }
-.btn.btn-primary.disabled, .btn.btn-primary:disabled, fieldset.btn-primary:disabled{
-   background: #004182 !important; 
+
+.btn.btn-primary.disabled,
+.btn.btn-primary:disabled,
+fieldset.btn-primary:disabled {
+    background: #004182 !important;
 }
 
 .wiseNps {
@@ -723,7 +726,7 @@ img {
 
 .dropdown-item:focus,
 .dropdown-item:hover {
-      background-color: #fef9f6;
+    background-color: #fef9f6;
     color: #f47321;
 }
 
@@ -3060,6 +3063,10 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     display: none !important;
 }
 
+.selectQuestion {
+    width: calc(100% - 130px);
+}
+
 .selectQuestion .dropdown-toggle {
     border: 1px solid #e5e6e8;
     border-radius: 4px;
@@ -3080,9 +3087,9 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
-    min-width: 100%;
 }
-.selectQuestion .dropdown-menu{
+
+.selectQuestion .dropdown-menu {
     background-color: #fff;
     max-height: 260px;
     overflow: hidden;
@@ -3091,7 +3098,8 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     z-index: 9;
 
 }
-.selectQuestion .dropdown-menu button{
+
+.selectQuestion .dropdown-menu button {
     background: none;
     border: none;
     box-shadow: none;
@@ -3102,7 +3110,8 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     border-bottom: 1px solid #f5f5f5;
     font-size: 12px;
 }
-.selectQuestion .dropdown-menu button:hover{
+
+.selectQuestion .dropdown-menu button:hover {
     background-color: #fef9f6;
     color: #f47321;
 }
@@ -3112,25 +3121,113 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 
 }
 
-.selectedLanguage .badge{
+.selectedLanguage .badge {
     font-weight: 500;
     background: #004182 !important;
 }
-.selectedLanguage .badge .btn-close{
+
+.selectedLanguage .badge .btn-close {
     opacity: 1;
 }
 
-.npsBox3 .border-success{background-color: #e6f4ea;border:none !important}
-.npsBox3 .border-warning{background-color: #fff9e6;border:none !important}
-.npsBox3 .border-danger{background-color: #fdebeb;border:none !important}
+.npsBox3 .border-success {
+    background-color: #e6f4ea;
+    border: none !important
+}
 
-.npsBox3 .border-success .customRadioGroup label:before{border-color: #198754;}
-.npsBox3 .border-warning .customRadioGroup label:before{border-color:#ffc107 ;}
-.npsBox3 .border-danger .customRadioGroup label:before{border-color:#ff0505 ;}
-.npsBox3 .border-success .customRadioGroup input[type="radio"]:checked~label:after{background-color: #198754;}
-.npsBox3 .border-warning .customRadioGroup input[type="radio"]:checked~label:after{background-color: #ffc107;}
-.npsBox3 .border-danger .customRadioGroup input[type="radio"]:checked~label:after{background-color: #ff0505 ;}
+.npsBox3 .border-warning {
+    background-color: #fff9e6;
+    border: none !important
+}
 
+.npsBox3 .border-danger {
+    background-color: #fdebeb;
+    border: none !important
+}
+
+.npsBox3 .border-success .customRadioGroup label:before {
+    border-color: #198754 !important;
+}
+
+.npsBox3 .border-warning .customRadioGroup label:before {
+    border-color: #ffc107 !important;
+}
+
+.npsBox3 .border-danger .customRadioGroup label:before {
+    border-color: #ff0505 !important;
+}
+
+.npsBox3 .border-success .customRadioGroup input[type="radio"]:checked~label:after {
+    background-color: #198754;
+}
+
+.npsBox3 .border-warning .customRadioGroup input[type="radio"]:checked~label:after {
+    background-color: #ffc107;
+}
+
+.npsBox3 .border-danger .customRadioGroup input[type="radio"]:checked~label:after {
+    background-color: #ff0505;
+}
+
+.npsBox3 .border-success .cstmCheckbox input[type="checkbox"]:checked~label:before {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.npsBox3 .border-warning .cstmCheckbox input[type="checkbox"]:checked~label:before {
+    background-color: #ffc107;
+    border-color: #ffc107;
+}
+
+.npsBox3 .border-danger .cstmCheckbox input[type="checkbox"]:checked~label:before {
+    background-color: #ff0505;
+    border-color: #ff0505;
+}
+
+.npsBox3 .customRadioGroup label {
+    padding-left: 35px;
+}
+
+.npsBox3 .customRadioGroup label:before {
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    left: 5px;
+}
+
+.npsBox3 .customRadioGroup input[type="radio"]:checked~label:after {
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    left: 9px;
+}
+
+.lineClamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 56px;
+}
+
+#options-container .add-all-card {
+    background-color: #fef9f6;
+    color: #f47321;
+    border: 1px solid #f47321;
+    ;
+}
+
+#options-container .add-all-card .form-check-label {
+    color: #f47321 !important;
+}
+
+.bg-blue {
+    background-color: #004182 !important;
+}
+
+.bg-seondary {
+    background-color: #f2f6fb !important;
+}
 
 @media (max-width:768px) {
     .ratimgs {

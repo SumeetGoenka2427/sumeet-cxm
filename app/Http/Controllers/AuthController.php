@@ -13,7 +13,8 @@ class AuthController extends Controller
             $user = Auth::user();
 
             if (in_array($user->id, [1, 2])) {
-                return redirect()->route('summary.dashboard');
+                return redirect()->route('surveyList');
+                // return redirect()->route('summary.dashboard');
             }
 
             return redirect()->route('new-dashboard');
@@ -35,10 +36,11 @@ class AuthController extends Controller
             $user = Auth::user();
 
             if (in_array($user->id, [1, 2])) {
-                return redirect()->route('summary.dashboard');
+                return redirect()->route('surveyList');
+                // return redirect()->route('summary.dashboard');
             }
-
-            return redirect()->route('new-dashboard');
+            return redirect()->route('surveyList');
+            // return redirect()->route('new-dashboard');
         }
 
         return back()->with('error', 'Invalid login credentials');

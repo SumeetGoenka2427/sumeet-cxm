@@ -1,43 +1,20 @@
 <div>
     <div class="dashboardMain mainSection bg-light pb-4 ps-0">
-        <div class="container-fluid">
+        <div class="container">
             <div class="row px-md-1">
-                <div class="col-md-3 px-md-2">
-                    <div class="cardBox languageFilter">
-                        {{-- <div class="card-header pb-3 bg-white border-bottom">
-                            <h5 class="mb-0 fw-semibold fs-6"></h5>
-                        </div> --}}
-                        <div class="card-body p-0">
-                            <ul class="list-group list-group-flush tamplateListing">
-                                <!--[if BLOCK]><![endif]-->
-                                <li wire:key="lang-hi" wire:click="$set('selectedLanguage', 'hi')" style="cursor:pointer;"
-                                    class="list-group-item list-group-item-action active">
-                                    Dashboard
-                                </li>
-                                <li wire:key="lang-gu" wire:click="$set('selectedLanguage', 'gu')"
-                                    style="cursor:pointer;" class="list-group-item list-group-item-action">
-                                    Dashboard
-                                </li>
-
-                                <!--[if ENDBLOCK]><![endif]-->
-                            </ul>
-
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-9 px-md-2">
+                <div class="col-md-12 px-md-2">
                     <div class="cardBox p-4">
 
                         {{-- Question Selector --}}
-                        <div class="row justify-content-between mb-4">
+                        <div class="row justify-content-between align-items-center mb-4">
                             <div class="col-12 col-md-4 col-lg-4">
-                                <h3 class="fs-5 fw-bold">Net Promoter Score</h3>
+                                <h3 class="fs-5 fw-bold mb-0">Net Promoter Score</h3>
                             </div>
                             <div class="col-12 col-md-4 col-lg-6 d-flex align-items-center gap-2">
-                                <label for="question-select" class="form-label fw-semibold text-nowrap">Select
+                                <label for="question-select" class="form-label fw-semibold text-nowrap mb-0">Select
                                     Question:</label>
-                                <div class="dropdown selectQuestion w-100" id="question-select">
-                                    <button class="dropdown-toggle btn btn-light w-100 text-start" type="button"
+                                <div class="dropdown selectQuestion" id="question-select">
+                                    <button class="dropdown-toggle btn btn-light w-100 text-start mb-0" type="button"
                                         data-bs-toggle="dropdown" aria-expanded="false">
                                         {{ $selectedQuestionText ?? 'Select Question' }}
                                     </button>
@@ -79,7 +56,7 @@
                         {{-- Current Question Display --}}
                         @if (!empty($currentQuestion))
                             <div class="text-start mb-4">
-                                <span class="badge bg-info text-dark">
+                                <span class="badge bg-primary text-white bg-blue fw-medium">
                                     {{ ucfirst($currentQuestion->type ?? 'question') }}
                                 </span>
                                 <h3 id="current-question" class="fs-7 fw-medium mt-2 lh-base">
@@ -93,27 +70,26 @@
 
                             {{-- Add-All Checkbox (Radio / NPS) --}}
                             @if (!empty($currentQuestion) && in_array($currentQuestion->type, ['radio', 'nps']))
-                                <div class="d-flex justify-content-center mb-4">
-                                    <div class="card add-all-card w-100" style="max-width: 600px;">
+                                <div class="d-flex justify-content-center mb-4 pb-3">
+                                    <div class="card add-all-card w-100" style="max-width:1000px;">
                                         <div class="card-body text-start">
                                             <div class="form-check d-inline-block">
                                                 <input class="form-check-input add-all-checkbox" type="checkbox"
                                                     id="addAllCheckbox" wire:model.live="addAllChecked"
                                                     wire:change="toggleAddAll">
-                                                <label class="form-check-label fw-bold text-info" for="addAllCheckbox">
+                                                <label class="form-check-label fw-bold " for="addAllCheckbox">
                                                     <i class="fas fa-list-check me-2"></i>
                                                     Add Logic for All Options
+                                                    <small class="text-muted mt-1 fw-normal fw-8 d-block">
+                                                        @if ($currentQuestion->type === 'radio')
+                                                            Apply same logic rule to all options of this question.
+                                                        @else
+                                                            Apply same logic rule to all NPS categories (Promoter,
+                                                            Passive,
+                                                            Detractor).
+                                                        @endif
+                                                    </small>
                                                 </label>
-                                            </div>
-                                            <div class="mt-2">
-                                                <small class="text-muted">
-                                                    @if ($currentQuestion->type === 'radio')
-                                                        Apply same logic rule to all options of this question.
-                                                    @else
-                                                        Apply same logic rule to all NPS categories (Promoter, Passive,
-                                                        Detractor).
-                                                    @endif
-                                                </small>
                                             </div>
                                         </div>
                                     </div>
@@ -124,12 +100,12 @@
                             @if (!empty($currentQuestion) && $currentQuestion->type === 'radio')
                                 @php $inputName = 'selectedOption_' . $currentQuestion->id; @endphp
                                 <div class="row justify-content-center">
-                                    <div class="col-12 col-lg-8">
+                                    <div class="col-12 ">
                                         <div class="row g-3">
                                             @forelse ($options as $index => $data)
                                                 <div class="col-6 col-md-4">
-                                                    <div class="form-check p-3 text-center border rounded h-100 option-card
-                                    {{ $selectedOptionId == $data->id ? 'bg-primary text-white' : 'bg-light' }}"
+                                                    <div class="ps-0 d-block form-check text-center border rounded h-100 option-card
+                                    {{ $selectedOptionId == $data->id ? 'bg-blue text-white' : 'bg-light' }}"
                                                         wire:key="option-{{ $currentQuestion->id }}-{{ $data->id }}"
                                                         wire:click="selectOptionAndLoadLogic({{ $data->id }}, '{{ $data->option }}', '{{ $currentQuestion->type }}')"
                                                         style="cursor:pointer;">
@@ -137,7 +113,7 @@
                                                             id="option{{ $currentQuestion->id }}_{{ $index }}"
                                                             name="{{ $inputName }}" value="{{ $data->id }}"
                                                             {{ $selectedOptionId == $data->id ? 'checked' : '' }}>
-                                                        <label class="form-check-label"
+                                                        <label class="form-check-label p-3 " style="cursor:pointer;"
                                                             for="option{{ $currentQuestion->id }}_{{ $index }}">
                                                             {{ $index + 1 }}. {{ $data->option }}
                                                         </label>
@@ -233,17 +209,19 @@
                                 <div class="row justify-content-center g-3">
                                     @foreach ($ratingGroups as $group)
                                         @php $groupValue = implode(',', $group['values']); @endphp
-                                        <div class="col-12 col-md-4 ">
+                                        <div class="col-12 col-md-4 npsBox3">
                                             <div class="card border-{{ $group['color'] }}">
-                                                <div class="card-body text-start">
-                                                    <input type="checkbox" class="form-check-input mb-2"
+                                                <div class="card-body text-start cstmCheckbox">
+                                                    <input type="checkbox" class="form-check-input mb-2 d-none"
                                                         id="rating_{{ $group['label'] }}" value="{{ $groupValue }}"
                                                         wire:click="selectRatingGroup('{{ $groupValue }}', '{{ $group['label'] }}', '{{ $currentQuestion->type }}')"
                                                         {{ in_array($group['label'], $selectedRatingGroups ?? []) ? 'checked' : '' }}>
                                                     <label for="rating_{{ $group['label'] }}">
-                                                        <h5 class="text-{{ $group['color'] }}">{{ $group['label'] }}
+                                                        <h5 class="fw-bold mb-0 fs-6 text-{{ $group['color'] }}">
+                                                            {{ $group['label'] }}
                                                         </h5>
-                                                        <small class="text-muted">Values: {{ $groupValue }}</small>
+                                                        <small class="text-muted fs-7">Values:
+                                                            {{ $groupValue }}</small>
                                                     </label>
                                                 </div>
                                             </div>
@@ -253,8 +231,8 @@
 
                                 {{-- Add-All Checkbox for Ratings --}}
                                 <div class="d-flex justify-content-center mt-4">
-                                    <div class="card add-all-card w-100" style="max-width: 600px;">
-                                        <div class="card-body text-center">
+                                    <div class="card add-all-card w-100" style="max-width: 1000px;">
+                                        <div class="card-body text-start">
                                             <div class="form-check d-inline-block">
                                                 <input class="form-check-input add-all-checkbox" type="checkbox"
                                                     id="addAllCheckbox_{{ $currentQuestion->id }}"
@@ -263,13 +241,11 @@
                                                     for="addAllCheckbox_{{ $currentQuestion->id }}">
                                                     <i class="fas fa-list-check me-2"></i>
                                                     Add Logic for All Rating Categories
+                                                    <small class="text-muted mt-1 fw-normal fw-8 d-block">
+                                                        Apply same logic rule to all rating categories
+                                                        (Negative, Neutral, Positive — scale {{ $scale }}).
+                                                    </small>
                                                 </label>
-                                            </div>
-                                            <div class="mt-2">
-                                                <small class="text-muted">
-                                                    Apply same logic rule to all rating categories
-                                                    (Negative, Neutral, Positive — scale {{ $scale }}).
-                                                </small>
                                             </div>
                                         </div>
                                     </div>
@@ -282,9 +258,9 @@
                                     <div class="col-12 col-lg-8">
                                         <div class="row g-3">
                                             @forelse ($options as $index => $data)
-                                                <div class="col-6 col-md-4">
-                                                    <div class="form-check p-3 text-center border rounded h-100 option-card
-                                    {{ in_array($data->id, (array) $selectedOptionId) ? 'bg-primary text-white' : 'bg-light' }}"
+                                                <div class="col-6 col-md-4 npsBox3">
+                                                    <div class="customRadioGroup form-check p-3 text-center border rounded h-100 option-card
+                                    {{ in_array($data->id, (array) $selectedOptionId) ? '' : '' }}"
                                                         wire:key="option-{{ $currentQuestion->id }}-{{ $data->id }}"
                                                         wire:click="$toggle('selectedOptionId.{{ $data->id }}')"
                                                         style="cursor:pointer;">
@@ -335,7 +311,7 @@
                             <div class="row justify-content-center">
                                 <div class="col-12 col-lg-12">
                                     <div
-                                        class="bg-body-secondary surveyForm rounded  mb-4 p-3 logic-card-enter
+                                        class="bg-seondary surveyForm rounded  mb-4 p-3 logic-card-enter
                                             {{ $addAllLogicQuestion ? 'border-info' : 'border-secondary' }}">
                                         <div class="card-header mb-3 {{ $addAllLogicQuestion ? '' : '' }}">
                                             <h6 class="mb-0 fw-semibold fs-7">
@@ -350,7 +326,7 @@
 
                                             {{-- Info Message --}}
                                             @if ($addAllLogicQuestion)
-                                                <div class="alert alert-warning" role="alert">
+                                                <div class="alert alert-warning fs-8 py-2" role="alert">
                                                     <i class="fas fa-info-circle me-2"></i>
                                                     @if ($currentQuestion->type === 'nps')
                                                         This will create logic rules for <strong>all 3 NPS
@@ -461,21 +437,6 @@
     </div>
 
     <style>
-        .add-all-card {
-            transition: all 0.3s ease;
-            border: 2px dashed #17a2b8;
-        }
-
-        .add-all-card:hover {
-            border-style: solid;
-            box-shadow: 0 4px 8px rgba(23, 162, 184, 0.2);
-        }
-
-        .add-all-checkbox:checked+label {
-            color: #17a2b8 !important;
-            font-weight: bold;
-        }
-
         .logic-card-enter {
             animation: slideInDown 0.3s ease-out;
         }
