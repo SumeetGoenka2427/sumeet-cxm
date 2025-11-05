@@ -151,11 +151,11 @@
                                     </div>
                                 </div>
 
-                                <div class="text-center">
-                                    <button type="submit" class="btn orangeBtn px-4">Save Settings</button>
-                                </div>
                             </div>
                         @endif
+                        <div class="text-center">
+                            <button type="submit" class="btn orangeBtn px-4">Save Settings</button>
+                        </div>
                     </div>
                 </form>
             </div>

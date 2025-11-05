@@ -52,8 +52,8 @@
                             </span>
                         </button>
                         @if ($totalNew > 0)
-                            <button wire:click="autoTranslateNewOptions" class="btn btn-info btn-sm"
-                                wire:loading.attr="disabled" wire:target="autoTranslateNewOptions">
+                            <button wire:click="autoTranslateNewOptions" class="orangeBtn" wire:loading.attr="disabled"
+                                wire:target="autoTranslateNewOptions">
                                 <i class="fas fa-language me-1"></i>
                                 <span wire:loading.remove wire:target="autoTranslateNewOptions">Translate Now</span>
                                 <span wire:loading wire:target="autoTranslateNewOptions">

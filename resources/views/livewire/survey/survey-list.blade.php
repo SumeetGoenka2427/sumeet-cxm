@@ -56,22 +56,22 @@
                                                 class="">
                                                 Survey Edit
                                             </a></li>
-
+{{-- 
                                         <li><a href="{{ route('survey-preview', ['surveyId' => base64_encode($survey->id)]) }}"
                                                 class="" title="Preview">
                                                 Survey Preview
-                                            </a></li>
+                                            </a></li> --}}
 
-                                        <li> <a href="{{ route('survey-add-logic', ['surveyId' => base64_encode($survey->id)]) }}"
+                                        {{-- <li> <a href="{{ route('survey-add-logic', ['surveyId' => base64_encode($survey->id)]) }}"
                                                 class="" title="Logic">
                                                 Logic
-                                            </a></li>
-                                        <li> <a href="{{ route('survey-other-config', ['surveyId' => base64_encode($survey->id)]) }}"
-                                                class="">Config</a></li>
-                                        <li><a href="javascript:void(0);"
+                                            </a></li> --}}
+                                        {{-- <li> <a href="{{ route('survey-other-config', ['surveyId' => base64_encode($survey->id)]) }}"
+                                                class="">Config</a></li> --}}
+                                        {{-- <li><a href="javascript:void(0);"
                                                 wire:click="openTemplateModal({{ $survey->id }})"
-                                                class="">Template</a></li>
-                                        @if (!is_null($survey->type))
+                                                class="">Template</a></li> --}}
+                                        {{-- @if (!is_null($survey->type))
                                             <li>
 
                                                 <a href="{{ route('survey-type', ['surveyId' => base64_encode($survey->id)]) }}"
@@ -88,7 +88,7 @@
                                         <li><a class="" data-bs-toggle="modal"
                                                 href="#qrModal-{{ $survey->id }}">
                                                 QR Code
-                                            </a></li>
+                                            </a></li> --}}
                                     </ul>
                                 </div>
                             </td>
