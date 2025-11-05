@@ -64,17 +64,18 @@
                                                 <li><a href="javascript:void(0);"
                                                         class=""wire:click="edit({{ $category->id }})">
                                                         Edit
-                                                    </a></li>
-
+                                                    </a>
+                                                </li>
                                                 <li><a href="javascript:void(0);"
                                                         wire:click="delete({{ $category->id }})">
                                                         Delete
-                                                    </a></li>
-
+                                                    </a>
+                                                </li>
                                                 <li> <a href="{{ route('survey.add.templates', ['category_id' => base64_encode($category->id)]) }}"
                                                         class="" title="Logic">
                                                         Templates
-                                                    </a></li>
+                                                    </a>
+                                                </li>
                                             </ul>
                                         </div>
                                         {{-- <div class="d-flex gap-2">
