@@ -43,7 +43,7 @@
                                             @foreach ($questions as $q)
                                                 <li>
                                                     <button type="button"
-                                                        class="dropdown-item {{ $q->id == $questionId ? 'active' : '' }}"
+                                                        
                                                         wire:click="loadQuestion({{ $q->id }})">
                                                         {{ $q->question }}
                                                     </button>
