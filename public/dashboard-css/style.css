@@ -3063,7 +3063,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     display: none !important;
 }
 
-.selectQuestion{
+.selectQuestion {
     width: calc(100% - 130px);
 }
 
@@ -3075,7 +3075,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     outline: none !important;
     box-shadow: none !important;
     margin-bottom: 10px;
-    width:100%;
+    width: 100%;
     height: 40px;
     background-color: #f4f5f7;
     text-align: left;
@@ -3167,6 +3167,21 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 
 .npsBox3 .border-danger .customRadioGroup input[type="radio"]:checked~label:after {
     background-color: #ff0505;
+}
+
+.npsBox3 .border-success .cstmCheckbox input[type="checkbox"]:checked~label:before {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.npsBox3 .border-warning .cstmCheckbox input[type="checkbox"]:checked~label:before {
+    background-color: #ffc107;
+    border-color: #ffc107;
+}
+
+.npsBox3 .border-danger .cstmCheckbox input[type="checkbox"]:checked~label:before {
+    background-color: #ff0505;
+    border-color: #ff0505;
 }
 
 .npsBox3 .customRadioGroup label {
