@@ -2,8 +2,9 @@
 
 namespace App\Livewire\Survey;
 
+use App\Models\Category;
 use App\Models\Survey;
-use App\Models\Question;
+use App\Models\SurveyTemplate;
 use App\Models\SurveyQuestionLogic;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
@@ -11,74 +12,97 @@ use Livewire\Component;
 
 class TemplateBrowser extends Component
 {
-    public $categories = [];
-    public $selectedCategory = 'Customer Feedback';
-    public $selectedSubcategory = 'Service Feedback NPS';
-    public $subcategories = [];
-    public $designs = [];
-    public $selectedDesign = 1;
+    public $categories;
+    public $subcategories;
+    public $designs;
+
+    public $selectedCategory = null;
+    public $selectedSubcategory = null;
+    public $selectedDesign = null;
     public $previewSurveyId = null;
+
+    // For showing description panel/modal
+    public $showDescriptionId = null;
 
     public function mount()
     {
-        $this->categories = [
-            'Customer Feedback' => [
-                'Service Feedback NPS' => [
-                    ['id' => 1, 'name' => 'Modern Blue', 'thumbnail' => 'dashboard-img/nps-1.png'],
-                    ['id' => 5, 'name' => 'Minimal White', 'thumbnail' => 'dashboard-img/nps-1.png'],
-                    ['id' => 7, 'name' => 'Gradient Glow', 'thumbnail' => 'dashboard-img/nps-1.png'],
-                ],
-                'Service Feedback CSAT' => [
-                    ['id' => 2, 'name' => 'Classic Survey', 'thumbnail' => 'dashboard-img/nps-1.png'],
-                    ['id' => 3, 'name' => 'Soft Pastel', 'thumbnail' => 'dashboard-img/nps-1.png'],
-                ],
-            ],
-            'Bank Feedback' => [
-                'Service Feedback NPS' => [
-                    ['id' => 10, 'name' => 'Modern Blue', 'thumbnail' => 'dashboard-img/nps-1.png'],
-                ],
-                'Service Feedback CSAT' => [
-                    ['id' => 12, 'name' => 'Classic Survey', 'thumbnail' => 'dashboard-img/nps-1.png'],
-                ],
-            ],
-        ];
+        $this->categories = Category::whereNull('parent_id')->get();
+        $this->subcategories = collect();
+        $this->designs = collect();
 
-        // Default: first category and subcategory
-        $this->selectedCategory = array_key_first($this->categories);
-        $firstSubcategory = array_key_first($this->categories[$this->selectedCategory]);
-
-        // Call existing method to apply logic
-        $this->selectSubcategory($firstSubcategory);
+        if ($this->categories->isNotEmpty()) {
+            $this->selectedCategory = $this->categories->first()->id;
+            $this->loadSubcategories();
+        }
     }
 
-
-    public function selectCategory($category = null)
+    public function selectCategory($categoryId)
     {
-        $this->selectedCategory = $category;
+        $this->selectedCategory = $categoryId;
         $this->selectedSubcategory = null;
-        $this->designs = [];
+        $this->designs = collect();
         $this->previewSurveyId = null;
+        $this->showDescriptionId = null;
+
+        $this->loadSubcategories();
     }
 
-    public function updatedSurveyId($value)
+    public function selectSubcategory($subcategoryId)
     {
-        $this->loadSurvey();
-    }
-
-    public function selectSubcategory($subcategory)
-    {
-        $this->selectedSubcategory = $subcategory;
-        $this->designs = $this->categories[$this->selectedCategory][$subcategory] ?? [];
+        $this->selectedSubcategory = $subcategoryId;
+        $this->designs = collect();
         $this->previewSurveyId = null;
-        $this->selectedDesign = null;
+        $this->showDescriptionId = null;
+
+        $this->loadDesigns();
     }
 
-    public function selectDesign($designId)
+    protected function loadSubcategories()
     {
-        $this->selectedDesign = $designId;
+        $this->subcategories = Category::where('parent_id', $this->selectedCategory)->get();
 
-        $survey = Survey::withoutGlobalScope('excludeTemplates')->find($designId);
-        $this->previewSurveyId = $survey?->id ?? null;
+        if ($this->subcategories->isNotEmpty()) {
+            // default to first subcategory
+            $this->selectedSubcategory = $this->subcategories->first()->id;
+            $this->loadDesigns();
+        } else {
+            $this->designs = collect();
+        }
+    }
+
+    protected function loadDesigns()
+    {
+        // fetch templates in the selected subcategory
+        $this->designs = SurveyTemplate::where('category_id', $this->selectedSubcategory)
+            ->get();
+    }
+
+    /**
+     * When user clicks Preview — select the template and set previewSurveyId
+     * so the preview component can mount.
+     *
+     * We look up a Survey that references this template via `template` column.
+     */
+    public function selectDesign($templateId)
+    {
+        $this->selectedDesign = $templateId;
+
+        $survey = Survey::withoutGlobalScope('excludeTemplates')
+            ->where('template', $templateId)
+            ->first();
+
+        $this->previewSurveyId = $survey?->id;
+        $this->showDescriptionId = null; // close description when previewing
+    }
+
+    /** Toggle description display for a template */
+    public function toggleDescription($templateId = null)
+    {
+        if ($this->showDescriptionId === $templateId) {
+            $this->showDescriptionId = null;
+        } else {
+            $this->showDescriptionId = $templateId;
+        }
     }
 
     public function useTemplate($surveyId)
@@ -86,14 +110,14 @@ class TemplateBrowser extends Component
         DB::beginTransaction();
 
         try {
-            $templateSurvey = Survey::withoutGlobalScope('excludeTemplates')
-                ->findOrFail($surveyId);
-
+            $templateSurvey = Survey::withoutGlobalScope('excludeTemplates')->findOrFail($surveyId);
             $userId = Auth::id();
+
             $newSurvey = Survey::create([
                 'name' => $templateSurvey->name . ' (Copy)',
                 'client_id' => $userId,
                 'detailed_page' => $templateSurvey->detailed_page,
+                'template' => $templateSurvey->template,
             ]);
 
             $questionMap = [];
@@ -127,6 +151,7 @@ class TemplateBrowser extends Component
             }
 
             DB::commit();
+
             return redirect()->route('create-survey', ['surveyId' => base64_encode($newSurvey->id)]);
         } catch (\Exception $e) {
             DB::rollBack();

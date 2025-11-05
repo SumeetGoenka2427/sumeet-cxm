@@ -19,7 +19,7 @@
             <div class="cardBox mb-3">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
-                        <h6 class="mb-1 text-info">
+                        <h6 class="mb-1 text-orange">
                             <i class="fas fa-language me-2"></i>Translate New Content
                         </h6>
                         <small class="text-muted">
@@ -43,7 +43,7 @@
                         </small>
                     </div>
                     <div class="d-flex gap-2">
-                        <button wire:click="refreshContent" class="btn btn-outline-info btn-sm"
+                        <button wire:click="refreshContent" class="btn orangeOutlineBtn btn-sm"
                             wire:loading.attr="disabled" wire:target="refreshContent">
                             <i class="fas fa-sync me-1"></i>
                             <span wire:loading.remove wire:target="refreshContent">Refresh</span>
@@ -103,7 +103,7 @@
                     <div class="cardBox mb-3">
                         <h4 class="fs-6 font-bold mb-4">Language: {{ $availableLanguages[$lang] }}</h4>
 
-                        <div class="table-responsive tableDiv h-100">
+                        <div class="table-responsive tableDivBox h-100">
                             <table class="table bordered-table">
                                 <thead>
                                     <tr>

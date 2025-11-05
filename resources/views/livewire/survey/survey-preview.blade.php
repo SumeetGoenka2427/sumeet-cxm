@@ -4,9 +4,9 @@
            color: {{ $theme['header_text_color'] ?? '#000000' }};">
 
     <div class="iframe-preview-section">
+        @if (!$onlyMobile)
         <div class="d-flex justify-content-end align-items-center mb-3">
 
-            @if (!$onlyMobile)
                 <div class="device-controls text-center">
                     <div class="btn-group" role="group">
                         <button type="button" class="btn {{ $previewDevice === 'mobile' ? 'active' : '' }}"
@@ -23,8 +23,8 @@
                         </button>
                     </div>
                 </div>
+            </div>
             @endif
-        </div>
 
         <div class="preview-container" style="display: flex; justify-content: center; margin: 0 auto;">
             <div class="iframe-simulator cardBox iframe-{{ $previewDevice }}" wire:key="iframe-{{ $previewDevice }}"
@@ -37,7 +37,6 @@
                     position: relative;
                     margin: 0 auto;
                     background-color: {{ $theme['background_color'] ?? '#ffffff' }};
-                    color: {{ $theme['footer_text_color'] ?? '#000000' }};
                 ">
 
                 {{-- Header --}}
@@ -48,7 +47,6 @@
                         style="
                             background-color: {{ $theme['header_color'] ?? '#004182' }};
                             color: {{ $theme['header_text_color'] ?? '#ffffff' }};
-                            border-bottom: 4px solid #004182;
                             padding: 10px;
                         ">
                         @if (!empty($theme['logo']))

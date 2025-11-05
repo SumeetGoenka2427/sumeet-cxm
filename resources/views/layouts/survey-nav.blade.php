@@ -1,5 +1,5 @@
 <header class="surveyNavHeader">
-    <nav class="d-flex flex-wrap justify-content-center align-items-center gap-4 navList py-2 border-bottom">
+    <nav class="d-flex flex-wrap justify-content-center align-items-center gap-4 navList py-2">
         <a href="{{ route('create-survey', ['surveyId' => $surveyId]) }}"
             class="surveyNavLink {{ Route::is('create-survey') ? 'active' : '' }}">
             Create

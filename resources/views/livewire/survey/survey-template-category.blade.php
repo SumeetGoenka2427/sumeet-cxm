@@ -38,22 +38,34 @@
         <div class="cardBox mt-4">
             <div class="card-body">
                 <h5 class="fs-6 fw-semibold mb-3">Category List</h5>
-                <div class="">
+
+                <div>
                     <table class="table align-middle tableDivBox mb-0">
                         <thead class="table-light">
                             <tr>
                                 <th width="8%">#</th>
                                 <th>Category Name</th>
-                                <th>Parent Category</th>
+                                <th>Subcategories</th>
                                 <th width="25%">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse ($categories as $index => $category)
+                            @forelse ($categories->whereNull('parent_id') as $index => $category)
                                 <tr>
-                                    <td>{{ $index + 1 }}</td>
-                                    <td>{{ $category->name }}</td>
-                                    <td>{{ $category->parent ? $category->parent->name : '-' }}</td>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>
+                                        @if ($category->children->count() > 0)
+                                            <button class="btn btn-sm btn-link p-0 me-2"
+                                                wire:click="toggleSubcategories({{ $category->id }})">
+                                                <i
+                                                    class="fa-solid {{ in_array($category->id, $expandedCategories) ? 'fa-chevron-down' : 'fa-chevron-right' }}"></i>
+                                            </button>
+                                        @endif
+                                        {{ $category->name }}
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary">{{ $category->children->count() }}</span>
+                                    </td>
                                     <td>
                                         <div class="dropdown actionDropdown">
                                             <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown"
@@ -62,34 +74,54 @@
                                             </button>
                                             <ul class="dropdown-menu">
                                                 <li><a href="javascript:void(0);"
-                                                        class=""wire:click="edit({{ $category->id }})">
-                                                        Edit
-                                                    </a>
-                                                </li>
+                                                        wire:click="edit({{ $category->id }})">Edit</a></li>
                                                 <li><a href="javascript:void(0);"
-                                                        wire:click="delete({{ $category->id }})">
-                                                        Delete
-                                                    </a>
-                                                </li>
-                                                <li> <a href="{{ route('survey.add.templates', ['category_id' => base64_encode($category->id)]) }}"
-                                                        class="" title="Logic">
+                                                        wire:click="delete({{ $category->id }})">Delete</a></li>
+                                                <li>
+                                                    <a
+                                                        href="{{ route('survey.add.templates', ['category_id' => base64_encode($category->id)]) }}">
                                                         Templates
                                                     </a>
                                                 </li>
                                             </ul>
                                         </div>
-                                        {{-- <div class="d-flex gap-2">
-                                            <button wire:click="edit({{ $category->id }})"
-                                                class="btn btn-sm btn-warning">Edit</button>
-                                            <button wire:click="delete({{ $category->id }})"
-                                                class="btn btn-sm btn-danger">Delete</button>
-                                            <a href="{{ route('survey.add.templates', ['category_id' => base64_encode($category->id)]) }}"
-                                                class="btn btn-sm btn-info">
-                                                Templates
-                                            </a>
-                                        </div> --}}
                                     </td>
                                 </tr>
+
+                                {{-- Subcategories --}}
+                                @if (in_array($category->id, $expandedCategories))
+                                    @foreach ($category->children as $sub)
+                                        <tr class="table-light">
+                                            <td></td>
+                                            <td class="ps-5">
+                                                <i class="fa-solid fa-level-up-alt fa-rotate-90 me-2 text-muted"></i>
+                                                {{ $sub->name }}
+                                            </td>
+                                            <td>-</td>
+                                            <td>
+                                                <div class="dropdown actionDropdown">
+                                                    <button class="dropdownToggleBtn" type="button"
+                                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa-solid fa-ellipsis"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a href="javascript:void(0);"
+                                                                wire:click="edit({{ $sub->id }})">Edit</a></li>
+                                                        <li><a href="javascript:void(0);"
+                                                                wire:click="delete({{ $sub->id }})">Delete</a>
+                                                        </li>
+                                                        <li>
+                                                            <a
+                                                                href="{{ route('survey.add.templates', ['category_id' => base64_encode($sub->id)]) }}">
+                                                                Templates
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                @endif
                             @empty
                                 <tr>
                                     <td colspan="4" class="text-center text-muted">No categories found</td>
@@ -100,5 +132,7 @@
                 </div>
             </div>
         </div>
+
+
     </div>
 </div>
