@@ -1,13 +1,6 @@
 <div class="dashboardMain mainSection bg-light ps-0">
     <div class="container-fluid">
         <div class="row g-4">
-
-            <div>
-                <a href="{{ route('survey.templates.category') }}" class="btn btn-success" type="button">
-                    Add Category
-                </a>
-            </div>
-
             {{-- Left Sidebar: Categories --}}
             <div class="col-md-3">
                 <div class="cardBox tamplateCategories">

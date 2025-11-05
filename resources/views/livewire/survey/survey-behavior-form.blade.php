@@ -1,33 +1,10 @@
 <div class="dashboardMain mainSection bg-light pb-4  ps-0">
-    <div class="container-fluid">
+    <div class="container">
         @if (session()->has('message'))
             <div class="alert alert-success">{{ session('message') }}</div>
         @endif
         <div class="row px-md-1">
-            <div class="col-md-3 px-md-2">
-                <div class="cardBox languageFilter">
-                    {{-- <div class="card-header pb-3 bg-white border-bottom">
-                            <h5 class="mb-0 fw-semibold fs-6"></h5>
-                        </div> --}}
-                    <div class="card-body p-0">
-                        <ul class="list-group list-group-flush tamplateListing">
-                            <!--[if BLOCK]><![endif]-->
-                            <li wire:key="lang-hi" wire:click="$set('selectedLanguage', 'hi')" style="cursor:pointer;"
-                                class="list-group-item list-group-item-action active">
-                                Dashboard
-                            </li>
-                            <li wire:key="lang-gu" wire:click="$set('selectedLanguage', 'gu')" style="cursor:pointer;"
-                                class="list-group-item list-group-item-action">
-                                Dashboard
-                            </li>
-
-                            <!--[if ENDBLOCK]><![endif]-->
-                        </ul>
-
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-9 px-md-2">
+            <div class="col-md-12 px-md-2">
                 <form wire:submit.prevent="save" class="surveyForm">
                     {{-- Captions --}}
                     <div class="cardBox mb-3">

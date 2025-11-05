@@ -40,6 +40,8 @@
                 <img src="{{ asset('dashboard-img/logo-old.svg') }}" alt="">
             </figure>
 
+            <a href="{{ route('summary.dashboard') }}" class="btn orangeBtn ms-auto me-3 py-2">Dashboard</a>
+
             <div class="dropdown">
                 <button class=" dropdown-toggle profileToggle" type="button" id="profileDropdown"
                     data-bs-toggle="dropdown" aria-expanded="false">
