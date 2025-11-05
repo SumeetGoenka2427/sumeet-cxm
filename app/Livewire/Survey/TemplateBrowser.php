@@ -21,8 +21,8 @@ class TemplateBrowser extends Component
     public $selectedDesign = null;
     public $previewSurveyId = null;
 
-    // For showing description panel/modal
-    public $showDescriptionId = null;
+    // For modal description
+    public $activeTemplate = null;
 
     public function mount()
     {
@@ -42,7 +42,7 @@ class TemplateBrowser extends Component
         $this->selectedSubcategory = null;
         $this->designs = collect();
         $this->previewSurveyId = null;
-        $this->showDescriptionId = null;
+        $this->activeTemplate = null;
 
         $this->loadSubcategories();
     }
@@ -52,7 +52,7 @@ class TemplateBrowser extends Component
         $this->selectedSubcategory = $subcategoryId;
         $this->designs = collect();
         $this->previewSurveyId = null;
-        $this->showDescriptionId = null;
+        $this->activeTemplate = null;
 
         $this->loadDesigns();
     }
@@ -62,7 +62,7 @@ class TemplateBrowser extends Component
         $this->subcategories = Category::where('parent_id', $this->selectedCategory)->get();
 
         if ($this->subcategories->isNotEmpty()) {
-            // default to first subcategory
+            // Default to first subcategory
             $this->selectedSubcategory = $this->subcategories->first()->id;
             $this->loadDesigns();
         } else {
@@ -72,16 +72,12 @@ class TemplateBrowser extends Component
 
     protected function loadDesigns()
     {
-        // fetch templates in the selected subcategory
-        $this->designs = SurveyTemplate::where('category_id', $this->selectedSubcategory)
-            ->get();
+        // Fetch templates in the selected subcategory
+        $this->designs = SurveyTemplate::where('category_id', $this->selectedSubcategory)->get();
     }
 
     /**
-     * When user clicks Preview — select the template and set previewSurveyId
-     * so the preview component can mount.
-     *
-     * We look up a Survey that references this template via `template` column.
+     * Select a design and load its survey preview if available.
      */
     public function selectDesign($templateId)
     {
@@ -92,19 +88,28 @@ class TemplateBrowser extends Component
             ->first();
 
         $this->previewSurveyId = $survey?->id;
-        $this->showDescriptionId = null; // close description when previewing
+        $this->activeTemplate = null; // Close description modal if open
     }
 
-    /** Toggle description display for a template */
-    public function toggleDescription($templateId = null)
+    /**
+     * Open description modal for the selected template.
+     */
+    public function openDescriptionModal($templateId)
     {
-        if ($this->showDescriptionId === $templateId) {
-            $this->showDescriptionId = null;
-        } else {
-            $this->showDescriptionId = $templateId;
-        }
+        $this->activeTemplate = $this->designs->firstWhere('id', $templateId);
     }
 
+    /**
+     * Close the modal.
+     */
+    public function closeDescriptionModal()
+    {
+        $this->activeTemplate = null;
+    }
+
+    /**
+     * Clone the selected survey template for the user.
+     */
     public function useTemplate($surveyId)
     {
         DB::beginTransaction();

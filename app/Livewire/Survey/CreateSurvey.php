@@ -59,7 +59,7 @@ class CreateSurvey extends Component
     {
         $this->surveyId = $surveyId;
 
-        $this->survey = Survey::with('questions.options')->findOrFail($surveyId);
+        $this->survey = Survey::withoutGlobalScope('excludeTemplates')->with('questions.options')->findOrFail($surveyId);
         $this->surveyName = $this->survey->name;
         $this->font =  $this->survey->font ?? 'Arial';
         $this->fontColor =  $this->survey->text_color ?? '#000000';
@@ -238,7 +238,7 @@ class CreateSurvey extends Component
                     ->delete();
 
                 $question->options()->delete();
-                $survey = Survey::with('questions.options')->findOrFail($this->surveyId);
+                $survey = Survey::withoutGlobalScope('excludeTemplates')->with('questions.options')->findOrFail($this->surveyId);
                 if ($survey && $survey->is_multilingual == 1) {
                     SurveyQuestionsLanguage::where('question_id', $questionId)
                         ->where('survey_id', $this->surveyId)
@@ -528,7 +528,7 @@ class CreateSurvey extends Component
                 }
             }
 
-            Survey::where('id', $this->surveyId)->update([
+            Survey::withoutGlobalScope('excludeTemplates')->where('id', $this->surveyId)->update([
                 'font' => $this->font,
                 'text_color' => $this->fontColor,
                 'button_color' => $this->buttonColor,
