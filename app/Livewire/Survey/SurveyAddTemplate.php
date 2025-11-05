@@ -2,15 +2,16 @@
 
 namespace App\Livewire\Survey;
 
+use App\Models\Survey;
 use Livewire\Component;
 use App\Models\SurveyTemplate;
 
 class SurveyAddTemplate extends Component
 {
     public $category_id;
-    public $template_name;
-    public $short_description;
-    public $long_description;
+    public $template_name = null;
+    public $short_description = null;
+    public $long_description = null;
     public $templates;
 
     public $edit_id = null;
@@ -25,6 +26,7 @@ class SurveyAddTemplate extends Component
     {
         $this->$category_id = $category_id;
         $this->loadTemplates();
+        $this->resetInput();
     }
 
     public function saveTemplate()
@@ -66,12 +68,30 @@ class SurveyAddTemplate extends Component
         $this->loadTemplates();
     }
 
+    public function addSurvey($id)
+    {
+        $survey = Survey::withoutGlobalScope('excludeTemplates')->where('template', $id)->first();
+        $template = SurveyTemplate::where('id',$id)->first();
+        if (!$survey) {
+            $survey = Survey::create([
+                'name' => $template->template_name,
+                'template' => $id,
+                'is_template' => 'Y'
+            ]);
+        }
+
+        return redirect()->route(
+            'create-survey',
+            ['surveyId' => base64_encode($survey->id)]
+        );
+    }
+
     private function resetInput()
     {
         $this->edit_id = null;
-        $this->template_name = '';
-        $this->short_description = '';
-        $this->long_description = '';
+        $this->template_name = null;
+        $this->short_description = null;
+        $this->long_description = null;
     }
 
     public function render()
