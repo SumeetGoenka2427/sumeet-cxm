@@ -77,7 +77,7 @@
                         <ul class="list-group list-group-flush tamplateListing">
                             @foreach ($availableLanguages as $code => $language)
                                 <li wire:key="lang-{{ $code }}"
-                                    wire:click="$set('selectedLanguage', '{{ $code }}')" style="cursor:pointer;"
+                                    wire:click="selectLanguage('{{ $code }}')" style="cursor:pointer;"
                                     @class([
                                         'list-group-item',
                                         'list-group-item-action',
@@ -104,11 +104,8 @@
 
                         <div class="d-flex justify-content-between align-items-center mb-4">
                             <h4 class="fs-6 font-bold mb-4">Language: {{ $availableLanguages[$lang] }}</h4>
-                            <button class="orangeBtn mb-4" type="button"
-                                wire:click="surveyPreview('{{ $lang }}')" data-bs-toggle="modal"
-                                data-bs-target="#surveyPreviewModal">
-                                Preview
-                            </button>
+                            <button class="orangeBtn mb-4" type="button" wire:click="surveyPreview"
+                                data-bs-toggle="modal" data-bs-target="#surveyPreviewModal">Preview</button>
                         </div>
 
                         <div class="table-responsive tableDivBox h-100">
