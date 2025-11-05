@@ -32,28 +32,31 @@
                         <div class="row justify-content-center mb-4">
                             <div class="col-12 col-md-8 col-lg-6">
                                 <label for="question-select" class="form-label fw-semibold">Select Question:</label>
-                                <div class="dropdown selectQuestion"id="question-select">
-                                    <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown"
-                                        aria-expanded="false">
-                                        Dropdown button
+                                <div class="dropdown selectQuestion" id="question-select">
+                                    <button class="dropdown-toggle btn btn-light w-100 text-start" type="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                        {{ $selectedQuestionText ?? 'Select Question' }}
                                     </button>
-                                    <ul class="dropdown-menu">
+
+                                    <ul class="dropdown-menu w-100">
                                         @if (!empty($questions) && $questions->count())
                                             @foreach ($questions as $q)
                                                 <li>
-                                                    <button type="button" value="{{ $q->id }}"
-                                                        {{ $q->id == $questionId ? 'selected' : '' }}>
+                                                    <button type="button"
+                                                        
+                                                        wire:click="loadQuestion({{ $q->id }})">
                                                         {{ $q->question }}
                                                     </button>
                                                 </li>
                                             @endforeach
                                         @else
                                             <li>
-                                                <p disabled>No questions available</p>
+                                                <p class="dropdown-item text-muted">No questions available</p>
                                             </li>
                                         @endif
                                     </ul>
                                 </div>
+
                                 {{-- <select id="question-select" class="form-select" wire:change="loadQuestion"
                                 wire:model="questionId" data-width="100%">
                                 @if (!empty($questions) && $questions->count())

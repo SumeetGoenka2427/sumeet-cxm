@@ -68,12 +68,12 @@ class AddLogic extends Component
         $this->tableLightQuestion =  $this->currentQuestion->id;
     }
 
-    public function loadQuestion()
+    public function loadQuestion($id)
     {
         $this->resetLogicState();
         $this->reset(['selectedOptionText', 'selectRequired']);
 
-        $question = Question::find($this->questionId);
+        $question = Question::find($id);
         $this->currentQuestion = $question;
         $this->options = Option::where('question_id', $question->id)->get();
 
