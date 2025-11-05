@@ -3080,6 +3080,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
+    min-width: 100%;
 }
 .selectQuestion .dropdown-menu{
     background-color: #fff;
@@ -3118,6 +3119,17 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .selectedLanguage .badge .btn-close{
     opacity: 1;
 }
+
+.npsBox3 .border-success{background-color: #e6f4ea;border:none !important}
+.npsBox3 .border-warning{background-color: #fff9e6;border:none !important}
+.npsBox3 .border-danger{background-color: #fdebeb;border:none !important}
+
+.npsBox3 .border-success .customRadioGroup label:before{border-color: #198754;}
+.npsBox3 .border-warning .customRadioGroup label:before{border-color:#ffc107 ;}
+.npsBox3 .border-danger .customRadioGroup label:before{border-color:#ff0505 ;}
+.npsBox3 .border-success .customRadioGroup input[type="radio"]:checked~label:after{background-color: #198754;}
+.npsBox3 .border-warning .customRadioGroup input[type="radio"]:checked~label:after{background-color: #ffc107;}
+.npsBox3 .border-danger .customRadioGroup input[type="radio"]:checked~label:after{background-color: #ff0505 ;}
 
 
 @media (max-width:768px) {
