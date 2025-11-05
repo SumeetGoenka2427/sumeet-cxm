@@ -36,7 +36,7 @@
                             <div class="col-12 col-md-4 col-lg-6 d-flex align-items-center gap-2">
                                 <label for="question-select" class="form-label fw-semibold text-nowrap mb-0">Select
                                     Question:</label>
-                                <div class="dropdown selectQuestion w-100" id="question-select">
+                                <div class="dropdown selectQuestion" id="question-select">
                                     <button class="dropdown-toggle btn btn-light w-100 text-start mb-0" type="button"
                                         data-bs-toggle="dropdown" aria-expanded="false">
                                         {{ $selectedQuestionText ?? 'Select Question' }}
@@ -126,7 +126,7 @@
                                         <div class="row g-3">
                                             @forelse ($options as $index => $data)
                                                 <div class="col-6 col-md-4">
-                                                    <div class="form-check p-3 text-center border rounded h-100 option-card
+                                                    <div class="ps-0 d-block form-check text-center border rounded h-100 option-card
                                     {{ $selectedOptionId == $data->id ? 'bg-blue text-white' : 'bg-light' }}"
                                                         wire:key="option-{{ $currentQuestion->id }}-{{ $data->id }}"
                                                         wire:click="selectOptionAndLoadLogic({{ $data->id }}, '{{ $data->option }}', '{{ $currentQuestion->type }}')"
@@ -135,7 +135,7 @@
                                                             id="option{{ $currentQuestion->id }}_{{ $index }}"
                                                             name="{{ $inputName }}" value="{{ $data->id }}"
                                                             {{ $selectedOptionId == $data->id ? 'checked' : '' }}>
-                                                        <label class="form-check-label"
+                                                        <label class="form-check-label p-3 " style="cursor:pointer;"
                                                             for="option{{ $currentQuestion->id }}_{{ $index }}">
                                                             {{ $index + 1 }}. {{ $data->option }}
                                                         </label>

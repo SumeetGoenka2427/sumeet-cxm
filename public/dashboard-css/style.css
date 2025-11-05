@@ -3063,6 +3063,10 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     display: none !important;
 }
 
+.selectQuestion{
+    width: calc(100% - 130px);
+}
+
 .selectQuestion .dropdown-toggle {
     border: 1px solid #e5e6e8;
     border-radius: 4px;
@@ -3071,7 +3075,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     outline: none !important;
     box-shadow: none !important;
     margin-bottom: 10px;
-    width: 100%;
+    width:100%;
     height: 40px;
     background-color: #f4f5f7;
     text-align: left;
@@ -3083,7 +3087,6 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
-    min-width: 100%;
 }
 
 .selectQuestion .dropdown-menu {
