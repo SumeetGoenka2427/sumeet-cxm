@@ -1,8 +1,5 @@
 <div class="dashboardMain mainSection bg-light pb-4 ps-3">
     <div class="container">
-        @if (session()->has('message'))
-            <div class="alert alert-success">{{ session('message') }}</div>
-        @endif
 
         <form wire:submit.prevent="save" class="surveyForm">
             {{-- Captions --}}
@@ -117,8 +114,6 @@
                             <label class="form-label mt-2">Deduplication Period (Days)</label>
                             <input type="number" wire:model="dedupe_days" class="form-control" placeholder="e.g. 30">
                         @endif
-
-
                     </div>
                 </div>
             </div>
@@ -126,7 +121,7 @@
             {{-- Social Media --}}
             <div class="cstmCheckbox mb-3">
                 <input type="checkbox" class="form-check-input d-none" wire:click="showSocial" id="socialToggle"
-                    @checked($is_multilingual)>
+                    @checked($social_enabled)>
                 <label class="form-check-label" for="socialToggle">
                     Enable Social Media Push for Promoters (NPS rating 9–10)
                 </label>

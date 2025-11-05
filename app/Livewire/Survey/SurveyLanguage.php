@@ -123,10 +123,7 @@ class SurveyLanguage extends Component
             }
         }
 
-        $this->dispatch('toastr', [
-            'type' => 'success',
-            'message' => strtoupper($lang) . ' translations saved'
-        ]);
+        $this->js("toastr.success('" . strtoupper($lang) . " translations saved')");
     }
 
     public function autoTranslateNewOptions()
