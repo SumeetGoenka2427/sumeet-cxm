@@ -12,19 +12,23 @@ use Livewire\Component;
 
 class TemplateBrowser extends Component
 {
-    public $categories = [];
-    public $subcategories = [];
-    public $designs = [];
+    public $categories;
+    public $subcategories;
+    public $designs;
 
     public $selectedCategory = null;
     public $selectedSubcategory = null;
     public $selectedDesign = null;
     public $previewSurveyId = null;
 
+    // For showing description panel/modal
+    public $showDescriptionId = null;
+
     public function mount()
     {
-        // Load top-level categories (parent_id = null)
         $this->categories = Category::whereNull('parent_id')->get();
+        $this->subcategories = collect();
+        $this->designs = collect();
 
         if ($this->categories->isNotEmpty()) {
             $this->selectedCategory = $this->categories->first()->id;
@@ -32,30 +36,33 @@ class TemplateBrowser extends Component
         }
     }
 
-    /** Select a main category */
     public function selectCategory($categoryId)
     {
         $this->selectedCategory = $categoryId;
         $this->selectedSubcategory = null;
-        $this->designs = [];
+        $this->designs = collect();
         $this->previewSurveyId = null;
+        $this->showDescriptionId = null;
 
         $this->loadSubcategories();
     }
 
-    /** Select a subcategory */
     public function selectSubcategory($subcategoryId)
     {
         $this->selectedSubcategory = $subcategoryId;
+        $this->designs = collect();
+        $this->previewSurveyId = null;
+        $this->showDescriptionId = null;
+
         $this->loadDesigns();
     }
 
-    /** Load subcategories for selected category */
     protected function loadSubcategories()
     {
         $this->subcategories = Category::where('parent_id', $this->selectedCategory)->get();
 
         if ($this->subcategories->isNotEmpty()) {
+            // default to first subcategory
             $this->selectedSubcategory = $this->subcategories->first()->id;
             $this->loadDesigns();
         } else {
@@ -63,15 +70,19 @@ class TemplateBrowser extends Component
         }
     }
 
-    /** Load survey templates ("designs") for selected subcategory */
     protected function loadDesigns()
     {
+        // fetch templates in the selected subcategory
         $this->designs = SurveyTemplate::where('category_id', $this->selectedSubcategory)
-            ->with(['surveys' => fn($q) => $q->withoutGlobalScope('excludeTemplates')])
             ->get();
     }
 
-    /** Select a design (template) */
+    /**
+     * When user clicks Preview — select the template and set previewSurveyId
+     * so the preview component can mount.
+     *
+     * We look up a Survey that references this template via `template` column.
+     */
     public function selectDesign($templateId)
     {
         $this->selectedDesign = $templateId;
@@ -81,9 +92,19 @@ class TemplateBrowser extends Component
             ->first();
 
         $this->previewSurveyId = $survey?->id;
+        $this->showDescriptionId = null; // close description when previewing
     }
 
-    /** Clone a selected template into a new survey */
+    /** Toggle description display for a template */
+    public function toggleDescription($templateId = null)
+    {
+        if ($this->showDescriptionId === $templateId) {
+            $this->showDescriptionId = null;
+        } else {
+            $this->showDescriptionId = $templateId;
+        }
+    }
+
     public function useTemplate($surveyId)
     {
         DB::beginTransaction();

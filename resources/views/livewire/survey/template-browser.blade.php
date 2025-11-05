@@ -11,9 +11,11 @@
             {{-- Left Sidebar: Categories --}}
             <div class="col-md-3">
                 <div class="cardBox tamplateCategories">
-                    <div class="card-header pb-3 mb-3 bg-white border-bottom d-flex justify-content-between align-items-center">
+                    <div
+                        class="card-header pb-3 mb-3 bg-white border-bottom d-flex justify-content-between align-items-center">
                         <h5 class="mb-0 fw-semibold fs-6">Categories</h5>
-                        <a href="{{ route('surveyList') }}" class="fs-8 d-flex align-items-center gap-2 text-black fw-semibold">
+                        <a href="{{ route('surveyList') }}"
+                            class="fs-8 d-flex align-items-center gap-2 text-black fw-semibold">
                             <i class="fa-solid fa-arrow-left backIconDiv"></i>
                         </a>
                     </div>
@@ -21,8 +23,7 @@
                     <div class="card-body p-0">
                         <ul class="list-group list-group-flush tamplateListing">
                             @foreach ($categories as $cat)
-                                <li wire:key="cat-{{ $cat->id }}"
-                                    wire:click="selectCategory({{ $cat->id }})"
+                                <li wire:key="cat-{{ $cat->id }}" wire:click="selectCategory({{ $cat->id }})"
                                     class="list-group-item list-group-item-action {{ $selectedCategory == $cat->id ? 'active' : '' }}"
                                     style="cursor:pointer;">
                                     {{ $cat->name }}
@@ -47,20 +48,49 @@
                 </div>
             </div>
 
-            {{-- Center: Templates --}}
+            {{-- Center: Templates (no images, new style) --}}
             <div class="col-md-5">
                 @if ($designs->isNotEmpty())
                     <div class="row g-3">
                         @foreach ($designs as $template)
                             <div class="col-md-6" wire:key="design-{{ $template->id }}">
-                                <div wire:click="selectDesign({{ $template->id }})"
-                                     class="card h-100 shadow-sm border-0 {{ $selectedDesign === $template->id ? 'border border-primary' : '' }}"
-                                     style="cursor:pointer;">
-                                    <img src="{{ $template->thumbnail ?? asset('dashboard-img/default.png') }}"
-                                         class="card-img-top"
-                                         alt="{{ $template->template_name }}">
-                                    <div class="card-body text-center p-2">
-                                        <small class="fw-semibold text-muted">{{ $template->template_name }}</small>
+                                <div
+                                    class="card h-100 shadow-sm border-0 {{ $selectedDesign === $template->id ? 'border border-primary' : '' }}">
+                                    <div class="card-body p-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1 fw-semibold fs-6">{{ $template->template_name }}</h6>
+                                                <p class="mb-2 small text-muted">
+                                                    {{ Str::limit($template->short_description, 110) }}
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex gap-2 mt-3">
+                                            <button type="button" wire:click="toggleDescription({{ $template->id }})"
+                                                class="btn btn-outline-primary btn-sm flex-grow-1">
+                                                Description
+                                            </button>
+
+                                            <button type="button" wire:click="selectDesign({{ $template->id }})"
+                                                class="btn btn-primary btn-sm flex-grow-1">
+                                                Preview
+                                            </button>
+                                        </div>
+
+                                        {{-- Inline Description panel (acts like a modal) --}}
+                                        @if ($showDescriptionId === $template->id)
+                                            <div class="mt-3 p-3 border bg-white rounded">
+                                                <div class="d-flex justify-content-between align-items-start">
+                                                    <h6 class="mb-2 fw-semibold fs-6">Description</h6>
+                                                    <button type="button" class="btn-close" aria-label="Close"
+                                                        wire:click="toggleDescription(null)"></button>
+                                                </div>
+                                                <div class="small text-muted">
+                                                    {{ $template->long_description }}
+                                                </div>
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -77,10 +107,12 @@
             <div class="col-md-4">
                 @if ($previewSurveyId)
                     <div class="card shadow-sm border-0">
-                        <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+                        <div
+                            class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
                             <h6 class="mb-0 fw-semibold">Preview</h6>
+
                             <button wire:click="useTemplate({{ $previewSurveyId }})"
-                                    class="btn btn-success fs-8 btn-sm">
+                                class="btn btn-success fs-8 btn-sm">
                                 Use Template
                             </button>
                         </div>
