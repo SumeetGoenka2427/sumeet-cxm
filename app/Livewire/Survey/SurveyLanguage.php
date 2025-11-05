@@ -32,10 +32,18 @@ class SurveyLanguage extends Component
         $this->surveyId = $surveyId;
         $this->loadSurveyData();
     }
-    public function surveyPreview($lang)
+    public function surveyPreview()
     {
         $this->preview = true;
-        $this->previewLanguage = $lang;
+        $this->previewLanguage =  $this->selectedLanguage;
+    }
+    public function selectLanguage($code)
+    {    $this->preview = false;
+        $this->selectedLanguage = $code;
+
+        if (isset($this->translations[$code])) {
+        } else {
+        }
     }
 
     protected function loadSurveyData()
