@@ -49,7 +49,7 @@
                             <div class="col-md-6" wire:key="design-{{ $template->id }}">
                                 <div
                                     class="cardBox p-3 h-100 border-0 {{ $selectedDesign === $template->id ? 'border border-primary' : '' }}">
-                                    <h6 class="mb-1 fw-semibold fs-7 pb-2">{{ $template->template_name }}</h6>
+                                    <h6 class="mb-2 fw-semibold fs-7 lineClamp1">{{ $template->template_name }}</h6>
                                     <div class="card-body">
                                         <div class="bg-light p-2 border rounded">
                                             <p class="mb-0 small text-muted lineClamp">
