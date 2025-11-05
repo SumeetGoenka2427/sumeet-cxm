@@ -5,7 +5,10 @@
                 <div class="col-md-12 px-md-2">
                     <div class="row  px-md-1">
                         <div class="col-12 mb-3 px-md-2">
-                            <div class="cardBox d-flex justify-content-end">
+                            <div class="cardBox d-flex justify-content-between align-items-center">
+                                <h5 class="text-muted d-block mb-0 fs-6 fw-semibold">
+                                    After selecting, click on <strong>Preview</strong> to load the changes.
+                                </h5>
                                 <button type="button" class="btn orangeBtn d-flex align-items-center gap-2"
                                     wire:click="preview">
                                     <i class="fa-solid fa-eye"></i>
@@ -13,6 +16,7 @@
                                 </button>
                             </div>
                         </div>
+
 
                         <div class="col-lg-7 px-md-2">
                             {{-- Basic Theming --}}
