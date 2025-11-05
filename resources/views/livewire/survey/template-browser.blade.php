@@ -48,7 +48,7 @@
                 </div>
             </div>
 
-            {{-- Center: Templates (no images, new style) --}}
+            {{-- Inside your "Center: Templates" section --}}
             <div class="col-md-5">
                 @if ($designs->isNotEmpty())
                     <div class="row g-3">
@@ -58,15 +58,18 @@
                                     class="card h-100 shadow-sm border-0 {{ $selectedDesign === $template->id ? 'border border-primary' : '' }}">
                                     <h6 class="mb-1 fw-semibold fs-7 p-2 pb-0">{{ $template->template_name }}</h6>
                                     <div class="card-body p-3">
-                                        <div class="bg-secondary p-2">
+                                        <div class="bg-light p-2 border rounded">
                                             <p class="mb-2 small text-muted">
                                                 {{ Str::limit($template->short_description, 110) }}
                                             </p>
                                         </div>
 
                                         <div class="d-flex gap-2 mt-3">
-                                            <button type="button" wire:click="toggleDescription({{ $template->id }})"
-                                                class="btn btn-primary fs-8 py-2 border-0 rounded-2 w-50 justify-content-center">
+                                            {{-- Trigger Modal --}}
+                                            <button type="button"
+                                                class="btn btn-primary fs-8 py-2 border-0 rounded-2 w-50 justify-content-center"
+                                                wire:click="openDescriptionModal({{ $template->id }})"
+                                                data-bs-toggle="modal" data-bs-target="#descriptionModal">
                                                 Description
                                             </button>
 
@@ -75,19 +78,6 @@
                                                 Preview
                                             </button>
                                         </div>
-                                        {{-- Inline Description panel (acts like a modal) --}}
-                                        @if ($showDescriptionId === $template->id)
-                                            <div class="mt-3 p-3 border bg-white rounded">
-                                                <div class="d-flex justify-content-between align-items-start">
-                                                    <h6 class="mb-2 fw-semibold fs-6">Description</h6>
-                                                    <button type="button" class="btn-close" aria-label="Close"
-                                                        wire:click="toggleDescription(null)"></button>
-                                                </div>
-                                                <div class="small text-muted">
-                                                    {{ $template->long_description }}
-                                                </div>
-                                            </div>
-                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -130,6 +120,35 @@
                     <p class="text-muted text-center mt-4">Select a design to preview it.</p>
                 @endif
             </div>
+
+            {{-- Description Modal --}}
+            <div wire:ignore.self class="modal fade" id="descriptionModal" tabindex="-1"
+                aria-labelledby="descriptionModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modalDesign">
+                    <div class="modal-content border-0 shadow">
+                        <div class="modal-header">
+                            <h5 class="modal-title fw-semibold" id="descriptionModalLabel">Template Description</h5>
+                            <!-- Close (X) Button -->
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                                wire:click="closeDescriptionModal">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            @if ($activeTemplate)
+                                <h6 class="fw-semibold mb-2">{{ $activeTemplate->template_name }}</h6>
+                                <div class="bg-light p-2 border rounded">
+                                    <p class="text-muted small">{{ $activeTemplate->long_description }}</p>
+                                </div>
+                            @else
+                                <p class="text-muted small">No description available.</p>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
 
         </div>
     </div>

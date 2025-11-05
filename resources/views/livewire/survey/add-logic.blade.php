@@ -26,13 +26,17 @@
                     </div>
                 </div>
                 <div class="col-md-9 px-md-2">
-                    <div class="cardBox">
+                    <div class="cardBox p-4">
 
                         {{-- Question Selector --}}
-                        <div class="row justify-content-center mb-4">
-                            <div class="col-12 col-md-8 col-lg-6">
-                                <label for="question-select" class="form-label fw-semibold">Select Question:</label>
-                                <div class="dropdown selectQuestion" id="question-select">
+                        <div class="row justify-content-between mb-4">
+                            <div class="col-12 col-md-4 col-lg-4">
+                                <h3 class="fs-5 fw-bold">Net Promoter Score</h3>
+                            </div>
+                            <div class="col-12 col-md-4 col-lg-6 d-flex align-items-center gap-2">
+                                <label for="question-select" class="form-label fw-semibold text-nowrap">Select
+                                    Question:</label>
+                                <div class="dropdown selectQuestion w-100" id="question-select">
                                     <button class="dropdown-toggle btn btn-light w-100 text-start" type="button"
                                         data-bs-toggle="dropdown" aria-expanded="false">
                                         {{ $selectedQuestionText ?? 'Select Question' }}
@@ -43,7 +47,6 @@
                                             @foreach ($questions as $q)
                                                 <li>
                                                     <button type="button"
-                                                        
                                                         wire:click="loadQuestion({{ $q->id }})">
                                                         {{ $q->question }}
                                                     </button>
@@ -75,11 +78,11 @@
 
                         {{-- Current Question Display --}}
                         @if (!empty($currentQuestion))
-                            <div class="text-center mb-4">
+                            <div class="text-start mb-4">
                                 <span class="badge bg-info text-dark">
                                     {{ ucfirst($currentQuestion->type ?? 'question') }}
                                 </span>
-                                <h3 id="current-question" class="fs-6 fw-semibold mt-2">
+                                <h3 id="current-question" class="fs-7 fw-medium mt-2 lh-base">
                                     {{ $currentQuestion->question ?? 'No question found' }}
                                 </h3>
                             </div>
@@ -90,9 +93,9 @@
 
                             {{-- Add-All Checkbox (Radio / NPS) --}}
                             @if (!empty($currentQuestion) && in_array($currentQuestion->type, ['radio', 'nps']))
-                                <div class="d-flex justify-content-center mb-3">
+                                <div class="d-flex justify-content-center mb-4">
                                     <div class="card add-all-card w-100" style="max-width: 600px;">
-                                        <div class="card-body text-center">
+                                        <div class="card-body text-start">
                                             <div class="form-check d-inline-block">
                                                 <input class="form-check-input add-all-checkbox" type="checkbox"
                                                     id="addAllCheckbox" wire:model.live="addAllChecked"
@@ -160,16 +163,18 @@
                                 <div class="row justify-content-center g-3">
                                     @foreach ($npsOptions as $index => $opt)
                                         @php $optionValue = $opt['label'] . '(' . $opt['range'] . ')'; @endphp
-                                        <div class="col-12 col-md-4">
+                                        <div class="col-12 col-md-4 npsBox3">
                                             <div class="card border-{{ $opt['color'] }} h-100">
-                                                <div class="card-body text-center">
-                                                    <input type="radio" class="form-check-input mb-2" name="nps"
-                                                        id="nps_{{ $index }}" value="{{ $optionValue }}"
+                                                <div class="card-body text-start customRadioGroup">
+                                                    <input type="radio" class="form-check-input mb-2 d-none"
+                                                        name="nps" id="nps_{{ $index }}"
+                                                        value="{{ $optionValue }}"
                                                         wire:click="selectNpsOptionAndLoadLogic('{{ $optionValue }}', 'nps')"
                                                         {{ $selectedOptionText === $optionValue ? 'checked' : '' }}>
                                                     <label for="nps_{{ $index }}">
-                                                        <h5 class="text-{{ $opt['color'] }}">{{ $opt['label'] }}</h5>
-                                                        <small class="text-muted">{{ $opt['range'] }}</small>
+                                                        <h5 class="fw-bold mb-0 fs-6 text-{{ $opt['color'] }}">
+                                                            {{ $opt['label'] }}</h5>
+                                                        <small class="text-muted fs-7">{{ $opt['range'] }}</small>
                                                     </label>
                                                 </div>
                                             </div>
@@ -228,9 +233,9 @@
                                 <div class="row justify-content-center g-3">
                                     @foreach ($ratingGroups as $group)
                                         @php $groupValue = implode(',', $group['values']); @endphp
-                                        <div class="col-12 col-md-4">
+                                        <div class="col-12 col-md-4 ">
                                             <div class="card border-{{ $group['color'] }}">
-                                                <div class="card-body text-center">
+                                                <div class="card-body text-start">
                                                     <input type="checkbox" class="form-check-input mb-2"
                                                         id="rating_{{ $group['label'] }}" value="{{ $groupValue }}"
                                                         wire:click="selectRatingGroup('{{ $groupValue }}', '{{ $group['label'] }}', '{{ $currentQuestion->type }}')"
@@ -328,13 +333,12 @@
                         {{-- Logic Section --}}
                         @if ($logicQuestion === true || $addAllLogicQuestion === true)
                             <div class="row justify-content-center">
-                                <div class="col-12 col-lg-8">
+                                <div class="col-12 col-lg-12">
                                     <div
-                                        class="card rounded shadow-sm mb-4 logic-card-enter
+                                        class="bg-body-secondary surveyForm rounded  mb-4 p-3 logic-card-enter
                                             {{ $addAllLogicQuestion ? 'border-info' : 'border-secondary' }}">
-                                        <div
-                                            class="card-header {{ $addAllLogicQuestion ? 'bg-info text-white' : 'bg-light' }}">
-                                            <h6 class="mb-0">
+                                        <div class="card-header mb-3 {{ $addAllLogicQuestion ? '' : '' }}">
+                                            <h6 class="mb-0 fw-semibold fs-7">
                                                 @if ($addAllLogicQuestion)
                                                     <i class="fas fa-list-check me-2"></i> Add Logic for All Options
                                                 @else
@@ -346,7 +350,7 @@
 
                                             {{-- Info Message --}}
                                             @if ($addAllLogicQuestion)
-                                                <div class="alert alert-info" role="alert">
+                                                <div class="alert alert-warning" role="alert">
                                                     <i class="fas fa-info-circle me-2"></i>
                                                     @if ($currentQuestion->type === 'nps')
                                                         This will create logic rules for <strong>all 3 NPS
@@ -359,44 +363,45 @@
                                                     @endif
                                                 </div>
                                             @endif
+                                            <div class="row">
+                                                {{-- Logic Question Select --}}
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="logic-question-select" class="form-label fw-semibold">
+                                                        Next Logic Question <span class="text-danger">*</span>
+                                                    </label>
+                                                    <select id="logic-question-select" class="form-select"
+                                                        wire:model="{{ $addAllLogicQuestion ? 'selectedAllLogicQuestion' : 'selectedLogicQuestion' }}">
+                                                        <option value="">-- Please select a question --</option>
+                                                        @foreach ($nextQuestionsListing as $q)
+                                                            <option value="{{ $q->id }}">
+                                                                {{ $q->question }} ({{ ucfirst($q->type) }})
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
 
-                                            {{-- Logic Question Select --}}
-                                            <div class="mb-3">
-                                                <label for="logic-question-select" class="form-label fw-semibold">
-                                                    Next Logic Question <span class="text-danger">*</span>
-                                                </label>
-                                                <select id="logic-question-select" class="form-select"
-                                                    wire:model="{{ $addAllLogicQuestion ? 'selectedAllLogicQuestion' : 'selectedLogicQuestion' }}">
-                                                    <option value="">-- Please select a question --</option>
-                                                    @foreach ($nextQuestionsListing as $q)
-                                                        <option value="{{ $q->id }}">
-                                                            {{ $q->question }} ({{ ucfirst($q->type) }})
-                                                        </option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-
-                                            {{-- Required Select --}}
-                                            <div class="mb-3">
-                                                <label for="logic-required-select" class="form-label fw-semibold">
-                                                    Required <span class="text-danger">*</span>
-                                                </label>
-                                                <select id="logic-required-select" class="form-select"
-                                                    wire:model="{{ $addAllLogicQuestion ? 'selectAllRequired' : 'selectRequired' }}">
-                                                    <option value="">-- Please select --</option>
-                                                    <option value="1">Yes</option>
-                                                    <option value="0">No</option>
-                                                </select>
+                                                {{-- Required Select --}}
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="logic-required-select" class="form-label fw-semibold">
+                                                        Required <span class="text-danger">*</span>
+                                                    </label>
+                                                    <select id="logic-required-select" class="form-select"
+                                                        wire:model="{{ $addAllLogicQuestion ? 'selectAllRequired' : 'selectRequired' }}">
+                                                        <option value="">-- Please select --</option>
+                                                        <option value="1">Yes</option>
+                                                        <option value="0">No</option>
+                                                    </select>
+                                                </div>
                                             </div>
 
                                             {{-- Buttons --}}
                                             <div class="d-flex justify-content-end gap-2">
                                                 @if ($addAllLogicQuestion)
-                                                    <button type="button" class="btn btn-secondary btn-sm"
+                                                    <button type="button" class="btn btn-secondary btn-sm px-4"
                                                         wire:click="resetAddAllState">
                                                         <i class="fas fa-times me-1"></i>Cancel
                                                     </button>
-                                                    <button type="button" class="btn btn-info btn-sm"
+                                                    <button type="button" class="btn orangeBtn btn-sm"
                                                         wire:click="submitAddAllLogic">
                                                         <i class="fas fa-check me-1"></i>
                                                         @if ($currentQuestion->type === 'nps')
@@ -406,7 +411,7 @@
                                                         @endif
                                                     </button>
                                                 @else
-                                                    <button type="button" class="btn btn-success btn-sm"
+                                                    <button type="button" class="btn orangeBtn btn-sm px-4"
                                                         wire:click="submitLogic">
                                                         <i class="fas fa-check me-1"></i>Submit Logic
                                                     </button>
@@ -418,7 +423,7 @@
                             </div>
                         @endif
 
-                        <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+                        <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
                             <h3 class="fs-6 fw-bold m-0">Logic Questions Listing</h3>
                         </div>
 

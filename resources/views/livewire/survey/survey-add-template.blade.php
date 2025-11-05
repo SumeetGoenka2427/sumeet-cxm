@@ -77,13 +77,17 @@
                                                 wire:click="editTemplate({{ $t->id }})" class="">
                                                 Edit
                                             </a></li>
-
+                                        <li><a href="javascript:void(0);"
+                                                wire:click="addSurvey({{ $t->id }})">
+                                                Add Survey
+                                            </a></li>
                                         <li><a href="javascript:void(0);"
                                                 wire:click="deleteTemplate({{ $t->id }})"
                                                 onclick="confirm('Are you sure?') || event.stopImmediatePropagation()"
                                                 class="" title="Preview">
                                                 Delete
                                             </a></li>
+
                                     </ul>
                                 </div>
                                 {{-- <div class="d-flex gap-2">
