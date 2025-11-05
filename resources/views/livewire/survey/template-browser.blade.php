@@ -55,11 +55,11 @@
                         @foreach ($designs as $template)
                             <div class="col-md-6" wire:key="design-{{ $template->id }}">
                                 <div
-                                    class="card h-100 shadow-sm border-0 {{ $selectedDesign === $template->id ? 'border border-primary' : '' }}">
-                                    <h6 class="mb-1 fw-semibold fs-7 p-2 pb-0">{{ $template->template_name }}</h6>
-                                    <div class="card-body p-3">
+                                    class="cardBox p-3 h-100 border-0 {{ $selectedDesign === $template->id ? 'border border-primary' : '' }}">
+                                    <h6 class="mb-1 fw-semibold fs-7 pb-2">{{ $template->template_name }}</h6>
+                                    <div class="card-body">
                                         <div class="bg-light p-2 border rounded">
-                                            <p class="mb-2 small text-muted">
+                                            <p class="mb-0 small text-muted lineClamp">
                                                 {{ Str::limit($template->short_description, 110) }}
                                             </p>
                                         </div>
@@ -122,16 +122,16 @@
             </div>
 
             {{-- Description Modal --}}
-            <div wire:ignore.self class="modal fade" id="descriptionModal" tabindex="-1"
+            <div wire:ignore.self class="modal fade modalDesigns" id="descriptionModal" tabindex="-1"
                 aria-labelledby="descriptionModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered modalDesign">
                     <div class="modal-content border-0 shadow">
                         <div class="modal-header">
                             <h5 class="modal-title fw-semibold" id="descriptionModalLabel">Template Description</h5>
                             <!-- Close (X) Button -->
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                            <button type="button" class="btn-close p-0 lh-normal bg-transparent" data-bs-dismiss="modal" aria-label="Close"
                                 wire:click="closeDescriptionModal">
-                                <span aria-hidden="true">&times;</span>
+                                <span aria-hidden="true"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                         </div>
                         <div class="modal-body">
