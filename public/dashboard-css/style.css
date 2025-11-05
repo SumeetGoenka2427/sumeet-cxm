@@ -1307,7 +1307,7 @@ input:checked+label.toggleSwitch:after {
     padding: 25px;
 }
 
-/* 
+/*
 img.topImg {
     position: absolute;
     top: -40px;
@@ -3208,6 +3208,12 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     -webkit-box-orient: vertical;
     overflow: hidden;
     min-height: 56px;
+}
+.lineClamp1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 #options-container .add-all-card {
