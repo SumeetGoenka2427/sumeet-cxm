@@ -12,12 +12,6 @@
                 <option value="0">Unpublished</option>
             </select>
 
-            <select class="form-select" wire:model.live="surveyType">
-                <option value="">Survey Type</option>
-                <option value="excel">Excel</option>
-                <option value="qr">QR Code</option>
-            </select>
-
             <button wire:click="openModal" class="btn orangeBtn">
                 Create Survey
             </button>
