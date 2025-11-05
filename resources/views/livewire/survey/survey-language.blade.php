@@ -101,7 +101,12 @@
                     @endphp
 
                     <div class="cardBox mb-3">
-                        <h4 class="fs-6 font-bold mb-4">Language: {{ $availableLanguages[$lang] }}</h4>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="fs-6 font-bold mb-4">Language: {{ $availableLanguages[$lang] }}</h4>
+                            <button class="orangeBtn mb-4" type="button"
+                                wire:click="surveyPreview('{{ $lang }}')">Preview</button>
+                        </div>
 
                         <div class="table-responsive tableDivBox h-100">
                             <table class="table bordered-table">
@@ -183,6 +188,9 @@
                     <div class="alert alert-info">Please select a language to view translations.</div>
                 @endif
             </div>
+            @if ($preview)
+                <livewire:survey.survey-preview :surveyId="$surveyId" :onlyLanguage="$previewLanguage" />
+            @endif
         </div>
     </div>
     <script>

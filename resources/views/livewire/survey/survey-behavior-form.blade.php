@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 <div class="dashboardMain mainSection bg-light pb-4  ps-0">
     <div class="container-fluid">
         @if (session()->has('message'))
@@ -24,10 +23,6 @@
 
                             <!--[if ENDBLOCK]><![endif]-->
                         </ul>
-=======
-<div class="dashboardMain mainSection bg-light pb-4 ps-3">
-    <div class="container">
->>>>>>> cc61b920d6be018db543f6d42e166cbe55d94bcc
 
                     </div>
                 </div>
@@ -136,86 +131,90 @@
                                 <div class="d-flex align-items-center justify-content-between align-items-center">
                                     <span class="fs-8 fw-medium">Enable Deduplication</span>
 
-                        @if ($dedupe_enabled)
-                            <label class="form-label mt-2">Deduplication Period (Days)</label>
-                            <input type="number" wire:model="dedupe_days" class="form-control" placeholder="e.g. 30">
-                        @endif
-                    </div>
-                </div>
-            </div>
-
-            {{-- Social Media --}}
-            <div class="cstmCheckbox mb-3">
-                <input type="checkbox" class="form-check-input d-none" wire:click="showSocial" id="socialToggle"
-                    @checked($social_enabled)>
-                <label class="form-check-label" for="socialToggle">
-                    Enable Social Media Push for Promoters (NPS rating 9–10)
-                </label>
-            </div>
-
-            @if ($social_enabled)
-                <div class="cardBox mb-4">
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label class="form-label">LinkedIn URL</label>
-                            <input type="url" wire:model="linkedin_url" class="form-control"
-                                placeholder="https://linkedin.com/...">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">YouTube URL</label>
-                            <input type="url" wire:model="youtube_url" class="form-control"
-                                placeholder="https://youtube.com/...">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Instagram URL</label>
-                            <input type="url" wire:model="instagram_url" class="form-control"
-                                placeholder="https://instagram.com/...">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Google Page URL</label>
-                            <input type="url" wire:model="google_page_url" class="form-control"
-                                placeholder="https://g.page/...">
-                        </div>
-                    </div>
-
-                    {{-- Social Media --}}
-                    <div class="cstmCheckbox mb-3">
-                        <input type="checkbox" class="form-check-input d-none" wire:click="showSocial" id="socialToggle"
-                            @checked($is_multilingual)>
-                        <label class="form-check-label" for="socialToggle">
-                            Enable Social Media Push for Promoters (NPS rating 9–10)
-                        </label>
-                    </div>
-
-                    @if ($social_enabled)
-                        <div class="cardBox mb-4">
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label class="form-label">LinkedIn URL</label>
-                                    <input type="url" wire:model="linkedin_url" class="form-control"
-                                        placeholder="https://linkedin.com/...">
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="form-label">YouTube URL</label>
-                                    <input type="url" wire:model="youtube_url" class="form-control"
-                                        placeholder="https://youtube.com/...">
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="form-label">Instagram URL</label>
-                                    <input type="url" wire:model="instagram_url" class="form-control"
-                                        placeholder="https://instagram.com/...">
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="form-label">Google Page URL</label>
-                                    <input type="url" wire:model="google_page_url" class="form-control"
-                                        placeholder="https://g.page/...">
+                                    @if ($dedupe_enabled)
+                                        <label class="form-label mt-2">Deduplication Period (Days)</label>
+                                        <input type="number" wire:model="dedupe_days" class="form-control"
+                                            placeholder="e.g. 30">
+                                    @endif
                                 </div>
                             </div>
                         </div>
-                    @endif
 
-                    <div class="text-center">
-                        <button type="submit" class="btn orangeBtn px-4">Save Settings</button>
+                        {{-- Social Media --}}
+                        <div class="cstmCheckbox mb-3">
+                            <input type="checkbox" class="form-check-input d-none" wire:click="showSocial"
+                                id="socialToggle" @checked($social_enabled)>
+                            <label class="form-check-label" for="socialToggle">
+                                Enable Social Media Push for Promoters (NPS rating 9–10)
+                            </label>
+                        </div>
+
+                        @if ($social_enabled)
+                            <div class="cardBox mb-4">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">LinkedIn URL</label>
+                                        <input type="url" wire:model="linkedin_url" class="form-control"
+                                            placeholder="https://linkedin.com/...">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">YouTube URL</label>
+                                        <input type="url" wire:model="youtube_url" class="form-control"
+                                            placeholder="https://youtube.com/...">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Instagram URL</label>
+                                        <input type="url" wire:model="instagram_url" class="form-control"
+                                            placeholder="https://instagram.com/...">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Google Page URL</label>
+                                        <input type="url" wire:model="google_page_url" class="form-control"
+                                            placeholder="https://g.page/...">
+                                    </div>
+                                </div>
+
+                                {{-- Social Media --}}
+                                <div class="cstmCheckbox mb-3">
+                                    <input type="checkbox" class="form-check-input d-none" wire:click="showSocial"
+                                        id="socialToggle" @checked($is_multilingual)>
+                                    <label class="form-check-label" for="socialToggle">
+                                        Enable Social Media Push for Promoters (NPS rating 9–10)
+                                    </label>
+                                </div>
+
+                                @if ($social_enabled)
+                                    <div class="cardBox mb-4">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label">LinkedIn URL</label>
+                                                <input type="url" wire:model="linkedin_url" class="form-control"
+                                                    placeholder="https://linkedin.com/...">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">YouTube URL</label>
+                                                <input type="url" wire:model="youtube_url" class="form-control"
+                                                    placeholder="https://youtube.com/...">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Instagram URL</label>
+                                                <input type="url" wire:model="instagram_url" class="form-control"
+                                                    placeholder="https://instagram.com/...">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Google Page URL</label>
+                                                <input type="url" wire:model="google_page_url"
+                                                    class="form-control" placeholder="https://g.page/...">
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endif
+
+                                <div class="text-center">
+                                    <button type="submit" class="btn orangeBtn px-4">Save Settings</button>
+                                </div>
+                            </div>
+                        @endif
                     </div>
                 </form>
             </div>
