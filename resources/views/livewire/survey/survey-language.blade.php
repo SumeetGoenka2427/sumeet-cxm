@@ -140,7 +140,7 @@
                                                 @endif
                                                 <input type="text"
                                                     wire:model="translations.{{ $lang }}.questions.{{ $q->id }}"
-                                                    class="form-control text-center {{ $isNewQuestion ? 'border-warning' : '' }}"
+                                                    class="form-control text-center "
                                                     placeholder="{{ $isNewQuestion ? 'Auto-translate or enter manually' : '' }}"
                                                     data-bs-toggle="tooltip" title="{{ $q->question ?? null }}" />
                                             </td>
@@ -168,7 +168,9 @@
                                                             <input type="text"
                                                                 wire:model="translations.{{ $lang }}.options.{{ $opt->id }}"
                                                                 class="form-control {{ $isNewOption ? 'border-warning' : '' }}"
-                                                                placeholder="{{ $isNewOption ? 'Auto-translate or enter manually' : '' }}" />
+                                                                placeholder="{{ $isNewOption ? 'Auto-translate or enter manually' : '' }}"
+                                                                data-bs-toggle="tooltip"
+                                                                title="{{ $opt->option ?? null }}" />
                                                         </li>
                                                     @endforeach
                                                 </ul>
@@ -213,13 +215,13 @@
             </div>
         </div>
     </div>
-    <script>
+    {{-- <script>
         document.addEventListener('DOMContentLoaded', function() {
             var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
             tooltipTriggerList.map(function(tooltipTriggerEl) {
                 return new bootstrap.Tooltip(tooltipTriggerEl);
             });
         });
-    </script>
+    </script> --}}
 
 </div>
