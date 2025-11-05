@@ -18,4 +18,14 @@ class Category extends Model
     {
         return $this->belongsTo(Category::class, 'parent_id');
     }
+
+    public function subcategories()
+    {
+        return $this->hasMany(Category::class, 'parent_id');
+    }
+
+    public function templates()
+    {
+        return $this->hasMany(SurveyTemplate::class, 'category_id');
+    }
 }

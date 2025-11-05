@@ -12,20 +12,27 @@ class SurveyTemplateCategory extends Component
     public $isEdit = false;
     public $categories;
     public $surveyId;
+    public $expandedCategories = [];
 
     protected $rules = [
-        // 'name' => 'required|string|max:255',
         'parent_id' => 'nullable|integer',
+        // 'name' => 'required|string|max:255',
     ];
 
     public function mount()
     {
         $this->loadCategory();
     }
+
     public function loadCategory()
     {
-        $this->categories = Category::whereNull('deleted_at')->latest()->get();
+        // Load all categories with their children relationship
+        $this->categories = Category::with('children')
+            ->whereNull('deleted_at')
+            ->latest()
+            ->get();
     }
+
     public function save()
     {
         $this->validate();
@@ -42,7 +49,8 @@ class SurveyTemplateCategory extends Component
                 'parent_id' => $this->parent_id,
             ]);
         }
- $this->loadCategory();
+
+        $this->loadCategory();
         $this->resetInput();
     }
 
@@ -59,9 +67,8 @@ class SurveyTemplateCategory extends Component
     {
         $category = Category::findOrFail($id);
         $category->update(['deleted_at' => Carbon::now()]);
-         $this->loadCategory();
-                 $this->resetInput();
-
+        $this->loadCategory();
+        $this->resetInput();
     }
 
     public function resetInput()
@@ -70,6 +77,15 @@ class SurveyTemplateCategory extends Component
         $this->categoryId = null;
         $this->parent_id = null;
         $this->isEdit = false;
+    }
+
+    public function toggleSubcategories($categoryId)
+    {
+        if (in_array($categoryId, $this->expandedCategories)) {
+            $this->expandedCategories = array_diff($this->expandedCategories, [$categoryId]);
+        } else {
+            $this->expandedCategories[] = $categoryId;
+        }
     }
 
     public function render()
