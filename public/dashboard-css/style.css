@@ -40,6 +40,10 @@ img {
     color: #ff0505 !important;
 }
 
+.text-orange {
+    color: #f47321 !important;
+}
+
 .fs-7 {
     font-size: 14px !important;
 }
@@ -61,6 +65,9 @@ img {
     font-size: 13px;
     padding: 10px 15px;
 }
+.btn.btn-primary.disabled, .btn.btn-primary:disabled, fieldset.btn-primary:disabled{
+   background: #004182 !important; 
+}
 
 .wiseNps {
     background-color: #0092df !important;
@@ -80,7 +87,7 @@ img {
 }
 
 .cardBox {
-    box-shadow: 0px 0px 6px #0000001a;
+    box-shadow: 0 7px 14px 0 rgba(65, 69, 88, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
     background: #fff;
     border-radius: 8px;
     padding: 15px;
@@ -716,8 +723,8 @@ img {
 
 .dropdown-item:focus,
 .dropdown-item:hover {
-    background-color: #0092df10;
-    color: #0092df;
+      background-color: #fef9f6;
+    color: #f47321;
 }
 
 .contribution span b {
@@ -2180,7 +2187,7 @@ img.topImg {
 }
 
 .mainSection.bg-light {
-    background-color: #eef0f2 !important;
+    background-color: #edf2f9 !important;
     min-height: 100vh;
 }
 
@@ -2848,8 +2855,8 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 
 .tamplateListing>.list-group-item {
     position: relative;
-    padding-top: 13px;
-    padding-bottom: 13px;
+    padding-top: 11px;
+    padding-bottom: 11px;
     padding-right: 40px;
     cursor: pointer;
     font-weight: 500;
@@ -2857,8 +2864,8 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 }
 
 .tamplateListing>.list-group-item.active {
-    background-color: #004182;
-    border-color: #004182;
+    background-color: #f47321;
+    border-color: #f47321;
     color: #fff;
 }
 
@@ -3006,7 +3013,6 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     cursor: pointer;
     transition: background 0.3s, box-shadow 0.3s;
     width: 200px;
-    box-shadow: none;
     font-size: 12px;
     font-weight: 500;
 }
@@ -3028,7 +3034,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     margin-right: auto;
 }
 
-.tree li div:hover {
+.tree li .cardBox:hover {
     background: #e9f1ff;
     border-color: #007bff;
     box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
@@ -3052,6 +3058,65 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     pointer-events: none;
     transition: all 0.3s ease;
     display: none !important;
+}
+
+.selectQuestion .dropdown-toggle {
+    border: 1px solid #e5e6e8;
+    border-radius: 4px;
+    color: #515559;
+    font-size: 14px;
+    outline: none !important;
+    box-shadow: none !important;
+    margin-bottom: 10px;
+    width: 100%;
+    height: 40px;
+    background-color: #f4f5f7;
+    text-align: left;
+    background-image: url(../dashboard-img/download.svg);
+    background-size: 15px;
+    background-repeat: no-repeat;
+    background-position: center right 15px;
+    padding: 5px 35px 5px 15px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.selectQuestion .dropdown-menu{
+    background-color: #fff;
+    max-height: 260px;
+    overflow: hidden;
+    overflow-y: auto;
+    box-shadow: 0 7px 14px 0 rgba(65, 69, 88, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
+    z-index: 9;
+
+}
+.selectQuestion .dropdown-menu button{
+    background: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    font-size: 14px;
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 12px;
+}
+.selectQuestion .dropdown-menu button:hover{
+    background-color: #fef9f6;
+    color: #f47321;
+}
+
+.dropdown-toggle::after {
+    display: none;
+
+}
+
+.selectedLanguage .badge{
+    font-weight: 500;
+    background: #004182 !important;
+}
+.selectedLanguage .badge .btn-close{
+    opacity: 1;
 }
 
 

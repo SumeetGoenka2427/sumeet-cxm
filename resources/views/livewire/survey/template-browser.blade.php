@@ -8,9 +8,12 @@
             {{-- Left Sidebar --}}
             <div class="col-md-3">
                 <div class="cardBox tamplateCategories">
-                    <div class="card-header pb-3 mb-3 bg-white border-bottom d-flex justify-content-between align-items-center">
+                    <div
+                        class="card-header pb-3 mb-3 bg-white border-bottom d-flex justify-content-between align-items-center">
                         <h5 class="mb-0 fw-semibold fs-6">Categories</h5>
-                        <a href="{{ route('surveyList') }}" class="fs-8 d-flex align-items-center gap-2 text-black fw-semibold"><i class="fa-solid fa-arrow-left backIconDiv"></i> </a>
+                        <a href="{{ route('surveyList') }}"
+                            class="fs-8 d-flex align-items-center gap-2 text-black fw-semibold"><i
+                                class="fa-solid fa-arrow-left backIconDiv"></i> </a>
                     </div>
                     <div class="card-body p-0">
                         <ul class="list-group list-group-flush tamplateListing">
@@ -51,10 +54,20 @@
                                 <div wire:click="selectDesign({{ $design['id'] }})"
                                     class="card h-100 shadow-sm border-0 {{ $selectedDesign === $design['id'] ? 'border border-primary' : '' }}"
                                     style="cursor:pointer;">
-                                    <img src="{{ $design['thumbnail'] }}" class="card-img-top"
-                                        alt="{{ $design['name'] }}">
-                                    <div class="card-body text-center p-2">
-                                        <small class="fw-semibold text-muted">{{ $design['name'] }}</small>
+                                    {{-- <img src="{{ $design['thumbnail'] }}" class="card-img-top"
+                                        alt="{{ $design['name'] }}"> --}}
+                                    <small class="fw-semibold p-2 pb-0 fs-7 text-black">{{ $design['name'] }}</small>
+                                    <div class="card-body text-center p-2 ">
+                                        <div class="bg-body-secondary p-2">
+                                            <p class="mb-0 fs-7">o designs found in this subcategory o designs found in this subcategory
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 p-2">
+                                        <button type="button"
+                                            class="btn btn-primary fs-8 py-2 border-0 rounded-2 w-50 justify-content-center">Description</button>
+                                        <button type="button"
+                                            class="btn orangeBtn fs-8 py-2 w-50 rounded-2">Preview</button>
                                     </div>
                                 </div>
                             </div>
