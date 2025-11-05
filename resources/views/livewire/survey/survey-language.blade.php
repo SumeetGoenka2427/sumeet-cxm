@@ -168,7 +168,9 @@
                                                             <input type="text"
                                                                 wire:model="translations.{{ $lang }}.options.{{ $opt->id }}"
                                                                 class="form-control {{ $isNewOption ? 'border-warning' : '' }}"
-                                                                placeholder="{{ $isNewOption ? 'Auto-translate or enter manually' : '' }}" />
+                                                                placeholder="{{ $isNewOption ? 'Auto-translate or enter manually' : '' }}"
+                                                                data-bs-toggle="tooltip"
+                                                                title="{{ $opt->option ?? null }}" />
                                                         </li>
                                                     @endforeach
                                                 </ul>
