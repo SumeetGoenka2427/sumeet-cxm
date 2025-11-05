@@ -56,28 +56,25 @@
                             <div class="col-md-6" wire:key="design-{{ $template->id }}">
                                 <div
                                     class="card h-100 shadow-sm border-0 {{ $selectedDesign === $template->id ? 'border border-primary' : '' }}">
+                                    <h6 class="mb-1 fw-semibold fs-7 p-2 pb-0">{{ $template->template_name }}</h6>
                                     <div class="card-body p-3">
-                                        <div class="d-flex justify-content-between align-items-start">
-                                            <div>
-                                                <h6 class="mb-1 fw-semibold fs-6">{{ $template->template_name }}</h6>
-                                                <p class="mb-2 small text-muted">
-                                                    {{ Str::limit($template->short_description, 110) }}
-                                                </p>
-                                            </div>
+                                        <div class="bg-secondary p-2">
+                                            <p class="mb-2 small text-muted">
+                                                {{ Str::limit($template->short_description, 110) }}
+                                            </p>
                                         </div>
 
                                         <div class="d-flex gap-2 mt-3">
                                             <button type="button" wire:click="toggleDescription({{ $template->id }})"
-                                                class="btn btn-outline-primary btn-sm flex-grow-1">
+                                                class="btn btn-primary fs-8 py-2 border-0 rounded-2 w-50 justify-content-center">
                                                 Description
                                             </button>
 
                                             <button type="button" wire:click="selectDesign({{ $template->id }})"
-                                                class="btn btn-primary btn-sm flex-grow-1">
+                                                class="btn orangeBtn fs-8 py-2 border-0 rounded-2 w-50 justify-content-center">
                                                 Preview
                                             </button>
                                         </div>
-
                                         {{-- Inline Description panel (acts like a modal) --}}
                                         @if ($showDescriptionId === $template->id)
                                             <div class="mt-3 p-3 border bg-white rounded">
