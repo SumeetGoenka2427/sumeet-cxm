@@ -22,6 +22,8 @@ class SurveyLanguage extends Component
     public $loading = false;
     public $newContent = [];
     public $selectedLanguage = null;
+    public $preview = false;
+    public $previewLanguage = null;
 
     protected $listeners = ['refreshSurveyContent' => 'refreshContent'];
 
@@ -29,6 +31,19 @@ class SurveyLanguage extends Component
     {
         $this->surveyId = $surveyId;
         $this->loadSurveyData();
+    }
+    public function surveyPreview()
+    {
+        $this->preview = true;
+        $this->previewLanguage =  $this->selectedLanguage;
+    }
+    public function selectLanguage($code)
+    {    $this->preview = false;
+        $this->selectedLanguage = $code;
+
+        if (isset($this->translations[$code])) {
+        } else {
+        }
     }
 
     protected function loadSurveyData()
