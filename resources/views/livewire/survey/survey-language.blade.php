@@ -140,7 +140,7 @@
                                                 @endif
                                                 <input type="text"
                                                     wire:model="translations.{{ $lang }}.questions.{{ $q->id }}"
-                                                    class="form-control text-center {{ $isNewQuestion ? 'border-warning' : '' }}"
+                                                    class="form-control text-center "
                                                     placeholder="{{ $isNewQuestion ? 'Auto-translate or enter manually' : '' }}"
                                                     data-bs-toggle="tooltip" title="{{ $q->question ?? null }}" />
                                             </td>
@@ -213,13 +213,13 @@
             </div>
         </div>
     </div>
-    <script>
+    {{-- <script>
         document.addEventListener('DOMContentLoaded', function() {
             var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
             tooltipTriggerList.map(function(tooltipTriggerEl) {
                 return new bootstrap.Tooltip(tooltipTriggerEl);
             });
         });
-    </script>
+    </script> --}}
 
 </div>

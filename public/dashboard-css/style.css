@@ -3241,3 +3241,31 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     }
 
 }
+.tooltip-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip-wrapper::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%; /* show above input */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    white-space: normal;
+    font-size: 0.85rem;
+    max-width: 250px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.tooltip-wrapper:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-4px);
+}
