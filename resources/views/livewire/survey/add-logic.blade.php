@@ -55,11 +55,11 @@
 
                         {{-- Current Question Display --}}
                         @if (!empty($currentQuestion))
-                            <div class="text-start mb-4">
-                                <span class="badge bg-primary text-white bg-blue fw-medium">
-                                    {{ ucfirst($currentQuestion->type ?? 'question') }}
+                            <div class="text-start mb-4 d-flex align-items-center gap-2">
+                                <span class="badge bg-primary text-white bg-blue fw-medium mb-0">
+                                    {{ strtoupper($currentQuestion->type ?? 'QUESTION') }}
                                 </span>
-                                <h3 id="current-question" class="fs-7 fw-medium mt-2 lh-base">
+                                <h3 id="current-question" class="fs-7 fw-medium lh-base mb-0">
                                     {{ $currentQuestion->question ?? 'No question found' }}
                                 </h3>
                             </div>
