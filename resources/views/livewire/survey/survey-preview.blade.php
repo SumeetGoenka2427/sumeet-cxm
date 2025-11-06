@@ -1,4 +1,4 @@
-<div class=""
+<div class="" 
     style="font-family: '{{ $theme['font_family'] ?? 'Arial, sans-serif' }}';
            font-size: {{ $theme['font_size'] ?? 16 }}px;
            color: {{ $theme['header_text_color'] ?? '#000000' }};">
@@ -75,7 +75,7 @@
                     ">
 
                     {{-- Caption & Sub-Caption (Moved outside header) --}}
-                    @if (!empty($theme['caption']) || !empty($theme['sub_caption']))
+                    {{-- @if (!empty($theme['caption']) || !empty($theme['sub_caption']))
                         <div class="text-center mb-3">
                             @if (!empty($theme['caption']))
                                 <h6 class="mb-1 fw-semibold">
@@ -89,7 +89,7 @@
                             @endif
 
                         </div>
-                    @endif
+                    @endif --}}
 
                     {{-- Question or Completion --}}
                     @if (!$completed)
