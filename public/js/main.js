@@ -1,13 +1,8 @@
 "use strict";
 
-// global helper functions
 window.select = (el, all = false) => {
     el = el.trim();
-    if (all) {
-        return [...document.querySelectorAll(el)];
-    } else {
-        return document.querySelector(el);
-    }
+    return all ? [...document.querySelectorAll(el)] : document.querySelector(el);
 };
 
 window.on = (type, el, listener, all = false) => {
@@ -18,10 +13,10 @@ window.on = (type, el, listener, all = false) => {
     }
 };
 
-window.onscroll = (el, listener) => {
+// renamed to avoid conflict
+window.onScroll = (el, listener) => {
     el.addEventListener("scroll", listener);
 };
-
 
 
 if (select(".quill-editor-default")) {
