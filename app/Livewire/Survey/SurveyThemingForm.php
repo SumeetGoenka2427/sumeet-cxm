@@ -28,20 +28,84 @@ class SurveyThemingForm extends Component
     public $branding_text;
     public $already_attempted_screen;
     public $expired_screen;
-    public $header_text_color;
-    public $footer_text_color;
+    public $header_text_color = '#000000';
+    public $footer_text_color = '#000000';
     public $logo;
     public $existing_logo;
+
+    public $themes = [
+        'Classic' => [
+            'font_family' => 'Times New Roman',
+            'font_size' => 16,
+            'header_color' => '#003366',
+            'footer_color' => '#003366',
+            'header_text_color' => '#ffffff',
+            'footer_text_color' => '#ffffff',
+        ],
+        'Modern' => [
+            'font_family' => 'Montserrat',
+            'font_size' => 18,
+            'header_color' => '#1A1A1A',
+            'footer_color' => '#333333',
+            'header_text_color' => '#FFFFFF',
+            'footer_text_color' => '#CCCCCC',
+        ],
+        'Elegant' => [
+            'font_family' => 'Georgia',
+            'font_size' => 18,
+            'header_color' => '#4B0082',
+            'footer_color' => '#2E0854',
+            'header_text_color' => '#FFFFFF',
+            'footer_text_color' => '#FFFFFF',
+        ],
+        'Minimal' => [
+            'font_family' => 'Arial',
+            'font_size' => 14,
+            'header_color' => '#F8F9FA',
+            'footer_color' => '#F8F9FA',
+            'header_text_color' => '#212529',
+            'footer_text_color' => '#212529',
+        ],
+        'Vibrant' => [
+            'font_family' => 'Verdana',
+            'font_size' => 16,
+            'header_color' => '#FF5733',
+            'footer_color' => '#FFC300',
+            'header_text_color' => '#FFFFFF',
+            'footer_text_color' => '#000000',
+        ],
+    ];
 
     public function mount($surveyId)
     {
         $this->surveyId = $surveyId;
+
         $settings = SurveyThemingSetting::where('survey_id', $surveyId)->first();
 
         if ($settings) {
             $this->fill(collect($settings->toArray())->except('logo')->toArray());
             $this->existing_logo = $settings->logo ?? null;
         }
+    }
+
+    /**
+     * 🔄 Dynamically apply theme when selected
+     */
+    public function updatedThemeName($value)
+    {
+        if (!$value || !isset($this->themes[$value])) {
+            return;
+        }
+
+        $theme = $this->themes[$value];
+
+        // Set dynamic theme attributes
+        $this->font_family = $theme['font_family'];
+        $this->font_size = $theme['font_size'];
+        $this->header_color = $theme['header_color'];
+        $this->footer_color = $theme['footer_color'];
+        $this->header_text_color = $theme['header_text_color'];
+        $this->footer_text_color = $theme['footer_text_color'];
     }
 
     public function preview()
@@ -53,7 +117,7 @@ class SurveyThemingForm extends Component
     public function save()
     {
         try {
-            $rules = [
+            $validated = $this->validate([
                 'surveyId' => 'required|integer',
                 'theme_name' => 'nullable|string|max:255',
                 'show_next_prev' => 'boolean',
@@ -72,10 +136,7 @@ class SurveyThemingForm extends Component
                 'expired_screen' => 'nullable|string',
                 'thankyou_screen_text' => 'nullable|string',
                 'logo_alignment' => 'nullable|string|in:start,center,end',
-                // 'logo' => 'nullable|image|max:2048',
-            ];
-
-            $validated = $this->validate($rules);
+            ]);
 
             if ($this->logo instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile) {
                 $path = $this->logo->store('logos', 'public');
@@ -84,20 +145,17 @@ class SurveyThemingForm extends Component
 
             $data = collect($validated)->except('surveyId')->toArray();
 
-
             SurveyThemingSetting::updateOrCreate(
                 ['survey_id' => $this->surveyId],
                 array_merge($data, ['survey_id' => $this->surveyId])
             );
 
             $this->js("toastr.success('Theming settings saved successfully!')");
-
             $this->dispatch('refreshPreview', $this->surveyId);
         } catch (\Illuminate\Validation\ValidationException $e) {
             $this->js("toastr.error('Please fix the validation errors and try again.')");
         } catch (\Exception $e) {
-            dd($e);
-            $this->js("toastr.error('Something went wrong while saving settings. Please try again later.')");
+            $this->js("toastr.error('Something went wrong while saving settings.')");
         }
     }
 
