@@ -215,13 +215,32 @@
             </div>
         </div>
     </div>
-    {{-- <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-            tooltipTriggerList.map(function(tooltipTriggerEl) {
-                return new bootstrap.Tooltip(tooltipTriggerEl);
-            });
-        });
-    </script> --}}
+    @push('scripts')
+        <script>
+            function initCustomTooltips() {
+                document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+                    const existing = bootstrap.Tooltip.getInstance(el);
+                    if (existing) existing.dispose();
+                });
 
+                document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+                    new bootstrap.Tooltip(el, {
+                        template: `
+                    <div class="tooltip custom-tooltip" role="tooltip">
+                        <div class="tooltip-arrow"></div>
+                        <div class="tooltip-inner"></div>
+                    </div>`
+                    });
+                });
+            }
+
+            document.addEventListener("DOMContentLoaded", initCustomTooltips);
+
+            if (window.Livewire) {
+                Livewire.hook('morph.updated', initCustomTooltips);
+                Livewire.hook('message.processed', initCustomTooltips);
+                document.addEventListener('livewire:navigated', initCustomTooltips);
+            }
+        </script>
+    @endpush
 </div>
