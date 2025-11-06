@@ -6,10 +6,12 @@ use App\Models\SurveyThemingSetting;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
+use Joelwmale\LivewireQuill\Traits\HasQuillEditor;
 
 class SurveyThemingForm extends Component
 {
     use WithFileUploads;
+    use HasQuillEditor;
 
     public $surveyId;
     public $theme_name;
@@ -76,6 +78,18 @@ class SurveyThemingForm extends Component
         ],
     ];
 
+    public function contentChanged($editorId, $content)
+    {
+        if ($editorId === 'header_text') {
+            $this->header_text = $content;
+        }
+        if ($editorId === 'footer_text') {
+            $this->footer_text = $content;
+        }
+        if ($editorId === 'branding_text') {
+            $this->branding_text = $content;
+        }
+    }
     public function mount($surveyId)
     {
         $this->surveyId = $surveyId;
@@ -141,6 +155,15 @@ class SurveyThemingForm extends Component
             if ($this->logo instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile) {
                 $path = $this->logo->store('logos', 'public');
                 $validated['logo'] = $path;
+            }
+            if (is_array($this->header_text)) {
+                $validated['header_text'] = $this->quillRender($this->header_text);
+            }
+            if (is_array($this->footer_text)) {
+                $validated['footer_text'] = $this->quillRender($this->footer_text);
+            }
+            if (is_array($this->branding_text)) {
+                $validated['branding_text'] = $this->quillRender($this->branding_text);
             }
 
             $data = collect($validated)->except('surveyId')->toArray();

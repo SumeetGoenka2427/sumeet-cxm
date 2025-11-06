@@ -5,7 +5,7 @@
 
     <div class="iframe-preview-section">
         @if (!$onlyMobile)
-        <div class="d-flex justify-content-end align-items-center mb-3">
+            <div class="d-flex justify-content-end align-items-center mb-3">
 
                 <div class="device-controls text-center">
                     <div class="btn-group" role="group">
@@ -24,7 +24,7 @@
                     </div>
                 </div>
             </div>
-            @endif
+        @endif
 
         <div class="preview-container" style="display: flex; justify-content: center; margin: 0 auto;">
             <div class="iframe-simulator cardBox iframe-{{ $previewDevice }}" wire:key="iframe-{{ $previewDevice }}"
@@ -125,10 +125,10 @@
                             padding: 8px 12px;
                         ">
                         @if (!empty($theme['footer_text']))
-                            <div>{{ $theme['footer_text'] }}</div>
+                            <div>{!! $theme['footer_text'] !!}</div>
                         @endif
                         @if (!empty($theme['branding_text']))
-                            <small class="d-block fs-8 pt-2 mt-2 border-top">{{ $theme['branding_text'] }}</small>
+                            <small class="d-block fs-8 pt-2 mt-2 border-top">{!! $theme['branding_text'] !!}</small>
                         @endif
                     </div>
                 @endif

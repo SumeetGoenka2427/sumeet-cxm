@@ -93,16 +93,26 @@
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label">Header Content</label>
-                                    <div wire:ignore x-data="quillEditor('header_text', @js($header_text))">
-                                        <div x-ref="editor"></div>
-                                    </div>
+                                    @livewire('livewire-quill', [
+                                        'quillId' => 'header_text', // or another unique ID
+                                        'data' => $header_text,
+                                        'placeholder' => 'Enter header content...',
+                                        'classes' => 'bg-white text-primary', // optional styling
+                                        // you can also pass 'toolbar' => [...] if you want custom toolbar
+                                    ])
 
-                                    <input type="hidden" id="editor-content-header_text" wire:model="header_text">
+
                                 </div>
 
                                 <div class="mb-3">
                                     <label class="form-label">Footer Content</label>
-                                    <textarea wire:model="footer_text" class="form-control" rows="2"></textarea>
+                                    @livewire('livewire-quill', [
+                                        'quillId' => 'footer_text', // or another unique ID
+                                        'data' => $footer_text,
+                                        'placeholder' => 'Enter footer content...',
+                                        'classes' => 'bg-white text-primary', // optional styling
+                                        // you can also pass 'toolbar' => [...] if you want custom toolbar
+                                    ])
                                 </div>
 
                                 <h5 class="fs-6 fw-semibold mb-1">Colors</h5>
@@ -176,8 +186,13 @@
                                     <h5 class="fs-6 fw-semibold mb-3">Branding</h5>
                                     <div class="">
                                         <label class="form-label">Branding Text</label>
-                                        <input type="text" wire:model="branding_text" class="form-control"
-                                            placeholder="e.g., Powered by QD">
+                                        @livewire('livewire-quill', [
+                                            'quillId' => 'branding_text', // or another unique ID
+                                            'data' => $branding_text,
+                                            'placeholder' => 'Enter header content...',
+                                            'classes' => 'bg-white text-primary', // optional styling
+                                            // you can also pass 'toolbar' => [...] if you want custom toolbar
+                                        ])
                                     </div>
                                 </div>
                                 <div class="">
@@ -223,91 +238,5 @@
         </form>
     </div>
 
-    <script>
-        document.addEventListener('alpine:init', () => {
-            Alpine.data('quillEditor', (propertyName, initialContent) => ({
-                quill: null,
-                content: initialContent || '',
-                editorId: `editor-content-${propertyName}`,
 
-                init() {
-                    this.$nextTick(() => {
-                        // ✅ Prevent re-initialization if Quill already exists on this element
-                        if (this.$refs.editor.__quillInstance) {
-                            this.quill = this.$refs.editor.__quillInstance;
-                            return;
-                        }
-
-                        this.initializeQuill();
-                        this.$refs.editor.__quillInstance = this.quill; // store reference
-                        this.quill.on('text-change', () => this.updateLivewire());
-                    });
-
-                    // ✅ When Livewire updates data
-                    Livewire.hook('message.processed', () => {
-                        const input = document.getElementById(this.editorId);
-                        if (input && this.quill && input.value !== this.quill.root.innerHTML) {
-                            this.quill.root.innerHTML = input.value;
-                            this.content = input.value;
-                        }
-                    });
-                },
-
-                initializeQuill() {
-                    this.quill = new Quill(this.$refs.editor, {
-                        theme: 'snow',
-                        modules: {
-                            toolbar: [
-                                [{
-                                    font: []
-                                }, {
-                                    size: []
-                                }],
-                                ['bold', 'italic', 'underline', 'strike'],
-                                [{
-                                    color: []
-                                }, {
-                                    background: []
-                                }],
-                                [{
-                                    script: 'super'
-                                }, {
-                                    script: 'sub'
-                                }],
-                                [{
-                                    list: 'ordered'
-                                }, {
-                                    list: 'bullet'
-                                }, {
-                                    indent: '-1'
-                                }, {
-                                    indent: '+1'
-                                }],
-                                [{
-                                    direction: 'rtl'
-                                }, {
-                                    align: []
-                                }],
-                                ['link', 'image', 'video'],
-                                ['clean']
-                            ]
-                        }
-                    });
-
-                    if (this.content) {
-                        this.quill.root.innerHTML = this.content;
-                    }
-                },
-
-                updateLivewire() {
-                    this.content = this.quill.root.innerHTML;
-                    const input = document.getElementById(this.editorId);
-                    if (input) {
-                        input.value = this.content;
-                        input.dispatchEvent(new Event('input')); // triggers wire:model
-                    }
-                }
-            }));
-        });
-    </script>
 </div>
