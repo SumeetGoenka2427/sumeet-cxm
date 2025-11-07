@@ -5,7 +5,7 @@
     </h6>
     @if ($question['type'] === 'radio')
         <div wire:key="radio-question-{{ $currentQuestionIndex }}" class="radioPreview">
-            <p class="mb-4 text-secondary text-center border-bottom pb-3">{{ $question['question_text'] }}</p>
+            <p class="mb-4 text-secondary text-start border-bottom pb-3">{{ $question['question_text'] }}</p>
             <div class="bg-light p-3 py-5">
                 <div class="d-flex flex-column gap-2 radio-toolbar customRadioGroup">
                     @foreach ($question['options'] as $option)
@@ -37,7 +37,7 @@
         </div>
     @elseif ($question['type'] === 'mcq')
         <div wire:key="mcq-question-{{ $currentQuestionIndex }}" class="mcqQuestionPreview">
-            <p class="mb-4 text-secondary text-center border-bottom pb-3">{{ $question['question_text'] }}</p>
+            <p class="mb-4 text-secondary text-start border-bottom pb-3">{{ $question['question_text'] }}</p>
             <div class="bg-light p-3 py-5">
                 <div class="flex flex-wrap gap-2 radio-toolbar text-center cstmCheckbox">
                     @foreach ($question['options'] as $optionIndex => $option)
@@ -74,7 +74,7 @@
         </div>
     @elseif (in_array($question['type'], ['csat', 'ces']))
         <div wire:key="rating-question-{{ $currentQuestionIndex }}">
-            <p class="mb-4 text-secondary text-center border-bottom pb-3">{{ $question['question_text'] }}</p>
+            <p class="mb-4 text-secondary text-start border-bottom pb-3">{{ $question['question_text'] }}</p>
             <div class="bg-light p-3 py-5 mt-4 text-center">
 
                 @php
@@ -217,7 +217,7 @@
         {{-- RATING TYPE --}}
         {{-- ============================================================= --}}
     @elseif ($question['type'] === 'rating')
-        <p class="mb-4 text-secondary text-center border-bottom pb-3">{{ $question['question_text'] }}</p>
+        <p class="mb-4 text-secondary text-start border-bottom pb-3">{{ $question['question_text'] }}</p>
         <div class="bg-light p-3 py-5 mt-4 text-center">
 
             {{-- 🔘 Buttons --}}
@@ -265,7 +265,7 @@
         {{-- NPS TYPE --}}
         {{-- ============================================================= --}}
     @elseif ($question['type'] === 'nps')
-        <p class="mb-4 text-secondary text-center border-bottom pb-3">{{ $question['question_text'] }}</p>
+        <p class="mb-4 text-secondary text-start border-bottom pb-3">{{ $question['question_text'] }}</p>
         <div class="bg-light p-3 py-5 mt-4 text-center">
 
             @php
@@ -408,7 +408,7 @@
             @endif
         </div>
     @elseif ($question['type'] === 'datetime')
-        <p class="mb-4 text-secondary text-center border-bottom pb-3">{{ $question['question_text'] }}</p>
+        <p class="mb-4 text-secondary text-start border-bottom pb-3">{{ $question['question_text'] }}</p>
         <div class="bg-light p-3 py-5 dateTimePreview">
             <div class=" mx-auto text-center" style="max-width: 300px;">
                 <input type="datetime-local" class="form-control mt-2 mx-auto"
@@ -423,7 +423,7 @@
             </div>
         </div>
     @elseif ($question['type'] === 'text')
-        <p class="mb-4 text-secondary text-center border-bottom pb-3">{{ $question['question_text'] }}</p>
+        <p class="mb-4 text-secondary text-start border-bottom pb-3">{{ $question['question_text'] }}</p>
         <div class="bg-light p-3 py-5">
             <div class="freeTextPreview">
                 <textarea class="textMain form-control" wire:model.defer="currentQuestions.{{ $currentQuestionIndex }}.answer"
@@ -441,7 +441,7 @@
             </div>
         </div>
     @elseif ($question['type'] === 'file')
-        <p class="mb-4 text-secondary text-center border-bottom pb-3">{{ $question['question_text'] }}</p>
+        <p class="mb-4 text-secondary text-start border-bottom pb-3">{{ $question['question_text'] }}</p>
         <div class="bg-light p-3 py-5 filePreview">
             <div class="mx-auto text-center optionImageUpload">
                 <input type="file" class="form-control mt-2 mx-auto d-none"
@@ -465,7 +465,7 @@
             </div>
         </div>
     @elseif ($question['type'] === 'matrix')
-        <p class="mb-4 text-secondary text-center border-bottom pb-3">{{ $question['question_text'] }}</p>
+        <p class="mb-4 text-secondary text-start border-bottom pb-3">{{ $question['question_text'] }}</p>
         <div class="bg-light p-3 py-5">
             <div class="mx-auto text-center bg-light" style="max-width:700px;">
                 <div class="bg-white rounded-lg shadow-md p-6 mb-6">
