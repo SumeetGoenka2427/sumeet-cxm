@@ -26,7 +26,8 @@
                                 {{-- Show Next/Prev Buttons --}}
                                 <div class="d-flex align-items-center justify-content-between mb-3">
                                     <span class="fs-8 fw-medium">Show Next/Previous Buttons</span>
-                                    <input type="checkbox" id="showNextPrev" class="d-none" wire:model.lazy="show_next_prev">
+                                    <input type="checkbox" id="showNextPrev" class="d-none"
+                                        wire:model.lazy="show_next_prev">
                                     <label for="showNextPrev" class="form-check-label toggleSwitch"></label>
                                 </div>
                             </div>
@@ -83,20 +84,20 @@
 
                                 {{-- 🎨 COLOR MODE --}}
                                 <h5 class="fs-6 fw-semibold mb-1">Colors</h5>
-                                <div class="cardBox mb-3">
-                                    {{-- MODE TOGGLE --}}
+                                <div class=" mb-3">
                                     <div class="mb-3">
                                         <label class="form-label d-block mb-2">Color Mode</label>
-                                        <div class="d-flex align-items-center gap-4">
+                                        <div class="d-flex align-items-center gap-4 customRadioGroup">
                                             <div>
                                                 <input type="radio" id="solidMode" name="color_mode" value="solid"
-                                                    wire:model.lazy.lazy="color_mode" wire:change="updateColorMode">
+                                                    wire:model="color_mode" wire:change="updateColorMode"
+                                                    class="d-none">
                                                 <label for="solidMode" class="ms-1">Solid</label>
                                             </div>
                                             <div>
                                                 <input type="radio" id="gradientMode" name="color_mode"
-                                                    value="gradient" wire:model.lazy.lazy="color_mode"
-                                                    wire:change="updateColorMode">
+                                                    value="gradient" wire:model="color_mode"
+                                                    wire:change="updateColorMode" class="d-none">
                                                 <label for="gradientMode" class="ms-1">Gradient</label>
                                             </div>
                                         </div>
@@ -145,26 +146,33 @@
 
                                     {{-- 🌈 GRADIENT MODE --}}
                                     @if ($color_mode === 'gradient')
-                                        <div class="gradient-picker p-3 border rounded bg-white mt-3">
-                                            <h6 class="fw-semibold mb-3">Gradient Settings</h6>
-
+                                        <div class="gradient-picker colorOption">
                                             <div class="row g-3">
                                                 <div class="col-md-4">
                                                     <label class="form-label small">Start Color</label>
-                                                    <input type="color" wire:model.lazy="gradient_start"
-                                                        class="form-control form-control-color">
+                                                    <div class="input-group">
+                                                        <input type="color" wire:model="gradient_start"
+                                                            class="form-control form-control-color">
+                                                        <span class="input-group-text">#ffffff</span>
+                                                    </div>
                                                 </div>
 
                                                 <div class="col-md-4">
                                                     <label class="form-label small">Middle Color (Optional)</label>
-                                                    <input type="color" wire:model.lazy="gradient_middle"
-                                                        class="form-control form-control-color">
+                                                    <div class="input-group">
+                                                        <input type="color" wire:model="gradient_middle"
+                                                            class="form-control form-control-color">
+                                                        <span class="input-group-text">#ffffff</span>
+                                                    </div>
                                                 </div>
 
                                                 <div class="col-md-4">
                                                     <label class="form-label small">End Color</label>
-                                                    <input type="color" wire:model.lazy="gradient_end"
-                                                        class="form-control form-control-color">
+                                                    <div class="input-group">
+                                                        <input type="color" wire:model="gradient_end"
+                                                            class="form-control form-control-color">
+                                                        <span class="input-group-text">#ffffff</span>
+                                                    </div>
                                                 </div>
 
                                                 <div class="col-12 mt-2">
