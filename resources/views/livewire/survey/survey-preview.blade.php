@@ -26,8 +26,7 @@
         @endif
 
         <div class="preview-container" style="display: flex; justify-content: center; margin: 0 auto;">
-            <div class="iframe-simulator cardBox iframe-{{ $previewDevice }}"
-                wire:key="iframe-{{ $previewDevice }}"
+            <div class="iframe-simulator cardBox iframe-{{ $previewDevice }}" wire:key="iframe-{{ $previewDevice }}"
                 style="
                     width: {{ $previewWidth }};
                     max-width: {{ $previewMaxWidth }};
@@ -38,15 +37,16 @@
                     margin: 0 auto;
 
                     {{-- 🌈 Apply gradient or solid background --}}
-                    @if (!empty($theme['color_mode']) && $theme['color_mode'] === 'gradient')
-                        background: {{ $theme['background_style']
-                            ?? 'linear-gradient('
-                                . ($theme['gradient_angle'] ?? 90) . 'deg, '
-                                . ($theme['gradient_start'] ?? '#2a7b9b') . ' 0%, '
-                                . (!empty($theme['gradient_middle']) ? ($theme['gradient_middle'] . ' 50%, ') : '')
-                                . ($theme['gradient_end'] ?? '#eddd53') . ' 100%)' }};
-                    @else
-                        background-color: {{ $theme['background_color'] ?? ($theme['header_color'] ?? '#ffffff') }};
+                    @if (!empty($theme['color_mode']) && $theme['color_mode'] === 'gradient') background: {{ $theme['background_style'] ??
+                        'linear-gradient(' .
+                            ($theme['gradient_angle'] ?? 90) .
+                            'deg, ' .
+                            ($theme['gradient_start'] ?? '#2a7b9b') .
+                            ' 0%, ' .
+                            (!empty($theme['gradient_middle']) ? $theme['gradient_middle'] . ' 50%, ' : '') .
+                            ($theme['gradient_end'] ?? '#eddd53') .
+                            ' 100%)' }};
+                                opacity: {{ $theme['gradient_opacity'] ?? 1 }};
                     @endif
                 ">
 
@@ -54,11 +54,9 @@
                 @if (!empty($theme['header_text']) || !empty($theme['logo']))
                     <div class="survey-header text-{{ $theme['logo_alignment'] ?? 'start' }}"
                         style="
-                            background-color: {{
-                                !empty($theme['color_mode']) && $theme['color_mode'] === 'gradient'
-                                    ? 'transparent'
-                                    : ($theme['header_color'] ?? '#004182')
-                            }};
+                            background-color: {{ !empty($theme['color_mode']) && $theme['color_mode'] === 'gradient'
+                                ? 'transparent'
+                                : $theme['header_color'] ?? '#004182' }};
                             color: {{ $theme['header_text_color'] ?? '#ffffff' }};
                             padding: 10px;
                         ">
@@ -114,11 +112,9 @@
                 @if (!empty($theme['footer_text']) || !empty($theme['branding_text']))
                     <div class="survey-footer text-center justify-content-between position-absolute bottom-0 w-100 start-0"
                         style="
-                            background-color: {{
-                                !empty($theme['color_mode']) && $theme['color_mode'] === 'gradient'
-                                    ? 'transparent'
-                                    : ($theme['footer_color'] ?? '#000000')
-                            }};
+                            background-color: {{ !empty($theme['color_mode']) && $theme['color_mode'] === 'gradient'
+                                ? 'transparent'
+                                : $theme['footer_color'] ?? '#000000' }};
                             color: {{ $theme['footer_text_color'] ?? '#ffffff' }};
                             padding: 8px 12px;
                         ">

@@ -15,7 +15,7 @@
                                 {{-- Theme Selector --}}
                                 <div class="mb-4">
                                     <label class="form-label">Theme Name</label>
-                                    <select wire:model="theme_name" class="form-select">
+                                    <select wire:model.lazy="theme_name" class="form-select">
                                         <option value="">Select Theme</option>
                                         @foreach (array_keys($themes) as $theme)
                                             <option value="{{ $theme }}">{{ $theme }}</option>
@@ -26,7 +26,7 @@
                                 {{-- Show Next/Prev Buttons --}}
                                 <div class="d-flex align-items-center justify-content-between mb-3">
                                     <span class="fs-8 fw-medium">Show Next/Previous Buttons</span>
-                                    <input type="checkbox" id="showNextPrev" class="d-none" wire:model="show_next_prev">
+                                    <input type="checkbox" id="showNextPrev" class="d-none" wire:model.lazy="show_next_prev">
                                     <label for="showNextPrev" class="form-check-label toggleSwitch"></label>
                                 </div>
                             </div>
@@ -37,9 +37,9 @@
                                 <div class="row g-3">
                                     <div class="col-md-6">
                                         <label class="form-label">Font Family</label>
-                                        <select wire:model="font_family" class="form-select">
+                                        <select wire:model.lazy="font_family" class="form-select">
                                             <option value="">Select Font</option>
-                                            @foreach (['Arial','Verdana','Times New Roman','Georgia','Courier New','Tahoma','Trebuchet MS','Comic Sans MS','Lucida Sans','Montserrat'] as $font)
+                                            @foreach (['Arial', 'Verdana', 'Times New Roman', 'Georgia', 'Courier New', 'Tahoma', 'Trebuchet MS', 'Comic Sans MS', 'Lucida Sans', 'Montserrat'] as $font)
                                                 <option value="{{ $font }}">{{ $font }}</option>
                                             @endforeach
                                         </select>
@@ -47,9 +47,9 @@
 
                                     <div class="col-md-6">
                                         <label class="form-label">Font Size</label>
-                                        <select wire:model="font_size" class="form-select">
+                                        <select wire:model.lazy="font_size" class="form-select">
                                             <option value="">Select Size</option>
-                                            @foreach ([12,14,16,18,20,22,24,26,28,30] as $size)
+                                            @foreach ([12, 14, 16, 18, 20, 22, 24, 26, 28, 30] as $size)
                                                 <option value="{{ $size }}">{{ $size }}px</option>
                                             @endforeach
                                         </select>
@@ -67,7 +67,7 @@
                                         'quillId' => 'header_text',
                                         'data' => $header_text,
                                         'placeholder' => 'Enter header content...',
-                                        'classes' => 'bg-white text-primary'
+                                        'classes' => 'bg-white text-primary',
                                     ])
                                 </div>
 
@@ -77,101 +77,139 @@
                                         'quillId' => 'footer_text',
                                         'data' => $footer_text,
                                         'placeholder' => 'Enter footer content...',
-                                        'classes' => 'bg-white text-primary'
+                                        'classes' => 'bg-white text-primary',
                                     ])
                                 </div>
 
-                                {{-- COLOR MODE --}}
+                                {{-- 🎨 COLOR MODE --}}
                                 <h5 class="fs-6 fw-semibold mb-1">Colors</h5>
                                 <div class="cardBox mb-3">
-
+                                    {{-- MODE TOGGLE --}}
                                     <div class="mb-3">
                                         <label class="form-label d-block mb-2">Color Mode</label>
                                         <div class="d-flex align-items-center gap-4">
                                             <div>
-                                                <input type="radio" id="solidMode" name="color_mode"
-                                                       value="solid" wire:model="color_mode"
-                                                       wire:change="updateColorMode">
+                                                <input type="radio" id="solidMode" name="color_mode" value="solid"
+                                                    wire:model.lazy.lazy="color_mode" wire:change="updateColorMode">
                                                 <label for="solidMode" class="ms-1">Solid</label>
                                             </div>
                                             <div>
                                                 <input type="radio" id="gradientMode" name="color_mode"
-                                                       value="gradient" wire:model="color_mode"
-                                                       wire:change="updateColorMode">
+                                                    value="gradient" wire:model.lazy.lazy="color_mode"
+                                                    wire:change="updateColorMode">
                                                 <label for="gradientMode" class="ms-1">Gradient</label>
                                             </div>
                                         </div>
                                     </div>
 
-                                    {{-- SOLID MODE --}}
+                                    {{-- 🧱 SOLID MODE --}}
                                     @if ($color_mode === 'solid')
                                         <div class="row g-3 colorOption">
                                             @foreach ([
-                                                'header_color' => 'Header Background',
-                                                'footer_color' => 'Footer Background',
-                                                'header_text_color' => 'Header Text',
-                                                'footer_text_color' => 'Footer Text'
-                                            ] as $field => $label)
+        'header_color' => 'Header Background',
+        'footer_color' => 'Footer Background',
+    ] as $field => $label)
                                                 <div class="col-md-6">
-                                                    <label class="form-label d-block mb-1">{{ $label }} Color</label>
-                                                    <div class="input-group">
-                                                        <input type="color" wire:model="{{ $field }}"
-                                                               class="form-control form-control-color">
-                                                        <span class="input-group-text">{{ $$field }}</span>
+                                                    <label class="form-label d-block mb-1">{{ $label }}
+                                                        Color</label>
+                                                    <div class="input-group align-items-center">
+                                                        <input type="color" wire:model.lazy="{{ $field }}"
+                                                            class="form-control form-control-color"
+                                                            title="Select {{ $label }} Color">
+                                                        <span
+                                                            class="input-group-text small px-2">{{ $$field }}</span>
                                                     </div>
                                                 </div>
                                             @endforeach
                                         </div>
                                     @endif
 
-                                    {{-- GRADIENT MODE --}}
+                                    {{-- ✍️ TEXT COLORS (always visible) --}}
+                                    <div class="row g-3 colorOption mt-3">
+                                        @foreach ([
+        'header_text_color' => 'Header Text',
+        'footer_text_color' => 'Footer Text',
+    ] as $field => $label)
+                                            <div class="col-md-6">
+                                                <label class="form-label d-block mb-1">{{ $label }}
+                                                    Color</label>
+                                                <div class="input-group align-items-center">
+                                                    <input type="color" wire:model.lazy="{{ $field }}"
+                                                        class="form-control form-control-color">
+                                                    <span
+                                                        class="input-group-text small px-2">{{ $$field }}</span>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+
+                                    {{-- 🌈 GRADIENT MODE --}}
                                     @if ($color_mode === 'gradient')
-                                        <div class="gradient-picker p-3 border rounded bg-white">
-                                            <h6 class="fw-semibold mb-2">Gradient Settings</h6>
+                                        <div class="gradient-picker p-3 border rounded bg-white mt-3">
+                                            <h6 class="fw-semibold mb-3">Gradient Settings</h6>
+
                                             <div class="row g-3">
                                                 <div class="col-md-4">
                                                     <label class="form-label small">Start Color</label>
-                                                    <input type="color" wire:model="gradient_start"
-                                                           class="form-control form-control-color">
+                                                    <input type="color" wire:model.lazy="gradient_start"
+                                                        class="form-control form-control-color">
                                                 </div>
+
                                                 <div class="col-md-4">
                                                     <label class="form-label small">Middle Color (Optional)</label>
-                                                    <input type="color" wire:model="gradient_middle"
-                                                           class="form-control form-control-color">
+                                                    <input type="color" wire:model.lazy="gradient_middle"
+                                                        class="form-control form-control-color">
                                                 </div>
+
                                                 <div class="col-md-4">
                                                     <label class="form-label small">End Color</label>
-                                                    <input type="color" wire:model="gradient_end"
-                                                           class="form-control form-control-color">
+                                                    <input type="color" wire:model.lazy="gradient_end"
+                                                        class="form-control form-control-color">
                                                 </div>
 
                                                 <div class="col-12 mt-2">
                                                     <label class="form-label small">Angle (°)</label>
                                                     <input type="range" min="0" max="360"
-                                                           wire:model="gradient_angle" class="form-range">
+                                                        wire:model.lazy="gradient_angle" class="form-range">
                                                     <small class="text-muted">{{ $gradient_angle }}°</small>
                                                 </div>
 
+                                                {{-- Opacity for Gradient --}}
+                                                <div class="col-12">
+                                                    <label class="form-label small">Gradient Opacity</label>
+                                                    <input type="range" min="0" max="1"
+                                                        step="0.05" wire:model.lazy="gradient_opacity"
+                                                        class="form-range">
+                                                    <small class="text-muted">Opacity:
+                                                        {{ $gradient_opacity * 100 }}%</small>
+                                                </div>
+
+                                                {{-- Live Gradient Preview --}}
                                                 <div class="col-12 mt-3">
                                                     <div class="p-2 rounded border"
-                                                         style="height:45px;
-                                                            background: linear-gradient({{ $gradient_angle }}deg,
-                                                                {{ $gradient_start }} 0%,
-                                                                @if ($gradient_middle) {{ $gradient_middle }} 50%, @endif
-                                                                {{ $gradient_end }} 100%);
-                                                         ">
+                                                        style="height:45px;
+                            background: linear-gradient({{ $gradient_angle }}deg,
+                                {{ $gradient_start }} 0%,
+                                @if ($gradient_middle) {{ $gradient_middle }} 50%, @endif
+                                {{ $gradient_end }} 100%);
+                            opacity: {{ $gradient_opacity }};
+                        ">
                                                     </div>
                                                     <small class="text-muted d-block mt-1">
                                                         Preview: linear-gradient({{ $gradient_angle }}deg,
                                                         {{ $gradient_start }} 0%,
-                                                        @if ($gradient_middle) {{ $gradient_middle }} 50%, @endif
-                                                        {{ $gradient_end }} 100%)
+                                                        @if ($gradient_middle)
+                                                            {{ $gradient_middle }} 50%,
+                                                        @endif
+                                                        {{ $gradient_end }} 100%) • Opacity
+                                                        {{ $gradient_opacity * 100 }}%
                                                     </small>
                                                 </div>
                                             </div>
                                         </div>
                                     @endif
                                 </div>
+
                             </div>
 
                             {{-- CUSTOM SCREENS --}}
@@ -180,18 +218,18 @@
 
                                 <div class="mb-3">
                                     <label class="form-label">Already Attempted Screen</label>
-                                    <textarea wire:model="already_attempted_screen" class="form-control" rows="2"></textarea>
+                                    <textarea wire:model.lazy="already_attempted_screen" class="form-control" rows="2"></textarea>
                                 </div>
 
                                 <div class="mb-3">
                                     <label class="form-label">Expired Screen</label>
-                                    <textarea wire:model="expired_screen" class="form-control" rows="2"></textarea>
+                                    <textarea wire:model.lazy="expired_screen" class="form-control" rows="2"></textarea>
                                 </div>
 
                                 <div class="mb-3">
                                     <label class="form-label">Thank You Screen Message</label>
-                                    <textarea wire:model="thankyou_screen_text" class="form-control" rows="2"
-                                              placeholder="Enter your thank you message"></textarea>
+                                    <textarea wire:model.lazy="thankyou_screen_text" class="form-control" rows="2"
+                                        placeholder="Enter your thank you message"></textarea>
                                 </div>
                             </div>
 
@@ -205,26 +243,26 @@
                                         'quillId' => 'branding_text',
                                         'data' => $branding_text,
                                         'placeholder' => 'Enter branding text...',
-                                        'classes' => 'bg-white text-primary'
+                                        'classes' => 'bg-white text-primary',
                                     ])
                                 </div>
 
                                 <div class="mb-3">
                                     <label class="form-label">Branding Logo</label>
-                                    <input type="file" wire:model="logo" class="form-control mb-3">
+                                    <input type="file" wire:model.lazy="logo" class="form-control mb-3">
 
                                     <div class="row">
                                         @if ($existing_logo)
                                             <div class="col-md-6">
                                                 <div>Current Logo:</div>
                                                 <img src="{{ Storage::url($existing_logo) }}" width="100"
-                                                     class="img-thumbnail mt-2" alt="Logo">
+                                                    class="img-thumbnail mt-2" alt="Logo">
                                             </div>
                                         @endif
 
                                         <div class="col-md-6">
                                             <label class="form-label">Logo Alignment</label>
-                                            <select wire:model="logo_alignment" class="form-select">
+                                            <select wire:model.lazy="logo_alignment" class="form-select">
                                                 <option value="start">Left</option>
                                                 <option value="center">Center</option>
                                                 <option value="end">Right</option>

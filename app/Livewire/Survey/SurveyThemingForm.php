@@ -31,6 +31,7 @@ class SurveyThemingForm extends Component
     public $color_mode = 'solid';
     public $logo;
     public $existing_logo;
+    public $gradient_opacity;
 
     // Gradient
     public $gradient_start = '#2a7b9b';
@@ -119,6 +120,7 @@ class SurveyThemingForm extends Component
             'gradient_middle' => 'nullable|string|max:20',
             'gradient_end' => 'nullable|string|max:20',
             'gradient_angle' => 'nullable|integer|min:0|max:360',
+            'gradient_opacity' => 'nullable',
         ]);
 
         // 🖼️ Handle file upload
