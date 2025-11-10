@@ -2851,7 +2851,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .survey-footer {
     padding: 10px;
 }
-
+.survey-footer p{margin-bottom: 0;}
 .survey-footer small.border-top {
     border-top: 1px solid rgba(255, 255, 255, .2) !important;
 }
