@@ -24,6 +24,7 @@ class SurveyLanguage extends Component
     public $selectedLanguage = null;
     public $preview = false;
     public $previewLanguage = null;
+    public $translationVersion = 1;
 
     protected $listeners = ['refreshSurveyContent' => 'refreshContent'];
 
@@ -38,7 +39,8 @@ class SurveyLanguage extends Component
         $this->previewLanguage =  $this->selectedLanguage;
     }
     public function selectLanguage($code)
-    {    $this->preview = false;
+    {
+        $this->preview = false;
         $this->selectedLanguage = $code;
 
         if (isset($this->translations[$code])) {
@@ -234,6 +236,7 @@ class SurveyLanguage extends Component
         } else {
             $this->js("toastr.info('All items are already translated.')");
         }
+        $this->translationVersion++;
 
         // Refresh data for UI
         $this->loadSurveyData(); // reload questions

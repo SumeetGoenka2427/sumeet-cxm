@@ -206,11 +206,13 @@ class CreateSurvey extends Component
         if ($type === 'csat') {
             $question['rating_scale'] = 5;
             $question['rating_design'] = 'emoji';
+            $question['score'] = 1;
         }
 
         if ($type === 'ces') {
             $question['rating_scale'] = 7;
             $question['rating_design'] = 'buttons';
+            $question['score'] = 1;
         }
 
         $this->questions[] = $question;
