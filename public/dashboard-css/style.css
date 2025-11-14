@@ -40,6 +40,10 @@ img {
     color: #ff0505 !important;
 }
 
+.text-orange {
+    color: #f47321 !important;
+}
+
 .fs-7 {
     font-size: 14px !important;
 }
@@ -62,6 +66,12 @@ img {
     padding: 10px 15px;
 }
 
+.btn.btn-primary.disabled,
+.btn.btn-primary:disabled,
+fieldset.btn-primary:disabled {
+    background: #004182 !important;
+}
+
 .wiseNps {
     background-color: #0092df !important;
     font-size: 14px;
@@ -80,7 +90,7 @@ img {
 }
 
 .cardBox {
-    box-shadow: 0px 0px 6px #0000001a;
+    box-shadow: 0 7px 14px 0 rgba(65, 69, 88, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
     background: #fff;
     border-radius: 8px;
     padding: 15px;
@@ -716,8 +726,8 @@ img {
 
 .dropdown-item:focus,
 .dropdown-item:hover {
-    background-color: #0092df10;
-    color: #0092df;
+    background-color: #fef9f6;
+    color: #f47321;
 }
 
 .contribution span b {
@@ -1208,7 +1218,7 @@ input:checked+label.toggleSwitch:after {
 
 .createSurveyBtns .btn small {
     color: #555;
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .createSurveyModal .modal-footer .btn {
@@ -1231,21 +1241,20 @@ input:checked+label.toggleSwitch:after {
 .createSurveyModal .custom-modal-box {
     overflow: visible;
     position: relative;
-    max-width: 660px;
+    max-width: 590px;
 }
 
 .createSurveyModal .btn-close {
-    position: absolute;
-    top: -20px;
-    left: -20px;
+    font-size: 20px;
+    padding: 0;
     width: 40px;
     height: 40px;
-    background: #000;
+    border-radius: 100px;
+    background: #f5f5f5;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
-    padding: 0;
+    color: #fd7e07;
 }
 
 .createSurveyBtns .btn:hover strong,
@@ -1295,15 +1304,16 @@ input:checked+label.toggleSwitch:after {
 }
 
 .createSurveyModal .modal-body {
-    padding: 45px;
+    padding: 25px;
 }
 
+/*
 img.topImg {
     position: absolute;
     top: -40px;
     right: -50px;
     width: 170px;
-}
+} */
 
 
 /* .scoreBoard {
@@ -2180,7 +2190,7 @@ img.topImg {
 }
 
 .mainSection.bg-light {
-    background-color: #eef0f2 !important;
+    background-color: #edf2f9 !important;
     min-height: 100vh;
 }
 
@@ -2825,6 +2835,10 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     padding: 12px;
 }
 
+.survey-header p {
+    margin: 0;
+}
+
 .colorOption .form-control {
     width: 40px;
 }
@@ -2837,11 +2851,15 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .survey-footer {
     padding: 10px;
 }
+.survey-footer p{margin-bottom: 0;}
+.survey-footer small.border-top {
+    border-top: 1px solid rgba(255, 255, 255, .2) !important;
+}
 
 .tamplateListing>.list-group-item {
     position: relative;
-    padding-top: 13px;
-    padding-bottom: 13px;
+    padding-top: 11px;
+    padding-bottom: 11px;
     padding-right: 40px;
     cursor: pointer;
     font-weight: 500;
@@ -2849,8 +2867,8 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 }
 
 .tamplateListing>.list-group-item.active {
-    background-color: #004182;
-    border-color: #004182;
+    background-color: #f47321;
+    border-color: #f47321;
     color: #fff;
 }
 
@@ -2888,9 +2906,366 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     left: 0;
 }
 
+.surveyListTable {
+    min-height: 350px;
+}
+
+.languageFilter {
+    position: sticky;
+    top: 124px;
+    left: 0;
+}
+
+.languageFilter .tamplateListing {
+    max-height: calc(100vh - 220px);
+    overflow: auto;
+    margin-right: -14px;
+    padding-right: 14px;
+}
+
+.languageFilter .tamplateListing::-webkit-scrollbar {
+    width: 5px;
+
+}
+
+.languageFilter .tamplateListing::-webkit-scrollbar-track {
+    background: #e9e8e8;
+    border-radius: 100px;
+}
+
+.languageFilter .tamplateListing::-webkit-scrollbar-thumb {
+    background-color: darkgrey;
+    border-radius: 100px;
+}
+
+.languageFilter .tamplateListing>.list-group-item:after {
+    content: "\F285" !important;
+}
+
+.tree {
+    display: flex;
+    justify-content: center;
+}
+
+.tree>ul {
+    overflow: auto;
+}
+
+.tree ul {
+    position: relative;
+    padding-top: 20px;
+    list-style-type: none;
+    display: flex;
+    transition: all 0.3s ease;
+}
+
+.tree li {
+    position: relative;
+    text-align: center;
+    padding: 20px 10px 0 10px;
+}
+
+.tree li figure {
+    display: block;
+    margin: -50px 0 0;
+    text-align: center;
+}
+
+/* connectors */
+.tree li::before,
+.tree li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    border-top: 1px solid #ccc;
+    width: 50%;
+    height: 20px;
+}
+
+.tree li::before {
+    left: 0;
+}
+
+.tree li::after {
+    right: 0;
+    border-left: 1px solid #ccc;
+}
+
+/* remove connectors for single nodes */
+.tree li:only-child::before,
+.tree li:only-child::after {
+    display: none;
+}
+
+.tree li:only-child {
+    padding-top: 0;
+}
+
+.tree li:first-child::before {
+    border: none;
+}
+
+.tree li:last-child::after {
+    border-top: none;
+}
+
+/* node box */
+.tree li .cardBox {
+    display: inline-block;
+    background: #f1f1f1;
+    cursor: pointer;
+    transition: background 0.3s, box-shadow 0.3s;
+    width: 200px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.tree li .cardBox.mainRoot {
+    width: 350px;
+    margin-top: 20px;
+}
+
+.tree li .cardBox.mainRoot figure {
+    width: 70px;
+    height: 70px;
+    background: #fff;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tree li .cardBox:hover {
+    background: #e9f1ff;
+    border-color: #007bff;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+}
+
+/* vertical connectors from parent to children */
+.tree ul ul::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-left: 1px solid #ccc;
+    height: 20px;
+}
+
+/* hidden children */
+.hidden {
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    display: none !important;
+}
+
+.selectQuestion {
+    width: calc(100% - 130px);
+}
+
+.selectQuestion .dropdown-toggle {
+    border: 1px solid #e5e6e8;
+    border-radius: 4px;
+    color: #515559;
+    font-size: 14px;
+    outline: none !important;
+    box-shadow: none !important;
+    margin-bottom: 10px;
+    width: 100%;
+    height: 40px;
+    background-color: #f4f5f7;
+    text-align: left;
+    background-image: url(../dashboard-img/download.svg);
+    background-size: 15px;
+    background-repeat: no-repeat;
+    background-position: center right 15px;
+    padding: 5px 35px 5px 15px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.selectQuestion .dropdown-menu {
+    background-color: #fff;
+    max-height: 260px;
+    overflow: hidden;
+    overflow-y: auto;
+    box-shadow: 0 7px 14px 0 rgba(65, 69, 88, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
+    z-index: 9;
+
+}
+
+.selectQuestion .dropdown-menu button {
+    background: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    font-size: 14px;
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 12px;
+}
+
+.selectQuestion .dropdown-menu button:hover {
+    background-color: #fef9f6;
+    color: #f47321;
+}
+
+.dropdown-toggle::after {
+    display: none;
+
+}
+
+.selectedLanguage .badge {
+    font-weight: 500;
+    background: #004182 !important;
+}
+
+.selectedLanguage .badge .btn-close {
+    opacity: 1;
+}
+
+.npsBox3 .border-success {
+    background-color: #e6f4ea;
+    border: none !important
+}
+
+.npsBox3 .border-warning {
+    background-color: #fff9e6;
+    border: none !important
+}
+
+.npsBox3 .border-danger {
+    background-color: #fdebeb;
+    border: none !important
+}
+
+.npsBox3 .border-success .customRadioGroup label:before {
+    border-color: #198754 !important;
+}
+
+.npsBox3 .border-warning .customRadioGroup label:before {
+    border-color: #ffc107 !important;
+}
+
+.npsBox3 .border-danger .customRadioGroup label:before {
+    border-color: #ff0505 !important;
+}
+
+.npsBox3 .border-success .customRadioGroup input[type="radio"]:checked~label:after {
+    background-color: #198754;
+}
+
+.npsBox3 .border-warning .customRadioGroup input[type="radio"]:checked~label:after {
+    background-color: #ffc107;
+}
+
+.npsBox3 .border-danger .customRadioGroup input[type="radio"]:checked~label:after {
+    background-color: #ff0505;
+}
+
+.npsBox3 .border-success .cstmCheckbox input[type="checkbox"]:checked~label:before {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.npsBox3 .border-warning .cstmCheckbox input[type="checkbox"]:checked~label:before {
+    background-color: #ffc107;
+    border-color: #ffc107;
+}
+
+.npsBox3 .border-danger .cstmCheckbox input[type="checkbox"]:checked~label:before {
+    background-color: #ff0505;
+    border-color: #ff0505;
+}
+
+.npsBox3 .customRadioGroup label {
+    padding-left: 35px;
+}
+
+.npsBox3 .customRadioGroup label:before {
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    left: 5px;
+}
+
+.npsBox3 .customRadioGroup input[type="radio"]:checked~label:after {
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    left: 9px;
+}
+
+.lineClamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 56px;
+}
+.lineClamp1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+#options-container .add-all-card {
+    background-color: #fef9f6;
+    color: #f47321;
+    border: 1px solid #f47321;
+    ;
+}
+
+#options-container .add-all-card .form-check-label {
+    color: #f47321 !important;
+}
+
+.bg-blue {
+    background-color: #004182 !important;
+}
+
+.bg-seondary {
+    background-color: #f2f6fb !important;
+}
+
 @media (max-width:768px) {
     .ratimgs {
         display: none !important;
     }
 
+}
+.tooltip-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip-wrapper::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%; /* show above input */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    white-space: normal;
+    font-size: 0.85rem;
+    max-width: 250px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.tooltip-wrapper:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-4px);
 }

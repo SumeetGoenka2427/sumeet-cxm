@@ -4,9 +4,8 @@
            color: {{ $theme['header_text_color'] ?? '#000000' }};">
 
     <div class="iframe-preview-section">
-        <div class="d-flex justify-content-end align-items-center mb-3">
-
-            @if (!$onlyMobile)
+        @if (!$onlyMobile)
+            <div class="d-flex justify-content-end align-items-center mb-3">
                 <div class="device-controls text-center">
                     <div class="btn-group" role="group">
                         <button type="button" class="btn {{ $previewDevice === 'mobile' ? 'active' : '' }}"
@@ -23,8 +22,8 @@
                         </button>
                     </div>
                 </div>
-            @endif
-        </div>
+            </div>
+        @endif
 
         <div class="preview-container" style="display: flex; justify-content: center; margin: 0 auto;">
             <div class="iframe-simulator cardBox iframe-{{ $previewDevice }}" wire:key="iframe-{{ $previewDevice }}"
@@ -36,28 +35,37 @@
                     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
                     position: relative;
                     margin: 0 auto;
-                    background-color: {{ $theme['background_color'] ?? '#ffffff' }};
-                    color: {{ $theme['footer_text_color'] ?? '#000000' }};
+
+                    {{-- 🌈 Apply gradient or solid background --}}
+                    @if (!empty($theme['color_mode']) && $theme['color_mode'] === 'gradient') background: {{ $theme['background_style'] ??
+                        'linear-gradient(' .
+                            ($theme['gradient_angle'] ?? 90) .
+                            'deg, ' .
+                            ($theme['gradient_start'] ?? '#2a7b9b') .
+                            ' 0%, ' .
+                            (!empty($theme['gradient_middle']) ? $theme['gradient_middle'] . ' 50%, ' : '') .
+                            ($theme['gradient_end'] ?? '#eddd53') .
+                            ' 100%)' }};
+                                opacity: {{ $theme['gradient_opacity'] ?? 1 }};
+                    @endif
                 ">
 
                 {{-- Header --}}
                 @if (!empty($theme['header_text']) || !empty($theme['logo']))
-                    {{-- Logo --}}
-                    @if (!empty($theme['logo']))
-                        <div class="d-flex justify-content-{{ $theme['logo_alignment'] ?? 'left' }}">
-                            <img src="{{ Storage::url($theme['logo']) }}" alt="Logo"
-                                style="max-height: 40px; margin-bottom: 8px;">
-                        </div>
-                    @endif
-                    <div class="survey-header text-center"
+                    <div class="survey-header text-{{ $theme['logo_alignment'] ?? 'start' }}"
                         style="
-                            background-color: {{ $theme['header_color'] ?? '#004182' }};
+                            background-color: {{ !empty($theme['color_mode']) && $theme['color_mode'] === 'gradient'
+                                ? 'transparent'
+                                : $theme['header_color'] ?? '#004182' }};
                             color: {{ $theme['header_text_color'] ?? '#ffffff' }};
-                            border-bottom: 4px solid #004182;
                             padding: 10px;
                         ">
-
-                        {{-- Header Text --}}
+                        @if (!empty($theme['logo']))
+                            <div class="">
+                                <img src="{{ Storage::url($theme['logo']) }}" alt="Logo"
+                                    style="max-height: 25px; margin-bottom: 4px;">
+                            </div>
+                        @endif
                         @if (!empty($theme['header_text']))
                             <p class="m-0 fw-semibold" style="color: {{ $theme['header_text_color'] ?? '#fff' }}">
                                 {!! $theme['header_text'] !!}
@@ -76,24 +84,6 @@
                         box-sizing: border-box;
                     ">
 
-                    {{-- Caption & Sub-Caption (Moved outside header) --}}
-                    @if (!empty($theme['caption']) || !empty($theme['sub_caption']))
-                        <div class="text-center mb-3">
-                            @if (!empty($theme['caption']))
-                                <h6 class="mb-1 fw-semibold">
-                                    {{ $theme['caption'] }}
-                                </h6>
-                            @endif
-                            @if (!empty($theme['sub_caption']))
-                                <small class="d-block">
-                                    {{ $theme['sub_caption'] }}
-                                </small>
-                            @endif
-
-                        </div>
-                    @endif
-
-                    {{-- Question or Completion --}}
                     @if (!$completed)
                         @php
                             $question = $currentQuestions[$currentQuestionIndex] ?? null;
@@ -120,17 +110,19 @@
 
                 {{-- Footer --}}
                 @if (!empty($theme['footer_text']) || !empty($theme['branding_text']))
-                    <div class="survey-footer text-center d-flex align-items-center gap-2 justify-content-between position-absolute bottom-0 w-100 start-0"
+                    <div class="survey-footer text-center justify-content-between position-absolute bottom-0 w-100 start-0"
                         style="
-                            background-color: {{ $theme['footer_color'] ?? '#000000' }};
+                            background-color: {{ !empty($theme['color_mode']) && $theme['color_mode'] === 'gradient'
+                                ? 'transparent'
+                                : $theme['footer_color'] ?? '#000000' }};
                             color: {{ $theme['footer_text_color'] ?? '#ffffff' }};
                             padding: 8px 12px;
                         ">
                         @if (!empty($theme['footer_text']))
-                            <div>{{ $theme['footer_text'] }}</div>
+                            <div>{!! $theme['footer_text'] !!}</div>
                         @endif
                         @if (!empty($theme['branding_text']))
-                            <small class="d-block">{{ $theme['branding_text'] }}</small>
+                            <small class="d-block fs-8 pt-2 mt-2 border-top">{!! $theme['branding_text'] !!}</small>
                         @endif
                     </div>
                 @endif

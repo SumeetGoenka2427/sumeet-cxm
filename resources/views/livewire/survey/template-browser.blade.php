@@ -1,31 +1,36 @@
 <div class="dashboardMain mainSection bg-light ps-0">
     <div class="container-fluid">
         <div class="row g-4">
-
-            {{-- Left Sidebar --}}
+            {{-- Left Sidebar: Categories --}}
             <div class="col-md-3">
                 <div class="cardBox tamplateCategories">
-                    <div class="card-header pb-3 mb-3 bg-white border-bottom">
+                    <div
+                        class="card-header pb-3 mb-3 bg-white border-bottom d-flex justify-content-between align-items-center">
                         <h5 class="mb-0 fw-semibold fs-6">Categories</h5>
+                        <a href="{{ route('surveyList') }}"
+                            class="fs-8 d-flex align-items-center gap-2 text-black fw-semibold">
+                            <i class="fa-solid fa-arrow-left backIconDiv"></i>
+                        </a>
                     </div>
+
                     <div class="card-body p-0">
                         <ul class="list-group list-group-flush tamplateListing">
-                            @foreach (array_keys($categories) as $index => $cat)
-                                <li wire:key="category-{{ $index }}"
-                                    wire:click="selectCategory('{{ $cat }}')"
-                                    class="list-group-item list-group-item-action {{ $selectedCategory === $cat ? 'active' : '' }}"
+                            @foreach ($categories as $cat)
+                                <li wire:key="cat-{{ $cat->id }}" wire:click="selectCategory({{ $cat->id }})"
+                                    class="list-group-item list-group-item-action {{ $selectedCategory == $cat->id ? 'active' : '' }}"
                                     style="cursor:pointer;">
-                                    {{ $cat }}
+                                    {{ $cat->name }}
                                 </li>
 
-                                @if ($selectedCategory === $cat)
+                                {{-- Subcategories --}}
+                                @if ($selectedCategory == $cat->id && $subcategories->isNotEmpty())
                                     <ul class="tamplateSubCat list-group list-group-flush mb-2">
-                                        @foreach (array_keys($categories[$cat]) as $i => $sub)
-                                            <li wire:key="subcategory-{{ $cat }}-{{ $i }}"
-                                                wire:click="selectSubcategory('{{ $sub }}')"
-                                                class="list-group-item list-group-item-action  {{ $selectedSubcategory === $sub ? ' sub-active' : '' }}"
+                                        @foreach ($subcategories as $sub)
+                                            <li wire:key="subcat-{{ $cat->id }}-{{ $sub->id }}"
+                                                wire:click.stop="selectSubcategory({{ $sub->id }})"
+                                                class="list-group-item list-group-item-action {{ $selectedSubcategory == $sub->id ? 'sub-active' : '' }}"
                                                 style="cursor:pointer;">
-                                                {{ $sub }}
+                                                {{ $sub->name }}
                                             </li>
                                         @endforeach
                                     </ul>
@@ -36,19 +41,36 @@
                 </div>
             </div>
 
-            {{-- Center: Template Designs --}}
+            {{-- Inside your "Center: Templates" section --}}
             <div class="col-md-5">
-                @if ($designs)
+                @if ($designs->isNotEmpty())
                     <div class="row g-3">
-                        @foreach ($designs as $design)
-                            <div class="col-md-6">
-                                <div wire:click="selectDesign({{ $design['id'] }})"
-                                    class="card h-100 shadow-sm border-0 {{ $selectedDesign === $design['id'] ? 'border border-primary' : '' }}"
-                                    style="cursor:pointer;">
-                                    <img src="{{ $design['thumbnail'] }}" class="card-img-top"
-                                        alt="{{ $design['name'] }}">
-                                    <div class="card-body text-center p-2">
-                                        <small class="fw-semibold text-muted">{{ $design['name'] }}</small>
+                        @foreach ($designs as $template)
+                            <div class="col-md-6" wire:key="design-{{ $template->id }}">
+                                <div
+                                    class="cardBox p-3 h-100 border-0 {{ $selectedDesign === $template->id ? 'border border-primary' : '' }}">
+                                    <h6 class="mb-2 fw-semibold fs-7 lineClamp1">{{ $template->template_name }}</h6>
+                                    <div class="card-body">
+                                        <div class="bg-light p-2 border rounded">
+                                            <p class="mb-0 small text-muted lineClamp">
+                                                {{ Str::limit($template->short_description, 110) }}
+                                            </p>
+                                        </div>
+
+                                        <div class="d-flex gap-2 mt-3">
+                                            {{-- Trigger Modal --}}
+                                            <button type="button"
+                                                class="btn btn-primary fs-8 py-2 border-0 rounded-2 w-50 justify-content-center"
+                                                wire:click="openDescriptionModal({{ $template->id }})"
+                                                data-bs-toggle="modal" data-bs-target="#descriptionModal">
+                                                Description
+                                            </button>
+
+                                            <button type="button" wire:click="selectDesign({{ $template->id }})"
+                                                class="btn orangeBtn fs-8 py-2 border-0 rounded-2 w-50 justify-content-center">
+                                                Preview
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -68,19 +90,20 @@
                         <div
                             class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
                             <h6 class="mb-0 fw-semibold">Preview</h6>
-                            <button wire:click="useTemplate({{ $previewSurveyId }})" class="btn btn-success fs-8 btn-sm">
+
+                            <button wire:click="useTemplate({{ $previewSurveyId }})"
+                                class="btn btn-success fs-8 btn-sm">
                                 Use Template
                             </button>
                         </div>
 
-                        {{-- Optional: show a spinner while reloading --}}
+                        {{-- Loading Spinner --}}
                         <div wire:loading wire:target="previewSurveyId, selectDesign" class="text-center py-3">
                             <div class="spinner-border text-secondary" role="status"></div>
                             <div class="small text-muted mt-2">Loading preview…</div>
                         </div>
 
                         <div class="card-body bg-light p-2">
-                            {{-- ✅ Use @livewire() with a unique key to force full remount on ID change --}}
                             @livewire('survey.survey-preview', ['surveyId' => $previewSurveyId, 'onlyMobile' => true], key('preview-' . $previewSurveyId))
                         </div>
                     </div>
@@ -90,6 +113,36 @@
                     <p class="text-muted text-center mt-4">Select a design to preview it.</p>
                 @endif
             </div>
+
+            {{-- Description Modal --}}
+            <div wire:ignore.self class="modal fade modalDesigns" id="descriptionModal" tabindex="-1"
+                aria-labelledby="descriptionModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modalDesign">
+                    <div class="modal-content border-0 shadow">
+                        <div class="modal-header">
+                            <h5 class="modal-title fw-semibold" id="descriptionModalLabel">Template Description</h5>
+                            <!-- Close (X) Button -->
+                            <button type="button" class="btn-close p-0 lh-normal bg-transparent" data-bs-dismiss="modal" aria-label="Close"
+                                wire:click="closeDescriptionModal">
+                                <span aria-hidden="true"><i class="fa-solid fa-xmark"></i></span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            @if ($activeTemplate)
+                                <h6 class="fw-semibold mb-2">{{ $activeTemplate->template_name }}</h6>
+                                <div class="bg-light p-2 border rounded">
+                                    <p class="text-muted small">{{ $activeTemplate->long_description }}</p>
+                                </div>
+                            @else
+                                <p class="text-muted small">No description available.</p>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
         </div>
     </div>
 </div>

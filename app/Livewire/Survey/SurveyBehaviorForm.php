@@ -169,7 +169,8 @@ class SurveyBehaviorForm extends Component
             }
         }
 
-        session()->flash('message', 'Survey behavior settings saved successfully!');
+        // session()->flash('message', 'Survey behavior settings saved successfully!');
+        $this->js("toastr.success('Survey behavior settings saved successfully!')");
     }
 
 

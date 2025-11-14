@@ -1,6 +1,4 @@
 <div class="survey-container mainSection surveyListPage px-4">
-
-
     <!-- Header -->
     <div class="survey-card-header surveylistFilter mb-3 border-0">
         <h3 class="fs-5">Survey List</h3>
@@ -14,20 +12,13 @@
                 <option value="0">Unpublished</option>
             </select>
 
-            <select class="form-select" wire:model.live="surveyType">
-                <option value="">Survey Type</option>
-                <option value="excel">Excel</option>
-                <option value="qr">QR Code</option>
-            </select>
-
             <button wire:click="openModal" class="btn orangeBtn">
                 Create Survey
             </button>
         </div>
     </div>
-    <div class="survey-card cardBox">
-        <div class="survey-table-wrapper">
-
+    <div class="survey-card cardBox overflow-visible">
+        <div class="survey-table-wrapper overflow-visible">
             <table class="table align-middle tableDivBox">
                 <thead class="table-light">
                     <tr class="text-center">
@@ -62,42 +53,42 @@
                                     </button>
                                     <ul class="dropdown-menu">
                                         <li><a href="{{ route('create-survey', ['surveyId' => base64_encode($survey->id)]) }}"
-                                                class="" wire:navigate>
+                                                class="">
                                                 Survey Edit
                                             </a></li>
-
+{{-- 
                                         <li><a href="{{ route('survey-preview', ['surveyId' => base64_encode($survey->id)]) }}"
-                                                class="" title="Preview" wire:navigate>
+                                                class="" title="Preview">
                                                 Survey Preview
-                                            </a></li>
+                                            </a></li> --}}
 
-                                        <li> <a href="{{ route('survey-add-logic', ['surveyId' => base64_encode($survey->id)]) }}"
-                                                class="" title="Logic" wire:navigate>
+                                        {{-- <li> <a href="{{ route('survey-add-logic', ['surveyId' => base64_encode($survey->id)]) }}"
+                                                class="" title="Logic">
                                                 Logic
-                                            </a></li>
-                                        <li> <a href="{{ route('survey-other-config', ['surveyId' => base64_encode($survey->id)]) }}"
-                                                class="" wire:navigate>Config</a></li>
-                                        <li><a href="javascript:void(0);"
+                                            </a></li> --}}
+                                        {{-- <li> <a href="{{ route('survey-other-config', ['surveyId' => base64_encode($survey->id)]) }}"
+                                                class="">Config</a></li> --}}
+                                        {{-- <li><a href="javascript:void(0);"
                                                 wire:click="openTemplateModal({{ $survey->id }})"
-                                                class="">Template</a></li>
-                                        @if (!is_null($survey->type))
+                                                class="">Template</a></li> --}}
+                                        {{-- @if (!is_null($survey->type))
                                             <li>
 
                                                 <a href="{{ route('survey-type', ['surveyId' => base64_encode($survey->id)]) }}"
-                                                    class="" wire:navigate>Type</a>
+                                                    class="">Type</a>
 
                                             </li>
                                         @endif
                                         @if ($survey->is_multilingual == 1)
                                             <li>
                                                 <a href="{{ route('survey-language', ['surveyId' => base64_encode($survey->id)]) }}"
-                                                    class=""  wire:navigate>Lang</a>
+                                                    class="">Lang</a>
                                             </li>
                                         @endif
                                         <li><a class="" data-bs-toggle="modal"
                                                 href="#qrModal-{{ $survey->id }}">
                                                 QR Code
-                                            </a></li>
+                                            </a></li> --}}
                                     </ul>
                                 </div>
                             </td>
@@ -109,7 +100,8 @@
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content border-0 shadow-lg">
                                     <div class="modal-header">
-                                        <h5 class="modal-title" id="qrModalLabel-{{ $survey->id }}">Survey QR Code
+                                        <h5 class="modal-title" id="qrModalLabel-{{ $survey->id }}">Survey QR
+                                            Code
                                         </h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal"
                                             aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
@@ -143,7 +135,6 @@
                     @endforelse
                 </tbody>
             </table>
-
             <!-- Custom Pagination Component -->
             @if ($surveys->hasPages())
                 <div class="custom-pagination-wrapper mt-4">
@@ -301,18 +292,19 @@
                     <div class="custom-modal-box shadow-lg rounded">
 
                         {{-- Modal Header --}}
-
-                        <button class="btn-close" wire:click="closeModal"><i class="fa-solid fa-xmark"></i></button>
-
+                        <div class="d-flex align-items-center justify-content-between px-4 pt-3">
+                            <div class="">
+                                <h5 class="fs-5 fw-bold mb-0">Create Survey</h5>
+                                <label class="d-block mb-0">How would you like to create your survey?</label>
+                            </div>
+                            <button class="btn-close fs-5" wire:click="closeModal"><i
+                                    class="fa-solid fa-xmark"></i></button>
+                        </div>
                         {{-- Modal Body --}}
                         <div class="modal-body">
-                            <img class="topImg" src="{{ asset('dashboard-img/rocket.png') }}">
+
                             {{-- Step 1: Choose Creation Type --}}
                             @if (!$creationType)
-                                <div class="w-50">
-                                    <h5 class="fs-5 fw-bold mb-0">Create Survey</h5>
-                                    <label class="d-block mb-3">How would you like to create your survey?</label>
-                                </div>
                                 <div class="d-flex flex-wrap gap-2 createSurveyBtns">
                                     <button class="btn btn-outline-primary"
                                         wire:click="$set('creationType', 'blank')">

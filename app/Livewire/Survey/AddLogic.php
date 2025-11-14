@@ -35,6 +35,7 @@ class AddLogic extends Component
     public $addAllLogicQuestion = false;
     public $selectedAllLogicQuestion = null;
     public $selectAllRequired = null;
+    public $selectedQuestionText = null;
 
     public function mount($surveyId)
     {
@@ -68,13 +69,14 @@ class AddLogic extends Component
         $this->tableLightQuestion =  $this->currentQuestion->id;
     }
 
-    public function loadQuestion()
+    public function loadQuestion($id)
     {
         $this->resetLogicState();
         $this->reset(['selectedOptionText', 'selectRequired']);
 
-        $question = Question::find($this->questionId);
+        $question = Question::find($id);
         $this->currentQuestion = $question;
+        $this->selectedQuestionText = $question->question;
         $this->options = Option::where('question_id', $question->id)->get();
 
         $this->loadLogicQuestionList();

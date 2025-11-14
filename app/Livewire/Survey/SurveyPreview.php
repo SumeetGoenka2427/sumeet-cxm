@@ -32,7 +32,8 @@ class SurveyPreview extends Component
     public $infoFieldsData;
     public $userInfo = [];
     public $theme;
-    public bool $onlyMobile = false;
+    public  $onlyMobile = false;
+    public  $onlyLanguage = null;
 
     protected $listeners = ['refreshPreview' => 'reloadPreview'];
 
@@ -82,15 +83,21 @@ class SurveyPreview extends Component
         }
     }
 
-    public function mount($surveyId, $onlyMobile = false)
+    public function mount($surveyId, $onlyMobile = false, $onlyLanguage = null)
     {
         $this->survey_id = $surveyId;
         $this->onlyMobile = $onlyMobile;
+        $this->onlyLanguage = $onlyLanguage;
 
-        $this->selectedLanguage = session('locale', 'en');
+        $this->selectedLanguage = 'en';
         if ($this->onlyMobile) {
             $this->previewDevice = 'mobile';
             $this->previewWidth = '375px';
+        }
+        if ($this->onlyLanguage) {
+            // session(['locale' => $this->onlyLanguage]);
+            // app()->setLocale($this->onlyLanguage);
+            $this->selectedLanguage = $onlyLanguage;
         }
 
         $this->loadQuestions();

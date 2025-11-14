@@ -21,6 +21,10 @@ class SurveyLanguage extends Component
     public $translations = [];
     public $loading = false;
     public $newContent = [];
+    public $selectedLanguage = null;
+    public $preview = false;
+    public $previewLanguage = null;
+    public $translationVersion = 1;
 
     protected $listeners = ['refreshSurveyContent' => 'refreshContent'];
 
@@ -28,6 +32,20 @@ class SurveyLanguage extends Component
     {
         $this->surveyId = $surveyId;
         $this->loadSurveyData();
+    }
+    public function surveyPreview()
+    {
+        $this->preview = true;
+        $this->previewLanguage =  $this->selectedLanguage;
+    }
+    public function selectLanguage($code)
+    {
+        $this->preview = false;
+        $this->selectedLanguage = $code;
+
+        if (isset($this->translations[$code])) {
+        } else {
+        }
     }
 
     protected function loadSurveyData()
@@ -39,6 +57,7 @@ class SurveyLanguage extends Component
         $languages = ModelsSurveyLanguage::where('survey_id', $this->surveyId)->pluck('language_id')->toArray();
         $this->availableLanguages = MasterLanguage::whereIn('id', $languages)->pluck('name', 'code')->toArray();
         $this->selectedLanguages = array_keys($this->availableLanguages);
+        $this->selectedLanguage = array_key_first($this->availableLanguages);
 
         $savedTranslations = SurveyQuestionsLanguage::whereHas('question', function ($query) {
             $query->where('survey_id', $this->surveyId);
@@ -61,7 +80,6 @@ class SurveyLanguage extends Component
                 }
             }
         }
-
         $this->newContent = $this->detectNewContent();
     }
 
@@ -121,10 +139,7 @@ class SurveyLanguage extends Component
             }
         }
 
-        $this->dispatch('toastr', [
-            'type' => 'success',
-            'message' => strtoupper($lang) . ' translations saved'
-        ]);
+        $this->js("toastr.success('" . strtoupper($lang) . " translations saved')");
     }
 
     public function autoTranslateNewOptions()
@@ -221,6 +236,7 @@ class SurveyLanguage extends Component
         } else {
             $this->js("toastr.info('All items are already translated.')");
         }
+        $this->translationVersion++;
 
         // Refresh data for UI
         $this->loadSurveyData(); // reload questions

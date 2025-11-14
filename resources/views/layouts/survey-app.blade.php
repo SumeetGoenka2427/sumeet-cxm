@@ -39,6 +39,19 @@
             <figure class="mb-0">
                 <img src="{{ asset('dashboard-img/logo-old.svg') }}" alt="">
             </figure>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                @if (!request()->routeIs('summary.dashboard'))
+                    <a href="{{ route('summary.dashboard') }}" class="btn orangeBtn py-2">Dashboard</a>
+                @endif
+
+                {{-- @if (!request()->routeIs('survey.templates.category'))
+                    <a href="{{ route('survey.templates.category') }}" class="btn orangeBtn py-2">Templates</a>
+                @endif --}}
+
+                @if (!request()->routeIs('surveyList'))
+                    <a href="{{ route('surveyList') }}" class="btn orangeBtn py-2">Survey</a>
+                @endif
+            </div>
 
             <div class="dropdown">
                 <button class=" dropdown-toggle profileToggle" type="button" id="profileDropdown"
@@ -79,6 +92,8 @@
     @livewireChartsScripts
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
     <script src="https://cdn.jsdelivr.net/gh/livewire/sortable@v1.x.x/dist/livewire-sortable.js"></script>
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

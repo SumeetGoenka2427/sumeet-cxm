@@ -1,303 +1,301 @@
-<div class="dashboardMain mainSection bg-light pb-4 ps-3">
+<div class="dashboardMain mainSection bg-light pb-4 ps-0">
     <div class="container">
         <form wire:submit.prevent="save" class="surveyForm">
-            <div class="row">
-                <div class="col-12 mb-3">
-                    <div class="d-flex justify-content-end">
-                        <button type="button" class="btn orangeBtn d-flex align-items-center gap-2" wire:click="preview">
-                            <i class="fa-solid fa-eye"></i>
-                            <span>Preview</span>
-                        </button>
-                    </div>
-                </div>
+            <div class="row px-md-1">
+                <div class="col-md-12 px-md-2">
+                    <div class="row px-md-1">
 
-                <div class="col-lg-6 px-md-2">
-                    {{-- Basic Theming --}}
-                    <div class="cardBox mb-3">
-                        <h5 class="fs-6 fw-semibold mb-3">Basic Theming</h5>
-                        <div class="mb-4">
-                            <label class="form-label">Theme Name</label>
-                            <select wire:model="theme_name" class="form-select">
-                                <option value="">Select Theme</option>
-                                <option value="Classic">Classic</option>
-                                <option value="Modern">Modern</option>
-                                <option value="Elegant">Elegant</option>
-                                <option value="Minimal">Minimal</option>
-                                <option value="Vibrant">Vibrant</option>
-                                <option value="Dark">Dark</option>
-                                <option value="Light">Light</option>
-                                <option value="Corporate">Corporate</option>
-                                <option value="Playful">Playful</option>
-                                <option value="Romantic">Romantic</option>
-                            </select>
-                        </div>
+                        {{-- LEFT COLUMN --}}
+                        <div class="col-lg-7 px-md-2">
 
-                        <div class="d-flex align-items-center justify-content-between mb-3">
-                            <span class="fs-8 fw-medium">Show Next/Previous Buttons</span>
-                            <input type="checkbox" class="form-check-input d-none" wire:model="show_next_prev"
-                                id="showNextPrev">
-                            <label class="form-check-label toggleSwitch" for="showNextPrev"></label>
-                        </div>
-                    </div>
+                            {{-- BASIC THEMING --}}
+                            <div class="cardBox mb-3">
+                                <h5 class="fs-6 fw-semibold mb-3">Basic Theming</h5>
 
-                    {{-- Fonts --}}
-                    <div class="cardBox mb-3">
-                        <h5 class="fs-6 fw-semibold mb-3">Fonts</h5>
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label class="form-label">Font Family</label>
-                                <select wire:model="font_family" class="form-select">
-                                    <option value="">Select Font</option>
-                                    <option>Arial</option>
-                                    <option>Verdana</option>
-                                    <option>Times New Roman</option>
-                                    <option>Georgia</option>
-                                    <option>Courier New</option>
-                                    <option>Tahoma</option>
-                                    <option>Trebuchet MS</option>
-                                    <option>Comic Sans MS</option>
-                                    <option>Lucida Sans</option>
-                                    <option>Montserrat</option>
-                                </select>
-                            </div>
+                                {{-- Theme Selector --}}
+                                <div class="mb-4">
+                                    <label class="form-label">Theme Name</label>
+                                    <select wire:model.lazy="theme_name" class="form-select">
+                                        <option value="">Select Theme</option>
+                                        @foreach (array_keys($themes) as $theme)
+                                            <option value="{{ $theme }}">{{ $theme }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
 
-                            <div class="col-md-6">
-                                <label class="form-label">Font Size</label>
-                                <select wire:model="font_size" class="form-select">
-                                    <option value="">Select Size</option>
-                                    @foreach ([12, 14, 16, 18, 20, 22, 24, 26, 28, 30] as $size)
-                                        <option value="{{ $size }}">{{ $size }}px</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Header & Footer --}}
-                    <div class="cardBox mb-3">
-                        <h5 class="fs-6 fw-semibold mb-3">Header & Footer</h5>
-                        <div class="mb-3">
-                            <label class="form-label">Caption</label>
-                            <input type="text" wire:model="caption" class="form-control">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Sub Caption</label>
-                            <input type="text" wire:model="sub_caption" class="form-control">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Header Content</label>
-                            <div wire:ignore x-data="quillEditor('header_text', @js($header_text))">
-                                <div x-ref="editor"></div>
-                            </div>
-
-                            <input type="hidden" id="editor-content-header_text" wire:model="header_text">
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Footer Content</label>
-                            <textarea wire:model="footer_text" class="form-control" rows="2"></textarea>
-                        </div>
-
-                        <h5 class="fs-6 fw-semibold mb-1">Colors</h5>
-                        <div class="row g-3 colorOption">
-                            <div class="col-md-6">
-                                <label class="form-label d-block mb-1">Header Background Color</label>
-                                <div class="input-group">
-                                    <input type="color" wire:model="header_color"
-                                        class="form-control form-control-color" title="Choose Header Background">
-                                    <span class="input-group-text">{{ $header_color }}</span>
+                                {{-- Show Next/Prev Buttons --}}
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <span class="fs-8 fw-medium">Show Next/Previous Buttons</span>
+                                    <input type="checkbox" id="showNextPrev" class="d-none"
+                                        wire:model.lazy="show_next_prev">
+                                    <label for="showNextPrev" class="form-check-label toggleSwitch"></label>
                                 </div>
                             </div>
 
-                            <div class="col-md-6">
-                                <label class="form-label d-block mb-1">Footer Background Color</label>
-                                <div class="input-group">
-                                    <input type="color" wire:model="footer_color"
-                                        class="form-control form-control-color" title="Choose Footer Background">
-                                    <span class="input-group-text">{{ $footer_color }}</span>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label d-block mb-1">Header Text Color</label>
-                                <div class="input-group">
-                                    <input type="color" wire:model="header_text_color"
-                                        class="form-control form-control-color" title="Choose Header Text Color">
-                                    <span class="input-group-text">{{ $header_text_color }}</span>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label d-block mb-1">Footer Text Color</label>
-                                <div class="input-group">
-                                    <input type="color" wire:model="footer_text_color"
-                                        class="form-control form-control-color" title="Choose Footer Text Color">
-                                    <span class="input-group-text">{{ $footer_text_color }}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Custom Screens --}}
-                    <div class="cardBox mb-3">
-                        <h5 class="fs-6 fw-semibold mb-3">Custom Screens</h5>
-
-                        <div class="mb-3">
-                            <label class="form-label">Already Attempted Screen</label>
-                            <textarea wire:model="already_attempted_screen" class="form-control" rows="2"></textarea>
-                        </div>
-
-                        <div class="">
-                            <label class="form-label">Expired Screen</label>
-                            <textarea wire:model="expired_screen" class="form-control" rows="2"></textarea>
-                        </div>
-
-                        <div class="mt-3">
-                            <label class="form-label">Thank You Screen Message</label>
-                            <textarea wire:model="thankyou_screen_text" class="form-control" rows="2"
-                                placeholder="Enter your thank you message"></textarea>
-                        </div>
-                    </div>
-
-                    {{-- Branding --}}
-                    <div class="cardBox">
-                        <div class="mb-2">
-                            <h5 class="fs-6 fw-semibold mb-3">Branding</h5>
-                            <div class="">
-                                <label class="form-label">Branding Text</label>
-                                <input type="text" wire:model="branding_text" class="form-control"
-                                    placeholder="e.g., Powered by QD">
-                            </div>
-                        </div>
-                        <div class="">
-                            <label class="form-label">Branding Logo</label>
-                            <input type="file" wire:model="logo" class="form-control mb-3">
-                            @if ($existing_logo)
-                                <div class="row">
+                            {{-- FONTS --}}
+                            <div class="cardBox mb-3">
+                                <h5 class="fs-6 fw-semibold mb-3">Fonts</h5>
+                                <div class="row g-3">
                                     <div class="col-md-6">
-                                        <div>Current Logo:</div>
-                                        <img src="{{ Storage::url($existing_logo) }}" width="100"
-                                            class="img-thumbnail mt-2" alt="Logo">
+                                        <label class="form-label">Font Family</label>
+                                        <select wire:model.lazy="font_family" class="form-select">
+                                            <option value="">Select Font</option>
+                                            @foreach (['Arial', 'Verdana', 'Times New Roman', 'Georgia', 'Courier New', 'Tahoma', 'Trebuchet MS', 'Comic Sans MS', 'Lucida Sans', 'Montserrat'] as $font)
+                                                <option value="{{ $font }}">{{ $font }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label">Font Size</label>
+                                        <select wire:model.lazy="font_size" class="form-select">
+                                            <option value="">Select Size</option>
+                                            @foreach ([12, 14, 16, 18, 20, 22, 24, 26, 28, 30] as $size)
+                                                <option value="{{ $size }}">{{ $size }}px</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
-                            @endif
-                            <div class="col-md-6">
-                                <label class="form-label">Logo Alignment</label>
-                                <select wire:model="logo_alignment" class="form-select">
-                                    <option value="left">Left</option>
-                                    <option value="center">Center</option>
-                                    <option value="right">Right</option>
-                                </select>
+                            </div>
+
+                            {{-- HEADER & FOOTER --}}
+                            <div class="cardBox mb-3">
+                                <h5 class="fs-6 fw-semibold mb-3">Header & Footer</h5>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Header Content</label>
+                                    @livewire('livewire-quill', [
+                                        'quillId' => 'header_text',
+                                        'data' => $header_text,
+                                        'placeholder' => 'Enter header content...',
+                                        'classes' => 'bg-white text-primary',
+                                    ])
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Footer Content</label>
+                                    @livewire('livewire-quill', [
+                                        'quillId' => 'footer_text',
+                                        'data' => $footer_text,
+                                        'placeholder' => 'Enter footer content...',
+                                        'classes' => 'bg-white text-primary',
+                                    ])
+                                </div>
+
+                                {{-- 🎨 COLOR MODE --}}
+                                <h5 class="fs-6 fw-semibold mb-1">Colors</h5>
+                                <div class=" mb-3">
+                                    <div class="mb-3">
+                                        <label class="form-label d-block mb-2">Color Mode</label>
+                                        <div class="d-flex align-items-center gap-4 customRadioGroup">
+                                            <div>
+                                                <input type="radio" id="solidMode" name="color_mode" value="solid"
+                                                    wire:model="color_mode" wire:change="updateColorMode"
+                                                    class="d-none">
+                                                <label for="solidMode" class="ms-1">Solid</label>
+                                            </div>
+                                            <div>
+                                                <input type="radio" id="gradientMode" name="color_mode"
+                                                    value="gradient" wire:model="color_mode"
+                                                    wire:change="updateColorMode" class="d-none">
+                                                <label for="gradientMode" class="ms-1">Gradient</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- 🧱 SOLID MODE --}}
+                                    @if ($color_mode === 'solid')
+                                        <div class="row g-3 colorOption">
+                                            @foreach ([
+        'header_color' => 'Header Background',
+        'footer_color' => 'Footer Background',
+    ] as $field => $label)
+                                                <div class="col-md-6">
+                                                    <label class="form-label d-block mb-1">{{ $label }}
+                                                        Color</label>
+                                                    <div class="input-group align-items-center">
+                                                        <input type="color" wire:model.lazy="{{ $field }}"
+                                                            class="form-control form-control-color"
+                                                            title="Select {{ $label }} Color">
+                                                        <span
+                                                            class="input-group-text small px-2">{{ $$field }}</span>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    @endif
+
+                                    {{-- ✍️ TEXT COLORS (always visible) --}}
+                                    <div class="row g-3 colorOption mt-3">
+                                        @foreach ([
+        'header_text_color' => 'Header Text',
+        'footer_text_color' => 'Footer Text',
+    ] as $field => $label)
+                                            <div class="col-md-6">
+                                                <label class="form-label d-block mb-1">{{ $label }}
+                                                    Color</label>
+                                                <div class="input-group align-items-center">
+                                                    <input type="color" wire:model.lazy="{{ $field }}"
+                                                        class="form-control form-control-color">
+                                                    <span
+                                                        class="input-group-text small px-2">{{ $$field }}</span>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+
+                                    {{-- 🌈 GRADIENT MODE --}}
+                                    @if ($color_mode === 'gradient')
+                                        <div class="gradient-picker colorOption">
+                                            <div class="row g-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label small">Start Color</label>
+                                                    <div class="input-group">
+                                                        <input type="color" wire:model="gradient_start"
+                                                            class="form-control form-control-color">
+                                                        <span class="input-group-text">{{ $gradient_start }}</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-4">
+                                                    <label class="form-label small">Middle Color (Optional)</label>
+                                                    <div class="input-group">
+                                                        <input type="color" wire:model="gradient_middle"
+                                                            class="form-control form-control-color">
+                                                        <span class="input-group-text">{{ $gradient_middle }}</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-4">
+                                                    <label class="form-label small">End Color</label>
+                                                    <div class="input-group">
+                                                        <input type="color" wire:model="gradient_end"
+                                                            class="form-control form-control-color">
+                                                        <span class="input-group-text">{{ $gradient_end }}</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-12 mt-2">
+                                                    <label class="form-label small">Angle (°)</label>
+                                                    <input type="range" min="0" max="360"
+                                                        wire:model.lazy="gradient_angle" class="form-range">
+                                                    <small class="text-muted">{{ $gradient_angle }}°</small>
+                                                </div>
+
+                                                {{-- Opacity for Gradient --}}
+                                                <div class="col-12">
+                                                    <label class="form-label small">Gradient Opacity</label>
+                                                    <input type="range" min="0" max="1"
+                                                        step="0.05" wire:model.lazy="gradient_opacity"
+                                                        class="form-range">
+                                                    <small class="text-muted">Opacity:
+                                                        {{ $gradient_opacity * 100 }}%</small>
+                                                </div>
+
+                                                {{-- Live Gradient Preview --}}
+                                                <div class="col-12 mt-3">
+                                                    <div class="p-2 rounded border"
+                                                        style="height:45px;
+                            background: linear-gradient({{ $gradient_angle }}deg,
+                                {{ $gradient_start }} 0%,
+                                @if ($gradient_middle) {{ $gradient_middle }} 50%, @endif
+                                {{ $gradient_end }} 100%);
+                            opacity: {{ $gradient_opacity }};
+                        ">
+                                                    </div>
+                                                    <small class="text-muted d-block mt-1">
+                                                        Preview: linear-gradient({{ $gradient_angle }}deg,
+                                                        {{ $gradient_start }} 0%,
+                                                        @if ($gradient_middle)
+                                                            {{ $gradient_middle }} 50%,
+                                                        @endif
+                                                        {{ $gradient_end }} 100%) • Opacity
+                                                        {{ $gradient_opacity * 100 }}%
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
+
+                            </div>
+
+                            {{-- CUSTOM SCREENS --}}
+                            <div class="cardBox mb-3">
+                                <h5 class="fs-6 fw-semibold mb-3">Custom Screens</h5>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Already Attempted Screen</label>
+                                    <textarea wire:model.lazy="already_attempted_screen" class="form-control" rows="2"></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Expired Screen</label>
+                                    <textarea wire:model.lazy="expired_screen" class="form-control" rows="2"></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Thank You Screen Message</label>
+                                    <textarea wire:model.lazy="thankyou_screen_text" class="form-control" rows="2"
+                                        placeholder="Enter your thank you message"></textarea>
+                                </div>
+                            </div>
+
+                            {{-- BRANDING --}}
+                            <div class="cardBox">
+                                <h5 class="fs-6 fw-semibold mb-3">Branding</h5>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Branding Text</label>
+                                    @livewire('livewire-quill', [
+                                        'quillId' => 'branding_text',
+                                        'data' => $branding_text,
+                                        'placeholder' => 'Enter branding text...',
+                                        'classes' => 'bg-white text-primary',
+                                    ])
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Branding Logo</label>
+                                    <input type="file" wire:model.lazy="logo" class="form-control mb-3">
+
+                                    <div class="row">
+                                        @if ($existing_logo)
+                                            <div class="col-md-6">
+                                                <div>Current Logo:</div>
+                                                <img src="{{ Storage::url($existing_logo) }}" width="100"
+                                                    class="img-thumbnail mt-2" alt="Logo">
+                                            </div>
+                                        @endif
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Logo Alignment</label>
+                                            <select wire:model.lazy="logo_alignment" class="form-select">
+                                                <option value="start">Left</option>
+                                                <option value="center">Center</option>
+                                                <option value="end">Right</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
 
-                {{-- Right Column: Preview --}}
-                <div class="col-lg-6 mb-3 px-md-2">
-                    <div class="surveyPreview position-sticky" style="top: 70px;">
-                        <livewire:survey.survey-preview :surveyId="$surveyId" :onlyMobile="true" />
-                    </div>
-                </div>
+                        {{-- RIGHT COLUMN: PREVIEW --}}
+                        <div class="col-lg-5 mb-3 px-md-2">
+                            <div class="surveyPreview position-sticky" style="top: 123px;">
+                                <livewire:survey.survey-preview :surveyId="$surveyId" :onlyMobile="true" />
+                            </div>
+                        </div>
 
-                {{-- Save Button --}}
-                <div class="col-md-12 pt-4">
-                    <div class="text-center">
-                        <button type="submit" class="btn orangeBtn px-4">Save Settings</button>
+                        {{-- SAVE BUTTON --}}
+                        <div class="col-md-12 pt-4 text-center">
+                            <button type="submit" class="btn orangeBtn px-4">Save Settings</button>
+                        </div>
+
                     </div>
                 </div>
             </div>
         </form>
     </div>
-
-
-    <script>
-        document.addEventListener('alpine:init', () => {
-            Alpine.data('quillEditor', (propertyName, initialContent) => ({
-                quill: null,
-                content: initialContent || '',
-                editorId: `editor-content-${propertyName}`,
-
-                init() {
-                    this.$nextTick(() => {
-                        // ✅ Prevent re-initialization if Quill already exists on this element
-                        if (this.$refs.editor.__quillInstance) {
-                            this.quill = this.$refs.editor.__quillInstance;
-                            return;
-                        }
-
-                        this.initializeQuill();
-                        this.$refs.editor.__quillInstance = this.quill; // store reference
-                        this.quill.on('text-change', () => this.updateLivewire());
-                    });
-
-                    // ✅ When Livewire updates data
-                    Livewire.hook('message.processed', () => {
-                        const input = document.getElementById(this.editorId);
-                        if (input && this.quill && input.value !== this.quill.root.innerHTML) {
-                            this.quill.root.innerHTML = input.value;
-                            this.content = input.value;
-                        }
-                    });
-                },
-
-                initializeQuill() {
-                    this.quill = new Quill(this.$refs.editor, {
-                        theme: 'snow',
-                        modules: {
-                            toolbar: [
-                                [{
-                                    font: []
-                                }, {
-                                    size: []
-                                }],
-                                ['bold', 'italic', 'underline', 'strike'],
-                                [{
-                                    color: []
-                                }, {
-                                    background: []
-                                }],
-                                [{
-                                    script: 'super'
-                                }, {
-                                    script: 'sub'
-                                }],
-                                [{
-                                    list: 'ordered'
-                                }, {
-                                    list: 'bullet'
-                                }, {
-                                    indent: '-1'
-                                }, {
-                                    indent: '+1'
-                                }],
-                                [{
-                                    direction: 'rtl'
-                                }, {
-                                    align: []
-                                }],
-                                ['link', 'image', 'video'],
-                                ['clean']
-                            ]
-                        }
-                    });
-
-                    if (this.content) {
-                        this.quill.root.innerHTML = this.content;
-                    }
-                },
-
-                updateLivewire() {
-                    this.content = this.quill.root.innerHTML;
-                    const input = document.getElementById(this.editorId);
-                    if (input) {
-                        input.value = this.content;
-                        input.dispatchEvent(new Event('input')); // triggers wire:model
-                    }
-                }
-            }));
-        });
-    </script>
-
-
 </div>
