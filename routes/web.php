@@ -59,7 +59,7 @@ Route::middleware(['auth'])->group(function () {
     //Survey Creation routess
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
-    Route::get('geographical-drilldown', [DemoController::class, 'index'])->name('demo.dashboard');
+    Route::get('geographical-drilldown', [DemoController::class, 'index']);
     Route::get('state-wise-analysis', [DemoController::class, 'index'])->name('demo.dashboard');
     Route::get('getZones', [DemoController::class, 'getZones']);
     Route::get('/nps/states', [DemoController::class, 'getStates']);
