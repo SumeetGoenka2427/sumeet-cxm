@@ -101,10 +101,14 @@
             @if ($togglePreview == false)
 
                 <form wire:submit.prevent="saveSurvey" class="space-y-4 text-black surveyForm">
-                    <div class="space-y-4">
+                    <div id="question-list" class="space-y-4">
                         @foreach ($questions as $index => $question)
+                            @php
+                                $qId = $question['id'] ?? 'new-' . $index;
+                            @endphp
                             <div class="cardBox lightCardBox position-relative  mb-3"
-                                wire:key="question-{{ $question['id'] ?? $index }}">
+                                wire:key="question-{{ $qId }}-{{ $index }}"
+                                data-id="{{ $qId }}">
 
                                 <!-- Drag Handle -->
                                 <input name="page_number" type="hidden" value={{ $question['page_number'] ?? null }}>
@@ -118,9 +122,9 @@
                                             <small class="text-muted ms-2">#{{ $index + 1 }}</small>
                                         </span>
 
-                                        {{-- <div class="drag-handle" title="Drag to reorder">
-                                    <i class="fas fa-grip-vertical"></i>
-                                </div> --}}
+                                        <div class="drag-handle" title="Drag to reorder">
+                                            <i class="fas fa-grip-vertical"></i>
+                                        </div>
                                     </h5>
                                     <button type="button" class="mt-0 btn btn-sm bg-white text-danger"
                                         wire:click="removeQuestion({{ $index }}, {{ $question['id'] }})"
@@ -754,6 +758,77 @@
             dropZone.addEventListener('drop', () => {
                 dropZone.classList.remove('bg-light');
             });
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+
+        <script>
+            function initQuestionSortable() {
+                const el = document.getElementById('question-list');
+                if (!el) return;
+
+                if (el._sortable) {
+                    el._sortable.destroy();
+                }
+
+                el._sortable = new Sortable(el, {
+                    animation: 180,
+                    handle: '.drag-handle',
+                    ghostClass: 'sortable-ghost',
+                    chosenClass: 'sortable-chosen',
+                    dragClass: 'sortable-drag',
+                    dataIdAttr: 'data-id',
+                    onEnd: function() {
+                        const order = el._sortable.toArray();
+                        console.log(order);
+                        Livewire.dispatch('questionsReordered', {
+                            order: order
+                        });
+                    }
+                });
+            }
+
+            function initOptionsSortables() {
+                const lists = document.querySelectorAll('.options-list');
+                lists.forEach(function(list) {
+                    const qId = list.getAttribute('data-question-id');
+                    if (!list._sortable) {
+                        list._sortable = new Sortable(list, {
+                            animation: 150,
+                            handle: '.drag-handle',
+                            ghostClass: 'sortable-ghost',
+                            chosenClass: 'sortable-chosen',
+                            dragClass: 'sortable-drag',
+                            dataIdAttr: 'data-id',
+                            onEnd: function() {
+                                const order = list._sortable.toArray();
+                                Livewire.dispatch('optionsReordered', {
+                                    questionId: qId,
+                                    order: order
+                                });
+                            }
+                        });
+                    } else {
+                        list._sortable.option('disabled', false);
+                    }
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                initQuestionSortable();
+                initOptionsSortables();
+            });
+
+            if (window.Livewire) {
+                Livewire.hook('message.processed', (message, component) => {
+                    initQuestionSortable();
+                    initOptionsSortables();
+                });
+            } else {
+                document.addEventListener('livewire:load', function() {
+                    initQuestionSortable();
+                    initOptionsSortables();
+                });
+            }
         </script>
     @endpush
 
