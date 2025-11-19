@@ -88,6 +88,8 @@ class SurveyList extends Component
 
         if ($this->detailedPage == '1') {
             $redirectUrl = 'survey-other-config';
+        } elseif ($this->detailedPage == '3') {
+            $redirectUrl = 'survey-ai';
         } else {
             $redirectUrl = 'create-survey';
         }
@@ -199,10 +201,15 @@ class SurveyList extends Component
         }
     }
 
-    public function openTemplatesPage()
+    public function openTemplatesPage($type)
     {
-        $this->closeModal();
-        return redirect()->route('survey.templates');
+        if ($type == 'template') {
+            $this->closeModal();
+            return redirect()->route('survey.templates');
+        } elseif ($type == 'ai') {
+            return redirect()->route('survey-ai');
+            $this->closeModal();
+        }
     }
 
     public function closeTemplateModal()

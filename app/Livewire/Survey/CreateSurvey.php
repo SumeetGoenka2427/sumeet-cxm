@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Storage;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
+use Livewire\Attributes\On;
 
 class CreateSurvey extends Component
 {
@@ -21,6 +22,7 @@ class CreateSurvey extends Component
     public $surveyId;
     public $survey;
     public $surveyName;
+    public $editing = false;
     public $togglePreview = false;
     public $questions = [];
     public string $fontColor = '#000000';
@@ -34,6 +36,9 @@ class CreateSurvey extends Component
         'surveyUpdated' => 'updateSurveyStyles',
         'question-added' => 'addQuestion',
         'questionDropped' => 'handleQuestionDrop',
+        'questionsReordered' => 'updateGroupOrder',
+        'refresh' => '$refresh',
+
     ];
 
     public $suggestedQuestions = [
@@ -59,93 +64,104 @@ class CreateSurvey extends Component
     {
         $this->surveyId = $surveyId;
 
-        $this->survey = Survey::withoutGlobalScope('excludeTemplates')->with('questions.options')->findOrFail($surveyId);
+
+        $this->loadQuestions();
+    }
+    public function saveName()
+    {
+        Survey::where('id', $this->surveyId)->update([
+            'name' => $this->surveyName
+        ]);
+
+        $this->editing = false;
+    }
+    public function loadQuestions()
+    {
+        $this->survey = Survey::withoutGlobalScope('excludeTemplates')->with('questions.options')->findOrFail($this->surveyId);
         $this->surveyName = $this->survey->name;
         $this->font =  $this->survey->font ?? 'Arial';
         $this->fontColor =  $this->survey->text_color ?? '#000000';
         $this->buttonColor =  $this->survey->button_color ?? '#007bff';
-        $this->loadQuestions();
-    }
+        $this->questions =  $this->survey->questions()
+            ->orderBy('sort_order')
+            ->get()
+            ->map(function ($question) {
+                $q = [
+                    'id' => $question->id,
+                    'type' => $question->type,
+                    'question_text' => $question->question,
+                    'survey_page_id' => $question->survey_page_id,
+                    'page_number' => $question->page_number,
+                ];
 
-    public function loadQuestions()
-    {
-        $this->questions =  $this->survey->questions->map(function ($question) {
-            $q = [
-                'id' => $question->id,
-                'type' => $question->type,
-                'question_text' => $question->question,
-                'survey_page_id' => $question->survey_page_id,
-                'page_number' => $question->page_number,
-            ];
+                if (in_array($question->type, ['mcq', 'radio'])) {
+                    $q['options'] = $question->options->map(function ($option) {
+                        return [
+                            'id' => $option->id,
+                            'text' => $option->option,
+                            'image' => $option->image ? asset('storage/' . $option->image) : null,
+                        ];
+                    })->toArray();
+                }
 
-            if (in_array($question->type, ['mcq', 'radio'])) {
-                $q['options'] = $question->options->map(function ($option) {
-                    return [
-                        'id' => $option->id,
-                        'text' => $option->option,
-                        'image' => $option->image ? asset('storage/' . $option->image) : null,
-                    ];
-                })->toArray();
-            }
+                if ($question->type === 'rating') {
+                    $q['rating_scale'] = $question->scale ?? 5;
+                    $q['rating_design'] = $question->design ?? 'buttons';
+                }
 
-            if ($question->type === 'rating') {
-                $q['rating_scale'] = $question->scale ?? 5;
-                $q['rating_design'] = $question->design ?? 'buttons';
-            }
+                if ($question->type === 'nps') {
+                    $q['rating_scale'] = $question->scale ?? 10;
+                    $q['rating_design'] = $question->design ?? false;
+                }
 
-            if ($question->type === 'nps') {
-                $q['rating_scale'] = $question->scale ?? 10;
-                $q['rating_design'] = $question->design ?? false;
-            }
+                if ($question->type === 'csat') {
+                    $q['rating_scale'] = $question->scale ?? 5;
+                    $q['rating_design'] = $question->design ?? 'stars';
+                    $q['reverse_order'] = $question->reverse_order ?? false;
+                    $q['score'] = 1;
+                }
 
-            if ($question->type === 'csat') {
-                $q['rating_scale'] = $question->scale ?? 5;
-                $q['rating_design'] = $question->design ?? 'stars';
-                $q['reverse_order'] = $question->reverse_order ?? false;
-                $q['score'] = 1;
-            }
+                if ($question->type === 'ces') {
+                    $q['rating_scale'] = $question->scale ?? 7;
+                    $q['rating_design'] = $question->design ?? 'buttons';
+                    $q['reverse_order'] = $question->reverse_order ?? false;
+                    $q['score'] = 1;
+                }
 
-            if ($question->type === 'ces') {
-                $q['rating_scale'] = $question->scale ?? 7;
-                $q['rating_design'] = $question->design ?? 'buttons';
-                $q['reverse_order'] = $question->reverse_order ?? false;
-                $q['score'] = 1;
-            }
+                if ($question->type === 'matrix') {
+                    $q['rows'] = $question->options
+                        ->where('option_type', 'matrix_row')
+                        ->map(fn($opt) => [
+                            'id'   => $opt->id,
+                            'text' => $opt->option,
+                        ])
+                        ->values()
+                        ->toArray();
 
-            if ($question->type === 'matrix') {
-                $q['rows'] = $question->options
-                    ->where('option_type', 'matrix_row')
-                    ->map(fn($opt) => [
-                        'id'   => $opt->id,
-                        'text' => $opt->option,
-                    ])
-                    ->values()
-                    ->toArray();
+                    $q['columns'] = $question->options
+                        ->where('option_type', 'matrix_column')
+                        ->map(fn($opt) => [
+                            'id'   => $opt->id,
+                            'text' => $opt->option,
+                        ])
+                        ->values()
+                        ->toArray();
+                }
 
-                $q['columns'] = $question->options
-                    ->where('option_type', 'matrix_column')
-                    ->map(fn($opt) => [
-                        'id'   => $opt->id,
-                        'text' => $opt->option,
-                    ])
-                    ->values()
-                    ->toArray();
-            }
+                if ($question->type === 'datetime') {
+                    $q['datetime'] = now()->format('Y-m-d\TH:i');
+                }
 
-            if ($question->type === 'datetime') {
-                $q['datetime'] = now()->format('Y-m-d\TH:i');
-            }
+                if ($question->type === 'input') {
+                    $q['input'] = '';
+                }
 
-            if ($question->type === 'input') {
-                $q['input'] = '';
-            }
+                if ($question->type === 'text') {
+                    $q['text'] = '';
+                }
 
-            if ($question->type === 'text') {
-                $q['text'] = '';
-            }
-
-            return $q;
-        })->toArray();
+                return $q;
+            })->toArray();
     }
 
     public function updateSurveyStyles($data)
@@ -229,6 +245,31 @@ class CreateSurvey extends Component
         ];
         $this->addQuestion($type, $page);
     }
+
+
+    public function updateGroupOrder($order)
+    {
+        foreach ($order as $sort => $id) {
+            Question::where('id', $id)->update([
+                'sort_order' => $sort + 1
+            ]);
+        }
+
+        $this->loadQuestions();
+    }
+
+
+    public function updateTaskOrder($orderedIds)
+    {
+        // foreach ($orderedIds as $index => $id) {
+        //     QuestionOption::where('id', $id)->update([
+        //         'sort_order' => $index + 1
+        //     ]);
+        // }
+
+        // $this->loadQuestions();
+    }
+
 
     public function removeQuestion($index, $questionId = null)
     {
