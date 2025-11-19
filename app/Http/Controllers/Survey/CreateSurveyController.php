@@ -84,4 +84,8 @@ class CreateSurveyController extends Controller
         $category_id = base64_decode($category_id);
         return view('survey.survey-add-template', compact('category_id'));
     }
+    public function surveyAi()
+    {
+        return view('survey.survey-ai');
+    }
 }

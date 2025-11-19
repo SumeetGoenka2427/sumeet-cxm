@@ -325,7 +325,7 @@
                                         </div>
                                     </button>
 
-                                    <button class="btn btn-outline-primary" wire:click="openTemplatesPage">
+                                    <button class="btn btn-outline-primary" wire:click="openTemplatesPage('template')">
                                         <svg width="25" height="25" viewBox="0 0 24 24" fill="none"
                                             stroke="#22C55E" stroke-width="2" stroke-linecap="round"
                                             stroke-linejoin="round">
@@ -338,7 +338,7 @@
                                         </div>
                                     </button>
 
-                                    <button class="btn btn-outline-primary" wire:click="$set('creationType', 'ai')">
+                                    <button class="btn btn-outline-primary" wire:click="openTemplatesPage('ai')">
 
                                         <svg width="25" height="25" viewBox="0 0 50 46" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">

@@ -22,6 +22,7 @@ class CreateSurvey extends Component
     public $surveyId;
     public $survey;
     public $surveyName;
+    public $editing = false;
     public $togglePreview = false;
     public $questions = [];
     public string $fontColor = '#000000';
@@ -66,7 +67,14 @@ class CreateSurvey extends Component
 
         $this->loadQuestions();
     }
+    public function saveName()
+    {
+        Survey::where('id', $this->surveyId)->update([
+            'name' => $this->surveyName
+        ]);
 
+        $this->editing = false;
+    }
     public function loadQuestions()
     {
         $this->survey = Survey::withoutGlobalScope('excludeTemplates')->with('questions.options')->findOrFail($this->surveyId);

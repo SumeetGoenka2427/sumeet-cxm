@@ -82,11 +82,19 @@
         <div class="container-fluid">
             <div class="cardBox d-flex align-items-center justify-content-between py-2 pe-2 mb-3">
                 <h3 class="fs-7 fw-semibold mb-0 d-flex align-items-center gap-2">
-                    <a href="{{ route('surveyList') }}" class="backIconDiv"><i
-                            class="fa-solid fa-arrow-left"></i></a>Survey -
-                    {{ $surveyName }}
-                </h3>
+                    <a href="{{ route('surveyList') }}" class="backIconDiv">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
 
+                    @if ($editing)
+                        <input type="text" wire:model.lazy="surveyName" wire:blur="saveName"
+                            class="form-control p-0 border-0 shadow-none" autofocus>
+                    @else
+                        <span wire:click="$set('editing', true)" style="cursor:pointer;">Survey-
+                            {{ $surveyName }}
+                        </span>
+                    @endif
+                </h3>
                 <div class="d-flex align-items-center surveyChangeTb {{ $togglePreview ? 'right' : 'left' }}">
                     <button wire:click="$set('togglePreview', false)" class="btn {{ $togglePreview ? '' : 'active' }}">
                         <i class="fa-regular fa-file-lines me-1"></i> Survey
