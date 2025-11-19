@@ -153,7 +153,7 @@
                                                     <div class="input-group">
                                                         <input type="color" wire:model="gradient_start"
                                                             class="form-control form-control-color">
-                                                        <span class="input-group-text">#ffffff</span>
+                                                        <span class="input-group-text">{{ $gradient_start }}</span>
                                                     </div>
                                                 </div>
 
@@ -162,7 +162,7 @@
                                                     <div class="input-group">
                                                         <input type="color" wire:model="gradient_middle"
                                                             class="form-control form-control-color">
-                                                        <span class="input-group-text">#ffffff</span>
+                                                        <span class="input-group-text">{{ $gradient_middle }}</span>
                                                     </div>
                                                 </div>
 
@@ -171,7 +171,7 @@
                                                     <div class="input-group">
                                                         <input type="color" wire:model="gradient_end"
                                                             class="form-control form-control-color">
-                                                        <span class="input-group-text">#ffffff</span>
+                                                        <span class="input-group-text">{{ $gradient_end }}</span>
                                                     </div>
                                                 </div>
 

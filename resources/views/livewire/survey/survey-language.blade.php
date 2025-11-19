@@ -93,7 +93,8 @@
             </div>
 
             {{-- RIGHT SIDE: Translation Form --}}
-            <div class="col-md-9 px-md-2">
+            <div wire:key="translation-table-{{ $selectedLanguage }}-{{ $translationVersion }}"
+                class="col-md-9 px-md-2">
                 @if (!empty($selectedLanguage) && isset($translations[$selectedLanguage]))
                     @php
                         $lang = $selectedLanguage;

@@ -51,6 +51,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('survey-language/{surveyId}', [CreateSurveyController::class, 'language'])->name('survey-language');
     Route::get('survey-metadata/{surveyId}', [CreateSurveyController::class, 'surveyMetadata'])->name('survey-metadata');
     Route::get('survey-other-config/{surveyId}', [CreateSurveyController::class, 'otherConfig'])->name('survey-other-config');
+    Route::get('survey-ai-creation', [CreateSurveyController::class, 'surveyAi'])->name('survey-ai');
     Route::get('survey-iframe/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.iframe');
     Route::get('survey-mobile/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.mobile');
     Route::get('survey-type/{surveyId?}', [CreateSurveyController::class, 'surveyType'])->name('survey-type');
@@ -61,7 +62,7 @@ Route::middleware(['auth'])->group(function () {
     //Survey Creation routess
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
-    Route::get('geographical-drilldown', [DemoController::class, 'index'])->name('demo.dashboard');
+    Route::get('geographical-drilldown', [DemoController::class, 'index']);
     Route::get('state-wise-analysis', [DemoController::class, 'index'])->name('demo.dashboard');
     Route::get('getZones', [DemoController::class, 'getZones']);
     Route::get('/nps/states', [DemoController::class, 'getStates']);
