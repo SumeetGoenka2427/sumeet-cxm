@@ -126,7 +126,7 @@
                                     @endif
 
                                     {{-- ✍️ TEXT COLORS (always visible) --}}
-                                    <div class="row g-3 colorOption mt-3">
+                                    <div class="row g-3 colorOption mt-3 mb-3">
                                         @foreach ([
         'header_text_color' => 'Header Text',
         'footer_text_color' => 'Footer Text',
@@ -175,19 +175,20 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="col-12 mt-2">
+                                                <div class="col-12 mt-2 slider-rating">
                                                     <label class="form-label small">Angle (°)</label>
+                                                    
                                                     <input type="range" min="0" max="360"
-                                                        wire:model.lazy="gradient_angle" class="form-range">
+                                                        wire:model.lazy="gradient_angle" class="range-slider">
                                                     <small class="text-muted">{{ $gradient_angle }}°</small>
                                                 </div>
 
                                                 {{-- Opacity for Gradient --}}
-                                                <div class="col-12">
+                                                <div class="col-12 slider-rating">
                                                     <label class="form-label small">Gradient Opacity</label>
                                                     <input type="range" min="0" max="1"
                                                         step="0.05" wire:model.lazy="gradient_opacity"
-                                                        class="form-range">
+                                                        class="range-slider">
                                                     <small class="text-muted">Opacity:
                                                         {{ $gradient_opacity * 100 }}%</small>
                                                 </div>
