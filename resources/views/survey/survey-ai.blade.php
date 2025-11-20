@@ -188,7 +188,7 @@
         <div class="title">🧠 Smart Survey Creator</div>
         <div class="small">AI-driven templates · one-by-one clarification · customizable</div>
       </div>
-      <div class="subtitle">Hi Divya</div>
+      {{-- <div class="subtitle">Hi Divya</div> --}}
     </header>
 
     <!-- LEFT: Chat -->
