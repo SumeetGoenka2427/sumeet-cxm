@@ -319,7 +319,7 @@
       appendMessageHTML('🧠 Generating clarifying questions...', 'bot');
 
       // backend expects key 'survey_idea' or 'user_input' or 'survey_type' - we try both safe
-      const flowResp = await apiPost('/generate_question_flow', { user_input: type, survey_type: type, survey_idea: type });
+      const flowResp = await apiPost('https://surveyai.qdegrees.com/generate_question_flow', { user_input: type, survey_type: type, survey_idea: type });
 
       // Accept either {"questions":[{text,options}]} or {"question_flow":...}
       questionFlow = [];
@@ -427,7 +427,7 @@
       // call /generate_survey with user_input (type) and answers to help prompt if needed
       appendMessageHTML('✨ Contacting AI to build templates...', 'bot');
       const payload = { user_input: currentSurveyType, answers: collectedAnswers };
-      const resp = await apiPost('/generate_survey', payload);
+      const resp = await apiPost('https://surveyai.qdegrees.com/generate_survey', payload);
       if(resp?.surveys && Array.isArray(resp.surveys) && resp.surveys.length){
         storedTemplates = resp.surveys.map(s=>normalizeTemplate(s));
         renderTemplatesList();
@@ -653,7 +653,7 @@
     // ---------- customize selected template (call backend to get questions) ----------
     async function customizeSelectedTemplateBackend(idx){
       const payload = { templates: storedTemplates, choice: `Template ${idx+1}` };
-      const resp = await apiPost('/customize_selected_template', payload);
+      const resp = await apiPost('https://surveyai.qdegrees.com/customize_selected_template', payload);
 
       if(resp?.error){
         appendMessageHTML('⚠️ ' + escapeHtml(resp.error), 'bot');
@@ -1142,7 +1142,7 @@
             appendMessageHTML(escapeHtml(area), 'user');
             inline.remove();
             appendMessageHTML('✨ Generating more templates for: '+escapeHtml(area), 'bot');
-            const res = await apiPost('/generate_more_surveys', { focus_area: area, survey_type: currentSurveyType });
+            const res = await apiPost('https://surveyai.qdegrees.com/generate_more_surveys', { focus_area: area, survey_type: currentSurveyType });
             if(res?.templates && res.templates.length){
               const newTemplates = res.templates.map(normalizeTemplate);
               storedTemplates = storedTemplates.concat(newTemplates);
