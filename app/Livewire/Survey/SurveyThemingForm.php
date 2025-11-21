@@ -97,6 +97,7 @@ class SurveyThemingForm extends Component
 
     public function save()
     {
+
         $validated = $this->validate([
             'theme_name' => 'nullable|string|max:255',
             'show_next_prev' => 'boolean',
@@ -122,7 +123,6 @@ class SurveyThemingForm extends Component
             'gradient_angle' => 'nullable|integer|min:0|max:360',
             'gradient_opacity' => 'nullable',
         ]);
-
         // 🖼️ Handle file upload
         if ($this->logo instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile) {
             $validated['logo'] = $this->logo->store('logos', 'public');

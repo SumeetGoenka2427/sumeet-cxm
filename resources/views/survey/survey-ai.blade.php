@@ -195,7 +195,7 @@
     <section class="left" aria-label="Chat">
       <div id="chat" class="chat">
         <div class="msg bot" id="welcome">
-          👋 Hi Divya! Let's create your survey.<br>
+           Let's create your survey.<br>
           <span class="small">Choose a type below or type your own idea in the box.</span>
         </div>
         <div id="quick" class="quick" aria-hidden="false">
@@ -234,7 +234,7 @@
 
     </aside>
 
-    <footer>Built for your SurveyCXM — flows call backend endpoints: <code>/generate_question_flow</code>, <code>/generate_survey</code>, <code>/ask_focus_area</code>, <code>/generate_more_surveys</code>, <code>/select_template</code>, <code>/customize_selected_template</code>.</footer>
+    {{-- <footer>Built for your SurveyCXM — flows call backend endpoints: <code>/generate_question_flow</code>, <code>/generate_survey</code>, <code>/ask_focus_area</code>, <code>/generate_more_surveys</code>, <code>/select_template</code>, <code>/customize_selected_template</code>.</footer> --}}
   </div>
 
   <script>
