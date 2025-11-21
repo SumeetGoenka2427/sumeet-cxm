@@ -52,6 +52,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('survey-metadata/{surveyId}', [CreateSurveyController::class, 'surveyMetadata'])->name('survey-metadata');
     Route::get('survey-other-config/{surveyId}', [CreateSurveyController::class, 'otherConfig'])->name('survey-other-config');
     Route::get('survey-ai-creation', [CreateSurveyController::class, 'surveyAi'])->name('survey-ai');
+    Route::get('survey-ai-chat', [CreateSurveyController::class, 'surveyAiChat'])->name('survey-ai-chat');
     Route::get('survey-iframe/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.iframe');
     Route::get('survey-mobile/{surveyId?}', [SurveyController::class, 'showIframeWrapper'])->name('survey.mobile');
     Route::get('survey-type/{surveyId?}', [CreateSurveyController::class, 'surveyType'])->name('survey-type');

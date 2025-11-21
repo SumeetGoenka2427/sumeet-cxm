@@ -1267,6 +1267,7 @@ input:checked+label.toggleSwitch:after {
     padding-left: 25px;
     font-weight: 600;
     cursor: pointer;
+    padding-top: 3px;
 }
 
 .customRadioGroup label:before {
