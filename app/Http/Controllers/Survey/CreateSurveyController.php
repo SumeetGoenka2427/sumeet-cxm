@@ -88,4 +88,8 @@ class CreateSurveyController extends Controller
     {
         return view('survey.survey-ai');
     }
+    public function surveyAiChat()
+    {
+        return view('survey.ai-chat');
+    }
 }

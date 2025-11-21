@@ -1,0 +1,474 @@
+body {
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    background: transparent linear-gradient(119deg, #EFEDF7 0%, #F5E6ED 44%, #EFEDF9 100%) 0% 0% no-repeat padding-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+ul {
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: #efefef;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgb(220, 220, 220);
+}
+
+.btn-primary {
+    background: #EF6826 !important;
+    border: 1px solid #EF6826 !important;
+    border-radius: 3px;
+    padding: 10px 30px;
+    color: #fff !important;
+    font-size: 13px;
+}
+
+
+.fs-7 {
+    font-size: 14px !important;
+}
+
+.fs-8 {
+    font-size: 13px !important;
+}
+
+.fs-9 {
+    font-size: 12px !important;
+}
+
+input,
+textarea,
+select {
+    outline: none;
+    box-shadow: none !important;
+}
+
+.cardBox {
+    background: #FFFFFF;
+    box-shadow: 0px 0px 6px #7A8E9C36;
+    border-radius: 10px;
+    padding: 13px;
+}
+
+
+.mainDiv {
+    padding-top: 60px;
+    padding-bottom: 0;
+}
+
+
+.contentDiv {
+    height: 100%;
+}
+
+.addList {
+    display: flex;
+    flex-wrap: wrap;
+    margin: -10px;
+}
+
+.addList>li {
+    padding: 10px;
+    width: 25%;
+}
+
+.addedprompts {
+    border-radius: 10px;
+    padding: 15px;
+    color: #000;
+    display: block;
+    background: #fff;
+    text-align: left;
+}
+
+.addedprompts figure {
+    height: 45px;
+    width: 45px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #083d6b;
+    border-radius: 4px;
+}
+
+.addedprompts h3 {
+    display: flex;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #000;
+}
+
+.addedprompts p {
+    font-size: 12px;
+    color: #939292;
+    margin: 0;
+}
+
+.newChatLeft h1 {
+    font-size: 28px;
+    font-weight: 600;
+    background: linear-gradient(to right, #ff8602 0%, #083d6b 60%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.newChatLeft h1 b {
+    font-weight: 600;
+}
+
+.newChatLeft p {
+    color: #818E94;
+}
+
+.newChatLeft {
+    position: relative;
+    width: calc(100% - 375px);
+}
+
+.maintxt {
+    overflow: hidden;
+    overflow-y: auto;
+    height: 100%;
+}
+
+.chatInner {
+    padding: 30px;
+    height: 100%;
+    width: calc(100% - 300px);
+    margin: auto;
+
+}
+
+.chatInner .lottieFigure {
+    height: 45px;
+    width: 45px;
+    margin: auto auto 15px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    border-radius: 4px;
+}
+
+.chatRightside {
+    width: 375px;
+    background: #FDFDFD;
+    padding: 10px;
+    height: calc(100vh - 60px);
+    display: none;
+}
+
+.chatRightside.previewShow {
+    display: block;
+}
+
+.inputInner {
+    position: relative;
+}
+
+.inputInner .form-control {
+    height: 50px;
+    border-radius: 100px;
+    border: 1px solid #b4b4b4;
+    font-size: 13px;
+    padding-right: 70px;
+    padding-left: 20px;
+}
+
+.sendBtn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    outline: none;
+    background: none;
+}
+
+
+
+.entertxt {
+    width: calc(100% - 300px);
+    margin: auto;
+    padding: 15px 30px;
+    flex-grow: 1;
+    flex-basis: auto;
+    flex-direction: column;
+}
+
+.entertxt .form-control {
+    height: 50px;
+    border: 1px solid #ddd;
+    font-size: 13px;
+    border-radius: 7px 7px 0 0;
+    resize: none;
+    border-radius: 7px;
+    padding-left: 20px;
+}
+
+.entertxt .sendBtn {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    top: auto;
+    background: #083d6b;
+    padding: 10px 15px;
+    border-radius: 4px;
+    color: #fff;
+    display: flex;
+    gap: 10px;
+
+}
+
+.queryGroup p {
+    font-size: 13px;
+    color: #000000;
+}
+
+.queryGroup h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.profile {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    border-radius: 100px;
+    background: #D5DBED;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.queryOut .profile {
+    background: #FFE5D3;
+}
+
+.profile img {
+    width: 20px;
+    height: auto;
+}
+
+.queryIn {
+    display: flex;
+    gap: 10px;
+    margin: 30px 0;
+    padding-right: 50px;
+}
+
+.queryIn strong {
+    font-size: 13px;
+    color: #0092E4;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.queryTxt {
+    background: #ffffff;
+    padding: 10px 15px;
+    border-radius: 7px;
+}
+
+.queryTxt h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.queryTxt .form-control {
+    height: 40px;
+    border: 1px solid #ddd;
+    font-size: 13px;
+    border-radius: 7px 7px 0 0;
+    resize: none;
+    border-radius: 100px;
+    padding-left: 25px;
+}
+
+
+.queryOut {
+    text-align: right;
+}
+
+.queryOut ul li {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.queryOut ul li a {
+    display: inline-block;
+    font-size: 12px;
+    color: #000;
+    font-weight: 500;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid #dfdfdf;
+    border-radius: 4px;
+}
+
+.queryOut .queryTxt strong {
+    color: #989898;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.queryIn .queryTxt p {
+    margin: 0;
+}
+
+
+.questionButton .option-btn {
+    background: #f4f8ff;
+    border: 1px solid #e8f2ff;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    min-width: 60px;
+}
+
+.questionButton .option-btn:hover {
+    background: #083d6b;
+    color: #fff;
+}
+
+.questionCard {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 7px;
+    position: relative;
+}
+
+.questionCard h3 {
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.questionCard p {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.questionCard p strong {
+    color: #000;
+    font-weight: 500;
+}
+
+.questionCard .btn {
+    padding: 5px 15px;
+    font-size: 10px;
+    border-radius: 3px;
+    display: block;
+    min-width: inherit;
+}
+
+
+
+
+.btmBtn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.btmBtn>li {
+    display: block;
+    text-align: left;
+}
+
+.btmBtn>li button {
+    background: #f4f8ff;
+    border: 1px solid #e8f2ff;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    min-width: 60px;
+}
+
+.btmBtn>li button:hover {
+    background: #083d6b;
+    color: #fff;
+}
+
+/* .previewToggle {
+    position: absolute;
+    top: 0;
+    left: -30px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+    color: #fff;
+    cursor: pointer;
+    transform: rotate(180deg);
+}
+.previewShow .previewToggle{
+transform: rotate(0deg);
+} */
+
+.question-row h3 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.question-row .form-select {
+    width: 150px;
+    font-size: 12px;
+}
+
+.aiSurveyPrivew .questionCard {
+    background: #f5f5f5;
+}
+
+.aiSurveyPrivew .questionCard .form-select {
+    width: 100px;
+}
+
+.questionCard h3 {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.questionCard .question-row label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (min-width: 1200px) {
+    .mainchat .container {
+        max-width: 800px;
+    }
+}
