@@ -88,7 +88,7 @@ select {
 .addList {
     display: flex;
     flex-wrap: wrap;
-    margin: -10px;
+    margin:auto  -10px -10px;
 }
 
 .addList>li {
@@ -103,6 +103,9 @@ select {
     display: block;
     background: #fff;
     text-align: left;
+    border: none;
+    outline: none;
+    width: 100%;
 }
 
 .addedprompts figure {
@@ -184,8 +187,14 @@ select {
     height: calc(100vh - 60px);
     display: none;
 }
-
-.chatRightside.previewShow {
+.previewShow .newChatLeft{
+        width: calc(100% - 375px) !important;
+}
+.previewShow .chatInner,
+.previewShow .entertxt {
+    width: 100%;
+}
+.previewShow .chatRightside {
     display: block;
 }
 
