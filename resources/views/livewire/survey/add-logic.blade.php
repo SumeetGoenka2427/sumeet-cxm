@@ -406,8 +406,12 @@
                         <div class="tree mt-4">
                             <ul class="p-0">
                                 @php
+                                    $questionIndex = collect($questionIndex);
+
                                     $allNextIds = $questionIndex->pluck('next_question_id')->filter()->unique();
+
                                     $rootQuestions = $questionIndex->whereNotIn('question_id', $allNextIds);
+
                                 @endphp
 
                                 @foreach ($rootQuestions->groupBy('question_id') as $questionId => $logics)
