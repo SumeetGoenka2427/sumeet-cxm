@@ -571,11 +571,11 @@ class CreateSurvey extends Component
                 }
             }
 
-            Survey::withoutGlobalScope('excludeTemplates')->where('id', $this->surveyId)->update([
-                'font' => $this->font,
-                'text_color' => $this->fontColor,
-                'button_color' => $this->buttonColor,
-            ]);
+            // Survey::withoutGlobalScope('excludeTemplates')->where('id', $this->surveyId)->update([
+            //     'font' => $this->font,
+            //     'text_color' => $this->fontColor,
+            //     'button_color' => $this->buttonColor,
+            // ]);
 
             DB::commit();
             if ($this->togglePreview == false) {

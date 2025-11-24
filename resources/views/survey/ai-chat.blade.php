@@ -9,7 +9,7 @@
                 <div class="maintxt  d-flex justify-content-center">
                     <div class="chatInner w-100">
                         <div class="queryBody">
-                            <div class="queryGroup">
+                            <div class  ="queryGroup">
                                 <div class="queryOut">
                                     <div class="d-flex align-items-center gap-2 justify-content-end w-100">
                                         <div class="queryTxt">
@@ -68,9 +68,6 @@
                                                 🧠 What is your feedback focus?
                                             </p>
                                         </div>
-
-
-
                                         <div class="queryTxt">
                                             <div class="d-flex align-items-center gap-2 questionButton">
                                                 <button type="button" class="option-btn">Workplace</button>
