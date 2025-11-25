@@ -19,14 +19,16 @@ class SurveyAi extends Component
     public $typeOfSurvey;
     public $chatOn = false;
     public $isTyping = false;
+    public $isTemplateMore = true;
 
     public $steps = [];
     public $currentStep = 0;
     public $chatMessages = [];
     public $surveyTemplates = [];
-    public $userTypedInput = '';
+    public $userTypedInput = null;
     public $finalAnswers = [];
-    public $directChat = false;
+    public $selectTemplatePreview = '';
+    public $selectedTemplate = null;
 
     public $url;
     public $questionsData = [];
@@ -58,18 +60,23 @@ class SurveyAi extends Component
     {
         $this->url = "https://surveyai.qdegrees.com";
     }
+    public function togglePreview()
+    {
+        $this->selectTemplatePreview = "";
+    }
 
     public function genrateQuestionFlow($surveyType)
     {
         try {
+            $this->isTyping = true;
             $this->typeOfSurvey = $surveyType;
             $this->chatOn = true;
-            $this->directChat = false;
             $this->finalAnswers = [];
             $this->surveyTemplates = [];
             $this->chatMessages = [];
             $this->steps = [];
             $this->currentStep = 0;
+            $this->finalAnswers[] = $surveyType;
 
             $response = Http::post($this->url . '/generate_question_flow', [
                 'user_input' => $surveyType
@@ -79,6 +86,7 @@ class SurveyAi extends Component
                 $this->js("toastr.error('API request failed')");
                 return;
             }
+            $this->isTyping = false;
 
             $data = $response->json();
             $this->steps = $data['question_flow'] ?? [];
@@ -113,75 +121,56 @@ class SurveyAi extends Component
 
     public function answerOption($option)
     {
-        $this->finalAnswers[] = $option;
-        $this->addUserMessage($option);
+        $this->handleUserAnswer($option);
+    }
+
+    public function handleUserAnswer($answer)
+    {
+        // Start loader
+        $this->isTyping = true;
+      
+        // Save answer
+        $this->finalAnswers[] = $answer;
+        $this->addUserMessage($answer);
+
+        for ($i = count($this->chatMessages) - 1; $i >= 0; $i--) {
+            if ($this->chatMessages[$i]['type'] === 'ai') {
+                $this->chatMessages[$i]['options'] = [];
+                break;
+            }
+        }
+
         $this->currentStep++;
 
         if (isset($this->steps[$this->currentStep])) {
             $this->addAiMessage($this->steps[$this->currentStep]);
+            $this->isTyping = false;
             return;
         }
+        $this->dispatch('clarificationCompleted');
+    }
 
+    #[On('generateSurveyFromClient')]
+    public function generateSurveyFromClient()
+    {
+        $this->isTyping = true;
         $this->generateSurvey();
     }
-    #[On('runDirectSurvey')]
-    public function runDirectSurvey($input)
+
+
+    #[On('processUserTypedJs')]
+    public function processUserTyped($input)
     {
-        $this->generateSurveyDirect($input);
-    }
-
-    public function processUserTyped()
-    {
-        // DIRECT CHAT (no suggestion clicked)
-        if (!$this->chatOn) {
-
-            $this->directChat = true;
-
-            $this->typeOfSurvey = $this->userTypedInput;
-
-            // Add user message instantly
-            $this->chatMessages[] = [
-                'type' => 'user',
-                'answer' => $this->userTypedInput
-            ];
-
-            $input = $this->userTypedInput;
-            $this->userTypedInput = '';
-
-            $this->isTyping = true;
-
-            // CALL NEXT CYCLE
-            $this->dispatch('runDirectSurvey', input: $input);
-
-            return;
-        }
-
-
-        // NORMAL CLARIFICATION FLOW
-        if (trim($this->userTypedInput) === '') {
+        if (!trim($input)) {
             $this->js("toastr.warning('Please type something')");
             return;
         }
 
-        $this->chatMessages[] = [
-            'type' => 'user',
-            'answer' => $this->userTypedInput
-        ];
-
-        $this->finalAnswers[] = $this->userTypedInput;
-        $this->userTypedInput = '';
-
-        $this->isTyping = true; // Start loader
-
-
-        // Last clarifying answer → generate survey
-        if (count($this->finalAnswers) >= count($this->steps)) {
-            $this->generateSurvey();
+        if (!$this->chatOn) {
+            $this->genrateQuestionFlow($input);
             return;
         }
-
-        // Otherwise ask next question
-        $this->sendNextAIQuestion();
+        $this->handleUserAnswer($input);
     }
 
     public function generateSurvey()
@@ -189,7 +178,6 @@ class SurveyAi extends Component
         try {
 
             $inputString = implode(', ', $this->finalAnswers);
-
             $response = Http::post($this->url . '/generate_survey', [
                 'user_input' => $inputString
             ]);
@@ -201,86 +189,54 @@ class SurveyAi extends Component
                 return;
             }
 
-            $this->surveyTemplates = $response->json()['surveys'] ?? [];
+            $new = $response->json()['surveys'] ?? [];
+
+            $this->surveyTemplates = array_merge($this->surveyTemplates, $new);
 
             $this->chatMessages[] = [
                 'type' => 'ai',
                 'question' => "📋 Your survey templates are ready!",
                 'options' => []
             ];
+            $this->isTyping = false;
         } catch (\Exception $e) {
             $this->isTyping = false;
             $this->js("toastr.error('Template generation error')");
         }
     }
 
-    public function generateSurveyDirect($input)
+    public function generateMore()
     {
-        try {
+        $this->isTemplateMore = false;
+        $this->chatMessages[] = [
+            'type' => 'user',
+            'answer' => 'Generate more surveys'
+        ];
 
-            $response = Http::post($this->url . '/generate_survey', [
-                'user_input' => $input
-            ]);
+        $this->isTyping = true;
 
-            $this->isTyping = false; // Stop loader
-
-            if ($response->failed()) {
-                $this->js("toastr.error('Survey generation failed')");
-                return;
-            }
-
-            $this->surveyTemplates = $response->json()['surveys'] ?? [];
-
-            $this->chatMessages[] = [
-                'type' => 'ai',
-                'question' => "📋 Here are your survey templates!",
-                'options' => []
-            ];
-        } catch (\Exception $e) {
-            $this->isTyping = false;
-            $this->js("toastr.error('Survey generation error')");
-        }
+        $this->dispatch('generateMoreQueued');
     }
 
-
-    public function generateMore($index)
+    #[On('generateMoreQueued')]
+    public function runGenerateMore()
     {
-        $lastUser = collect($this->chatMessages)
-            ->where('type', 'user')
-            ->last();
-
-        $input = $lastUser['answer'] ?? $this->typeOfSurvey ?? 'survey';
-
-        if ($this->directChat) {
-            $this->generateSurveyDirect($input);
-        } else {
-            $this->generateSurvey();
-        }
+        $this->generateSurvey();
+        $this->isTemplateMore = true;
     }
 
     public function selectTemplate($index)
     {
+        $this->selectTemplatePreview = 'previewShow';
+
         if (!isset($this->surveyTemplates[$index])) {
             $this->js("toastr.error('Invalid template selected')");
             return;
         }
 
-        $template = $this->surveyTemplates[$index];
-        $this->questionsData = ['surveys' => [$template]];
-        $this->questions = [];
-
-        foreach ($template['questions'] as $q) {
-            $this->questions[] = [
-                'question_text' => $q['question'],
-                'type' => $q['scale_type'],
-                'options' => [],
-                'rows' => [],
-                'columns' => [],
-            ];
-        }
-
-        $this->saveSurvey();
+        $this->selectedTemplate = $this->surveyTemplates[$index];
     }
+
 
     public function saveSurvey()
     {

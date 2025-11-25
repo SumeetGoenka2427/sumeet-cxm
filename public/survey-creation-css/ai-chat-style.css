@@ -88,7 +88,7 @@ select {
 .addList {
     display: flex;
     flex-wrap: wrap;
-    margin:auto  -10px -10px;
+    margin: auto -10px -10px;
 }
 
 .addList>li {
@@ -187,13 +187,16 @@ select {
     height: calc(100vh - 60px);
     display: none;
 }
-.previewShow .newChatLeft{
-        width: calc(100% - 375px) !important;
+
+.previewShow .newChatLeft {
+    width: calc(100% - 375px) !important;
 }
+
 .previewShow .chatInner,
 .previewShow .entertxt {
     width: 100%;
 }
+
 .previewShow .chatRightside {
     display: block;
 }
@@ -241,6 +244,7 @@ select {
     resize: none;
     border-radius: 7px;
     padding-left: 20px;
+    padding-right: 110px;
 }
 
 .entertxt .sendBtn {
@@ -306,6 +310,7 @@ select {
     background: #ffffff;
     padding: 10px 15px;
     border-radius: 7px;
+    max-width: 700px;
 }
 
 .queryTxt h4 {
@@ -429,7 +434,7 @@ select {
     color: #fff;
 }
 
-/* .previewToggle {
+.previewToggle {
     position: absolute;
     top: 0;
     left: -30px;
@@ -443,9 +448,10 @@ select {
     cursor: pointer;
     transform: rotate(180deg);
 }
-.previewShow .previewToggle{
-transform: rotate(0deg);
-} */
+
+.previewShow .previewToggle {
+    transform: rotate(0deg);
+}
 
 .question-row h3 {
     margin: 0;
@@ -512,4 +518,11 @@ transform: rotate(0deg);
     100% {
         box-shadow: 12px 0 0 rgba(108, 117, 125, 0.2), 24px 0 0 rgba(108, 117, 125, 0.2);
     }
+}
+
+
+.user-text-wrap h4 {
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
 }
