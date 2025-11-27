@@ -12,8 +12,8 @@
                                     autoplay></lottie-player>
                             </figure>
                             <h1 class="mb-3">
-                                <b class="d-block">Welcome</b>
-                                What can I help you with today?
+                                <b class="d-block">Welcome !</b>
+                                Share what you're looking for, <br>and I’ll build it for you in a right way.
                             </h1>
                             <p>Use newly added prompts below to start a conversation</p>
                         </div>
@@ -142,8 +142,8 @@
                                                                     @endforeach
                                                                 </div>
 
-                                                                <div class="d-flex gap-2 mx-auto w-50 mt-3">
-                                                                    <button wire:click="generateMore"
+                                                                {{-- <div class="d-flex gap-2 mx-auto w-50 mt-3">
+                                                                    <button wire:click="generateMoreLoad"
                                                                         class="btn btn-secondary w-100">
                                                                         Generate More
                                                                     </button>
@@ -152,10 +152,36 @@
                                                                         class="btn orangeBtn w-100">
                                                                         Select
                                                                     </button>
+                                                                    @if ($chatFlag !== '')
+                                                                        <p>{{ $chatFlag }}</p>
+                                                                    @endif
+
+                                                                </div> --}}
+                                                                <div class="d-flex flex-column gap-2 mx-auto w-50 mt-3">
+                                                                    <div class="d-flex gap-2">
+                                                                        <button
+                                                                            wire:click="generateMoreLoad({{ $index }})"
+                                                                            class="btn btn-secondary w-100">
+                                                                            Generate More
+                                                                        </button>
+
+                                                                        <button
+                                                                            wire:click="selectTemplate({{ $index }})"
+                                                                            class="btn orangeBtn w-100">
+                                                                            Select
+                                                                        </button>
+                                                                    </div>
+
+
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     @endforeach
+                                                    @if ($chatFlag !== '')
+                                                        <p class=" text-start" style="color:#ff0000;">
+                                                            {{ $chatFlag }}
+                                                        </p>
+                                                    @endif
                                                 </div>
                                             </div>
                                         @endif
@@ -209,7 +235,7 @@
                                 @else
                                     {{-- Your old static preview stays visible until template is selected --}}
                                     <div class="">
-                                        <h3 class="fw-bold">📋 Employee Feedback Template 1</h3>
+                                        <h3 class="fw-bold"> Employee Feedback Template 1</h3>
                                         <p><strong>Purpose:</strong> Gather feedback on overall job satisfaction</p>
                                         <p><strong>Duration:</strong> 3–5 mins</p>
                                         <div style="margin-top:8px">
@@ -236,6 +262,9 @@
                             <ul class="btmBtn">
                                 <li>
                                     <button type="button">Finalize Template</button>
+                                </li>
+                                <li>
+                                    <button type="button" wire:click="addQuestion">Add Question</button>
                                 </li>
                             </ul>
                         </div>
@@ -273,6 +302,209 @@
                 Livewire.dispatch('generateSurveyFromClient');
             });
         });
+    </script>
+    <script>
+        (function() {
+            const DEBUG = true;
+            const DELAY_AFTER_UPDATE = 60;
+            const INTERVAL_FALLBACK = false;
+
+            function log(...args) {
+                if (DEBUG) console.log('[autoscroll]', ...args);
+            }
+
+            function isVerticallyScrollable(el) {
+                if (!el) return false;
+                const style = window.getComputedStyle(el);
+                const overflowY = style.overflowY;
+                const scrollable = (overflowY === 'auto' || overflowY === 'scroll' || overflowY === 'overlay');
+                return scrollable && el.scrollHeight > el.clientHeight + 1;
+            }
+
+            function findScrollableAncestor(el) {
+                if (!el) return null;
+                let cur = el;
+                while (cur && cur !== document.documentElement) {
+                    if (isVerticallyScrollable(cur)) return cur;
+                    cur = cur.parentElement;
+                }
+                if (isVerticallyScrollable(document.body)) return document.body;
+                if (isVerticallyScrollable(document.documentElement)) return document.documentElement;
+                return null;
+            }
+
+            const CANDIDATE_SELECTORS = [
+                ".queryGroup .queryBody.text-start",
+                ".queryBody.mt-4 .queryBody.text-start",
+                ".queryGroup .queryBody",
+                ".queryBody.text-start",
+                ".queryGroup",
+                ".contentDiv",
+                ".mainDiv",
+                "#chatScrollBox"
+            ];
+
+            function locateChatElement() {
+                for (const sel of CANDIDATE_SELECTORS) {
+                    try {
+                        const el = document.querySelector(sel);
+                        if (el) {
+                            log('Found candidate element for selector', sel, el);
+                            return el;
+                        }
+                    } catch (e) {}
+                }
+                const possible = document.querySelectorAll(".queryIn, .queryOut");
+                if (possible && possible.length) {
+                    const el = possible[0].closest("div");
+                    log("Fallback found via .queryIn/.queryOut, element:", el);
+                    return el;
+                }
+                return null;
+            }
+
+            function debugElement(el) {
+                if (!el) {
+                    log("debugElement: el is null");
+                    return;
+                }
+                const rect = el.getBoundingClientRect();
+                const style = window.getComputedStyle(el);
+                log("DEBUG ELEMENT:", el);
+                log(" - selector hint:", el.tagName.toLowerCase(), el.className);
+                log(" - clientHeight:", el.clientHeight, "scrollHeight:", el.scrollHeight, "scrollTop:", el.scrollTop);
+                log(" - rect:", rect);
+                log(" - overflowY:", style.overflowY, "overflow:", style.overflow);
+            }
+
+            function scrollElementToBottom(el, smooth = true) {
+                if (!el) return false;
+                try {
+                    if (typeof el.scrollTo === "function") {
+                        el.scrollTo({
+                            top: el.scrollHeight,
+                            behavior: smooth ? "smooth" : "auto"
+                        });
+                    } else {
+                        el.scrollTop = el.scrollHeight;
+                    }
+                    log("scrollElementToBottom called on", el);
+                    return true;
+                } catch (e) {
+                    el.scrollTop = el.scrollHeight;
+                    log("scrollElementToBottom fallback assignment used", el);
+                    return false;
+                }
+            }
+
+            function performAutoScroll() {
+                const msgEl = locateChatElement();
+                if (!msgEl) {
+                    log("performAutoScroll: no message element found");
+                    return;
+                }
+                debugElement(msgEl);
+
+                const scrollable = findScrollableAncestor(msgEl);
+                if (scrollable) {
+                    debugElement(scrollable);
+                    scrollElementToBottom(scrollable, true);
+                    setTimeout(() => {
+                        scrollElementToBottom(scrollable, false);
+                    }, 120);
+                    log("Auto-scrolled ancestor:", scrollable);
+                } else {
+                    log("No scrollable ancestor found for message element. Trying window scroll.");
+                    window.scrollTo({
+                        top: document.body.scrollHeight,
+                        behavior: "smooth"
+                    });
+                    log("Tried window.scrollTo");
+                }
+            }
+
+            function attachLivewireHooks() {
+                if (!window.Livewire) {
+                    log("Livewire not present yet");
+                    return;
+                }
+                try {
+                    if (typeof Livewire.hook === 'function') {
+                        Livewire.hook("request", (req) => {
+                            const uri = req?.uri ?? req?.options?.url ?? req?.options?.uri ?? "(no-uri)";
+                            log("Livewire.request ->", uri);
+                        });
+
+                        Livewire.hook("message.processed", (message, component) => {
+                            log("Livewire.message.processed ->", message?.name ?? message);
+                            setTimeout(performAutoScroll, DELAY_AFTER_UPDATE);
+                        });
+
+                        log("Livewire hooks attached");
+                    } else {
+                        log("Livewire.hook not available");
+                    }
+                } catch (e) {
+                    console.error("[autoscroll] error attaching hooks", e);
+                }
+            }
+
+            function attachMutationObserver() {
+                const root = document.querySelector(".queryGroup") || document.body;
+                if (!root) {
+                    log("No root found for MutationObserver");
+                    return;
+                }
+
+                const observer = new MutationObserver((mutations) => {
+                    let added = false;
+                    for (const m of mutations) {
+                        if (m.addedNodes && m.addedNodes.length) {
+                            added = true;
+                            break;
+                        }
+                    }
+                    if (added) {
+                        log("MutationObserver detected added nodes under", root);
+                        setTimeout(performAutoScroll, 40);
+                    }
+                });
+
+                observer.observe(root, {
+                    childList: true,
+                    subtree: true
+                });
+                log("MutationObserver attached to", root);
+            }
+
+            document.addEventListener("livewire:update", () => {
+                log("DOM event livewire:update received");
+                setTimeout(performAutoScroll, DELAY_AFTER_UPDATE);
+            });
+
+            document.addEventListener("livewire:init", () => {
+                log("livewire:init received");
+                attachLivewireHooks();
+                attachMutationObserver();
+            });
+
+            if (window.Livewire) {
+                attachLivewireHooks();
+                attachMutationObserver();
+            }
+
+            if (INTERVAL_FALLBACK) {
+                setInterval(() => {
+                    log("Interval fallback scroll running");
+                    performAutoScroll();
+                }, 3000);
+            }
+
+            window.__performAutoScroll = performAutoScroll;
+            window.__locateChatElement = locateChatElement;
+            window.__findScrollableAncestor = findScrollableAncestor;
+            log("Auto-scroll debug helper initialized. Call window.__performAutoScroll() to force run.");
+        })();
     </script>
 
 </div>
