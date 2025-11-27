@@ -277,6 +277,51 @@ class SurveyAi extends Component
         $this->generateSurvey();
         $this->isTemplateMore = true;
     }
+    public function mapScaleTypeToQuestionType($scale)
+    {
+        return match (strtolower($scale)) {
+            'nps' => '10',
+            'ces' => '5',
+            'csat' => '5',
+            'rating' => '5',
+            default => 'text',
+        };
+    }
+    public function mapDesgineToQuestionType($scale)
+    {
+        return match (strtolower($scale)) {
+            'nps' => '0',
+            'ces' => 'emoji',
+            'csat' => 'emoji',
+            'rating' => 'star',
+            default => 'text',
+        };
+    }
+
+
+    public function finalizeTemplate()
+    {
+        if (!$this->selectedTemplate) {
+            $this->js("toastr.error('No template selected')");
+            return;
+        }
+        // dd($this->selectedTemplate);
+        $this->questions = [];
+
+        foreach ($this->selectedTemplate['questions'] as $q) {
+            $this->questions[] = [
+                'question_text' => $q['question'],
+                'type' => $q['scale_type'],
+                'scale' => $this->mapScaleTypeToQuestionType($q['scale_type']),
+                'design' => $this->mapDesgineToQuestionType($q['scale_type']),
+                'options' => isset($q['option']) ? $q['option'] : null,
+                'rows' => [],
+                'columns' => []
+            ];
+        }
+        // dd($this->questions);
+        $this->saveSurvey();
+    }
 
     public function selectTemplate($index)
     {
@@ -294,11 +339,12 @@ class SurveyAi extends Component
     public function saveSurvey()
     {
         try {
-            $surveyTitle = $this->questionsData['surveys'][0]['title'] ?? 'Untitled Survey';
+            $surveyTitle = $this->selectedTemplate['title'] ?? 'Untitled Survey';
 
             $survey = Survey::create([
-                'name'      => $surveyTitle,
-                'client_id' => Auth::id(),
+                'name'        => $surveyTitle,
+                'client_id'   => Auth::id(),
+                'is_template' => 'Ai',
             ]);
 
             $this->surveyId = $survey->id;
@@ -315,25 +361,17 @@ class SurveyAi extends Component
             foreach ($this->questions as $q) {
                 $sort_order++;
 
-                $scale = null;
-                $design = null;
-
-                if (in_array($q['type'], ['nps', 'rating', 'csat', 'ces'])) {
-                    $scale = $q['type'] === 'nps' ? 10 : 5;
-                    $design = '3';
-                }
-
                 $question = Question::create([
                     'survey_id'  => $this->surveyId,
                     'type'       => $q['type'],
                     'sort_order' => $sort_order,
                     'question'   => $q['question_text'],
-                    'scale'      => $scale,
-                    'design'     => $design,
+                    'scale'      => $q['scale'],     // ← use scale from finalizeTemplate()
+                    'design'     => $q['design'],    // ← use design from finalizeTemplate()
                     'slug'       => Str::uuid(),
                 ]);
 
-                if (in_array($q['type'], ['mcq', 'radio'])) {
+                if (!empty($q['options']) && is_array($q['options'])) {
                     foreach ($q['options'] as $option) {
                         Option::create([
                             'question_id' => $question->id,
@@ -346,33 +384,21 @@ class SurveyAi extends Component
 
                 if ($q['type'] === 'matrix') {
                     foreach ($q['rows'] as $row) {
-                        $rowText = is_array($row) ? $row['text'] : $row;
-                        $rowId = is_array($row) ? $row['id'] ?? null : null;
-
-                        Option::updateOrCreate(
-                            ['id' => $rowId],
-                            [
-                                'question_id' => $question->id,
-                                'option'      => $rowText,
-                                'option_type' => 'matrix_row',
-                                'image'       => null,
-                            ]
-                        );
+                        Option::create([
+                            'question_id' => $question->id,
+                            'option'      => is_array($row) ? $row['text'] : $row,
+                            'option_type' => 'matrix_row',
+                            'image'       => null,
+                        ]);
                     }
 
                     foreach ($q['columns'] as $col) {
-                        $colText = is_array($col) ? $col['text'] : $col;
-                        $colId = is_array($col) ? $col['id'] ?? null : null;
-
-                        Option::updateOrCreate(
-                            ['id' => $colId],
-                            [
-                                'question_id' => $question->id,
-                                'option'      => $colText,
-                                'option_type' => 'matrix_column',
-                                'image'       => null,
-                            ]
-                        );
+                        Option::create([
+                            'question_id' => $question->id,
+                            'option'      => is_array($col) ? $col['text'] : $col,
+                            'option_type' => 'matrix_column',
+                            'image'       => null,
+                        ]);
                     }
                 }
             }
@@ -380,7 +406,7 @@ class SurveyAi extends Component
             DB::commit();
 
             $this->js("toastr.success('Survey saved successfully!')");
-            return redirect()->route('survey-add-logic', base64_encode($this->surveyId));
+            return redirect()->route('create-survey', base64_encode($this->surveyId));
         } catch (\Exception $e) {
             DB::rollBack();
             $this->js("toastr.error('Something went wrong while saving. Please try again.')");
