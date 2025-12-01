@@ -270,10 +270,7 @@
                         ">
                             <ul class="btmBtn">
                                 <li>
-                                    <button type="button">Finalize Template</button>
-                                </li>
-                                <li>
-                                    <button type="button" wire:click="addQuestion">Add Question</button>
+                                    <button type="button" wire:click="finalizeTemplate">Finalize Template</button>
                                 </li>
                             </ul>
                         </div>
