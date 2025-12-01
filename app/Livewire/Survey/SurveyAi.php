@@ -280,7 +280,7 @@ class SurveyAi extends Component
 
     public function selectTemplate($index)
     {
-        $this->selectTemplatePreview = 'previewShow';
+        $this->selectTemplatePreview = $index;
 
         if (!isset($this->surveyTemplates[$index])) {
             $this->js("toastr.error('Invalid template selected')");
