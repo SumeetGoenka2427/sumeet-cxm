@@ -37,33 +37,12 @@ class SurveyAi extends Component
     public $url;
     public $questionsData = [];
 
-    public $staticInput = [
-        [
-            'title' => 'Employee Feedback',
-            'icon'  => 'employee-feedback.svg',
-            'desc'  => 'Employee experience and work culture insights.'
-        ],
-        [
-            'title' => 'Customer Satisfaction',
-            'icon'  => 'customer-satisfaction.svg',
-            'desc'  => 'Understand customer satisfaction and service quality.'
-        ],
-        [
-            'title' => 'Website Feedback',
-            'icon'  => 'website-feedback.svg',
-            'desc'  => 'Collect feedback on UI/UX and website performance.'
-        ],
-        [
-            'title' => 'Product Experience',
-            'icon'  => 'product-experience.svg',
-            'desc'  => 'Learn how customers experience your product.'
-        ],
-    ];
-
     public function mount()
     {
-        $this->url = "https://surveyai.qdegrees.com";
+        // $this->url = "https://surveyai.qdegrees.com";
+        $this->url = "http://192.168.15.52:5000";
     }
+
     public function togglePreview()
     {
         $this->selectTemplatePreview = "";
@@ -76,6 +55,7 @@ class SurveyAi extends Component
             $this->typeOfSurvey = $surveyType;
             $this->chatOn = true;
             $this->finalAnswers = [];
+
             $this->surveyTemplates = [];
             $this->chatMessages = [];
             $this->steps = [];
@@ -108,7 +88,7 @@ class SurveyAi extends Component
 
             $this->addAiMessage($this->steps[0]);
         } catch (\Exception $e) {
-            // dd($e->getMessage() . '-' . $e->getLine());
+            dd($e->getMessage() . '-' . $e->getLine());
             $this->js("toastr.error('Something went wrong')");
         }
     }
@@ -172,7 +152,6 @@ class SurveyAi extends Component
         $this->isTyping = true;
         $this->generateSurvey();
     }
-
 
     #[On('processUserTypedJs')]
     public function processUserTyped($input)
@@ -280,24 +259,24 @@ class SurveyAi extends Component
     public function mapScaleTypeToQuestionType($scale)
     {
         return match (strtolower($scale)) {
-            'nps' => '10',
+            'nps' => '1', // added by Sumeet for demo
             'ces' => '5',
             'csat' => '5',
             'rating' => '5',
             default => 'text',
         };
     }
+
     public function mapDesgineToQuestionType($scale)
     {
         return match (strtolower($scale)) {
-            'nps' => '0',
+            'nps' => '1',  // added by Sumeet for demo
             'ces' => 'emoji',
             'csat' => 'emoji',
             'rating' => 'star',
             default => 'text',
         };
     }
-
 
     public function finalizeTemplate()
     {
@@ -314,7 +293,7 @@ class SurveyAi extends Component
                 'type' => $q['scale_type'],
                 'scale' => $this->mapScaleTypeToQuestionType($q['scale_type']),
                 'design' => $this->mapDesgineToQuestionType($q['scale_type']),
-                'options' => isset($q['option']) ? $q['option'] : null,
+                'options' => isset($q['options']) ? $q['options'] : [],
                 'rows' => [],
                 'columns' => []
             ];
@@ -335,7 +314,6 @@ class SurveyAi extends Component
         $this->selectedTemplate = $this->surveyTemplates[$index];
     }
 
-
     public function saveSurvey()
     {
         try {
@@ -343,9 +321,10 @@ class SurveyAi extends Component
 
             $survey = Survey::create([
                 'name'        => $surveyTitle,
-                'client_id'   => Auth::id(),
+                'client_id'   => Auth::id() ?? 1,
                 'is_template' => 'Ai',
             ]);
+
 
             $this->surveyId = $survey->id;
         } catch (\Exception $e) {
@@ -366,8 +345,8 @@ class SurveyAi extends Component
                     'type'       => $q['type'],
                     'sort_order' => $sort_order,
                     'question'   => $q['question_text'],
-                    'scale'      => $q['scale'],     // ← use scale from finalizeTemplate()
-                    'design'     => $q['design'],    // ← use design from finalizeTemplate()
+                    'scale'      => $q['scale'],
+                    'design'     => $q['design'],
                     'slug'       => Str::uuid(),
                 ]);
 
@@ -375,7 +354,7 @@ class SurveyAi extends Component
                     foreach ($q['options'] as $option) {
                         Option::create([
                             'question_id' => $question->id,
-                            'option'      => $option['text'] ?? '',
+                            'option'      => is_array($option) ? ($option['text'] ?? '') : $option,
                             'option_type' => $q['type'],
                             'image'       => null,
                         ]);

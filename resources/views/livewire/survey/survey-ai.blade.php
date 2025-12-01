@@ -18,22 +18,6 @@
                             <p>Use newly added prompts below to start a conversation</p>
                         </div>
 
-                        <ul class="addList mt-auto">
-                            @foreach ($staticInput as $data)
-                                <li>
-                                    <button type="button" wire:click="genrateQuestionFlow('{{ $data['title'] }}')"
-                                        class="addedprompts h-100 d-flex flex-column">
-                                        <figure class="mb-3">
-                                            <img src="{{ asset('ai-images/' . $data['icon']) }}"
-                                                alt="{{ $data['title'] }}" width="28">
-                                        </figure>
-                                        <h3>{{ $data['title'] }}</h3>
-                                        <p>{{ $data['desc'] }}</p>
-                                    </button>
-                                </li>
-                            @endforeach
-                        </ul>
-
                         @if ($chatOn)
                             <div class="queryBody mt-4 w-100">
                                 <div class="queryGroup">
@@ -123,11 +107,11 @@
                                                         <div class="col-md-12 px-md-2 mb-3">
                                                             <div class="questionCard text-start h-100">
                                                                 <h3>{{ $template['title'] }}</h3>
-                                                                <p><strong>Purpose:</strong> {{ $template['purpose'] }}
+                                                                {{-- <p><strong>Purpose:</strong> {{ $template['purpose'] }} --}}
                                                                 </p>
-                                                                <p><strong>Duration:</strong>
+                                                                {{-- <p><strong>Duration:</strong>
                                                                     {{ $template['duration'] }}
-                                                                </p>
+                                                                </p> --}}
                                                                 <div class="mt-2">
                                                                     @foreach ($template['questions'] as $q)
                                                                         <div
@@ -142,21 +126,6 @@
                                                                     @endforeach
                                                                 </div>
 
-                                                                {{-- <div class="d-flex gap-2 mx-auto w-50 mt-3">
-                                                                    <button wire:click="generateMoreLoad"
-                                                                        class="btn btn-secondary w-100">
-                                                                        Generate More
-                                                                    </button>
-                                                                    <button
-                                                                        wire:click="selectTemplate({{ $index }})"
-                                                                        class="btn orangeBtn w-100">
-                                                                        Select
-                                                                    </button>
-                                                                    @if ($chatFlag !== '')
-                                                                        <p>{{ $chatFlag }}</p>
-                                                                    @endif
-
-                                                                </div> --}}
                                                                 <div class="d-flex flex-column gap-2 mx-auto w-50 mt-3">
                                                                     <div class="d-flex gap-2">
                                                                         <button
@@ -171,8 +140,6 @@
                                                                             Select
                                                                         </button>
                                                                     </div>
-
-
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -215,8 +182,8 @@
                                 @if ($selectedTemplate)
                                     <div class="">
                                         <h3 class="fw-bold"> {{ $selectedTemplate['title'] }}</h3>
-                                        <p><strong>Purpose:</strong> {{ $selectedTemplate['purpose'] }}</p>
-                                        <p><strong>Duration:</strong> {{ $selectedTemplate['duration'] }}</p>
+                                        {{-- <p><strong>Purpose:</strong> {{ $selectedTemplate['purpose'] }}</p> --}}
+                                        {{-- <p><strong>Duration:</strong> {{ $selectedTemplate['duration'] }}</p> --}}
 
                                         <div style="margin-top:8px">
                                             @foreach ($selectedTemplate['questions'] as $q)
@@ -261,7 +228,7 @@
                         ">
                             <ul class="btmBtn">
                                 <li>
-                                    <button type="button" wire:click="finalizeTemplate">Finalize Template</button>
+                                    <button type="button" class="orangeBtn" wire:click="finalizeTemplate">Finalize Template</button>
                                 </li>
                             </ul>
                         </div>
