@@ -40,7 +40,7 @@ class SurveyAi extends Component
     public function mount()
     {
         // $this->url = "https://surveyai.qdegrees.com";
-        $this->url = "http://192.168.15.52:5000";
+        $this->url = "http://192.168.15.60:5000";
     }
 
     public function togglePreview()
@@ -213,6 +213,7 @@ class SurveyAi extends Component
                 ]);
 
                 $new = $response->json()['surveys'] ?? [];
+                // dd($new);
                 $this->surveyTemplates = $new;
             }
 
@@ -304,7 +305,7 @@ class SurveyAi extends Component
 
     public function selectTemplate($index)
     {
-        $this->selectTemplatePreview = 'previewShow';
+        $this->selectTemplatePreview = $index;
 
         if (!isset($this->surveyTemplates[$index])) {
             $this->js("toastr.error('Invalid template selected')");

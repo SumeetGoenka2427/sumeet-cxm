@@ -39,16 +39,6 @@
                                                         <img src="{{ asset('ai-images/cxm.png') }}" alt="">
                                                     </div>
                                                     <div>
-                                                        @if ($index == 0)
-                                                            <div class="queryTxt mb-2">
-                                                                <p>🧠 Generating clarifying questions...</p>
-                                                            </div>
-                                                            <div class="queryTxt mb-2">
-                                                                <p>✅ Clarifying questions ready — answering
-                                                                    one-by-one
-                                                                    now.</p>
-                                                            </div>
-                                                        @endif
                                                         <div class="queryTxt mb-2">
                                                             <p> {{ $chat['question'] }}</p>
                                                         </div>

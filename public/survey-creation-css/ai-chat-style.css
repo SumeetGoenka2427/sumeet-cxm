@@ -370,6 +370,7 @@ select {
     min-width: 60px;
 }
 
+.questionButton .option-btn.active,
 .questionButton .option-btn:hover {
     background: #083d6b;
     color: #fff;
@@ -525,4 +526,49 @@ select {
     white-space: normal !important;
     word-wrap: break-word !important;
     overflow-wrap: break-word !important;
+}
+
+.questionTabbing {
+    background: #ffffff;
+    padding: 6px;
+    border-radius: 7px;
+    display: block;
+    font-size: 0;
+}
+
+.questionTabbing.questionButton .option-btn {
+    background: #fff;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-weight: 500;
+    border-radius: 0;
+    color: #818080;
+    padding:10px 0;
+    outline: none;
+    box-shadow: none;
+}
+.questionTabbing.questionButton .option-btn:last-child{
+    margin-right: 0 !important;
+}
+
+.questionTabbing.questionButton .option-btn.active{
+    border-bottom-color: #f47321 ;
+    color: #f47321 ;
+}
+.questionTabbing.questionButton .option-btn:hover {
+    color: #f47321 ;
+}
+/* .questionTabbing.questionButton .option-btn:first-child{
+    border-top-left-radius: 7px;
+    border-bottom-left-radius: 7px;
+}
+.questionTabbing.questionButton .option-btn:last-child{
+    border-top-right-radius: 7px;
+    border-bottom-right-radius: 7px;
+} */
+
+.surveyQBox{
+        background: #ffffff;
+    padding: 6px;
+    border-radius: 7px;
 }
