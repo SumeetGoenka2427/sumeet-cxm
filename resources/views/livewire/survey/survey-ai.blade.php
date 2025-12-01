@@ -5,7 +5,7 @@
             <div class="newChatLeft w-100 d-flex flex-column justify-content-center overflow-hidden align-items-start">
                 <div class="maintxt d-flex flex-column w-100">
                     <div class="chatInner text-center d-flex flex-wrap ">
-                        <div class="w-100">
+                        <div class="w-100 my-auto">
                             <figure class="lottieFigure">
                                 <lottie-player src="{{ asset('ai-images/hand.json') }}" background="transparent"
                                     speed="1" style="width: 35px; height: 35px;margin: auto;" loop
@@ -91,17 +91,25 @@
                                     @endif
                                     @if ($isTemplateMore)
                                         @if (!empty($surveyTemplates))
-                                            <div class="surveyQBox">
-                                                <div class="row px-md-1">
+                                            <div class="surveyQBox text-start p-3">
+                                                <div
+                                                    class="d-inline-block align-items-center questionButton questionTabbing mb-3 w-auto p-0">
                                                     @foreach ($surveyTemplates as $index => $template)
-                                                        <div class="col-md-12 px-md-2 mb-3">
+                                                        <!--[if BLOCK]><![endif]--> <button type="button"
+                                                            class="option-btn pt-1 me-4 {{ $selectTemplatePreview == $index ? 'active' : '' }}"
+                                                            wire:click="selectTemplate({{ $index }})">
+                                                            {{ $template['title'] }}
+                                                        </button>
+                                                        <!--[if ENDBLOCK]><![endif]-->
+
+                                                        {{-- <div class="col-md-12 px-md-2 mb-3">
                                                             <div class="questionCard text-start h-100">
                                                                 <h3>{{ $template['title'] }}</h3>
-                                                                {{-- <p><strong>Purpose:</strong> {{ $template['purpose'] }} --}}
+                                                                <p><strong>Purpose:</strong> {{ $template['purpose'] }}
                                                                 </p>
-                                                                {{-- <p><strong>Duration:</strong>
+                                                                <p><strong>Duration:</strong>
                                                                     {{ $template['duration'] }}
-                                                                </p> --}}
+                                                                </p>
                                                                 <div class="mt-2">
                                                                     @foreach ($template['questions'] as $q)
                                                                         <div
@@ -115,7 +123,22 @@
                                                                         </div>
                                                                     @endforeach
                                                                 </div>
-
+ 
+                                                                <div class="d-flex gap-2 mx-auto w-50 mt-3">
+                                                                    <button wire:click="generateMoreLoad"
+                                                                        class="btn btn-secondary w-100">
+                                                                        Generate More
+                                                                    </button>
+                                                                    <button
+                                                                        wire:click="selectTemplate({{ $index }})"
+                                                                        class="btn orangeBtn w-100">
+                                                                        Select
+                                                                    </button>
+                                                                    @if ($chatFlag !== '')
+                                                                        <p>{{ $chatFlag }}</p>
+                                                                    @endif
+ 
+                                                                </div>
                                                                 <div class="d-flex flex-column gap-2 mx-auto w-50 mt-3">
                                                                     <div class="d-flex gap-2">
                                                                         <button
@@ -123,22 +146,70 @@
                                                                             class="btn btn-secondary w-100">
                                                                             Generate More
                                                                         </button>
-
+ 
                                                                         <button
                                                                             wire:click="selectTemplate({{ $index }})"
                                                                             class="btn orangeBtn w-100">
                                                                             Select
                                                                         </button>
                                                                     </div>
+ 
+ 
                                                                 </div>
                                                             </div>
-                                                        </div>
+                                                        </div> --}}
                                                     @endforeach
-                                                    @if ($chatFlag !== '')
-                                                        <p class=" text-start" style="color:#ff0000;">
-                                                            {{ $chatFlag }}
-                                                        </p>
-                                                    @endif
+                                                </div>
+                                                @if ($selectedTemplate)
+                                                    <div class="questionCard text-start bg-light border-0">
+                                                        <div class="">
+
+                                                            <h3 class="fw-bold"> {{ $selectedTemplate['title'] }}
+                                                            </h3>
+
+                                                            <p><strong>Purpose:</strong>
+                                                                {{ $selectedTemplate['purpose'] }}</p>
+                                                            <p><strong>Duration:</strong>
+                                                                {{ $selectedTemplate['duration'] }}</p>
+
+                                                            <div style="margin-top:8px">
+                                                                @foreach ($selectedTemplate['questions'] as $q)
+                                                                    <div
+                                                                        class="question-row d-flex align-items-center justify-content-between mb-3">
+                                                                        <label>{{ $q['question'] }}</label>
+                                                                        <div style="margin-left:12px">
+                                                                            <span class="badge bg-light text-dark">
+                                                                                {{ strtoupper($q['scale_type']) }}
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                @endforeach
+                                                            </div>
+                                                            <div class="d-flex gap-2">
+                                                                <button type="button" class="btn orangeBtn"
+                                                                    wire:click="finalizeTemplate">Finalize
+                                                                    Template</button>
+
+                                                                <button
+                                                                    wire:click="generateMoreLoad({{ $index }})"
+                                                                    class="btn btn-secondary">
+                                                                    Generate More
+                                                            </div>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                @endif
+                                            </div>
+                                        @endif
+                                        @if (!empty($activeIndex))
+                                            <div class="queryIn ">
+                                                <div class="profile">
+                                                    <img src="{{ asset('ai-images/cxm.png') }}" alt="">
+                                                </div>
+                                                <div>
+                                                    <div class="queryTxt mb-2">
+                                                        <p> {{ $chatFlag }}</p>
+                                                    </div>
                                                 </div>
                                             </div>
                                         @endif
@@ -218,7 +289,8 @@
                         ">
                             <ul class="btmBtn">
                                 <li>
-                                    <button type="button" class="orangeBtn" wire:click="finalizeTemplate">Finalize Template</button>
+                                    <button type="button" class="orangeBtn" wire:click="finalizeTemplate">Finalize
+                                        Template</button>
                                 </li>
                             </ul>
                         </div>

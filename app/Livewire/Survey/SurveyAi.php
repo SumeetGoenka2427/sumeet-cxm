@@ -27,7 +27,7 @@ class SurveyAi extends Component
     public $surveyTemplates = [];
     public $userTypedInput = null;
     public $finalAnswers = [];
-    public $selectTemplatePreview = '';
+    public $selectTemplatePreview = 0;
     public $selectedTemplate = null;
     public $chatFlag = '';
     public $focusArea = '';
@@ -43,10 +43,10 @@ class SurveyAi extends Component
         $this->url = "http://192.168.15.60:5000";
     }
 
-    public function togglePreview()
-    {
-        $this->selectTemplatePreview = "";
-    }
+    // public function togglePreview()
+    // {
+    //     $this->selectTemplatePreview = "";
+    // }
 
     public function genrateQuestionFlow($surveyType)
     {
@@ -191,9 +191,8 @@ class SurveyAi extends Component
                     $finalString .= "{$question} → {$answer}, ";
                 }
             }
-
-            $inputString = $finalString;
-
+            $directChat = implode(',', $this->directChat);
+            $inputString = $directChat . ',' . $finalString;
             if ($this->chatFlag == 'Please type in focus area for explanation of your survey details and press Enter') {
                 // Generate More API
                 $response = Http::post($this->url . '/generate_more_surveys', [
@@ -225,6 +224,7 @@ class SurveyAi extends Component
                 'question' => "Your survey templates are ready!",
                 'options' => []
             ];
+            $this->selectTemplate($this->selectTemplatePreview);
         } catch (\Exception $e) {
             $this->isTyping = false;
             $this->js("toastr.error('Template generation error')");
