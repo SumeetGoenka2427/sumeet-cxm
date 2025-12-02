@@ -24,29 +24,21 @@ class SurveyAi extends Component
     public $steps = [];
     public $currentStep = 0;
     public $chatMessages = [];
-    public $surveyTemplates = [];
-    public $userTypedInput = null;
+    public $directChat = [];
     public $finalAnswers = [];
-    public $selectTemplatePreview = 0;
-    public $selectedTemplate = null;
+    public $activeIndex = null;
     public $chatFlag = '';
     public $focusArea = '';
-    public $directChat = [];
-    public $activeIndex = null;
+
+    public $selectedTemplate = null;
 
     public $url;
-    public $questionsData = [];
 
     public function mount()
     {
-        // $this->url = "https://surveyai.qdegrees.com";
         $this->url = "http://192.168.15.60:5000";
+        // $this->url = "https://surveyai.qdegrees.com";
     }
-
-    // public function togglePreview()
-    // {
-    //     $this->selectTemplatePreview = "";
-    // }
 
     public function genrateQuestionFlow($surveyType)
     {
@@ -55,8 +47,6 @@ class SurveyAi extends Component
             $this->typeOfSurvey = $surveyType;
             $this->chatOn = true;
             $this->finalAnswers = [];
-
-            $this->surveyTemplates = [];
             $this->chatMessages = [];
             $this->steps = [];
             $this->currentStep = 0;
@@ -66,30 +56,18 @@ class SurveyAi extends Component
                 'user_input' => $surveyType
             ]);
 
-            if ($response->failed()) {
-                $this->js("toastr.error('API request failed')");
-                return;
-            }
             $this->isTyping = false;
             $data = $response->json();
 
             $this->steps = collect($data['question_flow'] ?? [])
-                ->filter(function ($item) {
-                    return isset($item['options']);
-                })
+                ->filter(fn($item) => isset($item['options']))
                 ->values()
                 ->toArray();
 
-            // dd($this->steps);
-            if (empty($this->steps)) {
-                $this->js("toastr.error('No clarifying questions received')");
-                return;
-            }
+            if (empty($this->steps)) return;
 
             $this->addAiMessage($this->steps[0]);
         } catch (\Exception $e) {
-            dd($e->getMessage() . '-' . $e->getLine());
-            $this->js("toastr.error('Something went wrong')");
         }
     }
 
@@ -119,8 +97,6 @@ class SurveyAi extends Component
     {
         try {
             $this->isTyping = true;
-
-            // Save answer
             $this->finalAnswers[] = $answer;
             $this->addUserMessage($answer);
 
@@ -138,12 +114,10 @@ class SurveyAi extends Component
                 $this->isTyping = false;
                 return;
             }
+
             $this->dispatch('clarificationCompleted');
         } catch (\Exception $th) {
-            // dd($th->getMessage() . '-' . $th->getLine());
         }
-        // Start loader
-
     }
 
     #[On('generateSurveyFromClient')]
@@ -158,14 +132,9 @@ class SurveyAi extends Component
     {
         $this->isTemplateMore = false;
         $this->directChat[] = $input;
+
         if ($this->activeIndex !== null) {
             $this->generateMore($input);
-            $this->activeIndex = null;
-            return;
-        }
-
-        if (!trim($input)) {
-            $this->js("toastr.warning('Please type something')");
             return;
         }
 
@@ -173,6 +142,7 @@ class SurveyAi extends Component
             $this->genrateQuestionFlow($input);
             return;
         }
+
         $this->handleUserAnswer($input);
     }
 
@@ -183,63 +153,51 @@ class SurveyAi extends Component
 
             foreach ($this->steps as $i => $step) {
                 if (!isset($step['q'])) continue;
-
                 $question = $step['q'];
                 $answer = $this->finalAnswers[$i + 1] ?? null;
-
-                if ($answer) {
-                    $finalString .= "{$question} → {$answer}, ";
-                }
+                if ($answer) $finalString .= "{$question} → {$answer}, ";
             }
+
             $directChat = implode(',', $this->directChat);
             $inputString = $directChat . ',' . $finalString;
-            if ($this->chatFlag == 'Please type in focus area for explanation of your survey details and press Enter') {
-                // Generate More API
+
+            if ($this->chatFlag) {
                 $response = Http::post($this->url . '/generate_more_surveys', [
-                    'survey_type' => $this->typeOfSurvey,
+                    'survey_type' => $inputString,
                     'focus_area'  => $this->focusArea
                 ]);
 
                 $new = $response->json()['templates'] ?? [];
-
-                // Append templates
-                $this->surveyTemplates = array_merge($this->surveyTemplates, $new);
                 $this->chatFlag = '';
+                $this->activeIndex = null;
             } else {
-                // Normal Survey Generate API
                 $response = Http::post($this->url . '/generate_survey', [
-                    'user_input' => $inputString,
+                    'user_input' => $inputString
                 ]);
 
                 $new = $response->json()['surveys'] ?? [];
-                // dd($new);
-                $this->surveyTemplates = $new;
             }
 
             $this->isTyping = false;
             $this->isTemplateMore = true;
 
             $this->chatMessages[] = [
-                'type' => 'ai',
-                'question' => "Your survey templates are ready!",
-                'options' => []
+                'type' => 'templates',
+                'templates' => $new,
+                'preview' => 0,
+                'selected' => $new[0] ?? null
             ];
-            $this->selectTemplate($this->selectTemplatePreview);
+
+            $this->selectedTemplate = $new[0] ?? null;
         } catch (\Exception $e) {
-            $this->isTyping = false;
             $this->js("toastr.error('Template generation error')");
         }
     }
 
-    public function generateMoreLoad()
-    {
-        $this->activeIndex = '2';
-        $this->chatFlag = 'Please type in focus area for explanation of your survey details and press Enter';
-    }
+
+
     public function generateMore($input)
     {
-        $this->chatFlag = 'Please type in focus area for explanation of your survey details and press Enter';
-        $this->isTemplateMore = false;
         $this->focusArea = $input;
         $this->chatMessages[] = [
             'type' => 'user',
@@ -247,7 +205,6 @@ class SurveyAi extends Component
         ];
 
         $this->isTyping = true;
-
         $this->dispatch('generateMoreQueued');
     }
 
@@ -255,12 +212,46 @@ class SurveyAi extends Component
     public function runGenerateMore()
     {
         $this->generateSurvey();
-        $this->isTemplateMore = true;
     }
-    public function mapScaleTypeToQuestionType($scale)
+    public function generateMoreLoad()
+    {
+        $this->activeIndex = '2';
+        $this->chatFlag = 'Please type in focus area for explanation of your survey details and press Enter';
+    }
+    public function selectTemplate($msgIndex, $templateIndex)
+    {
+        $this->chatMessages[$msgIndex]['preview'] = $templateIndex;
+        $this->chatMessages[$msgIndex]['selected'] =
+            $this->chatMessages[$msgIndex]['templates'][$templateIndex];
+
+        $this->selectedTemplate = $this->chatMessages[$msgIndex]['selected'];
+    }
+
+    public function finalizeTemplate()
+    {
+        if (!$this->selectedTemplate) return;
+
+        $this->questions = [];
+
+        foreach ($this->selectedTemplate['questions'] as $q) {
+            $this->questions[] = [
+                'question_text' => $q['question'],
+                'type' => $q['scale_type'],
+                'scale' => $this->mapScale($q['scale_type']),
+                'design' => $this->mapDesign($q['scale_type']),
+                'options' => $q['options'] ?? [],
+                'rows' => [],
+                'columns' => []
+            ];
+        }
+
+        $this->saveSurvey();
+    }
+
+    public function mapScale($scale)
     {
         return match (strtolower($scale)) {
-            'nps' => '1', // added by Sumeet for demo
+            'nps' => '1',
             'ces' => '5',
             'csat' => '5',
             'rating' => '5',
@@ -268,51 +259,15 @@ class SurveyAi extends Component
         };
     }
 
-    public function mapDesgineToQuestionType($scale)
+    public function mapDesign($scale)
     {
         return match (strtolower($scale)) {
-            'nps' => '1',  // added by Sumeet for demo
+            'nps' => '1',
             'ces' => 'emoji',
             'csat' => 'emoji',
             'rating' => 'star',
             default => 'text',
         };
-    }
-
-    public function finalizeTemplate()
-    {
-        if (!$this->selectedTemplate) {
-            $this->js("toastr.error('No template selected')");
-            return;
-        }
-        // dd($this->selectedTemplate);
-        $this->questions = [];
-
-        foreach ($this->selectedTemplate['questions'] as $q) {
-            $this->questions[] = [
-                'question_text' => $q['question'],
-                'type' => $q['scale_type'],
-                'scale' => $this->mapScaleTypeToQuestionType($q['scale_type']),
-                'design' => $this->mapDesgineToQuestionType($q['scale_type']),
-                'options' => isset($q['options']) ? $q['options'] : [],
-                'rows' => [],
-                'columns' => []
-            ];
-        }
-        // dd($this->questions);
-        $this->saveSurvey();
-    }
-
-    public function selectTemplate($index)
-    {
-        $this->selectTemplatePreview = $index;
-
-        if (!isset($this->surveyTemplates[$index])) {
-            $this->js("toastr.error('Invalid template selected')");
-            return;
-        }
-
-        $this->selectedTemplate = $this->surveyTemplates[$index];
     }
 
     public function saveSurvey()
@@ -321,63 +276,41 @@ class SurveyAi extends Component
             $surveyTitle = $this->selectedTemplate['title'] ?? 'Untitled Survey';
 
             $survey = Survey::create([
-                'name'        => $surveyTitle,
-                'client_id'   => Auth::id() ?? 1,
+                'name' => $surveyTitle,
+                'client_id' => Auth::id() ?? 1,
                 'is_template' => 'Ai',
             ]);
 
-
             $this->surveyId = $survey->id;
         } catch (\Exception $e) {
-            $this->js("toastr.error('Failed to create survey.')");
             return;
         }
 
         DB::beginTransaction();
 
         try {
-            $sort_order = 0;
+            $order = 0;
 
             foreach ($this->questions as $q) {
-                $sort_order++;
+                $order++;
 
                 $question = Question::create([
-                    'survey_id'  => $this->surveyId,
-                    'type'       => $q['type'],
-                    'sort_order' => $sort_order,
-                    'question'   => $q['question_text'],
-                    'scale'      => $q['scale'],
-                    'design'     => $q['design'],
-                    'slug'       => Str::uuid(),
+                    'survey_id' => $this->surveyId,
+                    'type' => $q['type'],
+                    'sort_order' => $order,
+                    'question' => $q['question_text'],
+                    'scale' => $q['scale'],
+                    'design' => $q['design'],
+                    'slug' => Str::uuid(),
                 ]);
 
-                if (!empty($q['options']) && is_array($q['options'])) {
+                if (!empty($q['options'])) {
                     foreach ($q['options'] as $option) {
                         Option::create([
                             'question_id' => $question->id,
-                            'option'      => is_array($option) ? ($option['text'] ?? '') : $option,
+                            'option' => is_array($option) ? ($option['text'] ?? '') : $option,
                             'option_type' => $q['type'],
-                            'image'       => null,
-                        ]);
-                    }
-                }
-
-                if ($q['type'] === 'matrix') {
-                    foreach ($q['rows'] as $row) {
-                        Option::create([
-                            'question_id' => $question->id,
-                            'option'      => is_array($row) ? $row['text'] : $row,
-                            'option_type' => 'matrix_row',
-                            'image'       => null,
-                        ]);
-                    }
-
-                    foreach ($q['columns'] as $col) {
-                        Option::create([
-                            'question_id' => $question->id,
-                            'option'      => is_array($col) ? $col['text'] : $col,
-                            'option_type' => 'matrix_column',
-                            'image'       => null,
+                            'image' => null,
                         ]);
                     }
                 }
@@ -385,11 +318,9 @@ class SurveyAi extends Component
 
             DB::commit();
 
-            $this->js("toastr.success('Survey saved successfully!')");
             return redirect()->route('create-survey', base64_encode($this->surveyId));
         } catch (\Exception $e) {
             DB::rollBack();
-            $this->js("toastr.error('Something went wrong while saving. Please try again.')");
         }
     }
 
