@@ -26,8 +26,8 @@ class SurveyPreview extends Component
 
     public $previewDevice = 'mobile';
     public $previewWidth = '100%';
-    public $previewHeight = '600px';
-    public $previewMaxWidth = '1200px';
+    public $previewHeight = '400px';
+    public $previewMaxWidth = '850px';
     public $infoFields = false;
     public $infoFieldsData;
     public $userInfo = [];
@@ -56,16 +56,16 @@ class SurveyPreview extends Component
                 break;
 
             case 'tablet':
-                $this->previewWidth = '768px';
-                $this->previewHeight = '1024px';
-                $this->previewMaxWidth = '768px';
+                $this->previewWidth = '600px';
+                $this->previewHeight = '800px';
+                $this->previewMaxWidth = '600px';
                 break;
 
             case 'desktop':
             default:
                 $this->previewWidth = '100%';
-                $this->previewHeight = '600px';
-                $this->previewMaxWidth = '1200px';
+                $this->previewHeight = '430px';
+                $this->previewMaxWidth = '750px';
                 break;
         }
     }
