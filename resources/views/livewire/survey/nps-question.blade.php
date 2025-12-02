@@ -182,7 +182,7 @@
                 @endforeach
             </ul>
 
-            <div class="bottomLagend">
+            {{-- <div class="bottomLagend">
                 @if ($reverseRating)
                     <span class="text-success">Promoters</span>
                     <span class="text-warning">Passive</span>
@@ -192,7 +192,7 @@
                     <span class="text-warning">Passive</span>
                     <span class="text-success">Promoters</span>
                 @endif
-            </div>
+            </div> --}}
         </div>
 
     @endif
