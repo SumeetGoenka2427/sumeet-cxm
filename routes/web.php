@@ -18,6 +18,9 @@ Route::get('/', function () {
 Route::get('/react', function () {
     return view('survey.react');
 });
+Route::get('/akhil', function () {
+    return view('survey.react');
+});
 Route::get('/testSMS', [AiController::class, 'testSMS']);
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
