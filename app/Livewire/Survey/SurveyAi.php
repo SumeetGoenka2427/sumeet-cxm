@@ -36,8 +36,8 @@ class SurveyAi extends Component
 
     public function mount()
     {
-        $this->url = "http://192.168.15.60:5000";
-        // $this->url = "https://surveyai.qdegrees.com";
+        // $this->url = "http://192.168.15.60:5000";
+        $this->url = "https://surveyai.qdegrees.com";
     }
 
     public function genrateQuestionFlow($surveyType)
