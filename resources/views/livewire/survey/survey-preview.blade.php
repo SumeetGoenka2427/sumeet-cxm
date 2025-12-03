@@ -3,23 +3,24 @@
     <div class="iframe-preview-section">
         @if (!$onlyMobile)
             <div class="d-flex justify-content-end align-items-center mb-3">
-                <div class="device-controls text-center">
-                    <div class="btn-group" role="group">
-                        <div class="pageViewSelect me-3">
+                <div class="device-controls text-center d-flex align-items-center">
+                     <div class="pageViewSelect me-3">
                             <select class="form-select">
                                 <option value="">Single Page</option>
                                 <option value="">Single Page</option>
                             </select>
                         </div>
-                        <button type="button" class="btn {{ $previewDevice === 'mobile' ? 'active' : '' }}"
+                    <div class="btn-group" role="group">
+                       
+                        <button type="button" class="deviceBtn {{ $previewDevice === 'mobile' ? 'active' : '' }}"
                             wire:click="setPreviewDevice('mobile')" title="Mobile View (375px)">
                             <i class="fa-solid fa-mobile-screen-button"></i>
                         </button>
-                        <button type="button" class="btn {{ $previewDevice === 'tablet' ? 'active' : '' }}"
+                        <button type="button" class="deviceBtn {{ $previewDevice === 'tablet' ? 'active' : '' }}"
                             wire:click="setPreviewDevice('tablet')" title="Tablet View (768px)">
                             <i class="fa-solid fa-tablet-screen-button"></i>
                         </button>
-                        <button type="button" class="btn {{ $previewDevice === 'desktop' ? 'active' : '' }}"
+                        <button type="button" class="deviceBtn {{ $previewDevice === 'desktop' ? 'active' : '' }}"
                             wire:click="setPreviewDevice('desktop')" title="Desktop View (100%)">
                             <i class="fa-solid fa-laptop"></i>
                         </button>
