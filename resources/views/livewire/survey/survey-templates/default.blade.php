@@ -1,8 +1,8 @@
 <div class="pt-md-5">
 
-    <h6 class="text-lg font-semibold bgClr m-0 text-center">
+    {{-- <h6 class="text-lg font-semibold bgClr m-0 text-center">
         <strong>{{ Str::upper($question['displayType']) }} {{ __('Question') }}</strong>
-    </h6>
+    </h6> --}}
     @if ($question['type'] === 'radio')
         <div wire:key="radio-question-{{ $currentQuestionIndex }}" class="radioPreview">
             <p class="mb-4 text-secondary text-center border-bottom pb-3"  style="color: inherit !important;">{{ $question['question_text'] }}</p>
