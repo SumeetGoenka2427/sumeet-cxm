@@ -319,7 +319,6 @@
     <script>
         document.addEventListener("DOMContentLoaded", function() {
 
-            // 1) Sidebar toggle --------------------------------------
             const sidebarToggle = document.getElementById("sidebarToggle");
             const bodyEl = document.body;
 
@@ -329,7 +328,6 @@
                 });
             }
 
-            // 2) Theme buttons ----------------------------------------
             const themes = ["transparent", "card", "vibrant"];
 
             themes.forEach(themeId => {
@@ -337,11 +335,7 @@
 
                 if (btn) {
                     btn.addEventListener("click", function() {
-
-                        // Remove all theme classes first
                         themes.forEach(t => bodyEl.classList.remove(t));
-
-                        // Add the selected theme
                         bodyEl.classList.add(themeId);
                     });
                 }
