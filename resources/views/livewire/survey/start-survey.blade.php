@@ -12,6 +12,8 @@
 
     <div class="mainSurvey">
         <div class="container-fluid">
+            @livewire('survey.survey-sidebar', ['surveyId' => $surveyId])
+
             @if (!$showQuestions)
                 <h2 class="text-xl fw-medium mb-4 fs-5">Start Survey</h2>
                 <form wire:submit.prevent="startSurvey">

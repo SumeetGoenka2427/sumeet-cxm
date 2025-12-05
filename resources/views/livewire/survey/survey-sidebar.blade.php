@@ -1,55 +1,59 @@
-<div class="sideBar bg-gray-100 rounded-lg shadow-md w-64">
-    <div class="sideBarMenu">
-        <ul class="">
-            @php
-                $questionTypes = [
-                    ['type' => 'nps', 'icon' => 'fas fa-chart-line', 'label' => 'NPS'],
-                    ['type' => 'csat', 'icon' => 'fas fa-smile', 'label' => 'CSAT'],
-                    ['type' => 'ces', 'icon' => 'fas fa-tachometer-alt', 'label' => 'CES'],
-                    ['type' => 'mcq', 'icon' => 'fas fa-list-ul', 'label' => 'MCQ'],
-                    ['type' => 'radio', 'icon' => 'fa-solid fa-square-check', 'label' => 'Checkbox'],
-                    ['type' => 'text', 'icon' => 'fas fa-align-left', 'label' => 'Text'],
-                    ['type' => 'rating', 'icon' => 'fas fa-star', 'label' => 'Rating'],
-                    ['type' => 'matrix', 'icon' => 'fas fa-th', 'label' => 'Matrix'],
-                    ['type' => 'file', 'icon' => 'fas fa-upload', 'label' => 'File Upload'],
-                    ['type' => 'datetime', 'icon' => 'fas fa-calendar-alt', 'label' => 'Date/Time'],
-                ];
-            @endphp
-            <li>
-                <a href="#subMenu" class="collapseBtn" data-bs-toggle="collapse"> <img
-                        src="{{ asset('dashboard-img/icon12.svg') }}" alt="">Add Question</a>
-                <ul class="accordion-collapse collapse" id="subMenu">
-                    @foreach ($questionTypes as $q)
-                        <li class="list-group-item d-flex justify-content-between align-items-center draggable-question"
-                            draggable="true" data-type="{{ $q['type'] }}">
+    <div class="sideBar bg-gray-100 rounded-lg shadow-md w-64">
 
-                            <button type="button" class="btn " wire:click="addQuestion('{{ $q['type'] }}')">
-                                <i class="{{ $q['icon'] }}"></i> {{ $q['label'] }}
-                            </button>
-                        </li>
-                    @endforeach
-                </ul>
-            </li>
-            <li class="d-flex align-items-center gap-2 navbar-vertical-divider my-2">
-                <span class="fs-8 fw-medium">Setting</span>
-                <span class="w-100">
-                    <hr class="my-0" />
-                </span>
-            </li>
-            @if (Route::is(
-                    'create-survey',
-                    'survey.theming',
-                    'survey.behavior',
-                    'survey-add-logic',
-                    'survey-language',
-                    'survey-metadata'))
-                @include('layouts.survey-nav', ['surveyId' => request()->route('surveyId')])
-            @endif
-        </ul>
+        <div id="surveySidebar" class="sideBarMenu">
+            <ul class="">
+                @if (Route::is('create-survey*'))
+                    @php
+                        $questionTypes = [
+                            ['type' => 'nps', 'icon' => 'fas fa-chart-line', 'label' => 'NPS'],
+                            ['type' => 'csat', 'icon' => 'fas fa-smile', 'label' => 'CSAT'],
+                            ['type' => 'ces', 'icon' => 'fas fa-tachometer-alt', 'label' => 'CES'],
+                            ['type' => 'mcq', 'icon' => 'fas fa-list-ul', 'label' => 'MCQ'],
+                            ['type' => 'radio', 'icon' => 'fa-solid fa-square-check', 'label' => 'Checkbox'],
+                            ['type' => 'text', 'icon' => 'fas fa-align-left', 'label' => 'Text'],
+                            ['type' => 'rating', 'icon' => 'fas fa-star', 'label' => 'Rating'],
+                            ['type' => 'matrix', 'icon' => 'fas fa-th', 'label' => 'Matrix'],
+                            ['type' => 'file', 'icon' => 'fas fa-upload', 'label' => 'File Upload'],
+                            ['type' => 'datetime', 'icon' => 'fas fa-calendar-alt', 'label' => 'Date/Time'],
+                        ];
+                    @endphp
+                    <li>
+                        <a href="#subMenu" class="collapseBtn" data-bs-toggle="collapse"> <img
+                                src="{{ asset('dashboard-img/icon12.svg') }}" alt="">Add Question</a>
+                        <ul class="accordion-collapse collapse" id="subMenu">
+                            @foreach ($questionTypes as $q)
+                                <li class="list-group-item d-flex justify-content-between align-items-center draggable-question"
+                                    draggable="true" data-type="{{ $q['type'] }}">
+
+                                    <button type="button" class="btn "
+                                        wire:click="$dispatch('add-question', { data: '{{ $q['type'] }}' })">
+                                        <i class="{{ $q['icon'] }}"></i> {{ $q['label'] }}
+                                    </button>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </li>
+                @endif
+                <li class="d-flex align-items-center gap-2 navbar-vertical-divider my-2">
+                    <span class="fs-8 fw-medium">Setting</span>
+                    <span class="w-100">
+                        <hr class="my-0" />
+                    </span>
+                </li>
+                @if (Route::is(
+                        'create-survey',
+                        'survey.theming',
+                        'survey.behavior',
+                        'survey-add-logic',
+                        'survey-language',
+                        'survey-metadata'))
+                    @include('layouts.survey-nav', ['surveyId' => request()->route('surveyId')])
+                @endif
+            </ul>
 
 
 
-        {{-- @if ($showModal)
+            {{-- @if ($showModal)
             <div class="modal fade show d-block" tabindex="-1" role="dialog"
                 style="background: rgba(0,0,0,0.5); z-index: 1050;">
                 <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
@@ -103,9 +107,9 @@
                 </div>
             </div>
         @endif --}}
-    </div>
+        </div>
 
-    {{-- <script>
+        {{-- <script>
         document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.draggable-question').forEach(item => {
                 item.addEventListener('dragstart', e => {
@@ -114,4 +118,4 @@
             });
         });
     </script> --}}
-</div>
+    </div>

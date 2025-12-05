@@ -163,6 +163,12 @@ class CreateSurvey extends Component
                 return $q;
             })->toArray();
     }
+    #[On('add-question')]
+    public function addQuestionFromSidebar($data)
+    {
+        // dd($data);
+        $this->addQuestion($data, null);
+    }
 
     public function updateSurveyStyles($data)
     {
@@ -178,7 +184,7 @@ class CreateSurvey extends Component
         $this->js("toastr.info('Question order updated!')");
     }
 
-    public function addQuestion($type, $page)
+    public function addQuestion($type, $page = null)
     {
         $question = [
             'id' => null,

@@ -121,16 +121,19 @@ fieldset.btn-primary:disabled {
 .mainHeader figure img {
     max-width: 120px;
 }
-.headerleftDiv{
+
+.headerleftDiv {
     width: 230px;
-    padding:12px 0;
+    padding: 12px 0;
 }
-.headerRightDiv{
+
+.headerRightDiv {
     width: calc(100% - 230px);
-    padding:12px 0;
+    padding: 12px 0;
 }
-.headerRightDiv.shadowAdd{
-        box-shadow: 0 0.5rem 0.5rem -0.5rem rgba(0, 0, 0, 0.2) !important;
+
+.headerRightDiv.shadowAdd {
+    box-shadow: 0 0.5rem 0.5rem -0.5rem rgba(0, 0, 0, 0.2) !important;
 }
 
 .sideBar {
@@ -211,8 +214,8 @@ fieldset.btn-primary:disabled {
 
 .sideBarMenu ul li a:hover,
 .sideBarMenu ul li.current a,
-.sideBarMenu ul li.active a {
-    color: #004182;
+.sideBarMenu ul li a.active {
+    color: #f47321;
 }
 
 .sideBarMenu ul li a {
@@ -253,11 +256,13 @@ fieldset.btn-primary:disabled {
 .sideBarMenu ul li a.collapseBtn {
     padding-right: 15px;
 }
-.sideBarMenu ul li a img{
+
+.sideBarMenu ul li a img {
     max-width: 15px;
     width: 15px;
     margin-right: 10px;
 }
+
 .sideBarMenu ul li a[aria-expanded="true"] {
     color: #fd7e07;
 }
@@ -387,11 +392,12 @@ fieldset.btn-primary:disabled {
     min-width: 300px;
 }
 
-.moreAppsDropdown a{
+.moreAppsDropdown a {
     color: #4d5969;
 }
+
 .moreAppsDropdown a:hover {
-        background-color: #fef9f6;
+    background-color: #fef9f6;
     color: #f47321;
 }
 

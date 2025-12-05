@@ -1,6 +1,4 @@
 <div class="container">
-
-
     @livewire('survey.survey-sidebar', ['surveyId' => $surveyId])
 
     <style>
