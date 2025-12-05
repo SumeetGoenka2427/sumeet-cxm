@@ -1,4 +1,4 @@
-<div class="dashboardMain mainSection bg-light pb-4 ps-0">
+<div class="dashboardMain mainSection pb-4 ps-0">
     <div class="container py-3">
         <div class="row justify-content-center">
             <div class="col-lg-10">

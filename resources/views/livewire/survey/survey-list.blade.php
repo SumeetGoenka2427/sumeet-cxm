@@ -1,7 +1,7 @@
-<div class="survey-container mainSection surveyListPage px-4">
+<div class="container mainSection surveyListPage px-3">
     <!-- Header -->
-    <div class="survey-card-header surveylistFilter mb-3 border-0">
-        <h3 class="fs-5">Survey List</h3>
+    <div class="cardBox survey-card-header surveylistFilter mb-3 border-0">
+        <h3 class="fs-6">Survey List</h3>
         <div class="filters">
             <input type="text" class="search-input" placeholder="Search surveys..."
                 wire:model.live.debounce.300ms="search" />
@@ -56,7 +56,7 @@
                                                 class="">
                                                 Survey Edit
                                             </a></li>
-{{-- 
+                                        {{-- 
                                         <li><a href="{{ route('survey-preview', ['surveyId' => base64_encode($survey->id)]) }}"
                                                 class="" title="Preview">
                                                 Survey Preview
@@ -149,8 +149,7 @@
                     <div class="pagination-controls d-flex justify-content-between align-items-center">
                         <div class="pagination-perpage">
                             <span class="text-muted small me-2">Show:</span>
-                            <select class="form-select form-select-sm d-inline-block w-auto"
-                                wire:model.live="perPage">
+                            <select class="form-select form-select-sm d-inline-block w-auto" wire:model.live="perPage">
                                 <option value="5">5</option>
                                 <option value="10">10</option>
                                 <option value="25">25</option>
@@ -325,7 +324,8 @@
                                         </div>
                                     </button>
 
-                                    <button class="btn btn-outline-primary" wire:click="openTemplatesPage('template')">
+                                    <button class="btn btn-outline-primary"
+                                        wire:click="openTemplatesPage('template')">
                                         <svg width="25" height="25" viewBox="0 0 24 24" fill="none"
                                             stroke="#22C55E" stroke-width="2" stroke-linecap="round"
                                             stroke-linejoin="round">

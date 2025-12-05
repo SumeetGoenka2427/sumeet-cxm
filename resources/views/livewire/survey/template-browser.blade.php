@@ -1,4 +1,4 @@
-<div class="dashboardMain mainSection bg-light ps-0">
+<div class="dashboardMain mainSection ps-0">
     <div class="container-fluid">
         <div class="row g-4">
             {{-- Left Sidebar: Categories --}}

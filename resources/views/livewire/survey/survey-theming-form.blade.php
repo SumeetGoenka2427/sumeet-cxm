@@ -1,4 +1,4 @@
-<div class="dashboardMain mainSection bg-light pb-4 ps-0">
+<div class="dashboardMain mainSection pb-4 ps-0">
     <div class="container">
         <form wire:submit.prevent="save" class="surveyForm">
             <div class="row px-md-1">
