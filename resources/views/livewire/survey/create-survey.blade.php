@@ -79,6 +79,7 @@
         }
     </style>
     <div class="dashboardMain mainSection">
+        @include('layouts.survey-nav-header')
         <div class="cardBox d-flex align-items-center justify-content-between py-2 pe-2 mb-3">
             <h3 class="fs-7 fw-semibold mb-0 d-flex align-items-center gap-2">
                 <a href="{{ route('surveyList') }}" class="backIconDiv">
@@ -104,7 +105,45 @@
                 </button>
             </div>
         </div>
+        @if (Route::is('create-survey*'))
+            @php
+                $questionTypes = [
+                    ['type' => 'nps', 'icon' => 'fas fa-chart-line', 'label' => 'NPS', 'class' => 'bg-primary'],
+                    ['type' => 'csat', 'icon' => 'fas fa-smile', 'label' => 'CSAT', 'class' => 'bg-warning'],
+                    ['type' => 'ces', 'icon' => 'fas fa-tachometer-alt', 'label' => 'CES', 'class' => 'bg-info'],
+                    ['type' => 'mcq', 'icon' => 'fas fa-list-ul', 'label' => 'MCQ', 'class' => 'bg-success'],
+                    [
+                        'type' => 'radio',
+                        'icon' => 'fa-solid fa-square-check',
+                        'label' => 'Checkbox',
+                        'class' => 'bg-danger',
+                    ],
+                    ['type' => 'text', 'icon' => 'fas fa-align-left', 'label' => 'Text', 'class' => 'bg-warning'],
+                    ['type' => 'rating', 'icon' => 'fas fa-star', 'label' => 'Rating', 'class' => 'bg-primary'],
+                    ['type' => 'matrix', 'icon' => 'fas fa-th', 'label' => 'Matrix', 'class' => 'bg-info'],
+                    ['type' => 'file', 'icon' => 'fas fa-upload', 'label' => 'Upload', 'class' => 'bg-danger'],
+                    [
+                        'type' => 'datetime',
+                        'icon' => 'fas fa-calendar-alt',
+                        'label' => 'Date/Time',
+                        'class' => 'bg-success',
+                    ],
+                ];
+            @endphp
+            <strong class="mb-2 d-block fs-8 fw-medium">Select Question Type</strong>
+            <ul class="surveyQuestions">
+                @foreach ($questionTypes as $q)
+                    <li class="list-group-item d-flex justify-content-between align-items-center draggable-question"
+                        draggable="true" data-type="{{ $q['type'] }}">
 
+                        <button type="button" class="btn {{ $q['class'] ?? null }}"
+                            wire:click="$dispatch('add-question', { data: '{{ $q['type'] }}' })">
+                            <i class="{{ $q['icon'] }}"></i> <span>{{ $q['label'] }}</span>
+                        </button>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
         @if ($togglePreview == false)
 
             <form wire:submit.prevent="saveSurvey" class="space-y-4 text-black surveyForm">
@@ -114,11 +153,13 @@
                             $qId = $question['id'] ?? 'new-' . $index;
                         @endphp
                         <div class="cardBox position-relative  mb-3"
-                            wire:key="question-{{ $qId }}-{{ $index }}" data-id="{{ $qId }}">
+                            wire:key="question-{{ $qId }}-{{ $index }}"
+                            data-id="{{ $qId }}">
 
                             <!-- Drag Handle -->
                             <input name="page_number" type="hidden" value={{ $question['page_number'] ?? null }}>
-                            <input name="survey_page_id" type="hidden" value={{ $question['survey_page_id'] ?? null }}>
+                            <input name="survey_page_id" type="hidden"
+                                value={{ $question['survey_page_id'] ?? null }}>
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <h5
                                     class="mb-0 fs-6 fw-semibold text-capitalize d-flex justify-content-between align-items-center">
@@ -131,11 +172,17 @@
                                         <i class="fas fa-grip-vertical"></i>
                                     </div>
                                 </h5>
-                                <button type="button" class="mt-0 btn btn-sm bg-light text-danger"
-                                    wire:click="removeQuestion({{ $index }}, {{ $question['id'] }})"
-                                    title="Remove {{ Str::title($question['type']) }}">
-                                    <i class="fas fa-trash"></i>
-                                </button>
+                                <div class="d-flex align-items-center gap-2">
+                                    <button class="mt-0 btn btn-sm bg-light" title="Question Up"><i
+                                            class="bi bi-chevron-up"></i></button>
+                                    <button class="mt-0 btn btn-sm bg-light" title="Question Down"><i
+                                            class="bi bi-chevron-down"></i></button>
+                                    <button type="button" class="mt-0 btn btn-sm bg-light text-danger"
+                                        wire:click="removeQuestion({{ $index }}, {{ $question['id'] }})"
+                                        title="Remove {{ Str::title($question['type']) }}">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
                             </div>
 
                             <textarea class="form-control mb-3 @error('questions.' . $index . '.question_text') is-invalid @enderror"
@@ -148,7 +195,7 @@
                                 <div class="row mb-3">
                                     <div class="col-md-5">
                                         <div class="bg-white d-flex align-items-center rounded gap-2">
-                                            <label class="form-label fw-semibold  mb-0 text-nowrap">
+                                            <label class="form-label mb-0 text-nowrap">
                                                 <i class="fas fa-sliders-h me-1"></i> Rating Scale
                                             </label>
                                             <select
@@ -174,8 +221,8 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-4 mt-3 mt-md-0 d-flex align-items-center gap-2">
-                                        <label class="form-label fw-semibold mb-0 text-nowrap">
+                                    <div class="col-md-5 mt-3 mt-md-0 d-flex align-items-center gap-2">
+                                        <label class="form-label mb-0 text-nowrap">
                                             <i class="fas fa-random me-1"></i> Reverse Rating
                                         </label>
                                         <div class="d-flex align-items-center"
@@ -209,7 +256,7 @@
                                         {{-- Rating Scale --}}
                                         <div class="col-md-6">
                                             <div class="bg-white d-flex align-items-center rounded gap-2">
-                                                <label class="form-label fw-semibold mb-0 text-nowrap">
+                                                <label class="form-label mb-0 text-nowrap">
                                                     <i class="fas fa-sliders-h me-1"></i>
                                                     {{ strtoupper($question['type']) }} Scale
                                                 </label>
@@ -251,7 +298,7 @@
                                         {{-- Rating Design --}}
                                         <div class="col-md-6 mt-3 mt-md-0">
                                             <div class="bg-white d-flex align-items-center rounded gap-2">
-                                                <label class="form-label fw-semibold mb-0 text-nowrap">
+                                                <label class="form-label mb-0 text-nowrap">
                                                     <i class="fas fa-paint-brush me-1"></i> Display Style
                                                 </label>
                                                 <select
@@ -417,7 +464,7 @@
                                                 <div class="card-body p-2">
                                                     <div
                                                         class="d-flex align-items-center justify-content-between gap-2 mb-2 optionDiv">
-                                                        <label class="form-label fw-semibold mb-0">Option
+                                                        <label class="form-label mb-0">Option
                                                             {{ $optionIndex + 1 }}</label>
                                                         @if ($optionIndex > 1)
                                                             <button type="button"
@@ -484,7 +531,7 @@
                                 <div class="row">
                                     <div class="col-md-6 mb-3">
                                         <div class="bg-white d-flex align-items-center rounded gap-2">
-                                            <label class="form-label fw-semibold  mb-0 text-nowrap">
+                                            <label class="form-label  mb-0 text-nowrap">
                                                 <i class="fas fa-sliders-h me-1 text-primary"></i> Select Scale
                                             </label>
                                             <select class="mb-0 fs-8 ps-2 fw-medium"
@@ -503,7 +550,7 @@
 
                                     <div class="col-md-6 mb-3">
                                         <div class="bg-white d-flex align-items-center  rounded gap-2">
-                                            <label class="form-label fw-semibold  mb-0 text-nowrap">
+                                            <label class="form-label  mb-0 text-nowrap">
                                                 <i class="fas fa-paint-brush me-1 text-info"></i> Select Design
                                             </label>
                                             <select class="mb-0 fs-8 ps-2 fw-medium"
@@ -641,10 +688,9 @@
                                 <div class="row">
                                     <div class="col-md-4">
                                         <div class="bg-white d-flex align-items-center rounded gap-2">
-                                            <label class="form-label fw-semibold mb-0 text-nowrap">Select Date &
+                                            <label class="form-label mb-0 text-nowrap">Select Date &
                                                 Time</label>
-                                            <select wire:model.live="dateTimeType"
-                                                class="mb-0 fs-8 ps-2 fw-medium">
+                                            <select wire:model.live="dateTimeType" class="mb-0 fs-8 ps-2 fw-medium">
                                                 <option value="datetime">Date & Time</option>
                                                 <option value="date">Date</option>
                                                 <option value="time">Time</option>
@@ -655,9 +701,8 @@
                                     @if ($dateTimeType === 'time')
                                         <div class="col-md-4">
                                             <div class="bg-white d-flex align-items-center rounded gap-2">
-                                                <label class="form-label fw-semibold mb-0 text-nowrap">Time</label>
-                                                <select wire:model.live="timeFormat"
-                                                    class="mb-0 fs-8 ps-2 fw-medium">
+                                                <label class="form-label mb-0 text-nowrap">Time</label>
+                                                <select wire:model.live="timeFormat" class="mb-0 fs-8 ps-2 fw-medium">
                                                     <option value="24">24 Hours</option>
                                                     <option value="12">12 Hours</option>
                                                 </select>

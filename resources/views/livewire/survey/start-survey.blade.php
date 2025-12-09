@@ -23,7 +23,7 @@
 
                             @foreach ($infoFieldsData as $index => $field)
                                 <div class="mb-3">
-                                    <label class="form-label fw-semibold">
+                                    <label class="form-label">
                                         {{ $field->label }}
                                         @if ($field->is_required)
                                             <span class="text-danger">*</span>
@@ -61,7 +61,7 @@
 
                                             @if ($otpVerificationField)
                                                 <div class="mt-3">
-                                                    <label class="form-label fw-semibold">OTP
+                                                    <label class="form-label">OTP
                                                         @if ($field->is_required)
                                                             <span class="text-danger">*</span>
                                                         @endif

@@ -1,7 +1,7 @@
     <div class="container">
         @livewire('survey.survey-sidebar', ['surveyId' => $surveyId])
         <div class="dashboardMain mainSection pb-4">
-
+            @include('layouts.survey-nav-header')
             <form wire:submit.prevent="save" class="surveyForm">
                 <div class="row px-md-1">
                     <div class="col-md-12 px-md-2">
@@ -12,7 +12,7 @@
 
                                 {{-- BASIC THEMING --}}
                                 <div class="cardBox mb-3">
-                                    <h5 class="fs-6 fw-semibold mb-3">Basic Theming</h5>
+                                    <h5 class="fs-6 mb-3">Basic Theming</h5>
 
                                     {{-- Theme Selector --}}
                                     <div class="mb-4">
@@ -36,7 +36,7 @@
 
                                 {{-- FONTS --}}
                                 <div class="cardBox mb-3">
-                                    <h5 class="fs-6 fw-semibold mb-3">Fonts</h5>
+                                    <h5 class="fs-6 mb-3">Fonts</h5>
                                     <div class="row g-3">
                                         <div class="col-md-6">
                                             <label class="form-label">Font Family</label>
@@ -62,7 +62,7 @@
 
                                 {{-- HEADER & FOOTER --}}
                                 <div class="cardBox mb-3">
-                                    <h5 class="fs-6 fw-semibold mb-3">Header & Footer</h5>
+                                    <h5 class="fs-6 mb-3">Header & Footer</h5>
 
                                     <div class="mb-3">
                                         <label class="form-label">Header Content</label>
@@ -226,7 +226,7 @@
 
                                 {{-- CUSTOM SCREENS --}}
                                 <div class="cardBox mb-3">
-                                    <h5 class="fs-6 fw-semibold mb-3">Custom Screens</h5>
+                                    <h5 class="fs-6 mb-3">Custom Screens</h5>
 
                                     <div class="mb-3">
                                         <label class="form-label">Already Attempted Screen</label>
@@ -247,7 +247,7 @@
 
                                 {{-- BRANDING --}}
                                 <div class="cardBox">
-                                    <h5 class="fs-6 fw-semibold mb-3">Branding</h5>
+                                    <h5 class="fs-6 mb-3">Branding</h5>
 
                                     <div class="mb-3">
                                         <label class="form-label">Branding Text</label>
@@ -287,7 +287,7 @@
 
                             {{-- RIGHT COLUMN: PREVIEW --}}
                             <div class="col-lg-5 mb-3 px-md-2">
-                                <div class="surveyPreview position-sticky" style="top: 123px;">
+                                <div class="surveyPreview position-sticky" style="top: 69px;">
                                     <livewire:survey.survey-preview :surveyId="$surveyId" :onlyMobile="true" />
                                 </div>
                             </div>

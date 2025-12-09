@@ -1,7 +1,7 @@
     <div class="container">
         @livewire('survey.survey-sidebar', ['surveyId' => $surveyId])
         <div class="dashboardMain mainSection pb-4">
-
+            @include('layouts.survey-nav-header')
 
             @if (session()->has('message'))
                 <div class="alert alert-success">{{ session('message') }}</div>
@@ -11,23 +11,23 @@
                     <form wire:submit.prevent="save" class="surveyForm">
                         {{-- Captions --}}
                         <div class="cardBox mb-3">
-                            <h5 class="fs-6 fw-semibold mb-3">Language</h5>
+                            <h5 class="fs-6 mb-3">Language</h5>
                             <div class="cstmCheckbox mb-3">
                                 <input class="form-check-input" type="checkbox" id="multilingualToggle"
                                     wire:model="is_multilingual" wire:change="updateMultilingual"
                                     @checked($is_multilingual)>
-                                <label class="form-check-label fw-semibold ms-2" for="multilingualToggle">
+                                <label class="form-check-label" for="multilingualToggle">
                                     Enable Multilingual Survey
                                 </label>
                             </div>
 
                             @if ($is_multilingual)
                                 <div class="multilingual-settings">
-                                    <h5 class="fw-semibold mb-3 fs-6">Survey Languages</h5>
+                                    <h5 class="mb-3 fs-6">Survey Languages</h5>
 
                                     @if (count($selectedLanguages) > 0)
                                         <div class="mb-3">
-                                            <label class="form-label fw-semibold">Selected Languages:</label>
+                                            <label class="form-label">Selected Languages:</label>
                                             <div class="d-flex flex-wrap gap-2 selectedLanguage">
                                                 @foreach ($selectedLanguages as $index => $langId)
                                                     @php
@@ -49,7 +49,7 @@
 
                                     <div class="row align-items-end">
                                         <div class="col-md-3">
-                                            <label class="form-label fw-semibold">Add Language</label>
+                                            <label class="form-label">Add Language</label>
                                             <select class="form-select mb-0" wire:model="newLanguageId"
                                                 wire:change='selectLang'>
                                                 <option value="">-- Select a Language --</option>
@@ -82,7 +82,7 @@
                         <div class="row  px-md-1">
                             <div class="col-lg-6 mb-3 px-md-2">
                                 <div class="cardBox h-100">
-                                    <h5 class="fs-6 fw-semibold mb-3">Navigation & Incomplete Surveys</h5>
+                                    <h5 class="fs-6 mb-3">Navigation & Incomplete Surveys</h5>
                                     <div class="mb-3">
                                         <label class="form-label">Incomplete Survey Action</label>
                                         <select wire:model="incomplete_action" class="form-select">
@@ -101,7 +101,7 @@
                             </div>
                             <div class="col-md-6 mb-3 px-md-2">
                                 <div class="cardBox">
-                                    <h5 class="fs-6 fw-semibold mb-3">Survey Validity & Deduplication</h5>
+                                    <h5 class="fs-6 mb-3">Survey Validity & Deduplication</h5>
 
                                     <div class="mb-3">
                                         <label class="form-label">Survey Validity (Days)</label>
@@ -120,46 +120,46 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
 
-                            {{-- Social Media --}}
-                            <div class="cstmCheckbox mb-3">
-                                <input type="checkbox" class="form-check-input d-none" wire:click="showSocial"
-                                    id="socialToggle" @checked($social_enabled)>
-                                <label class="form-check-label" for="socialToggle">
-                                    Enable Social Media Push for Promoters (NPS rating 9–10)
-                                </label>
-                            </div>
+                        {{-- Social Media --}}
+                        <div class="cstmCheckbox mb-3">
+                            <input type="checkbox" class="form-check-input d-none" wire:click="showSocial"
+                                id="socialToggle" @checked($social_enabled)>
+                            <label class="form-check-label" for="socialToggle">
+                                Enable Social Media Push for Promoters (NPS rating 9–10)
+                            </label>
+                        </div>
 
-                            @if ($social_enabled)
-                                <div class="cardBox mb-4">
-                                    <div class="row g-3">
-                                        <div class="col-md-6">
-                                            <label class="form-label">LinkedIn URL</label>
-                                            <input type="url" wire:model="linkedin_url" class="form-control"
-                                                placeholder="https://linkedin.com/...">
-                                        </div>
-                                        <div class="col-md-6">
-                                            <label class="form-label">YouTube URL</label>
-                                            <input type="url" wire:model="youtube_url" class="form-control"
-                                                placeholder="https://youtube.com/...">
-                                        </div>
-                                        <div class="col-md-6">
-                                            <label class="form-label">Instagram URL</label>
-                                            <input type="url" wire:model="instagram_url" class="form-control"
-                                                placeholder="https://instagram.com/...">
-                                        </div>
-                                        <div class="col-md-6">
-                                            <label class="form-label">Google Page URL</label>
-                                            <input type="url" wire:model="google_page_url" class="form-control"
-                                                placeholder="https://g.page/...">
-                                        </div>
+                        @if ($social_enabled)
+                            <div class="cardBox mb-4">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">LinkedIn URL</label>
+                                        <input type="url" wire:model="linkedin_url" class="form-control"
+                                            placeholder="https://linkedin.com/...">
                                     </div>
-
+                                    <div class="col-md-6">
+                                        <label class="form-label">YouTube URL</label>
+                                        <input type="url" wire:model="youtube_url" class="form-control"
+                                            placeholder="https://youtube.com/...">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Instagram URL</label>
+                                        <input type="url" wire:model="instagram_url" class="form-control"
+                                            placeholder="https://instagram.com/...">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Google Page URL</label>
+                                        <input type="url" wire:model="google_page_url" class="form-control"
+                                            placeholder="https://g.page/...">
+                                    </div>
                                 </div>
-                            @endif
-                            <div class="text-center">
-                                <button type="submit" class="btn orangeBtn px-4">Save Settings</button>
+
                             </div>
+                        @endif
+                        <div class="text-center">
+                            <button type="submit" class="btn orangeBtn px-4">Save Settings</button>
                         </div>
                     </form>
                 </div>

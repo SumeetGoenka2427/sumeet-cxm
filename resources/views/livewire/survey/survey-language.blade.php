@@ -1,7 +1,7 @@
             <div class="container surveyForm">
                 @livewire('survey.survey-sidebar', ['surveyId' => $surveyId])
                 <div class="dashboardMain mainSection pb-4">
-
+@include('layouts.survey-nav-header')
                     <h2 class="fs-5 fw-semibold mb-4 text-center">Survey: {{ $survey->name }}</h2>
 
                     @if (empty($availableLanguages) || count($availableLanguages) === 0)
@@ -33,7 +33,7 @@
                                             $totalNew = $newQuestionCount + $newOptionCount;
                                         @endphp
                                         @if ($totalNew > 0)
-                                            <br><strong class="text-warning">
+                                            <br><strong class="text-warning fw-medium">
                                                 <i class="fas fa-exclamation-triangle me-1"></i>
                                                 {{ $totalNew }} new items need translation:
                                                 {{ $newQuestionCount }} questions, {{ $newOptionCount }} options
@@ -76,7 +76,7 @@
                         <div class="col-md-3 px-md-2">
                             <div class="cardBox languageFilter">
                                 <div class="card-header pb-3 bg-white border-bottom">
-                                    <h5 class="mb-0 fw-semibold fs-6">Language</h5>
+                                    <h5 class="mb-0 fs-6">Language</h5>
                                 </div>
                                 <div class="card-body p-0">
                                     <ul class="list-group list-group-flush tamplateListing">

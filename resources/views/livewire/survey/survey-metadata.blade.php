@@ -1,6 +1,7 @@
             <div class="container">
                 @livewire('survey.survey-sidebar', ['surveyId' => $surveyId])
                 <div class="dashboardMain mainSection pb-4">
+                    @include('layouts.survey-nav-header')
                     {{-- ======================== EDIT MODE ======================== --}}
                     @if (!$viewMode)
                         <form wire:submit.prevent="saveAll" class="surveyForm">
@@ -209,7 +210,7 @@
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label fw-semibold">Access Token (masked)</label>
+                                    <label class="form-label">Access Token (masked)</label>
                                     <div class="input-group">
                                         <input type="text" class="form-control" readonly
                                             value="{{ $token_masked ?? 'Not generated yet' }}">

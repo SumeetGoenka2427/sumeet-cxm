@@ -1,7 +1,7 @@
         <div class="container">
             @livewire('survey.survey-sidebar', ['surveyId' => $surveyId])
             <div class="dashboardMain mainSection pb-4">
-
+@include('layouts.survey-nav-header')
                 <div class="row px-md-1">
                     <div class="col-md-12 px-md-2">
                         <div class="cardBox p-4">
@@ -12,7 +12,7 @@
                                     <h3 class="fs-5 fw-bold mb-0">Net Promoter Score</h3>
                                 </div>
                                 <div class="col-12 col-md-4 col-lg-6 d-flex align-items-center gap-2">
-                                    <label for="question-select" class="form-label fw-semibold text-nowrap mb-0">Select
+                                    <label for="question-select" class="form-label text-nowrap mb-0">Select
                                         Question:</label>
                                     <div class="dropdown selectQuestion" id="question-select">
                                         <button class="dropdown-toggle btn btn-light w-100 text-start mb-0"
@@ -347,7 +347,7 @@
                                                     {{-- Logic Question Select --}}
                                                     <div class="col-md-6 mb-3">
                                                         <label for="logic-question-select"
-                                                            class="form-label fw-semibold">
+                                                            class="form-label">
                                                             Next Logic Question <span class="text-danger">*</span>
                                                         </label>
                                                         <select id="logic-question-select" class="form-select"
@@ -365,7 +365,7 @@
                                                     {{-- Required Select --}}
                                                     <div class="col-md-6 mb-3">
                                                         <label for="logic-required-select"
-                                                            class="form-label fw-semibold">
+                                                            class="form-label">
                                                             Required <span class="text-danger">*</span>
                                                         </label>
                                                         <select id="logic-required-select" class="form-select"

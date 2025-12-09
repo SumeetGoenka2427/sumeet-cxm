@@ -2,7 +2,7 @@
     <div class="container">
         <div class="cardBox">
             <div class="card-body">
-                <h5 class="fs-6 fw-semibold mb-3">{{ $isEdit ? 'Edit Category' : 'Add New Category' }}</h5>
+                <h5 class="fs-6 mb-3">{{ $isEdit ? 'Edit Category' : 'Add New Category' }}</h5>
 
                 <form wire:submit.prevent="save" class="row g-3 surveyForm">
                     <div class="col-md-5">
@@ -37,7 +37,7 @@
 
         <div class="cardBox mt-4">
             <div class="card-body">
-                <h5 class="fs-6 fw-semibold mb-3">Category List</h5>
+                <h5 class="fs-6 mb-3">Category List</h5>
 
                 <div>
                     <table class="table align-middle tableDivBox mb-0">

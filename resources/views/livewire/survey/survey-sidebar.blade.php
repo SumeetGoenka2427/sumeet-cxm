@@ -1,40 +1,73 @@
     <div class="sideBar bg-gray-100 rounded-lg shadow-md w-64">
-
+        <div class="d-flex gap-3 align-items-center headerleftDiv">
+            <button id="sidebarToggle" class="sidebarToggle" type="button"><i class="bi bi-list"></i></button>
+            <figure class="mb-0">
+                <img src="{{ asset('dashboard-img/logo-old.svg') }}" alt="" width="150">
+            </figure>
+        </div>
         <div id="surveySidebar" class="sideBarMenu">
             <ul class="">
-                @if (Route::is('create-survey*'))
-                    @php
-                        $questionTypes = [
-                            ['type' => 'nps', 'icon' => 'fas fa-chart-line', 'label' => 'NPS'],
-                            ['type' => 'csat', 'icon' => 'fas fa-smile', 'label' => 'CSAT'],
-                            ['type' => 'ces', 'icon' => 'fas fa-tachometer-alt', 'label' => 'CES'],
-                            ['type' => 'mcq', 'icon' => 'fas fa-list-ul', 'label' => 'MCQ'],
-                            ['type' => 'radio', 'icon' => 'fa-solid fa-square-check', 'label' => 'Checkbox'],
-                            ['type' => 'text', 'icon' => 'fas fa-align-left', 'label' => 'Text'],
-                            ['type' => 'rating', 'icon' => 'fas fa-star', 'label' => 'Rating'],
-                            ['type' => 'matrix', 'icon' => 'fas fa-th', 'label' => 'Matrix'],
-                            ['type' => 'file', 'icon' => 'fas fa-upload', 'label' => 'File Upload'],
-                            ['type' => 'datetime', 'icon' => 'fas fa-calendar-alt', 'label' => 'Date/Time'],
-                        ];
-                    @endphp
-                    <li>
-                        <a href="#subMenu" class="collapseBtn" data-bs-toggle="collapse"> <img
-                                src="{{ asset('dashboard-img/icon12.svg') }}" alt="">Add Question</a>
-                        <ul class="accordion-collapse collapse" id="subMenu">
-                            @foreach ($questionTypes as $q)
-                                <li class="list-group-item d-flex justify-content-between align-items-center draggable-question"
-                                    draggable="true" data-type="{{ $q['type'] }}">
-
-                                    <button type="button" class="btn "
-                                        wire:click="$dispatch('add-question', { data: '{{ $q['type'] }}' })">
-                                        <i class="{{ $q['icon'] }}"></i> {{ $q['label'] }}
-                                    </button>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </li>
-                @endif
                 <li class="d-flex align-items-center gap-2 navbar-vertical-divider my-2">
+                    <span class="fs-8 fw-medium">Survey Creation</span>
+                    <span class="w-100">
+                        <hr class="my-0" />
+                    </span>
+                </li>
+                <li> <a href="{{ route('surveyList') }}"
+                        class="{{ Route::is('surveyList') ? 'active' : '' }}"><span>List</span></a></li>
+                <li> <a href="#surveySubmenu" class="collapseBtn"data-bs-toggle="collapse"><span>Create
+                            Survey</span></a>
+                    <ul id="surveySubmenu" class="accordion-collapse collapse">
+                        <li> <a href=""><span>Definition</span></a>
+                        <li> <a href=""><span>Questions</span></a>
+                        <li> <a href=""><span>Appearance</span></a>
+                        <li> <a href=""><span>Settings</span></a>
+                        <li> <a href=""><span>Language</span></a>
+                        <li> <a href=""><span>Logis</span></a>
+                        <li> <a href=""><span>Metadata</span></a>
+                    </ul>
+                </li>
+                <li class="d-flex align-items-center gap-2 navbar-vertical-divider my-2">
+                    <span class="fs-8 fw-medium">Dashboard</span>
+                    <span class="w-100">
+                        <hr class="my-0" />
+                    </span>
+                </li>
+                <li> <a href="{{ route('summary.dashboard') }}"><span>Home</span></a></li>
+                <li> <a href=""><span>Geo Insights</span></a></li>
+                <li> <a href="#dasboardSubmenu" class="collapseBtn"data-bs-toggle="collapse"><span>Analysis</span></a>
+                    <ul id="dasboardSubmenu" class="accordion-collapse collapse">
+                        <li> <a href=""><span>Sentiment & Categories</span></a>
+                        <li> <a href=""><span> NPS Search </span></a>
+                        <li> <a href=""><span>State Wise NPS</span></a>
+                        <li> <a href=""><span>Crosstab Analysis</span></a>
+                        <li> <a href=""><span>Google Reviews</span></a>
+                        <li> <a href=""><span>Keyword Tree</span></a>
+
+                    </ul>
+                </li>
+                <li> <a href=""><span>Narratives</span></a></li>
+                <li> <a href=""><span>AI Analyzer</span></a></li>
+                <li> <a href=""><span>Social VOC</span></a></li>
+                <li class="d-flex align-items-center gap-2 navbar-vertical-divider my-2">
+                    <span class="fs-8 fw-medium">Survey Response</span>
+                    <span class="w-100">
+                        <hr class="my-0" />
+                    </span>
+                </li>
+                <li> <a href=""><span>Response Data</span></a></li>
+                <li> <a href=""><span>Alerts</span></a></li>
+                <li class="d-flex align-items-center gap-2 navbar-vertical-divider my-2">
+                    <span class="fs-8 fw-medium">Access Management</span>
+                    <span class="w-100">
+                        <hr class="my-0" />
+                    </span>
+                </li>
+                <li> <a href=""><span>Users</span></a></li>
+                <li> <a href=""><span>Add User</span></a></li>                
+
+
+                {{-- <li class="d-flex align-items-center gap-2 navbar-vertical-divider my-2">
                     <span class="fs-8 fw-medium">Setting</span>
                     <span class="w-100">
                         <hr class="my-0" />
@@ -48,7 +81,7 @@
                         'survey-language',
                         'survey-metadata'))
                     @include('layouts.survey-nav', ['surveyId' => request()->route('surveyId')])
-                @endif
+                @endif --}}
             </ul>
 
 
