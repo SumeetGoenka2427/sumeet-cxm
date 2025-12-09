@@ -12,6 +12,7 @@ class SurveyQuestionLogic extends Model
         'survey_id',
         'question_id',
         'trigger_option',
+        'terminate',
         'next_question_id',
         'is_required',
     ];

@@ -4,14 +4,15 @@
         @if (!$onlyMobile)
             <div class="d-flex justify-content-end align-items-center mb-3">
                 <div class="device-controls text-center d-flex align-items-center">
-                     <div class="pageViewSelect me-3">
-                            <select class="form-select">
-                                <option value="">Single Page</option>
-                                <option value="">Single Page</option>
-                            </select>
-                        </div>
+                    <div class="pageViewSelect me-3">
+                        <select class="form-select" wire:model="surveyPageType" wire:change="updateSurveyPageType">
+                            <option value="single">Single Page</option>
+                            <option value="multi">Multi Page</option>
+                        </select>
+
+                    </div>
                     <div class="btn-group" role="group">
-                       
+
                         <button type="button" class="deviceBtn {{ $previewDevice === 'mobile' ? 'active' : '' }}"
                             wire:click="setPreviewDevice('mobile')" title="Mobile View (375px)">
                             <i class="fa-solid fa-mobile-screen-button"></i>

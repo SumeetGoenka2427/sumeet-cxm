@@ -23,6 +23,7 @@ class SurveyPreview extends Component
     public $selectedTemplate = 'default';
     public string $selectedLanguage = 'en';
     public $showQuestions = false;
+    public $hasLogic = false;
 
     public $previewDevice = 'mobile';
     public $previewWidth = '100%';
@@ -32,8 +33,10 @@ class SurveyPreview extends Component
     public $infoFieldsData;
     public $userInfo = [];
     public $theme;
+    public $allSimpleQuestions;
     public  $onlyMobile = false;
     public  $onlyLanguage = null;
+    public  $surveyPageType = 'single';
 
     protected $listeners = ['refreshPreview' => 'reloadPreview'];
 
@@ -146,6 +149,7 @@ class SurveyPreview extends Component
             }
         }
 
+
         $savedTranslations = SurveyQuestionsLanguage::where('survey_id', $this->survey_id)
             ->get()
             ->groupBy('language_code');
@@ -227,6 +231,27 @@ class SurveyPreview extends Component
         $this->currentQuestions = $allQuestions;
         $this->currentQuestionIndex = 0;
         $this->completed = false;
+        $this->hasLogic = SurveyQuestionLogic::where('survey_id', $this->survey_id)->exists();
+
+        if (!$this->hasLogic && $this->surveyPageType == 'single') {
+            $this->allSimpleQuestions = $allQuestions;
+            $this->selectedTemplate = 'survey-preivew-simple';
+        } else {
+            $this->surveyPageType = 'multi';
+        }
+    }
+    public function updateSurveyPageType()
+    {
+        if ($this->surveyPageType == 'single') {
+            if ($this->hasLogic) {
+                return $this->js("toastr.error('Cannot change mode — logic is enabled in this survey.')");
+            }
+            $this->selectedTemplate = 'survey-preivew-simple';
+        } else {
+            $this->selectedTemplate = 'default';
+        }
+        // dd($this->selectedTemplate);
+        $this->loadQuestions();
     }
 
     public function saveUserInfo()
@@ -249,7 +274,7 @@ class SurveyPreview extends Component
 
     public function nextQuestion($answer = null)
     {
-        // dd(1);
+        // dd($answer);
         if ($this->completed) {
             return;
         }
@@ -311,13 +336,131 @@ class SurveyPreview extends Component
         $jumped = false;
         if ($currentQuestion['type'] === 'nps') {
             $jumped = $this->handleNpsJump($currentQuestion, $answer);
+        } elseif ($currentQuestion['type'] === 'csat') {
+            $jumped = $this->handleCsatJump($currentQuestion, $answer);
+        } elseif ($currentQuestion['type'] === 'ces') {
+            $jumped = $this->handleCesJump($currentQuestion, $answer);
         } elseif ($currentQuestion['type'] === 'radio' && $currentQuestion['nextJumpQuestion']) {
             $jumped = $this->handleRadioJump($currentQuestion, $answer);
         }
 
+
         if (!$jumped) {
             $this->moveToNextQuestion();
         }
+    }
+    protected function handleCsatJump($currentQuestion, $answer)
+    {
+        $scale = $currentQuestion['scale']; // 3 or 5
+        $segment = null;
+
+        // CSAT 1–5
+        if ($scale == 5) {
+            if ($answer >= 1 && $answer <= 2) $segment = 'Negative';
+            elseif ($answer == 3) $segment = 'Neutral';
+            elseif ($answer >= 4 && $answer <= 5) $segment = 'Positive';
+        }
+
+        // CSAT 1–3
+        elseif ($scale == 3) {
+            if ($answer == 1) $segment = 'Negative';
+            elseif ($answer == 2) $segment = 'Neutral';
+            elseif ($answer == 3) $segment = 'Positive';
+        }
+        // dd($answer);
+        if (!$segment || empty($currentQuestion['nextJumpQuestion'])) {
+            return false;
+        }
+
+        $surveyLogic = $currentQuestion['nextJumpQuestion'];
+
+        $matchingLogic = $surveyLogic->firstWhere('trigger_option', $segment);
+
+        if (!$matchingLogic) {
+            return false;
+        }
+
+        // TERMINATE
+        if (!empty($matchingLogic->terminate) && $matchingLogic->terminate == 1) {
+            $this->completed = true;
+            return true;
+        }
+
+        $nextQuestionId = $matchingLogic->next_question_id;
+
+        if (!$nextQuestionId) return false;
+
+        $targetIndex = collect($this->currentQuestions)->search(
+            fn($q) => $q['id'] === $nextQuestionId
+        );
+
+        if ($targetIndex !== false) {
+            $this->currentQuestionIndex = $targetIndex;
+            return true;
+        }
+
+        $this->completed = true;
+        return true;
+    }
+    protected function handleCesJump($currentQuestion, $answer)
+    {
+        $scale = $currentQuestion['scale']; // 7, 5 or 3
+        $segment = null;
+
+        // CES 1–7
+        if ($scale == 7) {
+            if ($answer >= 1 && $answer <= 3) $segment = 'Negative';
+            elseif ($answer == 4) $segment = 'Neutral';
+            elseif ($answer >= 5 && $answer <= 7) $segment = 'Positive';
+        }
+
+        // CES 1–5 → same as CSAT 5 point
+        elseif ($scale == 5) {
+            if ($answer >= 1 && $answer <= 2) $segment = 'Negative';
+            elseif ($answer == 3) $segment = 'Neutral';
+            elseif ($answer >= 4 && $answer <= 5) $segment = 'Positive';
+        }
+
+        // CES 1–3 → same as CSAT 3 point
+        elseif ($scale == 3) {
+            if ($answer == 1) $segment = 'Negative';
+            elseif ($answer == 2) $segment = 'Neutral';
+            elseif ($answer == 3) $segment = 'Positive';
+        }
+
+        if (!$segment || empty($currentQuestion['nextJumpQuestion'])) {
+            return false;
+        }
+
+        $surveyLogic = $currentQuestion['nextJumpQuestion'];
+
+        $matchingLogic = $surveyLogic->firstWhere('trigger_option', $segment);
+
+        if (!$matchingLogic) {
+            return false;
+        }
+
+        // TERMINATE
+        if (!empty($matchingLogic->terminate) && $matchingLogic->terminate == 1) {
+            $this->completed = true;
+            return true;
+        }
+
+        $nextQuestionId = $matchingLogic->next_question_id;
+
+        if (!$nextQuestionId) return false;
+
+        $targetIndex = collect($this->currentQuestions)->search(
+            fn($q) => $q['id'] === $nextQuestionId
+        );
+
+        if ($targetIndex !== false) {
+            $this->currentQuestionIndex = $targetIndex;
+            return true;
+        }
+
+        $this->completed = true;
+        return true;
     }
 
     protected function handleNpsJump($currentQuestion, $answer)
@@ -339,6 +482,7 @@ class SurveyPreview extends Component
         }
 
         $matchingLogic = null;
+
         if ($surveyLogic instanceof \Illuminate\Support\Collection) {
             $matchingLogic = $surveyLogic->firstWhere('trigger_option', $segment);
         } elseif (is_array($surveyLogic)) {
@@ -354,15 +498,24 @@ class SurveyPreview extends Component
             return false;
         }
 
-        $nextQuestionId = is_array($matchingLogic) ? ($matchingLogic['next_question_id'] ?? null) : $matchingLogic->next_question_id;
+        // >>>>>>>>>>>>>>> TERMINATE SURVEY <<<<<<<<<<<<<<<
+        if (!empty($matchingLogic->terminate) && $matchingLogic->terminate == 1) {
+            $this->completed = true;
+            return true;
+        }
+        // >>>>>>>>>>>>>>> END TERMINATE <<<<<<<<<<<<<<<
+
+        $nextQuestionId = is_array($matchingLogic)
+            ? ($matchingLogic['next_question_id'] ?? null)
+            : $matchingLogic->next_question_id;
 
         if (!$nextQuestionId) {
             return false;
         }
 
-        $targetIndex = collect($this->currentQuestions)->search(function ($q) use ($nextQuestionId) {
-            return $q['id'] === $nextQuestionId;
-        });
+        $targetIndex = collect($this->currentQuestions)->search(
+            fn($q) => $q['id'] === $nextQuestionId
+        );
 
         if ($targetIndex !== false) {
             $this->currentQuestionIndex = $targetIndex;
@@ -425,7 +578,6 @@ class SurveyPreview extends Component
             $this->completed = true;
         }
     }
-
     public function render()
     {
         return view('livewire.survey.survey-preview', [

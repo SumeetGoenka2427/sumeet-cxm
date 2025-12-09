@@ -8,7 +8,7 @@
         <li class="list-unstyled mb-2">
             <div class="cardBox option-card p-3" onclick="toggleChildren(this)">
                 <div><strong>When:</strong> {{ $logic->option->option ?? $logic->trigger_option }}</div>
-                <div><strong>Next:</strong> {{ $logic->nextQuestion->question ?? 'End of flow' }}</div>
+                <div><strong>Next:</strong> {{ $logic->nextQuestion->question ?? 'Terminate' }}</div>
 
                 @if ($logic->is_required)
                     <span class="badge bg-success mt-1">Required</span>

@@ -11,8 +11,10 @@ use Livewire\Component;
 class AddLogic extends Component
 {
     public $surveyId;
+    public $terminate = 'off';
     public $questionIndex = [];
     public $logicQuestion = false;
+    public $logicTerminateQuestion = false;
     public $currentQuestion;
     public $selectedQuestion = null;
     public $options = null;
@@ -29,9 +31,12 @@ class AddLogic extends Component
     public $tableLightQuestion = null;
     public $logicQuestions = [];
     public array $selectedRatingGroups = [];
+    public $selectedQuestionId = null;
 
     // Add All functionality
     public $addAllChecked = false;
+    public $closeSkip = false;
+    public $terminateSurvey = false;
     public $addAllLogicQuestion = false;
     public $selectedAllLogicQuestion = null;
     public $selectAllRequired = null;
@@ -46,6 +51,8 @@ class AddLogic extends Component
             ->get();
         if ($this->questions->isNotEmpty()) {
             $this->currentQuestion = $this->questions->first();
+            $this->selectedQuestionId =  $this->currentQuestion->id;
+            $this->selectedQuestionText =  $this->currentQuestion->question;
             if (in_array($this->currentQuestion->type, ['radio', 'mcq'])) {
                 $this->options = Option::where('question_id', $this->currentQuestion->id)->get();
             }
@@ -72,38 +79,127 @@ class AddLogic extends Component
     public function loadQuestion($id)
     {
         $this->resetLogicState();
-        $this->reset(['selectedOptionText', 'selectRequired']);
+        $this->reset([
+            'selectedOptionText',
+            'selectedOptionId',
+            'selectRequired',
+            'selectedLogicQuestion',
+            'selectedRatingGroups',
+            'terminate',
+        ]);
 
         $question = Question::find($id);
+
         $this->currentQuestion = $question;
         $this->selectedQuestionText = $question->question;
-        $this->options = Option::where('question_id', $question->id)->get();
+
+        if (in_array($question->type, ['radio', 'mcq'])) {
+            $this->options = Option::where('question_id', $question->id)->get();
+        } else {
+            $this->options = null;
+        }
 
         $this->loadLogicQuestionList();
         $this->loadLogicData();
         $this->loadTable();
     }
 
+    protected function loadOptionLogic($triggerOption)
+    {
+        $logic = SurveyQuestionLogic::where('survey_id', $this->surveyId)
+            ->where('question_id', $this->currentQuestion->id)
+            ->where('trigger_option', $triggerOption)
+            ->first();
+
+        // UI must always open when CLICK any option
+        $this->logicQuestion = true;
+        $this->logicTerminateQuestion = true;
+        $this->terminateSurvey = true;
+        $this->closeSkip = false;
+
+        if ($logic) {
+            // Prefill values
+            $this->terminate = $logic->terminate ? 'on' : 'off';
+            $this->selectedLogicQuestion = $logic->next_question_id;
+            $this->selectRequired = $logic->is_required;
+        } else {
+            // Blank when no logic exists
+            $this->terminate = 'off';
+            $this->selectedLogicQuestion = null;
+            $this->selectRequired = null;
+        }
+
+        // Update dropdown using JS
+        $this->dispatch('logicUpdated', [
+            'selectedLogicQuestion' => $this->selectedLogicQuestion,
+            'terminate'             => $this->terminate,
+            'required'              => $this->selectRequired,
+        ]);
+    }
+
+    protected function resetOptionState()
+    {
+        $this->selectedOptionId = null;
+        $this->selectedOptionText = null;
+        $this->selectedLogicQuestion = null;
+        $this->selectRequired = null;
+        $this->terminate = 'off';
+
+        $this->logicQuestion = true;
+        $this->logicTerminateQuestion = true;
+        $this->terminateSurvey = true;
+
+        $this->closeSkip = false;
+    }
+
+
+
     public function selectOptionAndLoadLogic($optionId, $optionText, $type)
     {
-        // Reset Add All mode when individual option is selected
+        // Step 1: Clean previous UI state
         $this->resetAddAllState();
 
+        // Step 2: Set current selection
         $this->selectedOptionId = $optionId;
         $this->selectedOptionText = $optionText;
         $this->selectedQuestionType = $type;
-        $this->loadLogicQuestion($optionText, $type);
+        $this->currentQuestion->type = $type;
+
+        // Step 3: Load logic based on current option
+        $this->loadOptionLogic($optionId);
+
+        // Step 4: Force UI update
+        $this->dispatch('$refresh');
     }
+
 
     public function selectNpsOptionAndLoadLogic($optionText, $type)
     {
-        // Reset Add All mode when individual NPS option is selected
+
         $this->resetAddAllState();
 
+        $this->selectedOptionId = null;
         $this->selectedOptionText = $optionText;
         $this->selectedQuestionType = $type;
-        $this->loadLogicQuestion($optionText, $type);
+        $this->currentQuestion->type = $type;
+
+        $this->loadOptionLogic($optionText);
     }
+    public function selectRatingGroup($values, $label, $type)
+    {
+        if (in_array($label, $this->selectedRatingGroups)) {
+            $this->selectedRatingGroups = array_diff($this->selectedRatingGroups, [$label]);
+        } else {
+            $this->selectedRatingGroups[] = $label;
+        }
+
+        $this->selectedOptionText = $label;
+        $this->currentQuestion->type = $type;
+
+        $this->resetAddAllState();
+        $this->loadOptionLogic($label);
+    }
+
 
     public function loadLogicQuestionList()
     {
@@ -130,13 +226,16 @@ class AddLogic extends Component
             ? $this->selectedOptionId
             : $this->selectedOptionText;
 
-        SurveyQuestionLogic::create(
+        SurveyQuestionLogic::updateOrCreate(
             [
-                'survey_id' => $this->surveyId,
-                'question_id' => $this->currentQuestion->id,
+                'survey_id'     => $this->surveyId,
+                'question_id'   => $this->currentQuestion->id,
                 'trigger_option' => $option,
+            ],
+            [
                 'next_question_id' => $this->selectedLogicQuestion,
-                'is_required' => $this->selectRequired,
+                'is_required'      => $this->selectRequired ? 1 : 0,
+                'terminate'        => 0,
             ]
         );
 
@@ -145,6 +244,7 @@ class AddLogic extends Component
         $this->loadTable();
         $this->resetLogicState();
     }
+
 
     public function resetLogicState()
     {
@@ -163,28 +263,13 @@ class AddLogic extends Component
             // Reuse existing logic question loading method
             $this->loadLogicQuestion();
             $this->addAllLogicQuestion = true;
+            $this->terminateSurvey = true;
             $this->logicQuestion = false; // Disable individual logic
         } else {
             $this->resetAddAllState();
         }
     }
 
-    /**
-     * Submit logic for all options
-     */
-
-    public function selectRatingGroup($values, $label, $type)
-    {
-        if (in_array($label, $this->selectedRatingGroups)) {
-            $this->selectedRatingGroups = array_diff($this->selectedRatingGroups, [$label]);
-        } else {
-            $this->selectedRatingGroups[] = $label;
-        }
-
-        $this->selectedOptionText = $label;
-        $this->currentQuestion->type = $type;
-        $this->logicQuestion = true;
-    }
 
     public function submitAddAllLogic()
     {
@@ -256,6 +341,39 @@ class AddLogic extends Component
         $this->loadTable();
         $this->resetAddAllState();
     }
+    public function disableSkip()
+    {
+        $this->closeSkip = true;
+    }
+    public function disableTerminate()
+    {
+        $this->closeSkip = false;
+        $this->terminateSurvey = false;
+        $this->logicTerminateQuestion = false;
+    }
+    public function saveTerminateLogic()
+    {
+        $option = in_array($this->currentQuestion->type, ['radio', 'mcq'])
+            ? $this->selectedOptionId
+            : $this->selectedOptionText;
+
+        SurveyQuestionLogic::updateOrCreate(
+            [
+                'survey_id'     => $this->surveyId,
+                'question_id'   => $this->currentQuestion->id,
+                'trigger_option' => $option,
+            ],
+            [
+                'next_question_id' => null,
+                'terminate'        => $this->terminate == 'on' ? 1 : 0,
+                'is_required'      => 0,
+            ]
+        );
+
+        $this->js("toastr.success('Terminate logic saved successfully.')");
+        $this->loadTable();
+        $this->resetLogicState();
+    }
 
 
     /**
@@ -265,9 +383,16 @@ class AddLogic extends Component
     {
         $this->addAllChecked = false;
         $this->addAllLogicQuestion = false;
+
+        // 🚫 DO NOT RESET THESE THREE FLAGS ANYMORE
+        // $this->logicQuestion = false;
+        // $this->logicTerminateQuestion = false;
+        // $this->terminateSurvey = false;
+
         $this->selectedAllLogicQuestion = null;
         $this->selectAllRequired = null;
     }
+
 
     protected $listeners = [
         'deleteConfirmed' => 'deleteLogic'

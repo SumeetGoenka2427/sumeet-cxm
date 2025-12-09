@@ -18,7 +18,6 @@
                                         data-bs-toggle="dropdown" aria-expanded="false">
                                         {{ $selectedQuestionText ?? 'Select Question' }}
                                     </button>
-
                                     <ul class="dropdown-menu w-100">
                                         @if (!empty($questions) && $questions->count())
                                             @foreach ($questions as $q)
@@ -305,9 +304,52 @@
                                 </div>
                             @endif
                         </div>
+                        @if ($logicTerminateQuestion || $terminateSurvey)
+                            <div class="row justify-content-center">
+                                <div class="col-12 col-lg-12">
+                                    <div
+                                        class="bg-seondary surveyForm rounded  mb-4 p-3 logic-card-enter
+                                            {{ $terminateSurvey ? 'border-info' : 'border-secondary' }}">
 
+                                        <div class="card-header mb-3">
+                                            <h6 class="mb-0 fw-semibold fs-7">
+                                                <i class="fas fa-ban me-2"></i> Terminate Survey
+                                            </h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="alert alert-warning fs-8 py-2">
+                                                <i class="fas fa-info-circle me-2"></i>
+                                                If this option is selected, the survey will stop immediately.
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label fw-semibold">Terminate Survey</label>
+                                                <div class="d-flex gap-4">
+                                                    <select id="terminate-select"
+                                                        wire:key="logic-select-{{ microtime(true) . '--' . mt_rand() }}"
+                                                        class="form-select" wire:model="terminate"
+                                                        wire:change="disableSkip">
+                                                        <option value="off">Off</option>
+                                                        <option value="on">On</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="d-flex justify-content-end gap-2">
+
+                                                <button type="button" class="btn orangeBtn btn-sm px-4"
+                                                    wire:click="saveTerminateLogic">
+                                                    Save
+                                                </button>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
                         {{-- Logic Section --}}
-                        @if ($logicQuestion === true || $addAllLogicQuestion === true)
+                        @if (($logicQuestion || $addAllLogicQuestion) && !$closeSkip)
                             <div class="row justify-content-center">
                                 <div class="col-12 col-lg-12">
                                     <div
@@ -345,8 +387,11 @@
                                                     <label for="logic-question-select" class="form-label fw-semibold">
                                                         Next Logic Question <span class="text-danger">*</span>
                                                     </label>
-                                                    <select id="logic-question-select" class="form-select"
-                                                        wire:model="{{ $addAllLogicQuestion ? 'selectedAllLogicQuestion' : 'selectedLogicQuestion' }}">
+                                                    <select id="logic-question-select"
+                                                        wire:key="logic-select-{{ microtime(true) . '-' . mt_rand() }}"
+                                                        class="form-select"
+                                                        wire:model="{{ $addAllLogicQuestion ? 'selectedAllLogicQuestion' : 'selectedLogicQuestion' }}"
+                                                        wire:change="disableTerminate">
                                                         <option value="">-- Please select a question --</option>
                                                         @foreach ($nextQuestionsListing as $q)
                                                             <option value="{{ $q->id }}">
@@ -362,6 +407,7 @@
                                                         Required <span class="text-danger">*</span>
                                                     </label>
                                                     <select id="logic-required-select" class="form-select"
+                                                        wire:key="logic-select-{{ microtime(true) . '---' . mt_rand() }}"
                                                         wire:model="{{ $addAllLogicQuestion ? 'selectAllRequired' : 'selectRequired' }}">
                                                         <option value="">-- Please select --</option>
                                                         <option value="1">Yes</option>
@@ -398,6 +444,7 @@
                                 </div>
                             </div>
                         @endif
+
 
                         <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
                             <h3 class="fs-6 fw-bold m-0">Logic Questions Listing</h3>
@@ -492,4 +539,37 @@
             }
         }
     </script>
+    <script>
+        document.addEventListener('livewire:init', () => {
+            document.addEventListener('logicUpdated', (e) => {
+                const comp = document.querySelector('[wire\\:id]');
+                if (!comp) return;
+
+                const lw = Livewire.find(comp.getAttribute('wire:id'));
+
+                const terminateSelect = document.querySelector('#terminate-select');
+                const nextLogicSelect = document.querySelector('#logic-question-select');
+                const requiredSelect = document.querySelector('#logic-required-select');
+
+                // TERMINATE
+                if (terminateSelect) {
+                    terminateSelect.value = e.detail.terminate ?? 'off';
+                    lw.$set('terminate', e.detail.terminate);
+                }
+
+                // NEXT QUESTION
+                if (nextLogicSelect) {
+                    nextLogicSelect.value = e.detail.selectedLogicQuestion ?? '';
+                    lw.$set('selectedLogicQuestion', e.detail.selectedLogicQuestion);
+                }
+
+                // REQUIRED
+                if (requiredSelect) {
+                    requiredSelect.value = e.detail.required ?? '';
+                    lw.$set('selectRequired', e.detail.required);
+                }
+            });
+        });
+    </script>
+
 </div>
