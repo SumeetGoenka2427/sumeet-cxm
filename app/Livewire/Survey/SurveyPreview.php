@@ -232,6 +232,7 @@ class SurveyPreview extends Component
         $this->currentQuestionIndex = 0;
         $this->completed = false;
         $this->hasLogic = SurveyQuestionLogic::where('survey_id', $this->survey_id)->exists();
+        $selectedPageType = $this->theme->survey_page ?? 'multi';
 
         if (!$this->hasLogic && $this->surveyPageType == 'single') {
             $this->allSimpleQuestions = $allQuestions;
