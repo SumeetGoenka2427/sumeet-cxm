@@ -21,7 +21,7 @@ class SurveySidebar extends Component
     public $surveyIdForModal;
     public $selectedPageNumber;
 
-    public function mount($surveyId)
+    public function mount($surveyId = null)
     {
         $this->surveyId = $surveyId;
         $this->loadSurveyPages();
@@ -63,9 +63,9 @@ class SurveySidebar extends Component
         $this->questionTypeToAdd = $type;
 
         // if ($this->firstPageQuestion) {
-            $page = $this->allPages->firstWhere('page_number', $this->pageNumber) ?? $this->allPages->last();
-            $this->dispatch('question-added', type: $this->questionTypeToAdd, page: $page);
-            return;
+        $page = $this->allPages->firstWhere('page_number', $this->pageNumber) ?? $this->allPages->last();
+        $this->dispatch('question-added', type: $this->questionTypeToAdd, page: $page);
+        return;
         // }
 
         // if (!$this->showModal) {

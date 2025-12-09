@@ -1,5 +1,5 @@
 <div class="container ">
-    @livewire('survey.survey-sidebar', ['surveyId' => $surveyId])
+    @livewire('survey.survey-sidebar')
     <div class=" mainSection surveyListPage">
         @include('layouts.survey-nav-header')
         <!-- Header -->

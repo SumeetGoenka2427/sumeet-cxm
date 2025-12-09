@@ -34,10 +34,7 @@ class SurveyList extends Component
         'perPage' => ['except' => 10],
     ];
 
-    public function mount()
-    {
-        // Initialization if needed
-    }
+    public function mount() {}
 
     public function updatingSearch()
     {
@@ -243,7 +240,6 @@ class SurveyList extends Component
             ->latest();
 
         $surveys = $query->paginate($this->perPage);
-
         return view('livewire.survey.survey-list', compact('surveys'));
     }
 }
