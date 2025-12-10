@@ -1,9 +1,9 @@
-<div class="dashboardMain mainSection bg-light pb-4 ps-0">
+<div class="dashboardMain mainSection pb-4 ps-0">
     <div class="container">
 
         <!-- Form Card -->
         <div class="cardBox mb-4">
-            <h5 class="fs-6 fw-semibold mb-3">{{ $edit_id ? 'Edit Template' : 'Add New Template' }}</h5>
+            <h5 class="fs-6 mb-3">{{ $edit_id ? 'Edit Template' : 'Add New Template' }}</h5>
 
             <form wire:submit.prevent="saveTemplate" class="row g-3 surveyForm">
                 <div class="col-md-6">
@@ -48,7 +48,7 @@
 
         <!-- Listing Card -->
         <div class="cardBox">
-            <h5 class="fs-6 fw-semibold mb-3">Template List</h5>
+            <h5 class="fs-6 mb-3">Template List</h5>
             <table class="table align-middle tableDivBox mb-0">
                 <thead class="table-light">
                     <tr>

@@ -12,6 +12,8 @@
 
     <div class="mainSurvey">
         <div class="container-fluid">
+            @livewire('survey.survey-sidebar', ['surveyId' => $surveyId])
+
             @if (!$showQuestions)
                 <h2 class="text-xl fw-medium mb-4 fs-5">Start Survey</h2>
                 <form wire:submit.prevent="startSurvey">
@@ -21,7 +23,7 @@
 
                             @foreach ($infoFieldsData as $index => $field)
                                 <div class="mb-3">
-                                    <label class="form-label fw-semibold">
+                                    <label class="form-label">
                                         {{ $field->label }}
                                         @if ($field->is_required)
                                             <span class="text-danger">*</span>
@@ -59,7 +61,7 @@
 
                                             @if ($otpVerificationField)
                                                 <div class="mt-3">
-                                                    <label class="form-label fw-semibold">OTP
+                                                    <label class="form-label">OTP
                                                         @if ($field->is_required)
                                                             <span class="text-danger">*</span>
                                                         @endif

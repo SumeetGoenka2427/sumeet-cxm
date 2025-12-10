@@ -1,4 +1,4 @@
-<div class="dashboardMain mainSection bg-light ps-0">
+<div class="dashboardMain mainSection ps-0">
     <div class="container-fluid">
         <div class="row g-4">
             {{-- Left Sidebar: Categories --}}
@@ -6,7 +6,7 @@
                 <div class="cardBox tamplateCategories">
                     <div
                         class="card-header pb-3 mb-3 bg-white border-bottom d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0 fw-semibold fs-6">Categories</h5>
+                        <h5 class="mb-0 fs-6">Categories</h5>
                         <a href="{{ route('surveyList') }}"
                             class="fs-8 d-flex align-items-center gap-2 text-black fw-semibold">
                             <i class="fa-solid fa-arrow-left backIconDiv"></i>

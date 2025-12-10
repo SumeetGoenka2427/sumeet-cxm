@@ -9,7 +9,7 @@
                     <h4 class="font-bold mb-2">Details</h4>
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Company Name <span
+                            <label class="form-label">Company Name <span
                                     class="text-danger">*</span></label>
                             <input type="text" class="form-control" placeholder="Enter Company Name"
                                 wire:model.lazy="companyName">
@@ -19,7 +19,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Contact Number <span
+                            <label class="form-label">Contact Number <span
                                     class="text-danger">*</span></label>
                             <input type="number" class="form-control" placeholder="Enter Contact Number"
                                 wire:model.lazy="contactNumber">
@@ -29,7 +29,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Company Email <span
+                            <label class="form-label">Company Email <span
                                     class="text-danger">*</span></label>
                             <input type="email" class="form-control" placeholder="Enter Company Email"
                                 wire:model.lazy="companyEmail">
@@ -39,7 +39,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Company Logo</label>
+                            <label class="form-label">Company Logo</label>
                             <input type="file" class="form-control" wire:model="companyLogo">
 
                             @if ($companyLogo)
@@ -62,7 +62,7 @@
                         <h4 class="font-bold mb-2">Theme</h4>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Header Background Color</label>
+                            <label class="form-label">Header Background Color</label>
                             <div class="d-flex align-items-center">
                                 <input type="color" class="form-control form-control-color me-2"
                                     wire:model="header_bg_color">
@@ -74,7 +74,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Header Border Color</label>
+                            <label class="form-label">Header Border Color</label>
                             <div class="d-flex align-items-center">
                                 <input type="color" class="form-control form-control-color me-2"
                                     wire:model.live="header_border_color">
@@ -87,7 +87,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Footer Background Color</label>
+                            <label class="form-label">Footer Background Color</label>
                             <div class="d-flex align-items-center">
                                 <input type="color" class="form-control form-control-color me-2"
                                     wire:model.live="footer_color">
@@ -101,7 +101,7 @@
 
                         <h4 class="font-bold mb-2">Social Media</h4>
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">LinkedIn </label>
+                            <label class="form-label">LinkedIn </label>
                             <input type="text" class="form-control" placeholder="Enter LinkedIn URL"
                                 wire:model.lazy="linkedin">
                             @error('linkedin')
@@ -110,7 +110,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Facebook </label>
+                            <label class="form-label">Facebook </label>
                             <input type="text" class="form-control" placeholder="Enter Facebook URL"
                                 wire:model.lazy="facebook">
                             @error('facebook')
@@ -119,7 +119,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">X (Twitter) </label>
+                            <label class="form-label">X (Twitter) </label>
                             <input type="text" class="form-control" placeholder="Enter X/Twitter URL"
                                 wire:model.lazy="x">
                             @error('x')
@@ -128,7 +128,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Instagram </label>
+                            <label class="form-label">Instagram </label>
                             <input type="text" class="form-control" placeholder="Enter Instagram URL"
                                 wire:model.lazy="instagram">
                             @error('instagram')
@@ -136,7 +136,7 @@
                             @enderror
                         </div>
                         <div class="col-md-12">
-                            <label class="form-label fw-semibold">Other Details</label>
+                            <label class="form-label">Other Details</label>
                             <textarea class="form-control" rows="3" placeholder="Enter any additional information"
                                 wire:model.lazy="otherDetails"></textarea>
                             @error('otherDetails')
@@ -147,7 +147,7 @@
 
                         <h4 class="font-bold mb-2">Survey Settings</h4>
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Survey Type</label>
+                            <label class="form-label">Survey Type</label>
                             <select class="form-control" wire:model.lazy="survey_type">
                                 <option value="excel">Excel Based</option>
                                 <option value="qr">QR Based</option>
@@ -173,7 +173,7 @@
                                     <!-- Selected Languages Display -->
                                     @if (count($selectedLanguages) > 0)
                                         <div class="mb-3">
-                                            <label class="form-label fw-semibold">Selected Languages:</label>
+                                            <label class="form-label">Selected Languages:</label>
                                             <div class="d-flex flex-wrap gap-2">
                                                 @foreach ($selectedLanguages as $index => $langId)
                                                     @php
@@ -196,7 +196,7 @@
                                     <!-- Language Selection Form -->
                                     <div class="row g-3 align-items-end">
                                         <div class="col-md-3">
-                                            <label class="form-label fw-semibold">Add Language</label>
+                                            <label class="form-label ">Add Language</label>
                                             <select class="form-select" wire:model="newLanguageId"
                                                 wire:change='selectLang'>
                                                 <option value="">-- Select a Language --</option>

@@ -22,7 +22,7 @@
 
                                         <!-- Label -->
                                         <div class="mb-3">
-                                            <label class="form-label fw-semibold">Field Label</label>
+                                            <label class="form-label">Field Label</label>
                                             <input type="text" class="form-control" placeholder="Enter field label"
                                                 wire:model.lazy="fields.{{ $index }}.label">
                                             @error("fields.$index.label")
@@ -32,7 +32,7 @@
 
                                         <!-- Type -->
                                         <div class="mb-3">
-                                            <label class="form-label fw-semibold">Field Type</label>
+                                            <label class="form-label">Field Type</label>
                                             <select class="form-select" wire:model="fields.{{ $index }}.type"
                                                 wire:change="onTypeChanged({{ $index }}, $event.target.value)">
                                                 <option value="">-- Select Type --</option>
@@ -61,7 +61,7 @@
                                         <!-- Options -->
                                         @if (in_array($field['type'], ['select', 'radio']))
                                             <div class="mb-3">
-                                                <label class="form-label fw-semibold">Options</label>
+                                                <label class="form-label">Options</label>
                                                 <div class="options-container">
                                                     @foreach ($field['options'] as $optIndex => $option)
                                                         <div class="input-group mb-2 option-item">
@@ -89,7 +89,7 @@
                                             </div>
                                         @elseif ($field['type'] === 'date')
                                             <div class="mb-3">
-                                                <label class="form-label fw-semibold">Default Date</label>
+                                                <label class="form-label">Default Date</label>
                                                 <input type="date" class="form-control"
                                                     wire:model.lazy="fields.{{ $index }}.default_date">
                                                 @error("fields.$index.default_date")

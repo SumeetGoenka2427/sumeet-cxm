@@ -497,7 +497,17 @@ ul li {
     .logoHeader {
         width: 120px;
     }
+
     .mainBg {
         padding: 20px 10px;
     }
 }
+
+.sideBar {
+    transition: all 0.3s ease;
+}
+
+.sideBar.collapsed {
+    transform: translateX(-100%);
+}
+
