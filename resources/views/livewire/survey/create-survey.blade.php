@@ -105,45 +105,7 @@
                 </button>
             </div>
         </div>
-        @if (Route::is('create-survey*'))
-            @php
-                $questionTypes = [
-                    ['type' => 'nps', 'icon' => 'fas fa-chart-line', 'label' => 'NPS', 'class' => 'bg-primary'],
-                    ['type' => 'csat', 'icon' => 'fas fa-smile', 'label' => 'CSAT', 'class' => 'bg-warning'],
-                    ['type' => 'ces', 'icon' => 'fas fa-tachometer-alt', 'label' => 'CES', 'class' => 'bg-info'],
-                    ['type' => 'mcq', 'icon' => 'fas fa-list-ul', 'label' => 'MCQ', 'class' => 'bg-success'],
-                    [
-                        'type' => 'radio',
-                        'icon' => 'fa-solid fa-square-check',
-                        'label' => 'Checkbox',
-                        'class' => 'bg-danger',
-                    ],
-                    ['type' => 'text', 'icon' => 'fas fa-align-left', 'label' => 'Text', 'class' => 'bg-warning'],
-                    ['type' => 'rating', 'icon' => 'fas fa-star', 'label' => 'Rating', 'class' => 'bg-primary'],
-                    ['type' => 'matrix', 'icon' => 'fas fa-th', 'label' => 'Matrix', 'class' => 'bg-info'],
-                    ['type' => 'file', 'icon' => 'fas fa-upload', 'label' => 'Upload', 'class' => 'bg-danger'],
-                    [
-                        'type' => 'datetime',
-                        'icon' => 'fas fa-calendar-alt',
-                        'label' => 'Date/Time',
-                        'class' => 'bg-success',
-                    ],
-                ];
-            @endphp
-            <strong class="mb-2 d-block fs-8 fw-medium">Select Question Type</strong>
-            <ul class="surveyQuestions">
-                @foreach ($questionTypes as $q)
-                    <li class="list-group-item d-flex justify-content-between align-items-center draggable-question"
-                        draggable="true" data-type="{{ $q['type'] }}">
 
-                        <button type="button" class="btn {{ $q['class'] ?? null }}"
-                            wire:click="$dispatch('add-question', { data: '{{ $q['type'] }}' })">
-                            <i class="{{ $q['icon'] }}"></i> <span>{{ $q['label'] }}</span>
-                        </button>
-                    </li>
-                @endforeach
-            </ul>
-        @endif
         @if ($togglePreview == false)
 
             <form wire:submit.prevent="saveSurvey" class="space-y-4 text-black surveyForm">
@@ -153,13 +115,11 @@
                             $qId = $question['id'] ?? 'new-' . $index;
                         @endphp
                         <div class="cardBox position-relative  mb-3"
-                            wire:key="question-{{ $qId }}-{{ $index }}"
-                            data-id="{{ $qId }}">
+                            wire:key="question-{{ $qId }}-{{ $index }}" data-id="{{ $qId }}">
 
                             <!-- Drag Handle -->
                             <input name="page_number" type="hidden" value={{ $question['page_number'] ?? null }}>
-                            <input name="survey_page_id" type="hidden"
-                                value={{ $question['survey_page_id'] ?? null }}>
+                            <input name="survey_page_id" type="hidden" value={{ $question['survey_page_id'] ?? null }}>
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <h5
                                     class="mb-0 fs-6 fw-semibold text-capitalize d-flex justify-content-between align-items-center">
@@ -323,13 +283,13 @@
 
 
                                     {{-- 🔹 Live Preview Section --}}
-                                    <div class="bg-light p-3 border rounded">
+                                    <div class="bg-light p-3 border rounded ">
                                         @php
                                             $scale = (int) ($question['rating_scale'] ?? 5);
                                             $design = $question['rating_design'] ?? 'stars';
                                         @endphp
 
-                                        <div class="star-rating mt-2">
+                                        <div class="star-rating justify-content-center mt-2">
                                             @if ($design === 'stars')
                                                 @for ($i = 1; $i <= $scale; $i++)
                                                     <span
@@ -722,7 +682,83 @@
                                     @endif
                                 </div>
                             @endif
+                            @php
+                                $questionTypes = [
+                                    [
+                                        'type' => 'nps',
+                                        'icon' => 'fas fa-chart-line',
+                                        'label' => 'NPS',
+                                        'class' => 'bg-primary',
+                                    ],
+                                    [
+                                        'type' => 'csat',
+                                        'icon' => 'fas fa-smile',
+                                        'label' => 'CSAT',
+                                        'class' => 'bg-warning',
+                                    ],
+                                    [
+                                        'type' => 'ces',
+                                        'icon' => 'fas fa-tachometer-alt',
+                                        'label' => 'CES',
+                                        'class' => 'bg-info',
+                                    ],
+                                    [
+                                        'type' => 'mcq',
+                                        'icon' => 'fas fa-list-ul',
+                                        'label' => 'MCQ',
+                                        'class' => 'bg-success',
+                                    ],
+                                    [
+                                        'type' => 'radio',
+                                        'icon' => 'fa-solid fa-square-check',
+                                        'label' => 'Checkbox',
+                                        'class' => 'bg-danger',
+                                    ],
+                                    [
+                                        'type' => 'text',
+                                        'icon' => 'fas fa-align-left',
+                                        'label' => 'Text',
+                                        'class' => 'bg-warning',
+                                    ],
+                                    [
+                                        'type' => 'rating',
+                                        'icon' => 'fas fa-star',
+                                        'label' => 'Rating',
+                                        'class' => 'bg-primary',
+                                    ],
+                                    [
+                                        'type' => 'matrix',
+                                        'icon' => 'fas fa-th',
+                                        'label' => 'Matrix',
+                                        'class' => 'bg-info',
+                                    ],
+                                    [
+                                        'type' => 'file',
+                                        'icon' => 'fas fa-upload',
+                                        'label' => 'Upload',
+                                        'class' => 'bg-danger',
+                                    ],
+                                    [
+                                        'type' => 'datetime',
+                                        'icon' => 'fas fa-calendar-alt',
+                                        'label' => 'Date/Time',
+                                        'class' => 'bg-success',
+                                    ],
+                                ];
+                            @endphp
+                            <strong class="mb-2 d-block fs-8 fw-medium mt-4">Select Question Type</strong>
+                            <ul class="surveyQuestions">
+                                @foreach ($questionTypes as $q)
+                                    <li class="list-group-item d-flex justify-content-between align-items-center draggable-question"
+                                        draggable="true" data-type="{{ $q['type'] }}">
 
+                                        <button type="button" class="btn {{ $q['class'] ?? null }}"
+                                            wire:click="$dispatch('add-question', { type: '{{ $q['type'] }}', index: {{ $index }} })">
+                                            <i class="{{ $q['icon'] }}"></i> <span>{{ $q['label'] }}</span>
+                                        </button>
+                                    </li>
+                                @endforeach
+                            </ul>
 
                         </div>
                     @endforeach

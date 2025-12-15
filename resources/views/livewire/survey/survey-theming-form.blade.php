@@ -33,6 +33,18 @@
                                         <label for="showNextPrev" class="form-check-label toggleSwitch"></label>
                                     </div>
                                 </div>
+                                <div class="cardBox mb-3">
+                                    <h5 class="fs-6 mb-3">Survey Pages</h5>
+
+                                    {{-- Theme Selector --}}
+                                    <div class="mb-4">
+                                        <label class="form-label">Survey Page Type</label>
+                                        <select wire:model.lazy="survey_page" class="form-select">
+                                            <option value="single">Single Page</option>
+                                            <option value="multi">Multi Page</option>
+                                        </select>
+                                    </div>
+                                </div>
 
                                 {{-- FONTS --}}
                                 <div class="cardBox mb-3">
@@ -155,7 +167,8 @@
                                                         <div class="input-group">
                                                             <input type="color" wire:model="gradient_start"
                                                                 class="form-control form-control-color">
-                                                            <span class="input-group-text">{{ $gradient_start }}</span>
+                                                            <span
+                                                                class="input-group-text">{{ $gradient_start }}</span>
                                                         </div>
                                                     </div>
 
@@ -200,12 +213,12 @@
                                                     <div class="col-12 mt-3">
                                                         <div class="p-2 rounded border"
                                                             style="height:45px;
-                            background: linear-gradient({{ $gradient_angle }}deg,
-                                {{ $gradient_start }} 0%,
-                                @if ($gradient_middle) {{ $gradient_middle }} 50%, @endif
-                                {{ $gradient_end }} 100%);
-                            opacity: {{ $gradient_opacity }};
-                        ">
+                                                                    background: linear-gradient({{ $gradient_angle }}deg,
+                                                                        {{ $gradient_start }} 0%,
+                                                                        @if ($gradient_middle) {{ $gradient_middle }} 50%, @endif
+                                                                        {{ $gradient_end }} 100%);
+                                                                    opacity: {{ $gradient_opacity }};
+                                                                ">
                                                         </div>
                                                         <small class="text-muted d-block mt-1">
                                                             Preview: linear-gradient({{ $gradient_angle }}deg,

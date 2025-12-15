@@ -23,7 +23,7 @@
                                     <div class="queryOut">
                                         <div class="d-flex align-items-center gap-2 justify-content-end w-100">
                                             <div class="queryTxt">
-                                                <h4>📘 {{ $typeOfSurvey }}</h4>
+                                                <h4>{{ $typeOfSurvey }}</h4>
                                             </div>
                                             <div class="profile">
                                                 <img src="{{ asset('ai-images/user-1.png') }}" alt="">
@@ -127,18 +127,6 @@
                                                         </div>
                                                     @endif
                                                 </div>
-                                                @if (!empty($activeIndex))
-                                                    <div class="queryIn ">
-                                                        <div class="profile">
-                                                            <img src="{{ asset('ai-images/cxm.png') }}" alt="">
-                                                        </div>
-                                                        <div>
-                                                            <div class="queryTxt mb-2">
-                                                                <p> {{ $chatFlag }}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                @endif
                                             @endif
                                         @endforeach
                                     </div>
@@ -406,5 +394,6 @@
             log("Auto-scroll debug helper initialized. Call window.__performAutoScroll() to force run.");
         })();
     </script>
+    
 
 </div>

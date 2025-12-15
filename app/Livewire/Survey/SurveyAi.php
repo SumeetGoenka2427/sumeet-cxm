@@ -33,43 +33,84 @@ class SurveyAi extends Component
     public $selectedTemplate = null;
 
     public $url;
+    public $purpose;
 
     public function mount()
     {
-        // $this->url = "http://192.168.15.60:5000";
+        // $this->url = "http://192.168.15.52:5000";
         $this->url = "https://surveyai.qdegrees.com";
     }
+    public function parsedInputs()
+    {
+        $data = [
+            'user_input' => trim(implode(' ', $this->directChat)),
+            'audience' => '',
+            'purpose' => '',
+            'touchpoint' => '',
+            'survey_type' => ''
+        ];
+
+        foreach ($this->steps as $index => $step) {
+            $key = $step['id'];           // "audience", "purpose", "touchpoint", "survey_type"
+            $value = $this->finalAnswers[$index + 1] ?? '';
+
+            if ($key) {
+                $data[$key] = $value;
+            }
+        }
+
+        return $data;
+    }
+
+
 
     public function genrateQuestionFlow($surveyType)
     {
+        // instant UI updates
+        $this->isTyping = true;
+        $this->typeOfSurvey = $surveyType;
+        $this->chatOn = true;
+
+        $this->finalAnswers = [];
+        $this->chatMessages = [];
+        $this->steps = [];
+        $this->currentStep = 0;
+        $this->finalAnswers[] = $surveyType;
+
+        // defer the API call
+        $this->dispatch('fetchFlowFromApi', surveyType: $surveyType);
+    }
+    #[On('fetchFlowFromApi')]
+    public function fetchFlowFromApi($surveyType)
+    {
         try {
-            $this->isTyping = true;
-            $this->typeOfSurvey = $surveyType;
-            $this->chatOn = true;
-            $this->finalAnswers = [];
-            $this->chatMessages = [];
-            $this->steps = [];
-            $this->currentStep = 0;
-            $this->finalAnswers[] = $surveyType;
+            $inputs = $this->parsedInputs();
 
             $response = Http::post($this->url . '/generate_question_flow', [
-                'user_input' => $surveyType
+                'user_input'   => $inputs['user_input'],
+                'survey_type'  => $inputs['survey_type'],
+                'audience'     => $inputs['audience'],
+                'purpose'      => $inputs['purpose'],
+                'touchpoint'   => $inputs['touchpoint']
             ]);
 
-            $this->isTyping = false;
             $data = $response->json();
-
             $this->steps = collect($data['question_flow'] ?? [])
                 ->filter(fn($item) => isset($item['options']))
                 ->values()
                 ->toArray();
+            // dd($this->steps);
+            // loader off
+            $this->isTyping = false;
 
-            if (empty($this->steps)) return;
-
-            $this->addAiMessage($this->steps[0]);
+            if (!empty($this->steps)) {
+                $this->addAiMessage($this->steps[0]);
+            }
         } catch (\Exception $e) {
+            $this->isTyping = false;
         }
     }
+
 
     public function addAiMessage($step)
     {
@@ -96,7 +137,6 @@ class SurveyAi extends Component
     public function handleUserAnswer($answer)
     {
         try {
-            $this->isTyping = true;
             $this->finalAnswers[] = $answer;
             $this->addUserMessage($answer);
 
@@ -111,9 +151,9 @@ class SurveyAi extends Component
 
             if (isset($this->steps[$this->currentStep])) {
                 $this->addAiMessage($this->steps[$this->currentStep]);
-                $this->isTyping = false;
                 return;
             }
+            $this->isTyping = true;
 
             $this->dispatch('clarificationCompleted');
         } catch (\Exception $th) {
@@ -123,7 +163,6 @@ class SurveyAi extends Component
     #[On('generateSurveyFromClient')]
     public function generateSurveyFromClient()
     {
-        $this->isTyping = true;
         $this->generateSurvey();
     }
 
@@ -132,7 +171,12 @@ class SurveyAi extends Component
     {
         $this->isTemplateMore = false;
         $this->directChat[] = $input;
-
+        $this->isTyping = true;
+        $this->dispatch('callGenerateFlow', input: $input);
+    }
+    #[On('callGenerateFlow')]
+    public function callGenerateFlow($input)
+    {
         if ($this->activeIndex !== null) {
             $this->generateMore($input);
             return;
@@ -142,38 +186,59 @@ class SurveyAi extends Component
             $this->genrateQuestionFlow($input);
             return;
         }
-
         $this->handleUserAnswer($input);
+        $this->isTyping = false;
     }
+
 
     public function generateSurvey()
     {
         try {
             $finalString = '';
 
-            foreach ($this->steps as $i => $step) {
-                if (!isset($step['q'])) continue;
-                $question = $step['q'];
-                $answer = $this->finalAnswers[$i + 1] ?? null;
-                if ($answer) $finalString .= "{$question} → {$answer}, ";
-            }
+            // foreach ($this->steps as $i => $step) {
+            //     if (!isset($step['q'])) continue;
+            //     $question = $step['q'];
+            //     $answer = $this->finalAnswers[$i + 1] ?? null;
+            //     if ($answer) $finalString .= "{$question} → {$answer}, ";
+            // }
 
-            $directChat = implode(',', $this->directChat);
-            $inputString = $directChat . ',' . $finalString;
-
+            // $directChat = implode(',', $this->directChat);
+            // $inputString = $directChat . ',' . $finalString;
             if ($this->chatFlag) {
+                $inputs = $this->parsedInputs();
+                $context = [
+                    'detected_audience'     => $inputs['audience'],
+                    'detected_purpose'      => $this->purpose ?? $inputs['purpose'],
+                    'detected_survey_type'  => $inputs['survey_type'],
+                    'detected_touchpoint'   => $inputs['touchpoint'],
+                    'original_user_input'   => $inputs['user_input'],
+                    'question_flow'         => $this->steps,
+                    'skip_questions'        => true
+                ];
+                // dd($this->focusArea, $context);
                 $response = Http::post($this->url . '/generate_more_surveys', [
-                    'survey_type' => $inputString,
-                    'focus_area'  => $this->focusArea
+                    'focus_area' => $this->focusArea,
+                    'context' => $context
                 ]);
+
 
                 $new = $response->json()['templates'] ?? [];
                 $this->chatFlag = '';
                 $this->activeIndex = null;
             } else {
+                $inputs = $this->parsedInputs();
+
                 $response = Http::post($this->url . '/generate_survey', [
-                    'user_input' => $inputString
+                    'audience'      => $inputs['audience'],
+                    'purpose'       => $inputs['purpose'],
+                    'survey_type'   => $inputs['survey_type'],
+                    'touchpoint'    => $inputs['touchpoint'],
+                    'user_input'    => $inputs['user_input'],
+                    'question_flow' => $this->steps,
+                    'skip_questions' => true
                 ]);
+
 
                 $new = $response->json()['surveys'] ?? [];
             }
@@ -187,7 +252,7 @@ class SurveyAi extends Component
                 'preview' => 0,
                 'selected' => $new[0] ?? null
             ];
-
+            // dd($this->chatMessages);
             $this->selectedTemplate = $new[0] ?? null;
         } catch (\Exception $e) {
             $this->js("toastr.error('Template generation error')");
@@ -204,7 +269,6 @@ class SurveyAi extends Component
             'answer' => $input
         ];
 
-        $this->isTyping = true;
         $this->dispatch('generateMoreQueued');
     }
 
@@ -213,11 +277,23 @@ class SurveyAi extends Component
     {
         $this->generateSurvey();
     }
-    public function generateMoreLoad()
+    public function generateMoreLoad($msgIndex)
     {
-        $this->activeIndex = '2';
+        $selected = $this->chatMessages[$msgIndex]['selected'] ?? null;
+
+        if (!$selected) {
+            return;
+        }
+        $this->purpose = $selected['purpose'] ?? '';
+        $this->activeIndex = $msgIndex;
+        $this->chatMessages[] = [
+            'type' => 'ai',
+            'question' => 'Please type in a focus area for generating more survey variations and press Enter.',
+            'options' => []
+        ];
         $this->chatFlag = 'Please type in focus area for explanation of your survey details and press Enter';
     }
+
     public function selectTemplate($msgIndex, $templateIndex)
     {
         $this->chatMessages[$msgIndex]['preview'] = $templateIndex;
@@ -230,7 +306,9 @@ class SurveyAi extends Component
     public function finalizeTemplate()
     {
         if (!$this->selectedTemplate) return;
-
+        $response = Http::post($this->url . '/finalize_template', [
+            'final_template'      => $this->selectedTemplate,
+        ]);
         $this->questions = [];
 
         foreach ($this->selectedTemplate['questions'] as $q) {

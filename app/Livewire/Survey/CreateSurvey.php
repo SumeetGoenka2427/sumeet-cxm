@@ -164,10 +164,10 @@ class CreateSurvey extends Component
             })->toArray();
     }
     #[On('add-question')]
-    public function addQuestionFromSidebar($data)
+    public function addQuestionFromSidebar($type, $index)
     {
         // dd($data);
-        $this->addQuestion($data, null);
+        $this->addQuestion($type, null, $index);
     }
 
     public function updateSurveyStyles($data)
@@ -184,7 +184,7 @@ class CreateSurvey extends Component
         $this->js("toastr.info('Question order updated!')");
     }
 
-    public function addQuestion($type, $page = null)
+    public function addQuestion($type, $page = null, $index)
     {
         $question = [
             'id' => null,
@@ -237,7 +237,7 @@ class CreateSurvey extends Component
             $question['score'] = 1;
         }
 
-        $this->questions[] = $question;
+        array_splice($this->questions, $index + 1, 0, [$question]);
     }
 
     public function handleQuestionDrop(string $type)
@@ -249,7 +249,7 @@ class CreateSurvey extends Component
             'id' => $this->pages[0]['id'] ?? null,
             'page_number' => $this->pages[0]['page_number'] ?? 1,
         ];
-        $this->addQuestion($type, $page);
+        $this->addQuestion($type, $page, null);
     }
 
 

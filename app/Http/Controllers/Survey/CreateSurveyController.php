@@ -92,4 +92,9 @@ class CreateSurveyController extends Controller
     {
         return view('survey.ai-chat');
     }
+    public function surveyDefination($surveyId)
+    {
+        $surveyId = base64_decode($surveyId);
+        return view('survey.survey-defination', compact('surveyId'));
+    }
 }

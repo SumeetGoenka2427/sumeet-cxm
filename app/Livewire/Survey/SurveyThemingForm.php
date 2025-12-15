@@ -31,6 +31,7 @@ class SurveyThemingForm extends Component
     public $color_mode = 'solid';
     public $logo;
     public $existing_logo;
+    public $survey_page = 'multi';
     public $gradient_opacity;
 
     // Gradient
@@ -122,6 +123,7 @@ class SurveyThemingForm extends Component
             'gradient_end' => 'nullable|string|max:20',
             'gradient_angle' => 'nullable|integer|min:0|max:360',
             'gradient_opacity' => 'nullable',
+            'survey_page' => 'nullable',
         ]);
         // 🖼️ Handle file upload
         if ($this->logo instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile) {

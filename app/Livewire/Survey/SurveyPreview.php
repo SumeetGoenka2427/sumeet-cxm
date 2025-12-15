@@ -36,7 +36,7 @@ class SurveyPreview extends Component
     public $allSimpleQuestions;
     public  $onlyMobile = false;
     public  $onlyLanguage = null;
-    public  $surveyPageType = 'single';
+    public $surveyPageType = null;
 
     protected $listeners = ['refreshPreview' => 'reloadPreview'];
 
@@ -88,28 +88,36 @@ class SurveyPreview extends Component
 
     public function mount($surveyId, $onlyMobile = false, $onlyLanguage = null)
     {
+        $this->surveyPageType = null;   // <-- force DB mode on fresh mount
+
         $this->survey_id = $surveyId;
         $this->onlyMobile = $onlyMobile;
         $this->onlyLanguage = $onlyLanguage;
 
         $this->selectedLanguage = 'en';
+
         if ($this->onlyMobile) {
             $this->previewDevice = 'mobile';
             $this->previewWidth = '375px';
         }
         if ($this->onlyLanguage) {
-            // session(['locale' => $this->onlyLanguage]);
-            // app()->setLocale($this->onlyLanguage);
             $this->selectedLanguage = $onlyLanguage;
         }
 
-        $this->loadQuestions();
-        $this->setPreviewDevice('mobile');
+        // ❗ FIX: Load theme before loadQuestions()
         $this->theme = SurveyThemingSetting::where('survey_id', $this->survey_id)->first();
+
+        // now run questions
+        $this->loadQuestions();
+
+        $this->setPreviewDevice('mobile');
     }
+
 
     public function reloadPreview()
     {
+        $this->surveyPageType = null;   // <-- THIS resets preview override
+
         $this->mount($this->survey_id, true);
     }
 
@@ -231,15 +239,27 @@ class SurveyPreview extends Component
         $this->currentQuestions = $allQuestions;
         $this->currentQuestionIndex = 0;
         $this->completed = false;
-        $this->hasLogic = SurveyQuestionLogic::where('survey_id', $this->survey_id)->exists();
-        $selectedPageType = $this->theme->survey_page ?? 'multi';
+        $dbPageType = $this->theme->survey_page ?? null;
+        $previewPageType = $this->surveyPageType ?? null;
 
-        if (!$this->hasLogic && $this->surveyPageType == 'single') {
+        // final decision: preview first, then DB, then default
+        $effectivePageType = $previewPageType ?: $dbPageType ?: 'multi';
+
+        // If survey has logic → force multi (same as updateSurveyPageType)
+        if ($this->hasLogic) {
+            $effectivePageType = 'multi';
+        }
+
+        $this->surveyPageType = $effectivePageType;
+
+        // Now apply simple mode
+        if ($effectivePageType == 'single') {
             $this->allSimpleQuestions = $allQuestions;
             $this->selectedTemplate = 'survey-preivew-simple';
         } else {
-            $this->surveyPageType = 'multi';
+            $this->selectedTemplate = 'default';
         }
+        // dd($this->theme->survey_page, $this->hasLogic, $this->surveyPageType);
     }
     public function updateSurveyPageType()
     {

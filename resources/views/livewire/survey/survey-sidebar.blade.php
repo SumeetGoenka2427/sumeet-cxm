@@ -28,6 +28,7 @@
                             'survey-language',
                             'survey-add-logic',
                             'survey-metadata',
+                            'survey-defination',
                         );
                     @endphp
                     <li> <a href="#surveySubmenu" class="collapseBtn"data-bs-toggle="collapse"
@@ -53,7 +54,8 @@
 
                         <ul id="surveySubmenu"
                             class="accordion-collapse collapse {{ $surveyMenuActive ? 'show' : '' }}">
-                            <li> <a href="javascript:void(0);"><span>Definition</span></a>
+                            <li class="{{ request()->routeIs('survey-defination') ? 'current' : '' }}"> <a
+                                    href="{{ route('survey-defination', ['surveyId' => base64_encode($surveyId)]) }}"><span>Definition</span></a>
                             </li>
                             <li class="{{ request()->routeIs('create-survey') ? 'current' : '' }}"> <a
                                     href="{{ route('create-survey', ['surveyId' => base64_encode($surveyId)]) }}"><span>Questions</span></a>
