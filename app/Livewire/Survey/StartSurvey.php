@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Survey;
 
-use App\Models\{OtpVerification, Question, Survey, SurveyQuestionLogic, SurveyQuestionsLanguage};
+use App\Models\{OtpVerification, Question, Survey, SurveyQuestionLogic, SurveyQuestionsLanguage, SurveyThemingSetting};
 use App\SMS\TwoStepVerification;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\{DB, Schema, Storage};
@@ -29,6 +29,7 @@ class StartSurvey extends Component
     public $infoFieldsData = [];
     protected $listeners = ['setDeviceInfo', 'startSurvey'];
     public $otp;
+    public array $theme = [];
     public $surveyStart = false;
     public $otpTimer = 0; // seconds remaining
     public $otpTimerActive = false;
@@ -156,10 +157,9 @@ class StartSurvey extends Component
             ->where('tokken', $this->surveyResponse)
             ->update(['is_click' => 1]);
 
-        $this->survey = Survey::with('languages', 'otherConfig')
+        $this->survey = Survey::with('languages', 'surveyBehaviour', 'surveyTheme')
             ->where('is_published', '1')
             ->find($this->survey_id);
-
         if (!$this->survey) {
             return redirect()->route('error-page');
         }

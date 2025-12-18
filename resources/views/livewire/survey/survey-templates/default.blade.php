@@ -67,7 +67,7 @@
                     @enderror
 
                     <div class="mt-4">
-                        <button class="btn orangeBtn btn-sm" wire:click="nextQuestion">
+                        <button class="btn orangeBtn btn-sm" type='button' wire:click="nextQuestion">
                             {{ __('Submit') }}
                         </button>
                     </div>
@@ -421,7 +421,7 @@
                     <div class="text-danger">{{ $message }}</div>
                 @enderror
 
-                <button class="btn orangeBtn btn-sm mt-4" wire:click="nextQuestion">
+                <button class="btn orangeBtn btn-sm mt-4" type='button' wire:click="nextQuestion">
                     {{ __('Submit') }}
                 </button>
             </div>

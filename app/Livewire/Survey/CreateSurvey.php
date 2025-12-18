@@ -164,9 +164,8 @@ class CreateSurvey extends Component
             })->toArray();
     }
     #[On('add-question')]
-    public function addQuestionFromSidebar($type, $index)
+    public function addQuestionFromSidebar($type, $index = 0)
     {
-        // dd($data);
         $this->addQuestion($type, null, $index);
     }
 
@@ -238,7 +237,7 @@ class CreateSurvey extends Component
         }
 
         array_splice($this->questions, $index + 1, 0, [$question]);
-    }
+        }
 
     public function handleQuestionDrop(string $type)
     {

@@ -42,8 +42,6 @@
                     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
                     position: relative;
                     margin: 0 auto;
-
-                  
                 ">
                 <div class="d-flex flex-column iframeInnerMain"
                     style="height:100%;width:100%;  {{-- 🌈 Apply gradient or solid background --}}
