@@ -1,5 +1,4 @@
 <div class="" style="">
-
     <header class="headermain"
         style="background: {{ $this->survey->surveyBehaviour->header_bg_color ?? null }};
             border-bottom: 5px solid {{ $this->survey->surveyBehaviour->header_border_color ?? null }};">
@@ -53,8 +52,6 @@
                             @endif
                         </div>
                     @endif
-
-                    {{-- Survey Content Area --}}
                     <div class="survey-content-area"
                         style="
                                     width: 100%;
@@ -282,8 +279,6 @@
             }, 1000);
         });
     </script>
-
-
     <script>
         function initTrustDevice(autoRun = false) {
             const btn = document.getElementById("startSurveyBtn");
