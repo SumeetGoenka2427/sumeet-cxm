@@ -1,12 +1,14 @@
 <div>
-    <div class="dashboardMain">
-        <div class="profileHeader">
-            <div class="d-flex align-items-center gap-2">
-                <span id="greeting"></span>
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class="profileHeader position-sticky">
+                <div class="d-flex align-items-center gap-2">
+                    <span id="greeting"></span>
+                </div>
+                <livewire:date-filter :filters="['survey', 'month', 'year', 'dateRange']" />
             </div>
-            <livewire:date-filter :filters="['survey', 'month', 'year', 'dateRange']" />
-        </div>
-        <div class="container-fluid">
 
             <div class="cardBox mb-3 border-0 p-2">
 
@@ -78,13 +80,11 @@
                 </div>
             </div>
 
-            <div class="container mt-4">
-                <div class="d-flex align-items-center p-3 rounded shadow-sm mt-4"
-                    style="background-color: #fbe9ea; border-left: 5px solid #004182;">
-                    <i class="bi bi-search fs-5 me-3" style="color: #004182;"></i>
-                    <div class="text-dark" style="font-size: 14px; line-height: 1.5;">
-                        <strong>Search:</strong> customer feedback using available meta fields.
-                    </div>
+            <div class="d-flex align-items-center p-3 rounded shadow-sm mb-3"
+                style="background-color: #fbe9ea; border-left: 5px solid #004182;">
+                <i class="bi bi-search fs-5 me-3" style="color: #004182;"></i>
+                <div class="text-dark" style="font-size: 14px; line-height: 1.5;">
+                    <strong>Search:</strong> customer feedback using available meta fields.
                 </div>
             </div>
 

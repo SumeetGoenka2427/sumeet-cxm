@@ -1,14 +1,16 @@
 @extends('layouts.new-app')
 @section('content')
-    <div class="dashboardMain">
-        <div class="profileHeader">
-            <div class="d-flex align-items-center gap-2">
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class="profileHeader position-sticky">
+                <div class="d-flex align-items-center gap-2">
 
+                </div>
+                <livewire:date-filter :filters="['survey', 'year', 'month']" />
             </div>
-            <livewire:date-filter :filters="['survey', 'year', 'month']" />
-        </div>
 
-        <div class="container-fluid">
             <div class="Survey_trigger_Total">
                 <div class="boxDiv">
                     <div class="row">

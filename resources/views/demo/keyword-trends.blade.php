@@ -1,8 +1,10 @@
 @extends('demo.app')
 
 @section('content')
-    <div class="dashboardMain" style="padding-top: 80px">
-        <div class="container-fluid">
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
             <div class="cardBox mb-3">
                 <div class="d-flex align-items-center justify-content-between">
                     <h3 class="fw-semibold mb-3 fs-6">Timeline</h3>

@@ -1,12 +1,14 @@
 <div>
-    <div class="dashboardMain">
-        <div class="profileHeader">
-            <div class="d-flex align-items-center gap-2">
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class="profileHeader position-sticky">
+                <div class="d-flex align-items-center gap-2">
 
+                </div>
+                <livewire:date-filter :filters="['survey', 'month', 'year']" />
             </div>
-            <livewire:date-filter :filters="['survey','month','year']" />
-        </div>
-        <div class="container-fluid">
             <div class="row mb-3  px-md-1 scrollSection" id="summarySection">
                 <div class="col-md-3 px-md-2">
                     <div class="cardBox countResponase h-100">

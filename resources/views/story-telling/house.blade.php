@@ -2,8 +2,10 @@
 <link href="{{ asset('dashboard-css/story/style.css') }}" rel="stylesheet">
 <link href="{{ asset('dashboard-css/story/slick.css') }}" rel="stylesheet">
 @section('content')
-    <div class="dashboardMain bg-white" style="padding-top: 80px !important;">
-        <div class="container-fluid">
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
             <div class="journeyTab">
                 <div class="nav nav-tabs">
                     <button class="navLink active" data-bs-toggle="tab" data-bs-target="#journeyTab1" type="button"
@@ -67,7 +69,7 @@
                         <div class="tab-content">
                             <div class="tab-pane py-5" id="csJourney1">
                                 <div class="row">
-                                    <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                                    <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                         <div class="journeyhome nav-item ms-5 ">
                                             <a href="#crTb1" data-div="overallIner1" class="dataClick nav-link redBox"
                                                 data-bs-toggle="tab">
@@ -155,7 +157,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-7 tab-content">
+                                    <div class="col-md-6 tab-content">
                                         <div class="tab-pane fade" id="crTb1">
                                             <div class="promotorTxt">
                                                 <b class="transform-none"> Care and Service</b>
@@ -609,7 +611,7 @@
                             </div>
                             <div class="tab-pane py-5" id="commiJourney1">
                                 <div class="row">
-                                    <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                                    <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                         <div class="journeyhome nav-item ms-5">
                                             <a href="javascript:void(0);" data-div="overallIner2"
                                                 class="dataClick nav-link redBox disabled" data-bs-toggle="tab">
@@ -704,7 +706,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-7 tab-content">
+                                    <div class="col-md-6 tab-content">
                                         <div class="tab-pane fade" id="etaTb1">
                                             <div class="promotorTxt">
                                                 <b class="text-uppercase">Embryo Transfer Appointment</b>
@@ -922,7 +924,7 @@
                             </div>
                             <div class="tab-pane py-5" id="porcessJourney1">
                                 <div class="row">
-                                    <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                                    <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                         <div class="journeyhome nav-item ms-5">
                                             <a href="#c&rTab" data-div="overallIner3"
                                                 class="dataClick nav-link active redBox disabled" data-bs-toggle="tab">
@@ -1017,7 +1019,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-7 tab-content">
+                                    <div class="col-md-6 tab-content">
                                         <div class="tab-pane fade" id="discTb1">
                                             <div class="promotorTxt">
                                                 <b class="text-uppercase">Discharge</b>
@@ -1234,7 +1236,7 @@
                             </div>
                         </div>
                         <div class="row py-5" id="overalljourneyman">
-                            <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                            <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                 <div class="journeyhome nav-item ms-5">
                                     <a href="#c&rOverallTb1" data-div="overallJourneyIner"
                                         class="dataClick nav-link redBox" data-bs-toggle="tab">
@@ -1321,7 +1323,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-7 tab-content">
+                            <div class="col-md-6 tab-content">
                                 <div class="tab-pane fade" id="c&rOverallTb1">
                                     <div class="promotorTxt">
                                         <b class="transform-none">Care and Service</b>
@@ -2065,7 +2067,7 @@
                         <div class="tab-content">
                             <div class="tab-pane" id="csJourney2">
                                 <div class="row py-5">
-                                    <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                                    <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                         <div class="journeyhome nav-item ms-5">
                                             <a href="javascript:void(0);" data-div="overallIner4"
                                                 class="dataClick nav-link active redBox disabled" data-bs-toggle="tab">
@@ -2161,7 +2163,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-7 tab-content">
+                                    <div class="col-md-6 tab-content">
 
                                         <div class="tab-pane fade" id="etTb2">
                                             <div class="promotorTxt">
@@ -2381,7 +2383,7 @@
                             </div>
                             <div class="tab-pane" id="commiJourney2">
                                 <div class="row py-5">
-                                    <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                                    <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                         <div class="journeyhome nav-item ms-5">
                                             <a href="#c&rTransfer" data-div="overallIner5"
                                                 class="dataClick nav-link active redBox disabled" data-bs-toggle="tab">
@@ -2477,7 +2479,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-7 tab-content">
+                                    <div class="col-md-6 tab-content">
                                         <div class="tab-pane fade" id="etaTb2">
                                             <div class="promotorTxt">
                                                 <b class="transform-none">Embryo Transfer Appointment</b>
@@ -2638,7 +2640,7 @@
                             </div>
                             <div class="tab-pane" id="porcessJourney2">
                                 <div class="row py-5">
-                                    <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                                    <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                         <div class="journeyhome nav-item ms-5">
                                             <a href="javascript:void(0)" data-div="overallIner6"
                                                 class="dataClick nav-link active redBox disabled" data-bs-toggle="tab">
@@ -2733,7 +2735,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-7 tab-content">
+                                    <div class="col-md-6 tab-content">
                                         <div class="tab-pane fade" id="discTb2">
                                             <div class="promotorTxt">
                                                 <b class="transform-none">Discharge</b>
@@ -2895,7 +2897,7 @@
 
                         </div>
                         <div class="row py-5" id="overalljourneyman1">
-                            <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                            <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                 <div class="journeyhome nav-item ms-5">
                                     <a href="javascript:void(0);" data-div="overallJourneyIner2"
                                         class="dataClick nav-link redBox disabled" data-bs-toggle="tab">
@@ -2982,7 +2984,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-7 tab-content">
+                            <div class="col-md-6 tab-content">
                                 <div class="tab-pane fade" id="clTabOverallTb2">
                                     <div class="promotorTxt">
                                         <b class="transform-none">Embryo Transfer</b>
@@ -3369,7 +3371,7 @@
                         <div class="tab-content">
                             <div class="tab-pane py-5" id="csJourney3">
                                 <div class="row">
-                                    <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                                    <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                         <div class="journeyhome nav-item ms-5 ">
                                             <a href="javascript:void(0);" data-div="overallIner7"
                                                 class="dataClick nav-link active redBox disabled" data-bs-toggle="tab">
@@ -3464,7 +3466,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-7 tab-content">
+                                    <div class="col-md-6 tab-content">
                                         <div class="tab-pane fade" id="opuTb2">
                                             <div class="promotorTxt">
                                                 <b class="transform-none">OPU Care And Monitoring</b>
@@ -3625,7 +3627,7 @@
                             </div>
                             <div class="tab-pane py-5" id="porcessJourney3">
                                 <div class="row">
-                                    <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                                    <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                         <div class="journeyhome nav-item ms-5">
                                             <a href="javascript:void(0);" data-div="overallIner8"
                                                 class="dataClick nav-link active redBox disabled" data-bs-toggle="tab">
@@ -3721,7 +3723,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-7 tab-content">
+                                    <div class="col-md-6 tab-content">
                                         <div class="tab-pane fade" id="discTb3">
                                             <div class="promotorTxt">
                                                 <b class="transform-none">Discharge</b>
@@ -3940,7 +3942,7 @@
                             </div>
                         </div>
                         <div class="row py-5" id="overalljourneyman2">
-                            <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                            <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                 <div class="journeyhome nav-item ms-5">
                                     <a href="javascript:void(0);" data-div="overallJourneyIner3"
                                         class="dataClick nav-link active redBox disabled" data-bs-toggle="tab">
@@ -4029,7 +4031,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-7 tab-content">
+                            <div class="col-md-6 tab-content">
                                 <div class="tab-pane fade" id="opuOverallTb3">
                                     <div class="promotorTxt">
                                         <b class="transform-none">OPU Care And Monitoring</b>
@@ -4327,7 +4329,7 @@
                         <div class="tab-content">
                             <div class="tab-pane py-5" id="csJourney4">
                                 <div class="row">
-                                    <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                                    <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                         <div class="journeyhome nav-item ms-5 ">
                                             <a href="#crTb2" data-div="overallIner9"
                                                 class="dataClick nav-link redBox" data-bs-toggle="tab">
@@ -4421,7 +4423,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-7 tab-content">
+                                    <div class="col-md-6 tab-content">
 
                                         <div class="tab-pane fade" id="crTb2">
                                             <div class="promotorTxt">
@@ -4699,7 +4701,7 @@
                             </div>
                             <div class="tab-pane py-5" id="commiJourney4">
                                 <div class="row">
-                                    <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                                    <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                         <div class="journeyhome nav-item ms-5">
                                             <a href="javascript:void(0);" data-div="overallIner10"
                                                 class="dataClick nav-link redBox disabled" data-bs-toggle="tab">
@@ -4795,7 +4797,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-7 tab-content">
+                                    <div class="col-md-6 tab-content">
 
                                         <div class="tab-pane fade" id="appTb2">
                                             <div class="promotorTxt">
@@ -4957,7 +4959,7 @@
                             </div>
                             <div class="tab-pane py-5" id="porcessJourney4">
                                 <div class="row">
-                                    <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                                    <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                         <div class="journeyhome nav-item ms-5">
                                             <a href="javascript:void(0);" data-div="overallIner11"
                                                 class="dataClick nav-link active redBox disabled" data-bs-toggle="tab">
@@ -5054,7 +5056,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-7 tab-content">
+                                    <div class="col-md-6 tab-content">
                                         <div class="tab-pane fade" id="admisTb3">
                                             <div class="promotorTxt">
                                                 <b class="transform-none">Admission</b>
@@ -5215,7 +5217,7 @@
                             </div>
                         </div>
                         <div class="row py-5" id="overalljourneyman3">
-                            <div class="col-md-5 d-block nav nav-tabs journeyFilterTab bg-white">
+                            <div class="col-md-6 d-block nav nav-tabs journeyFilterTab bg-transparent">
                                 <div class="journeyhome nav-item ms-5">
                                     <a href="#c&rOverallTb4" data-div="overallJourneyIner4"
                                         class="dataClick nav-link redBox" data-bs-toggle="tab">
@@ -5304,7 +5306,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-7 tab-content">
+                            <div class="col-md-6 tab-content">
                                 <div class="tab-pane fade" id="c&rOverallTb4">
                                     <div class="promotorTxt">
                                         <b class="transform-none">Care and Service</b>

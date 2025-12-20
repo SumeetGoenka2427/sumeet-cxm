@@ -10,14 +10,16 @@
             overflow-y: auto;
         }
     </style>
-    <div class="dashboardMain">
-        <div class="profileHeader">
+        <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class="profileHeader position-sticky">
             <div class="d-flex align-items-center gap-2">
                 <span id="greeting"></span>
             </div>
             <livewire:date-filter :filters="['survey', 'month', 'year', 'dateRange']" />
         </div>
-        <div class="container-fluid">
             <div class="cardBox mb-3">
                 <div class="p-6 max-w-6xl mx-auto">
 

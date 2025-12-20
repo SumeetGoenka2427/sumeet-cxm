@@ -2,8 +2,10 @@
 <link href="{{ asset('dashboard-css/story/style.css') }}" rel="stylesheet">
 <link href="{{ asset('dashboard-css/story/slick.css') }}" rel="stylesheet">
 @section('content')
-    <div class="dashboardMain bg-white" style="padding-top: 50px !important;">
-        <div class="container-fluid">
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
             <div class="fertyContent d-flex align-items-center">
                 <div class="fertyNineImg">
                     <figure>
