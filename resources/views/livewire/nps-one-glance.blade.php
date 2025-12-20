@@ -10,15 +10,17 @@
             overflow-y: auto;
         }
     </style>
-    <div class="dashboardMain">
-        <div class="profileHeader">
-            <div class="d-flex align-items-center gap-2">
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class="profileHeader position-sticky">
+                <div class="d-flex align-items-center gap-2">
 
+                </div>
+                <livewire:date-filter :filters="['survey', 'year', 'month']" />
             </div>
-            <livewire:date-filter :filters="['survey', 'year', 'month']" />
-        </div>
 
-        <div class="container-fluid">
             <div class="cardBox mb-3">
                 <h3 class="fs-6 fw-bold  mb-4">NPS at one Glance - Onboarding (ONPS)</h3>
                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -144,14 +146,14 @@
                         </ul>
                     </div>
                 </div>
-                
+
                 <div class="row px-md-1 mb-3">
                     <div class="col-md-6 px-md-2">
                         <div class="border rounded-3 p-3 h-100">
                             @if (!empty($surveyData))
                                 <livewire:charts.chart-component :chart-data="$surveyData" :chart-type="'pie'"
                                     title="Month Wise NPS" x-axis="month" y-axis="nps_score" lable="survey"
-                                    score="nps_score"  wire:key="{{ md5(json_encode($surveyData)) }}" />
+                                    score="nps_score" wire:key="{{ md5(json_encode($surveyData)) }}" />
                             @else
                                 <p class="text-center">No data available for the selected filters.</p>
                             @endif

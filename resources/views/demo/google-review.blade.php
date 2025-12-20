@@ -1,10 +1,10 @@
 @extends('demo.app')
 
 @section('content')
-
-    <div class="dashboardMain" style="padding-top: 80px">
-        <div class="container-fluid">
-
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
             <div class="row px-md-1">
                 <div class="col-md-4 mb-3 px-md-2">
                     <div class="cardBox text-center h-100">

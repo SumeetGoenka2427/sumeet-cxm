@@ -1,4 +1,4 @@
-<div class="d-flex align-items-center gap-3">
+<div class="d-flex align-items-center gap-2">
     @if (in_array('survey', $filters))
         <div>
             <select wire:change="updateSelectedSurvey($event.target.value)" class="form-select" style="font-size:14px">
@@ -48,7 +48,7 @@
     <!-- Date Range Filter -->
     @if (in_array('dateRange', $filters))
         <div class="dropdown">
-            <button data-bs-toggle="dropdown" class="border-0 bg-transparent ms-2">
+            <button data-bs-toggle="dropdown" class="border-0 bg-transparent">
                 <img src="{{ asset('dashboard-img/calender-round.svg') }}" width="40" alt="calender-image">
             </button>
             <ul class="dropdown-menu calenderMenuman">

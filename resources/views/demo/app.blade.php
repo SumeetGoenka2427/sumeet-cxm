@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
     <!-- CoreUI Pro (optional) -->
-    <link href="https://cdn.jsdelivr.net/npm/@coreui/coreui-pro@5.9.0/dist/css/coreui.min.css" rel="stylesheet">
+    {{-- <link href="https://cdn.jsdelivr.net/npm/@coreui/coreui-pro@5.9.0/dist/css/coreui.min.css" rel="stylesheet"> --}}
 
     <!-- App Custom CSS -->
     <link href="{{ asset('dashboard-css/style.css') }}" rel="stylesheet">
@@ -70,7 +70,7 @@
 
 
 <body>
-    @include('demo.navbar')
+    {{-- @include('demo.navbar') --}}
     <main>
         @yield('content')
         {{-- @include('demo.ai-analysis') --}}

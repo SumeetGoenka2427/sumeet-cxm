@@ -1,14 +1,14 @@
 <div>
-    <div class="dashboardMain">
-        <div class="profileHeader">
-            <div class="d-flex align-items-center gap-2">
-                <span id="greeting">Geographical Drilldown</span>
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class="profileHeader position-sticky">
+                <div class="d-flex align-items-center gap-2">
+                    <span id="greeting">Geographical Drilldown</span>
+                </div>
+                <livewire:date-filter :filters="['branch', 'year', 'dateRange']" />
             </div>
-            <livewire:date-filter :filters="['branch', 'year', 'dateRange']" />
-        </div>
-
-        <div class="container-fluid">
-
             <div class="cardBox mb-3">
                 <div class="table-responsive tableDiv h-100">
                     <table class="table table-bordered">
@@ -195,19 +195,14 @@
                 </div>
             </div>
 
-            <div class="container mt-4">
-                <div class="d-flex align-items-center p-3 rounded shadow-sm"
-                    style="background-color: #fbe9ea; border-left: 5px solid #004182;">
-                    <i class="bi bi-info-circle-fill fs-5 me-3" style="color: #004182;"></i>
-                    <div class="text-dark" style="font-size: 14px; line-height: 1.5;">
-                        <strong>Drill down:</strong> provides further breakdown of feedback data at journey and
-                        touchpoint levels for deeper insight.
-                    </div>
+            <div class="d-flex align-items-center p-3 rounded shadow-sm mb-3"
+                style="background-color: #fbe9ea; border-left: 5px solid #004182;">
+                <i class="bi bi-info-circle-fill fs-5 me-3" style="color: #004182;"></i>
+                <div class="text-dark" style="font-size: 14px; line-height: 1.5;">
+                    <strong>Drill down:</strong> provides further breakdown of feedback data at journey and
+                    touchpoint levels for deeper insight.
                 </div>
             </div>
-
-
-
         </div>
     </div>
 

@@ -1,228 +1,226 @@
 @extends('demo.app')
 <link href="{{ asset('dashboard-css/story/360-style.css') }}" rel="stylesheet">
 @section('content')
-    <div class="dashboardMain " style="padding-top: 50px !important;">
-        <section class="main-dash-sec mainCreateSec bg-white">
-            <div class="container-fluid">
-                <div class="selectAccountName d-flex align-items-center">
-                    <label> A/c Name </label>
-                    <select class="form-control">
-                        <option>Acct No. 1101</option>
-                        <option>Acct No. 1105</option>
-                        <option>Acct No. 1113</option>
-                        <option>Acct No. 1144</option>
-                        <option>Acct No. 1195</option>
-                    </select>
-                </div>
-                <div class="d-flex flex-wrap selectBoxRow">
-                    <div class="selectBoxDiv">
-                        <div class="orangeBG h-100">
-                            <div class="form-group mb-2">
-                                <label for=""> Touchpoints </label>
-                                <select class="form-control">
-                                    <option value="">Branch Visit</option>
-                                    <option value="">Customer Support</option>
-                                    <option value="">Policy Renewal</option>
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class="selectAccountName d-flex align-items-center">
+                <label> A/c Name </label>
+                <select class="form-control">
+                    <option>Acct No. 1101</option>
+                    <option>Acct No. 1105</option>
+                    <option>Acct No. 1113</option>
+                    <option>Acct No. 1144</option>
+                    <option>Acct No. 1195</option>
+                </select>
+            </div>
+            <div class="d-flex flex-wrap selectBoxRow">
+                <div class="selectBoxDiv">
+                    <div class="orangeBG h-100">
+                        <div class="form-group mb-2">
+                            <label for=""> Touchpoints </label>
+                            <select class="form-control">
+                                <option value="">Branch Visit</option>
+                                <option value="">Customer Support</option>
+                                <option value="">Policy Renewal</option>
 
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for=""> Date </label>
-                                <input type="text" class="form-control inputcalendar" id="datepicker"
-                                    placeholder="DD-MM-YYYY" />
-                            </div>
+                            </select>
                         </div>
-                    </div>
-                    <div class="selectBoxDiv">
-                        <div class="orangeBG h-100">
-                            <div class="form-group mb-2">
-                                <label for=""> Customer type </label>
-                                <select class="form-control">
-                                    <option>NRI</option>
-                                    <option>Retail</option>
-                                    <option>HNI</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for=""> Product Category </label>
-                                <select class="form-control">
-                                    <option>A</option>
-                                    <option>B</option>
-                                    <option>C</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="viewType">
-                        <span>360<b>View</b></span>
-                    </div>
-                    <div class="selectBoxDiv">
-                        <div class="orangeBG h-100">
-                            <div class="form-group mb-2">
-                                <label for=""> States/ Cities </label>
-                                <select class="form-control">
-                                    <option>Delhi</option>
-                                    <option>Mumbai</option>
-                                    <option>Pune</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for=""> Information Source:- </label>
-                                <select class="form-control">
-                                    <option>Social Media</option>
-                                    <option>Print Media</option>
-                                    <option>Referrals</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="selectBoxDiv">
-                        <div class="orangeBG h-100">
-                            <div class="form-group mb-2">
-                                <label for="">
-                                    Triggering Point:-
-                                </label>
-                                <select class="form-control">
-                                    <option>Claims</option>
-                                    <option>New Account</option>
-                                    <option>Closure</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="">
-                                    Institution:-
-                                </label>
-                                <select class="form-control">
-                                    <option>A</option>
-                                    <option>B</option>
-                                    <option>C</option>
-                                </select>
-                            </div>
+                        <div class="form-group">
+                            <label for=""> Date </label>
+                            <input type="text" class="form-control inputcalendar" id="datepicker"
+                                placeholder="DD-MM-YYYY" />
                         </div>
                     </div>
                 </div>
-                <div class="bankDetailSection">
-                    <div class="stepsBox step1">
-                        <a href="">
-                            <div class="countnumber">1</div>
-                            <i><img src="{{ asset('images/scoreicon.png') }}" alt="NPS score" width="20"
-                                    height="20" /></i>
-                            <strong>NPS Score</strong>
-                            <b>75</b>
-                            <div class="row">
-                                <div class="col">
-                                    <span>Survey Trigerred <b>30</b></span>
-                                </div>
-                                <div class="col">
-                                    <span>Survey Count <b>25</b></span>
-                                </div>
-                            </div>
-                        </a>
+                <div class="selectBoxDiv">
+                    <div class="orangeBG h-100">
+                        <div class="form-group mb-2">
+                            <label for=""> Customer type </label>
+                            <select class="form-control">
+                                <option>NRI</option>
+                                <option>Retail</option>
+                                <option>HNI</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for=""> Product Category </label>
+                            <select class="form-control">
+                                <option>A</option>
+                                <option>B</option>
+                                <option>C</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="stepsBox step2">
-                        <a href="">
-                            <div class="countnumber">2</div>
-                            <i><img src="{{ asset('images/csat.svg') }}" alt="CSAT" width="20" height="20" /></i>
-                            <strong>CSAT</strong>
-                            <b>75</b>
-                            <span class="d-flex justify-content-between align-items-center">Applying Personal Loan
-                                <b>10</b></span>
-                            <span class="d-flex justify-content-between align-items-center">During Loan Disbursal
-                                <b>25</b></span>
-                            <span class="d-flex justify-content-between align-items-center">Interacting with sales
-                                executive <b>20</b></span>
-                        </a>
+                </div>
+
+                <div class="viewType">
+                    <span>360<b>View</b></span>
+                </div>
+                <div class="selectBoxDiv">
+                    <div class="orangeBG h-100">
+                        <div class="form-group mb-2">
+                            <label for=""> States/ Cities </label>
+                            <select class="form-control">
+                                <option>Delhi</option>
+                                <option>Mumbai</option>
+                                <option>Pune</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for=""> Information Source:- </label>
+                            <select class="form-control">
+                                <option>Social Media</option>
+                                <option>Print Media</option>
+                                <option>Referrals</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="stepsBox step3">
-                        <a href="">
-                            <div class="countnumber">3</div>
-                            <i><img src="{{ asset('images/ticketmanagement.png') }}" alt="Ticket Management" width="20"
-                                    height="20" /></i>
-                            <strong>Ticket Management</strong>
-                            <b>75</b>
-                            <div class="row">
-                                <div class="col">
-                                    <span>Opened <b>30</b></span>
-                                </div>
-                                <div class="col">
-                                    <span>Closed <b>25</b></span>
-                                </div>
-                                <div class="col">
-                                    <span>Root Cause Anelysis </span>
-                                </div>
-                            </div>
-                        </a>
+                </div>
+                <div class="selectBoxDiv">
+                    <div class="orangeBG h-100">
+                        <div class="form-group mb-2">
+                            <label for="">
+                                Triggering Point:-
+                            </label>
+                            <select class="form-control">
+                                <option>Claims</option>
+                                <option>New Account</option>
+                                <option>Closure</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="">
+                                Institution:-
+                            </label>
+                            <select class="form-control">
+                                <option>A</option>
+                                <option>B</option>
+                                <option>C</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="stepsBox step4">
-                        <a href="">
-                            <div class="countnumber">4</div>
-                            <i><img src="{{ asset('images/loyalty.png') }}" alt="Loyalty Shift" width="20"
-                                    height="20" /></i>
-                            <strong>Loyalty Shift</strong>
-                            <b>75</b>
-                            <span class="d-flex align-items-center"><img class="me-1"
-                                    src="{{ asset('images/poitiveimg.svg') }}" alt="img" width="13"
-                                    height="13" />
-                                Positive
-                                <b class="ms-auto">10
-                                    <small class="text-danger bi bi-arrow-down"></small></b></span>
-                            <span class="d-flex align-items-center"><img class="me-1"
-                                    src="{{ asset('images/neutralsicon.svg') }}" alt="img" width="13"
-                                    height="13" />
-                                Neutrals
-                                <b class="ms-auto">25
-                                    <small class="text-success bi bi-arrow-up"></small></b></span>
-                            <span class="d-flex align-items-center"><img class="me-1"
-                                    src="{{ asset('images/negativeicon.svg') }}" alt="img" width="13"
-                                    height="13" />
-                                Negative
-                                <b class="ms-auto">20
-                                    <small class="text-success bi bi-arrow-up"></small></b></span>
-                        </a>
-                    </div>
-                    <div class="stepsBox step5">
-                        <a href="">
-                            <div class="countnumber">5</div>
-                            <i><img src="{{ asset('images/sentiment.svg') }}" alt="Sentiment Score" width="20"
-                                    height="20" /></i>
-                            <strong>Sentiment Score</strong>
-                            <b>75</b>
-                        </a>
-                    </div>
-                    <div class="stepsBox step6">
-                        <a href="">
-                            <div class="countnumber">6</div>
-                            <i><img src="{{ asset('images/financial.svg') }}" alt="bank/financial" width="20"
-                                    height="20" /></i>
-                            <strong>Bank/ Financial Institution Inquired</strong>
-                            <b>75</b>
-                        </a>
-                    </div>
-                    <div class="stepsBox step7">
-                        <a href="">
-                            <div class="countnumber">7</div>
-                            <i><img src="{{ asset('images/detractorsicon.svg') }}" alt="No. of Detractors"
-                                    width="20" height="20" /></i>
-                            <strong>No. of Detractors</strong>
-                            <b>75</b>
-                        </a>
-                    </div>
-                    <div class="stepsBox step8">
-                        <a href="">
-                            <div class="countnumber">8</div>
-                            <i><img src="{{ asset('images/loanamount.svg') }}" alt="Loan Amount" width="20"
-                                    height="20" /></i>
-                            <strong>Loan Amount</strong>
-                            <b>10,00,000</b>
-                        </a>
-                    </div>
-                    <figure class="text-center">
-                        <img src="{{ asset('images/bank-img.svg') }}" alt="image" width="650" />
-                    </figure>
                 </div>
             </div>
-        </section>
+            <div class="bankDetailSection">
+                <div class="stepsBox step1">
+                    <a href="">
+                        <div class="countnumber">1</div>
+                        <i><img src="{{ asset('images/scoreicon.png') }}" alt="NPS score" width="20"
+                                height="20" /></i>
+                        <strong>NPS Score</strong>
+                        <b>75</b>
+                        <div class="row">
+                            <div class="col">
+                                <span>Survey Trigerred <b>30</b></span>
+                            </div>
+                            <div class="col">
+                                <span>Survey Count <b>25</b></span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="stepsBox step2">
+                    <a href="">
+                        <div class="countnumber">2</div>
+                        <i><img src="{{ asset('images/csat.svg') }}" alt="CSAT" width="20" height="20" /></i>
+                        <strong>CSAT</strong>
+                        <b>75</b>
+                        <span class="d-flex justify-content-between align-items-center">Applying Personal Loan
+                            <b>10</b></span>
+                        <span class="d-flex justify-content-between align-items-center">During Loan Disbursal
+                            <b>25</b></span>
+                        <span class="d-flex justify-content-between align-items-center">Interacting with sales
+                            executive <b>20</b></span>
+                    </a>
+                </div>
+                <div class="stepsBox step3">
+                    <a href="">
+                        <div class="countnumber">3</div>
+                        <i><img src="{{ asset('images/ticketmanagement.png') }}" alt="Ticket Management" width="20"
+                                height="20" /></i>
+                        <strong>Ticket Management</strong>
+                        <b>75</b>
+                        <div class="row">
+                            <div class="col">
+                                <span>Opened <b>30</b></span>
+                            </div>
+                            <div class="col">
+                                <span>Closed <b>25</b></span>
+                            </div>
+                            <div class="col">
+                                <span>Root Cause Anelysis </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="stepsBox step4">
+                    <a href="">
+                        <div class="countnumber">4</div>
+                        <i><img src="{{ asset('images/loyalty.png') }}" alt="Loyalty Shift" width="20"
+                                height="20" /></i>
+                        <strong>Loyalty Shift</strong>
+                        <b>75</b>
+                        <span class="d-flex align-items-center"><img class="me-1"
+                                src="{{ asset('images/poitiveimg.svg') }}" alt="img" width="13" height="13" />
+                            Positive
+                            <b class="ms-auto">10
+                                <small class="text-danger bi bi-arrow-down"></small></b></span>
+                        <span class="d-flex align-items-center"><img class="me-1"
+                                src="{{ asset('images/neutralsicon.svg') }}" alt="img" width="13" height="13" />
+                            Neutrals
+                            <b class="ms-auto">25
+                                <small class="text-success bi bi-arrow-up"></small></b></span>
+                        <span class="d-flex align-items-center"><img class="me-1"
+                                src="{{ asset('images/negativeicon.svg') }}" alt="img" width="13"
+                                height="13" />
+                            Negative
+                            <b class="ms-auto">20
+                                <small class="text-success bi bi-arrow-up"></small></b></span>
+                    </a>
+                </div>
+                <div class="stepsBox step5">
+                    <a href="">
+                        <div class="countnumber">5</div>
+                        <i><img src="{{ asset('images/sentiment.svg') }}" alt="Sentiment Score" width="20"
+                                height="20" /></i>
+                        <strong>Sentiment Score</strong>
+                        <b>75</b>
+                    </a>
+                </div>
+                <div class="stepsBox step6">
+                    <a href="">
+                        <div class="countnumber">6</div>
+                        <i><img src="{{ asset('images/financial.svg') }}" alt="bank/financial" width="20"
+                                height="20" /></i>
+                        <strong>Bank/ Financial Institution Inquired</strong>
+                        <b>75</b>
+                    </a>
+                </div>
+                <div class="stepsBox step7">
+                    <a href="">
+                        <div class="countnumber">7</div>
+                        <i><img src="{{ asset('images/detractorsicon.svg') }}" alt="No. of Detractors" width="20"
+                                height="20" /></i>
+                        <strong>No. of Detractors</strong>
+                        <b>75</b>
+                    </a>
+                </div>
+                <div class="stepsBox step8">
+                    <a href="">
+                        <div class="countnumber">8</div>
+                        <i><img src="{{ asset('images/loanamount.svg') }}" alt="Loan Amount" width="20"
+                                height="20" /></i>
+                        <strong>Loan Amount</strong>
+                        <b>10,00,000</b>
+                    </a>
+                </div>
+                <figure class="text-center">
+                    <img src="{{ asset('images/bank-img.svg') }}" alt="image" width="650" />
+                </figure>
+            </div>
+        </div>
     </div>
 
     <!-- Modal Date -->
@@ -740,24 +738,24 @@
     <!-- Peichart close -->
 
     <!-- <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
-            <script>
-                var xArray = [55, 49, 44, 24, 15];
-                var yArray = ["Italy ", "France ", "Spain "];
+                    <script>
+                        var xArray = [55, 49, 44, 24, 15];
+                        var yArray = ["Italy ", "France ", "Spain "];
 
-                var data = [{
-                    x: xArray,
-                    y: yArray,
-                    type: "bar",
-                    orientation: "h",
-                    marker: {
-                        color: "rgba(255,0,0,0.6)"
-                    }
-                }];
+                        var data = [{
+                            x: xArray,
+                            y: yArray,
+                            type: "bar",
+                            orientation: "h",
+                            marker: {
+                                color: "rgba(255,0,0,0.6)"
+                            }
+                        }];
 
-                var layout = {};
+                        var layout = {};
 
-                Plotly.newPlot("myPlot", data, layout);
-            </script> -->
+                        Plotly.newPlot("myPlot", data, layout);
+                    </script> -->
 
     <script>
         var xValues = ["", "France", "Spain", "USA", "Argentina"];

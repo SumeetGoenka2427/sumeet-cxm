@@ -12,447 +12,419 @@
             text-align: left;
         }
     </style>
-    <div class="dashboardMain">
-        <div class="profileHeader">
-            <div class="d-flex align-items-center gap-2">
-                <span id="greeting"></span>
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class=" profileHeader position-sticky">
+                <div class="d-flex align-items-center gap-2">
+                    <span id="greeting"></span>
+                </div>
+                <livewire:date-filter :filters="['survey', 'month', 'year', 'dateRange']" />
             </div>
-            <livewire:date-filter :filters="['survey', 'month', 'year', 'dateRange']" />
-        </div>
-
-        <marquee behavior="scroll" direction="left" scrollamount="5">
-            @foreach ($feedbacks as $feedback)
-                <span style="cursor:pointer;" wire:click='showFeedback(@json([$feedback['text'], $feedback['score']]))'
-                    class="mx-3 fw-semibold 
+            <div class="py-2">
+                <marquee behavior="scroll" direction="left" scrollamount="5">
+                    @foreach ($feedbacks as $feedback)
+                        <span style="cursor:pointer;" wire:click='showFeedback(@json([$feedback['text'], $feedback['score']]))'
+                            class="mx-3 fw-medium fs-8 
                 @if ($feedback['score'] <= 6) text-danger
                 @elseif($feedback['score'] >= 9) text-success
                 @else text-secondary @endif">
-                    "{{ $feedback['text'] }}"
-                </span>
-            @endforeach
-        </marquee>
-        <div class="modal fade @if ($showModal) show d-block @endif" tabindex="-1" role="dialog"
-            @if ($showModal) style="background: rgba(0,0,0,0.5);" @endif>
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header" style="background-color: #004182; color: #fff;">
-                        <h5 class="modal-title">Feedback Details</h5>
-                        <button type="button" class="btn-close" wire:click="closeModal"></button>
-                    </div>
-                    <div class="modal-body">
-                        {{ $selectedFeedback }} and <strong>Score:</strong>{{ $selectedScore }}
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" wire:click="closeModal">Close</button>
-                    </div>
-                </div>
+                            "{{ $feedback['text'] }}"
+                        </span>
+                    @endforeach
+                </marquee>
             </div>
-        </div>
-        <div class="container-fluid">
-
-            <div class="cardBox mb-3">
-                <div class="row mb-3 px-md-1 scrollSection" id="summarySection">
-
-                    <div class="col-md-3 px-md-2">
-                        <div class="cardBox countResponase h-100 position-relative">
-                            <p>Data Triggered</p>
-                            <div class="row">
-                                <div class="col-6">
-                                    <b class="border-end-0">1570</b>
-                                </div>
-                            </div>
-                            <figure class="m-0 position-absolute top-0 end-0 p-2">
-                                <img src="{{ asset('images/rightgreen.svg') }}" alt="Data Triggered" width="40"
-                                    height="40">
-                            </figure>
+            <div class="modal fade @if ($showModal) show d-block @endif" tabindex="-1" role="dialog"
+                @if ($showModal) style="background: rgba(0,0,0,0.5);" @endif>
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: #004182; color: #fff;">
+                            <h5 class="modal-title">Feedback Details</h5>
+                            <button type="button" class="btn-close" wire:click="closeModal"></button>
                         </div>
-                    </div>
-
-                    <div class="col-md-3 px-md-2">
-                        <div class="cardBox countResponase h-100 position-relative">
-                            <p>Response Received</p>
-                            <div class="row">
-                                <div class="col-6">
-                                    <b class="border-end-0">120</b>
-                                </div>
-                            </div>
-                            <figure class="m-0 position-absolute top-0 end-0 p-2">
-                                <img src="{{ asset('images/contactresponded.svg') }}" alt="Response Received"
-                                    width="40" height="40">
-                            </figure>
+                        <div class="modal-body">
+                            {{ $selectedFeedback }} and <strong>Score:</strong>{{ $selectedScore }}
                         </div>
-                    </div>
-
-                    <div class="col-md-3 px-md-2">
-                        <div class="cardBox countResponase h-100 position-relative">
-                            <p>Response %</p>
-                            <div class="row">
-                                <div class="col-6">
-                                    <b class="border-end-0">8%</b>
-                                </div>
-                            </div>
-                            <figure class="m-0 position-absolute top-0 end-0 p-2">
-                                <img src="{{ asset('images/sentiment-score.svg') }}" alt="Response %" width="40"
-                                    height="40">
-                            </figure>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" wire:click="closeModal">Close</button>
                         </div>
-                    </div>
-
-                    <div class="col-md-3 px-md-2">
-                        <div class="cardBox countResponase h-100 position-relative">
-                            <p>NPS Score</p>
-                            <div class="row">
-                                <div class="col-6">
-                                    <b class="border-end-0">77</b>
-                                </div>
-                            </div>
-                            <figure class="m-0 position-absolute top-0 end-0 p-2">
-                                <img src="{{ asset('images/loyaltyshift.svg') }}" alt="NPS Score" width="40"
-                                    height="40">
-                            </figure>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-
-            <div class="cardBox mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="fs-6 fw-bold m-0">Channel Performance Summary</h3>
-                </div>
-                <div class="px-md-2">
-                    <div class="table-responsive tableDiv h-100">
-                        <table class="table bordered-table">
-                            <thead>
-                                <tr>
-                                    <th class="text-center border">Channel</th>
-                                    <th class="text-center border">Surveys Triggered</th>
-                                    <th class="text-center border">Responses</th>
-                                    <th class="text-center border">Response Rate</th>
-                                    <th class="text-center border">NPS</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="text-center border">Mobile Banking App</td>
-                                    <td class="text-center border">860</td>
-                                    <td class="text-center border">52</td>
-                                    <td class="text-center border">6%</td>
-                                    <td class="text-center border">61</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center border">Branch Visits</td>
-                                    <td class="text-center border">490</td>
-                                    <td class="text-center border">60</td>
-                                    <td class="text-center border">12%</td>
-                                    <td class="text-center border">84</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center border">Net Banking</td>
-                                    <td class="text-center border">164</td>
-                                    <td class="text-center border">9</td>
-                                    <td class="text-center border">5%</td>
-                                    <td class="text-center border">71</td>
-                                </tr>
-                            </tbody>
-                        </table>
                     </div>
                 </div>
             </div>
 
-            <div class="cardBox mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="fs-6 fw-bold m-0">Month Wise Summary</h3>
+            <div class="row px-md-1 scrollSection" id="summarySection">
+                <div class="col-md-3 px-md-2 mb-3">
+                    <div class="cardBox countResponase h-100 position-relative">
+                        <p>Data Triggered</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <b class="border-end-0">1570</b>
+                            </div>
+                        </div>
+                        <figure class="m-0 position-absolute top-0 mt-2 end-0">
+                            <img src="{{ asset('images/rightgreen.svg') }}" alt="Data Triggered" width="60"
+                                height="65">
+                        </figure>
+                    </div>
                 </div>
 
-                {{-- Bank-relevant tabs --}}
-                <ul class="nav nav-tabs mb-3" id="summaryTabs" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="retail-tab" data-bs-toggle="tab"
-                            data-bs-target="#retail" type="button" role="tab" aria-controls="retail"
-                            aria-selected="true">Retail
-                            Banking</button>
+                <div class="col-md-3 px-md-2 mb-3">
+                    <div class="cardBox countResponase h-100 position-relative">
+                        <p>Response Received</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <b class="border-end-0">120</b>
+                            </div>
+                        </div>
+                        <figure class="m-0 position-absolute top-0 mt-2 end-0">
+                            <img src="{{ asset('images/contactresponded.svg') }}" alt="Response Received"
+                                width="60">
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="col-md-3 px-md-2 mb-3">
+                    <div class="cardBox countResponase h-100 position-relative">
+                        <p>Response %</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <b class="border-end-0">8%</b>
+                            </div>
+                        </div>
+                        <figure class="m-0 position-absolute top-0 mt-2 end-0">
+                            <img src="{{ asset('images/sentiment-score.svg') }}" alt="Response %" width="55">
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="col-md-3 px-md-2 mb-3">
+                    <div class="cardBox countResponase h-100 position-relative">
+                        <p>NPS Score</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <b class="border-end-0">77</b>
+                            </div>
+                        </div>
+                        <figure class="m-0 position-absolute top-0 mt-2 end-0">
+                            <img src="{{ asset('images/loyaltyshift.svg') }}" alt="NPS Score" width="50">
+                        </figure>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="cardBox mb-3 p-0">
+                <h3 class="fs-6 p-3 mb-0">Channel Performance Summary</h3>
+                <div class="table-responsive tableDiv2">
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th class="text-start">Channel</th>
+                                <th class="text-center">Surveys Triggered</th>
+                                <th class="text-center">Responses</th>
+                                <th class="text-center">Response Rate</th>
+                                <th class="text-center">NPS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-start text-black">Mobile Banking App</td>
+                                <td class="text-center">860</td>
+                                <td class="text-center">52</td>
+                                <td class="text-center">6%</td>
+                                <td class="text-center">61</td>
+                            </tr>
+                            <tr>
+                                <td class="text-start text-black">Branch Visits</td>
+                                <td class="text-center">490</td>
+                                <td class="text-center">60</td>
+                                <td class="text-center">12%</td>
+                                <td class="text-center">84</td>
+                            </tr>
+                            <tr>
+                                <td class="text-start text-black">Net Banking</td>
+                                <td class="text-center">164</td>
+                                <td class="text-center">9</td>
+                                <td class="text-center">5%</td>
+                                <td class="text-center">71</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="cardBox mb-3 p-0">
+                <h3 class="fs-6 p-3 mb-0">Month Wise Summary</h3>
+                <ul class="nav nav-tabs cstmTabPane mb-3" id="summaryTabs" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#retail"
+                            type="button">Retail Banking</button>
                     </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="corporate-tab" data-bs-toggle="tab" data-bs-target="#corporate"
-                            type="button" role="tab" aria-controls="corporate" aria-selected="false">Corporate
-                            Banking</button>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#corporate"
+                            type="button">Corporate Banking</button>
                     </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="loan-tab" data-bs-toggle="tab" data-bs-target="#loan"
-                            type="button" role="tab" aria-controls="loan" aria-selected="false">Loan
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#loan" type="button">Loan
                             Services</button>
                     </li>
                 </ul>
-
-                <div class="tab-content" id="summaryTabsContent">
-
-                    <div class="tab-pane fade show active" id="retail" role="tabpanel"
-                        aria-labelledby="retail-tab">
-                        <div class="px-md-2">
-                            <div class="table-responsive tableDiv h-100">
-                                <table class="table bordered-table">
-                                    <thead class="table-dark">
-                                        <tr>
-                                            <th class="text-center border">Month</th>
-                                            <th class="text-center border">Surveys Triggered</th>
-                                            <th class="text-center border">Responses</th>
-                                            <th class="text-center border">Response %</th>
-                                            <th class="text-center border">NPS</th>
-                                            <th class="text-center border">Promoters</th>
-                                            <th class="text-center border">Passives</th>
-                                            <th class="text-center border">Detractors</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="text-center border">JAN</td>
-                                            <td class="text-center border">451</td>
-                                            <td class="text-center border">29</td>
-                                            <td class="text-center border">6%</td>
-                                            <td class="text-center border">55</td>
-                                            <td class="text-center border">76%</td>
-                                            <td class="text-center border">3%</td>
-                                            <td class="text-center border">21%</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-center border">FEB</td>
-                                            <td class="text-center border">281</td>
-                                            <td class="text-center border">18</td>
-                                            <td class="text-center border">6%</td>
-                                            <td class="text-center border">56</td>
-                                            <td class="text-center border">72%</td>
-                                            <td class="text-center border">11%</td>
-                                            <td class="text-center border">17%</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-center border">MAR</td>
-                                            <td class="text-center border">424</td>
-                                            <td class="text-center border">26</td>
-                                            <td class="text-center border">6%</td>
-                                            <td class="text-center border">77</td>
-                                            <td class="text-center border">88%</td>
-                                            <td class="text-center border">0%</td>
-                                            <td class="text-center border">12%</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tab-pane fade" id="corporate" role="tabpanel" aria-labelledby="corporate-tab">
-                        <div class="px-md-2">
-                            <div class="table-responsive tableDiv h-100">
-                                <table class="table bordered-table">
-                                    <thead class="table-dark">
-                                        <tr>
-                                            <th class="text-center border">Month</th>
-                                            <th class="text-center border">Surveys Triggered</th>
-                                            <th class="text-center border">Responses</th>
-                                            <th class="text-center border">Response %</th>
-                                            <th class="text-center border">NPS</th>
-                                            <th class="text-center border">Promoters</th>
-                                            <th class="text-center border">Passives</th>
-                                            <th class="text-center border">Detractors</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="text-center border">JAN</td>
-                                            <td class="text-center border">220</td>
-                                            <td class="text-center border">14</td>
-                                            <td class="text-center border">6%</td>
-                                            <td class="text-center border">68</td>
-                                            <td class="text-center border">80%</td>
-                                            <td class="text-center border">5%</td>
-                                            <td class="text-center border">15%</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-center border">FEB</td>
-                                            <td class="text-center border">180</td>
-                                            <td class="text-center border">12</td>
-                                            <td class="text-center border">7%</td>
-                                            <td class="text-center border">70</td>
-                                            <td class="text-center border">82%</td>
-                                            <td class="text-center border">6%</td>
-                                            <td class="text-center border">12%</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-center border">MAR</td>
-                                            <td class="text-center border">210</td>
-                                            <td class="text-center border">15</td>
-                                            <td class="text-center border">7%</td>
-                                            <td class="text-center border">74</td>
-                                            <td class="text-center border">85%</td>
-                                            <td class="text-center border">4%</td>
-                                            <td class="text-center border">11%</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tab-pane fade" id="loan" role="tabpanel" aria-labelledby="loan-tab">
-                        <div class="px-md-2">
-                            <div class="table-responsive tableDiv h-100">
-                                <table class="table bordered-table">
-                                    <thead class="table-dark">
-                                        <tr>
-                                            <th class="text-center border">Month</th>
-                                            <th class="text-center border">Surveys Triggered</th>
-                                            <th class="text-center border">Responses</th>
-                                            <th class="text-center border">Response %</th>
-                                            <th class="text-center border">NPS</th>
-                                            <th class="text-center border">Promoters</th>
-                                            <th class="text-center border">Passives</th>
-                                            <th class="text-center border">Detractors</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="text-center border">JAN</td>
-                                            <td class="text-center border">150</td>
-                                            <td class="text-center border">10</td>
-                                            <td class="text-center border">7%</td>
-                                            <td class="text-center border">60</td>
-                                            <td class="text-center border">70%</td>
-                                            <td class="text-center border">8%</td>
-                                            <td class="text-center border">22%</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-center border">FEB</td>
-                                            <td class="text-center border">130</td>
-                                            <td class="text-center border">9</td>
-                                            <td class="text-center border">7%</td>
-                                            <td class="text-center border">62</td>
-                                            <td class="text-center border">75%</td>
-                                            <td class="text-center border">6%</td>
-                                            <td class="text-center border">19%</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-center border">MAR</td>
-                                            <td class="text-center border">140</td>
-                                            <td class="text-center border">10</td>
-                                            <td class="text-center border">7%</td>
-                                            <td class="text-center border">65</td>
-                                            <td class="text-center border">78%</td>
-                                            <td class="text-center border">5%</td>
-                                            <td class="text-center border">17%</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="cardBox mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="fs-6 fw-bold m-0">Journey Wise Breakdown</h3>
-                </div>
-
-                <ul class="nav nav-tabs" id="journeyTab" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="journey-table-tab" data-bs-toggle="tab"
-                            data-bs-target="#journeyTableContent" type="button" role="tab">Table</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="journey-chart-tab" data-bs-toggle="tab"
-                            data-bs-target="#journeyChartContent" type="button" role="tab">Chart</button>
-                    </li>
-                </ul>
-
-                <div class="tab-content mt-3" id="journeyTabContent">
-                    <div class="tab-pane fade show active" id="journeyTableContent" role="tabpanel">
-                        <div class="table-responsive tableDiv h-100">
-                            <table class="table bordered-table">
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="retail">
+                        <div class="table-responsive tableDiv2">
+                            <table class="table mb-0">
                                 <thead class="table-dark">
                                     <tr>
-                                        <th class="text-center border">Journey</th>
-                                        <th class="text-center border">Surveys Triggered</th>
-                                        <th class="text-center border">Responses</th>
-                                        <th class="text-center border">Response %</th>
-                                        <th class="text-center border">NPS</th>
-                                        <th class="text-center border">Promoters</th>
-                                        <th class="text-center border">Passives</th>
-                                        <th class="text-center border">Detractors</th>
+                                        <th class="text-center">Month</th>
+                                        <th class="text-center">Surveys Triggered</th>
+                                        <th class="text-center">Responses</th>
+                                        <th class="text-center">Response %</th>
+                                        <th class="text-center">NPS</th>
+                                        <th class="text-center">Promoters</th>
+                                        <th class="text-center">Passives</th>
+                                        <th class="text-center">Detractors</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="text-center border">Account Opening Experience</td>
-                                        <td class="text-center border">520</td>
-                                        <td class="text-center border">35</td>
-                                        <td class="text-center border">7%</td>
-                                        <td class="text-center border">64</td>
-                                        <td class="text-center border">78%</td>
-                                        <td class="text-center border">5%</td>
-                                        <td class="text-center border">17%</td>
+                                        <td class="text-center text-black">JAN</td>
+                                        <td class="text-center">451</td>
+                                        <td class="text-center">29</td>
+                                        <td class="text-center">6%</td>
+                                        <td class="text-center">55</td>
+                                        <td class="text-center">76%</td>
+                                        <td class="text-center">3%</td>
+                                        <td class="text-center">21%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Loan Services</td>
-                                        <td class="text-center border">410</td>
-                                        <td class="text-center border">29</td>
-                                        <td class="text-center border">7%</td>
-                                        <td class="text-center border">70</td>
-                                        <td class="text-center border">82%</td>
-                                        <td class="text-center border">6%</td>
-                                        <td class="text-center border">12%</td>
+                                        <td class="text-center text-black">FEB</td>
+                                        <td class="text-center">281</td>
+                                        <td class="text-center">18</td>
+                                        <td class="text-center">6%</td>
+                                        <td class="text-center">56</td>
+                                        <td class="text-center">72%</td>
+                                        <td class="text-center">11%</td>
+                                        <td class="text-center">17%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Net Banking Usability</td>
-                                        <td class="text-center border">370</td>
-                                        <td class="text-center border">21</td>
-                                        <td class="text-center border">6%</td>
-                                        <td class="text-center border">61</td>
-                                        <td class="text-center border">74%</td>
-                                        <td class="text-center border">9%</td>
-                                        <td class="text-center border">17%</td>
+                                        <td class="text-center text-black">MAR</td>
+                                        <td class="text-center">424</td>
+                                        <td class="text-center">26</td>
+                                        <td class="text-center">6%</td>
+                                        <td class="text-center">77</td>
+                                        <td class="text-center">88%</td>
+                                        <td class="text-center">0%</td>
+                                        <td class="text-center">12%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="corporate">
+                        <div class="table-responsive tableDiv2">
+                            <table class="table mb-0">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th class="text-center">Month</th>
+                                        <th class="text-center">Surveys Triggered</th>
+                                        <th class="text-center">Responses</th>
+                                        <th class="text-center">Response %</th>
+                                        <th class="text-center">NPS</th>
+                                        <th class="text-center">Promoters</th>
+                                        <th class="text-center">Passives</th>
+                                        <th class="text-center">Detractors</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center text-black">JAN</td>
+                                        <td class="text-center">220</td>
+                                        <td class="text-center">14</td>
+                                        <td class="text-center">6%</td>
+                                        <td class="text-center">68</td>
+                                        <td class="text-center">80%</td>
+                                        <td class="text-center">5%</td>
+                                        <td class="text-center">15%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Mobile App Experience</td>
-                                        <td class="text-center border">390</td>
-                                        <td class="text-center border">27</td>
-                                        <td class="text-center border">7%</td>
-                                        <td class="text-center border">69</td>
-                                        <td class="text-center border">79%</td>
-                                        <td class="text-center border">6%</td>
-                                        <td class="text-center border">15%</td>
+                                        <td class="text-center text-black">FEB</td>
+                                        <td class="text-center">180</td>
+                                        <td class="text-center">12</td>
+                                        <td class="text-center">7%</td>
+                                        <td class="text-center">70</td>
+                                        <td class="text-center">82%</td>
+                                        <td class="text-center">6%</td>
+                                        <td class="text-center">12%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Customer Support</td>
-                                        <td class="text-center border">305</td>
-                                        <td class="text-center border">20</td>
-                                        <td class="text-center border">7%</td>
-                                        <td class="text-center border">58</td>
-                                        <td class="text-center border">70%</td>
-                                        <td class="text-center border">10%</td>
-                                        <td class="text-center border">20%</td>
+                                        <td class="text-center text-black">MAR</td>
+                                        <td class="text-center">210</td>
+                                        <td class="text-center">15</td>
+                                        <td class="text-center">7%</td>
+                                        <td class="text-center">74</td>
+                                        <td class="text-center">85%</td>
+                                        <td class="text-center">4%</td>
+                                        <td class="text-center">11%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="loan">
+                        <div class="table-responsive tableDiv2">
+                            <table class="table mb-0">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th class="text-center">Month</th>
+                                        <th class="text-center">Surveys Triggered</th>
+                                        <th class="text-center">Responses</th>
+                                        <th class="text-center">Response %</th>
+                                        <th class="text-center">NPS</th>
+                                        <th class="text-center">Promoters</th>
+                                        <th class="text-center">Passives</th>
+                                        <th class="text-center">Detractors</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center text-black">JAN</td>
+                                        <td class="text-center">150</td>
+                                        <td class="text-center">10</td>
+                                        <td class="text-center">7%</td>
+                                        <td class="text-center">60</td>
+                                        <td class="text-center">70%</td>
+                                        <td class="text-center">8%</td>
+                                        <td class="text-center">22%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">ATM Experience</td>
-                                        <td class="text-center border">180</td>
-                                        <td class="text-center border">13</td>
-                                        <td class="text-center border">7%</td>
-                                        <td class="text-center border">72</td>
-                                        <td class="text-center border">83%</td>
-                                        <td class="text-center border">4%</td>
-                                        <td class="text-center border">13%</td>
+                                        <td class="text-center text-black">FEB</td>
+                                        <td class="text-center">130</td>
+                                        <td class="text-center">9</td>
+                                        <td class="text-center">7%</td>
+                                        <td class="text-center">62</td>
+                                        <td class="text-center">75%</td>
+                                        <td class="text-center">6%</td>
+                                        <td class="text-center">19%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">General Feedback</td>
-                                        <td class="text-center border">250</td>
-                                        <td class="text-center border">16</td>
-                                        <td class="text-center border">6%</td>
-                                        <td class="text-center border">65</td>
-                                        <td class="text-center border">76%</td>
-                                        <td class="text-center border">7%</td>
-                                        <td class="text-center border">17%</td>
+                                        <td class="text-center text-black">MAR</td>
+                                        <td class="text-center">140</td>
+                                        <td class="text-center">10</td>
+                                        <td class="text-center">7%</td>
+                                        <td class="text-center">65</td>
+                                        <td class="text-center">78%</td>
+                                        <td class="text-center">5%</td>
+                                        <td class="text-center">17%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="cardBox mb-3 p-0">
+                <h3 class="fs-6 p-3 mb-0">Journey Wise Breakdown</h3>
+                <ul class="nav nav-tabs cstmTabPane" id="journeyTab" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#journeyTableContent"
+                            type="button">Table</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#journeyChartContent"
+                            type="button">Chart</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content mt-3">
+                    <div class="tab-pane fade show active" id="journeyTableContent">
+                        <div class="table-responsive tableDiv2">
+                            <table class="table mb-0">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th class="text-start">Journey</th>
+                                        <th class="text-center">Surveys Triggered</th>
+                                        <th class="text-center">Responses</th>
+                                        <th class="text-center">Response %</th>
+                                        <th class="text-center">NPS</th>
+                                        <th class="text-center">Promoters</th>
+                                        <th class="text-center">Passives</th>
+                                        <th class="text-center">Detractors</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-start text-black">Account Opening Experience</td>
+                                        <td class="text-center">520</td>
+                                        <td class="text-center">35</td>
+                                        <td class="text-center">7%</td>
+                                        <td class="text-center">64</td>
+                                        <td class="text-center">78%</td>
+                                        <td class="text-center">5%</td>
+                                        <td class="text-center">17%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-start text-black">Loan Services</td>
+                                        <td class="text-center">410</td>
+                                        <td class="text-center">29</td>
+                                        <td class="text-center">7%</td>
+                                        <td class="text-center">70</td>
+                                        <td class="text-center">82%</td>
+                                        <td class="text-center">6%</td>
+                                        <td class="text-center">12%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-start text-black">Net Banking Usability</td>
+                                        <td class="text-center">370</td>
+                                        <td class="text-center">21</td>
+                                        <td class="text-center">6%</td>
+                                        <td class="text-center">61</td>
+                                        <td class="text-center">74%</td>
+                                        <td class="text-center">9%</td>
+                                        <td class="text-center">17%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-start text-black">Mobile App Experience</td>
+                                        <td class="text-center">390</td>
+                                        <td class="text-center">27</td>
+                                        <td class="text-center">7%</td>
+                                        <td class="text-center">69</td>
+                                        <td class="text-center">79%</td>
+                                        <td class="text-center">6%</td>
+                                        <td class="text-center">15%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-start text-black">Customer Support</td>
+                                        <td class="text-center">305</td>
+                                        <td class="text-center">20</td>
+                                        <td class="text-center">7%</td>
+                                        <td class="text-center">58</td>
+                                        <td class="text-center">70%</td>
+                                        <td class="text-center">10%</td>
+                                        <td class="text-center">20%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-start text-black">ATM Experience</td>
+                                        <td class="text-center">180</td>
+                                        <td class="text-center">13</td>
+                                        <td class="text-center">7%</td>
+                                        <td class="text-center">72</td>
+                                        <td class="text-center">83%</td>
+                                        <td class="text-center">4%</td>
+                                        <td class="text-center">13%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-start text-black">General Feedback</td>
+                                        <td class="text-center">250</td>
+                                        <td class="text-center">16</td>
+                                        <td class="text-center">6%</td>
+                                        <td class="text-center">65</td>
+                                        <td class="text-center">76%</td>
+                                        <td class="text-center">7%</td>
+                                        <td class="text-center">17%</td>
                                     </tr>
                                 </tbody>
 
@@ -460,176 +432,170 @@
                         </div>
                     </div>
 
-                    <div class="tab-pane fade" id="journeyChartContent" role="tabpanel">
+                    <div class="tab-pane fade" id="journeyChartContent">
                         <div id="journeyNpsChart" style="height: 400px;"></div>
                     </div>
                 </div>
             </div>
 
 
-            <div class="cardBox mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="fs-6 fw-bold m-0">State Wise Breakdown</h3>
-                </div>
-
-                <ul class="nav nav-tabs" id="stateTab" role="tablist">
-                    <li class="nav-item" role="presentation">
+            <div class="cardBox mb-3 p-0">
+                <h3 class="fs-6 p-3 mb-0">State Wise Breakdown</h3>
+                <ul class="nav nav-tabs cstmTabPane" id="stateTab" role="tablist">
+                    <li class="nav-item">
                         <button class="nav-link active" id="table-tab" data-bs-toggle="tab"
-                            data-bs-target="#tableTabContent" type="button" role="tab">Table</button>
+                            data-bs-target="#tableTabContent" type="button">Table</button>
                     </li>
-                    <li class="nav-item" role="presentation">
+                    <li class="nav-item">
                         <button class="nav-link" id="chart-tab" data-bs-toggle="tab"
-                            data-bs-target="#chartTabContent" type="button" role="tab">Chart</button>
+                            data-bs-target="#chartTabContent" type="button">Chart</button>
                     </li>
                 </ul>
 
                 <div class="tab-content mt-3" id="stateTabContent">
 
-                    <div class="tab-pane fade show active" id="tableTabContent" role="tabpanel">
-                        <div class="table-responsive tableDiv h-100">
-                            <table class="table bordered-table">
+                    <div class="tab-pane fade show active" id="tableTabContent">
+                        <div class="table-responsive tableDiv2">
+                            <table class="table mb-0">
                                 <thead class="table-dark">
                                     <tr>
-                                        <th class="text-center border">State</th>
-                                        <th class="text-center border">Responses</th>
-                                        <th class="text-center border">NPS</th>
-                                        <th class="text-center border">Promoters </th>
-                                        <th class="text-center border">Passives </th>
-                                        <th class="text-center border">Detractors </th>
+                                        <th class="text-start">State</th>
+                                        <th class="text-center">Responses</th>
+                                        <th class="text-center">NPS</th>
+                                        <th class="text-center">Promoters </th>
+                                        <th class="text-center">Passives </th>
+                                        <th class="text-center">Detractors </th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="text-center border">Maharashtra</td>
-                                        <td class="text-center border">17</td>
-                                        <td class="text-center border">76</td>
-                                        <td class="text-center border">82%</td>
-                                        <td class="text-center border">12%</td>
-                                        <td class="text-center border">6%</td>
+                                        <td class="text-start text-black">Maharashtra</td>
+                                        <td class="text-center">17</td>
+                                        <td class="text-center">76</td>
+                                        <td class="text-center">82%</td>
+                                        <td class="text-center">12%</td>
+                                        <td class="text-center">6%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Karnataka</td>
-                                        <td class="text-center border">14</td>
-                                        <td class="text-center border">79</td>
-                                        <td class="text-center border">86%</td>
-                                        <td class="text-center border">7%</td>
-                                        <td class="text-center border">7%</td>
+                                        <td class="text-start text-black">Karnataka</td>
+                                        <td class="text-center">14</td>
+                                        <td class="text-center">79</td>
+                                        <td class="text-center">86%</td>
+                                        <td class="text-center">7%</td>
+                                        <td class="text-center">7%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Delhi</td>
-                                        <td class="text-center border">13</td>
-                                        <td class="text-center border">54</td>
-                                        <td class="text-center border">77%</td>
-                                        <td class="text-center border">0%</td>
-                                        <td class="text-center border">23%</td>
+                                        <td class="text-start text-black">Delhi</td>
+                                        <td class="text-center">13</td>
+                                        <td class="text-center">54</td>
+                                        <td class="text-center">77%</td>
+                                        <td class="text-center">0%</td>
+                                        <td class="text-center">23%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Telangana</td>
-                                        <td class="text-center border">8</td>
-                                        <td class="text-center border">25</td>
-                                        <td class="text-center border">62%</td>
-                                        <td class="text-center border">0%</td>
-                                        <td class="text-center border">37%</td>
+                                        <td class="text-start text-black">Telangana</td>
+                                        <td class="text-center">8</td>
+                                        <td class="text-center">25</td>
+                                        <td class="text-center">62%</td>
+                                        <td class="text-center">0%</td>
+                                        <td class="text-center">37%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Gujarat</td>
-                                        <td class="text-center border">8</td>
-                                        <td class="text-center border">50</td>
-                                        <td class="text-center border">75%</td>
-                                        <td class="text-center border">0%</td>
-                                        <td class="text-center border">25%</td>
+                                        <td class="text-start text-black">Gujarat</td>
+                                        <td class="text-center">8</td>
+                                        <td class="text-center">50</td>
+                                        <td class="text-center">75%</td>
+                                        <td class="text-center">0%</td>
+                                        <td class="text-center">25%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Tamil Nadu</td>
-                                        <td class="text-center border">5</td>
-                                        <td class="text-center border">100</td>
-                                        <td class="text-center border">100%</td>
-                                        <td class="text-center border">0%</td>
-                                        <td class="text-center border">0%</td>
+                                        <td class="text-start text-black">Tamil Nadu</td>
+                                        <td class="text-center">5</td>
+                                        <td class="text-center">100</td>
+                                        <td class="text-center">100%</td>
+                                        <td class="text-center">0%</td>
+                                        <td class="text-center">0%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Uttar Pradesh</td>
-                                        <td class="text-center border">5</td>
-                                        <td class="text-center border">60</td>
-                                        <td class="text-center border">80%</td>
-                                        <td class="text-center border">0%</td>
-                                        <td class="text-center border">20%</td>
+                                        <td class="text-start text-black">Uttar Pradesh</td>
+                                        <td class="text-center">5</td>
+                                        <td class="text-center">60</td>
+                                        <td class="text-center">80%</td>
+                                        <td class="text-center">0%</td>
+                                        <td class="text-center">20%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">Rajasthan</td>
-                                        <td class="text-center border">2</td>
-                                        <td class="text-center border">100</td>
-                                        <td class="text-center border">100%</td>
-                                        <td class="text-center border">0%</td>
-                                        <td class="text-center border">0%</td>
+                                        <td class="text-start text-black">Rajasthan</td>
+                                        <td class="text-center">2</td>
+                                        <td class="text-center">100</td>
+                                        <td class="text-center">100%</td>
+                                        <td class="text-center">0%</td>
+                                        <td class="text-center">0%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center border">West Bengal</td>
-                                        <td class="text-center border">1</td>
-                                        <td class="text-center border">-100</td>
-                                        <td class="text-center border">0%</td>
-                                        <td class="text-center border">0%</td>
-                                        <td class="text-center border">100%</td>
+                                        <td class="text-start text-black">West Bengal</td>
+                                        <td class="text-center">1</td>
+                                        <td class="text-center">-100</td>
+                                        <td class="text-center">0%</td>
+                                        <td class="text-center">0%</td>
+                                        <td class="text-center">100%</td>
                                     </tr>
                                     <tr class="fw-bold">
-                                        <td class="text-center border">Grand Total</td>
-                                        <td class="text-center border">73</td>
-                                        <td class="text-center border">63</td>
-                                        <td class="text-center border">{{ round((58 / 73) * 100, 0) }}%</td>
-                                        <td class="text-center border">{{ round((3 / 73) * 100, 0) }}%</td>
-                                        <td class="text-center border">{{ round((12 / 73) * 100, 0) }}%</td>
+                                        <td class="text-start text-black">Grand Total</td>
+                                        <td class="text-center">73</td>
+                                        <td class="text-center">63</td>
+                                        <td class="text-center">{{ round((58 / 73) * 100, 0) }}%</td>
+                                        <td class="text-center">{{ round((3 / 73) * 100, 0) }}%</td>
+                                        <td class="text-center">{{ round((12 / 73) * 100, 0) }}%</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
 
-                    <div class="tab-pane fade" id="chartTabContent" role="tabpanel">
+                    <div class="tab-pane fade" id="chartTabContent">
                         <div id="npsBarChart" style="height: 400px;"></div>
                     </div>
                 </div>
             </div>
 
-            <div class="cardBox mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="fs-6 fw-bold m-0">Customer Journey - Banking Touchpoint Analysis</h3>
-                </div>
-
-                <div class="mb-3">
-                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Account Opening')">Account
+            <div class="cardBox mb-3 p-0">
+                <h3 class="fs-6 p-3 mb-0">Customer Journey - Banking Touchpoint Analysis</h3>
+                <div class="cstmTabPane journeyTbDiv mb-3 d-flex">
+                    <button type="button" class="nav-link active"
+                        onclick="showStage('Account Opening', this)">Account
                         Opening</button>
-                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Digital Banking')">Digital
+                    <button type="button" class="nav-link" onclick="showStage('Digital Banking', this)">Digital
                         Banking</button>
-                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Branch Services')">Branch
+                    <button type="button" class="nav-link" onclick="showStage('Branch Services', this)">Branch
                         Services</button>
-                    <button class="btn btn-outline-primary btn-sm me-2"
-                        onclick="showStage('Customer Support')">Customer
+                    <button type="button" class="nav-link" onclick="showStage('Customer Support', this)">Customer
                         Support</button>
-                    <button class="btn btn-outline-primary btn-sm me-2" onclick="showStage('Loan Process')">Loan
+                    <button type="button" class="nav-link" onclick="showStage('Loan Process', this)">Loan
                         Process</button>
-                    <button class="btn btn-outline-primary btn-sm me-2"
-                        onclick="showStage('Investment Services')">Investment Services</button>
-                    <button class="btn btn-outline-primary btn-sm"
-                        onclick="showStage('Feedback & Resolution')">Feedback &
+                    <button type="button" class="nav-link"
+                        onclick="showStage('Investment Services', this)">Investment Services</button>
+                    <button type="button" class="nav-link"
+                        onclick="showStage('Feedback & Resolution', this)">Feedback &
                         Resolution</button>
                 </div>
 
-                <div class="table-responsive tableDiv h-100">
-                    <table class="table table-bordered table-sm" id="attributeTable">
+                <div class="table-responsive tableDiv2">
+                    <table class="table mb-0" id="attributeTable">
                         <thead>
                             <tr>
-                                <th class="text-center border">Customer Touchpoint</th>
-                                <th class="text-center border">Key Attribute</th>
-                                <th class="text-center border">Feedback Volume</th>
-                                <th class="text-center border">NPS Score</th>
-                                <th class="text-center border">Promoters %</th>
-                                <th class="text-center border">Neutral %</th>
-                                <th class="text-center border">Detractors %</th>
+                                <th class="text-start">Customer Touchpoint</th>
+                                <th class="text-start">Key Attribute</th>
+                                <th class="text-center">Feedback Volume</th>
+                                <th class="text-center">NPS Score</th>
+                                <th class="text-center">Promoters %</th>
+                                <th class="text-center">Neutral %</th>
+                                <th class="text-center">Detractors %</th>
                             </tr>
                         </thead>
                         <tbody id="attributeTableBody">
                             <tr>
-                                <td colspan="7" class="text-center border">Select a banking touchpoint to view
+                                <td colspan="7" class="text-center">Select a banking touchpoint to view
                                     customer experience metrics</td>
                             </tr>
                         </tbody>
@@ -637,12 +603,9 @@
                 </div>
             </div>
 
-            <div class="cardBox mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="fs-6 fw-bold m-0">Customer Feedback Word Cloud</h3>
-                </div>
-
-                <ul class="nav nav-tabs" id="wordCloudTabs" role="tablist">
+            <div class="cardBox mb-3 p-0">
+                <h3 class="fs-6 p-3 mb-0">Customer Feedback Word Cloud</h3>
+                <ul class="nav nav-tabs cstmTabPane" id="wordCloudTabs" role="tablist">
                     <li class="nav-item">
                         <button class="nav-link active" data-type="promoter">Positive Feedback</button>
                     </li>
@@ -651,12 +614,13 @@
                     </li>
                 </ul>
 
-                <div id="wordCloudContainer" style="height: 400px;"></div>
+                {{-- <div id="wordCloudContainer" style="height: 400px;"></div> --}}
+                <div id="bubbleWordCloud"></div>
 
                 <div id="feedbackText" class="mt-4 p-3 border rounded bg-light" style="display: none;">
                     <h5>Consumer Voices</h5>
-                    <div class="table-responsive tableDiv h-100">
-                        <table class="table bordered-table">
+                    <div class="table-responsive tableDiv2">
+                        <table class="table mb-0">
                             <thead>
                                 <tr>
                                     <th>S.No.</th>
@@ -668,7 +632,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 </div>
@@ -677,20 +640,194 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <script src="https://code.highcharts.com/highcharts.js"></script>
-<script src="https://code.highcharts.com/modules/exporting.js"></script>
-<script src="https://code.highcharts.com/modules/export-data.js"></script>
-<script src="https://code.highcharts.com/modules/accessibility.js"></script>
-<script src="https://code.highcharts.com/modules/wordcloud.js"></script>
-
 
 <script>
+    Highcharts.chart('bubbleWordCloud', {
+        chart: {
+            type: 'packedbubble',
+            height: 500
+        },
+
+        title: {
+            text: null
+        },
+        legend: {
+            enabled: false
+        },
+        tooltip: {
+            headerFormat: '',
+            pointFormat: '{point.name} : <b>{point.y}</b>'
+        },
+
+        plotOptions: {
+            packedbubble: {
+                marker: {
+                    fillOpacity: 1 // ✅ FULL SOLID COLOR
+                },
+                minSize: '20%',
+                maxSize: '120%',
+                // layoutAlgorithm: {
+                //     splitSeries: false,
+                //     gravitationalConstant: 0.01
+                // },
+                dataLabels: {
+                    enabled: true,
+                    format: '{point.name}',
+                    style: {
+                        color: '#ffffff',
+                        textOutline: 'none',
+                        fontWeight: 'bold'
+                    }
+                }
+            }
+        },
+
+        series: [{
+            data: [{
+                    name: 'Blockchain',
+                    value: 160,
+                    color: '#2F80ED'
+                },
+                {
+                    name: 'Photoshop',
+                    value: 140,
+                    color: '#2D6CDF'
+                },
+                {
+                    name: 'AWS',
+                    value: 120,
+                    color: '#1F4FA3'
+                },
+                {
+                    name: 'HTML',
+                    value: 110,
+                    color: '#163E7A'
+                },
+                {
+                    name: 'Writing',
+                    value: 130,
+                    color: '#2F80ED'
+                },
+                {
+                    name: 'Marketing',
+                    value: 125,
+                    color: '#1B4F9C'
+                },
+                {
+                    name: 'Blender',
+                    value: 115,
+                    color: '#174C9E'
+                },
+                {
+                    name: 'Bitcoin',
+                    value: 100,
+                    color: '#4C78B8'
+                },
+                {
+                    name: 'Python',
+                    value: 95,
+                    color: '#2F80ED'
+                },
+                {
+                    name: 'Branding',
+                    value: 90,
+                    color: '#7FAAE6'
+                },
+
+                {
+                    name: 'Crypto',
+                    value: 80,
+                    color: '#3A7BD5'
+                },
+                {
+                    name: 'Vector',
+                    value: 70,
+                    color: '#9DC1F2'
+                },
+                {
+                    name: 'FOREX',
+                    value: 85,
+                    color: '#86A9D9'
+                },
+                {
+                    name: 'Adobe',
+                    value: 90,
+                    color: '#6FA8F6'
+                },
+                {
+                    name: '3D',
+                    value: 60,
+                    color: '#A9C8F5'
+                },
+
+                {
+                    name: 'UI/UX',
+                    value: 55,
+                    color: '#BBD4F6'
+                },
+                {
+                    name: 'UI',
+                    value: 50,
+                    color: '#C7DBF7'
+                },
+                {
+                    name: 'UX',
+                    value: 45,
+                    color: '#4C78B8'
+                },
+                {
+                    name: 'Meta',
+                    value: 48,
+                    color: '#A0BCE4'
+                },
+
+                {
+                    name: 'CSS',
+                    value: 40,
+                    color: '#1F5FAE'
+                },
+                {
+                    name: 'JS',
+                    value: 35,
+                    color: '#2F80ED'
+                },
+                {
+                    name: 'SQL',
+                    value: 38,
+                    color: '#245AA5'
+                },
+                {
+                    name: 'NFT',
+                    value: 42,
+                    color: '#174C9E'
+                },
+                {
+                    name: 'CAD',
+                    value: 32,
+                    color: '#6B8EC1'
+                },
+                {
+                    name: 'C#',
+                    value: 30,
+                    color: '#385780'
+                },
+                {
+                    name: 'AI',
+                    value: 50,
+                    color: '#8CB7FF'
+                }
+            ]
+        }]
+    });
+
+
     document.addEventListener("DOMContentLoaded", function() {
         Highcharts.chart('journeyNpsChart', {
             chart: {
                 type: 'column'
             },
             title: {
-                text: 'Journey Wise Breakdown'
+                text: null
             },
             xAxis: {
                 categories: [
@@ -757,7 +894,7 @@
                 type: 'column'
             },
             title: {
-                text: 'NPS by State'
+                text: null
             },
             credits: {
                 enabled: false
@@ -770,7 +907,7 @@
                 min: -100,
                 max: 100,
                 title: {
-                    text: 'NPS Score'
+                    text: null
                 }
             },
             tooltip: {
@@ -846,31 +983,39 @@
         ]
     };
 
-    function showStage(stage) {
+    function showStage(stage, el) {
+        // ---------- ACTIVE TAB LOGIC ----------
+        if (el) {
+            document.querySelectorAll('.cstmTabPane.journeyTbDiv .nav-link')
+                .forEach(btn => btn.classList.remove('active'));
+
+            el.classList.add('active');
+        }
         const data = bankingSampleData[stage] || [];
         const tbody = document.getElementById('attributeTableBody');
         tbody.innerHTML = '';
 
         if (data.length === 0) {
             tbody.innerHTML =
-                `<tr><td colspan="7" class="text-center border">No data available for selected banking touchpoint</td></tr>`;
+                `<tr><td colspan="7" class="text-center">No data available for selected banking touchpoint</td></tr>`;
             return;
         }
 
         data.forEach(row => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td class="text-center border">${stage}</td>
-                <td class="text-center border">${row[0]}</td>
-                <td class="text-center border">${row[1]}</td>
-                <td class="text-center border">${row[2]}</td>
-                <td class="text-center border">${row[3]}%</td>
-                <td class="text-center border">${row[4]}%</td>
-                <td class="text-center border">${row[5]}%</td>
+                <td class="text-start">${stage}</td>
+                <td class="text-start">${row[0]}</td>
+                <td class="text-center">${row[1]}</td>
+                <td class="text-center">${row[2]}</td>
+                <td class="text-center">${row[3]}%</td>
+                <td class="text-center">${row[4]}%</td>
+                <td class="text-center">${row[5]}%</td>
             `;
             tbody.appendChild(tr);
         });
     }
+    showStage('Account Opening');
 </script>
 <script>
     const promoterData = @json($promoterWords);

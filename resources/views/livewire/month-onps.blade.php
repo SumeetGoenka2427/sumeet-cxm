@@ -10,15 +10,17 @@
             overflow-y: auto;
         }
     </style>
-    <div class="dashboardMain">
-        <div class="profileHeader">
-            <div class="d-flex align-items-center gap-2">
-                <!-- Add content here if needed -->
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class="profileHeader position-sticky">
+                <div class="d-flex align-items-center gap-2">
+                    <!-- Add content here if needed -->
+                </div>
+                <livewire:date-filter :filters="['survey', 'month', 'year']" />
             </div>
-            <livewire:date-filter :filters="['survey', 'month', 'year']" />
-        </div>
 
-        <div class="container-fluid">
             <div class="cardBox mb-3">
                 @foreach ($finalRegionData as $region => $regionData)
                     <div class="d-flex justify-content-between align-items-center mb-3">

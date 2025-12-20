@@ -1,38 +1,41 @@
 @extends('layouts.new-app')
 @section('content')
-    <div class="dashboardMain">
-        <div class="profileHeader">
-            <div class="d-flex align-items-center gap-2">
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class="profileHeader position-sticky">
+                <div class="d-flex align-items-center gap-2">
 
-            </div>
-            <div class="d-flex align-items-center">
-                <div class="dropdown">
-                    <button data-bs-toggle="dropdown" class="border-0 bg-transparent ms-2"><img
-                            src="{{ asset('dashboard-img/calender-round.svg') }}" width="40" alt="calender-image"></button>
-                    <ul class="dropdown-menu calenderMenuman"
-                        style="box-shadow: rgba(0, 0, 0, 0.16) 0px 0px 10px;    transform: translate3d(2px, 44px, 0px);">
-                        <li><a class="dropdown-item active" href="javascript:void(0);"> Today</a>
-                        </li>
-                        <li><a class="dropdown-item " href="javascript:void(0);">Yesterday</a>
-                        </li>
-                        <li><a class="dropdown-item " href="javascript:void(0);">Last
-                                7 Days</a></li>
-                        <li><a class="dropdown-item " href="javascript:void(0);">Last
-                                30 Days</a></li>
-                        <li><a class="dropdown-item " href="javascript:void(0);">This
-                                Month</a></li>
-                        <li><a class="dropdown-item " href="javascript:void(0);">Select
-                                Months</a></li>
-                        <li><a class="dropdown-item " href="javascript:void(0);">Custom Range</a></li>
-                    </ul>
                 </div>
-                <div class="calenderCont">
-                    <h6>Today :</h6>
-                    <span class="grays-clr fontsi13">2022-12-13 To 2022-12-13</span>
+                <div class="d-flex align-items-center">
+                    <div class="dropdown">
+                        <button data-bs-toggle="dropdown" class="border-0 bg-transparent ms-2"><img
+                                src="{{ asset('dashboard-img/calender-round.svg') }}" width="40"
+                                alt="calender-image"></button>
+                        <ul class="dropdown-menu calenderMenuman"
+                            style="box-shadow: rgba(0, 0, 0, 0.16) 0px 0px 10px;    transform: translate3d(2px, 44px, 0px);">
+                            <li><a class="dropdown-item active" href="javascript:void(0);"> Today</a>
+                            </li>
+                            <li><a class="dropdown-item " href="javascript:void(0);">Yesterday</a>
+                            </li>
+                            <li><a class="dropdown-item " href="javascript:void(0);">Last
+                                    7 Days</a></li>
+                            <li><a class="dropdown-item " href="javascript:void(0);">Last
+                                    30 Days</a></li>
+                            <li><a class="dropdown-item " href="javascript:void(0);">This
+                                    Month</a></li>
+                            <li><a class="dropdown-item " href="javascript:void(0);">Select
+                                    Months</a></li>
+                            <li><a class="dropdown-item " href="javascript:void(0);">Custom Range</a></li>
+                        </ul>
+                    </div>
+                    <div class="calenderCont">
+                        <h6>Today :</h6>
+                        <span class="grays-clr fontsi13">2022-12-13 To 2022-12-13</span>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="container-fluid">
             <div class="cardBox mb-3">
                 <h3 class="fs-7 fw-semibold mb-3">Category Sentiment</h3>
 

@@ -25,13 +25,15 @@
         }
     </style>
 
-    <div class="dashboardMain">
-        <div class="profileHeader d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">User Management</h5>
-            <a href="#" class="btn wiseNps mb-3" data-bs-toggle="modal" data-bs-target="#addUserModal">+ Add User</a>
-        </div>
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class="profileHeader position-sticky d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">User Management</h5>
+                <a href="#" class="btn wiseNps mb-3" data-bs-toggle="modal" data-bs-target="#addUserModal">+ Add User</a>
+            </div>
 
-        <div class="container-fluid">
             <div class="Survey_trigger_Total">
                 <div class="boxDiv">
                     <div class="cardBox mb-3">

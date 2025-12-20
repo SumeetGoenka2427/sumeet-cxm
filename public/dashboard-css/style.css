@@ -302,7 +302,8 @@ fieldset.btn-primary:disabled {
 
 .sideBarMenu ul li a[aria-expanded="true"] svg,
 .sideBarMenu ul li a:hover svg,
-.sideBarMenu ul li a.active svg {
+.sideBarMenu ul li a.active svg,
+.sideBarMenu ul li.active a svg {
     fill: #f47321;
 }
 
@@ -415,8 +416,8 @@ fieldset.btn-primary:disabled {
     text-align: left;
     position: relative;
     z-index: 1;
-    background: #f5f5f5;
-    border: 1px solid #ccc;
+    /* background: #f5f5f5; */
+    /* border: 1px solid #ccc; */
 }
 
 .countResponase figure {
@@ -424,16 +425,15 @@ fieldset.btn-primary:disabled {
 }
 
 .countResponase p {
-    color: #414141;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 8px;
+    color: #344050;
+    font-size: 13px;
+    margin-bottom: 5px;
     transition: 0.3s all;
 }
 
 .countResponase span {
     color: #414141;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 20px;
     font-weight: 500;
     display: block;
@@ -443,9 +443,10 @@ fieldset.btn-primary:disabled {
 
 .countResponase b {
     display: block;
-    color: #414141;
-    font-size: 18px;
+    color: #5e6e82;
+    font-size: 26px;
     position: relative;
+    font-weight: normal;
 }
 
 .countResponase b::after {
@@ -481,8 +482,8 @@ fieldset.btn-primary:disabled {
 }
 
 .profileHeader span {
-    font-size: 13px;
-    color: #979797;
+    font-size: 18px;
+    color: #344050;
     font-weight: 500;
 }
 
@@ -491,14 +492,30 @@ fieldset.btn-primary:disabled {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
-    box-shadow: 8px 3px 6px #00000029;
     padding: 10px 20px;
     position: fixed;
-    top: 69px;
-    left: 0px;
+    top: 62px;
     z-index: 970;
-    width: 100%;
-    background: #fff;
+    margin: 0 -15px;
+    background: #edf2f9;
+    border-top: 1px solid #d8e2ef;
+    border-bottom: 1px solid #d8e2ef;
+}
+
+.profileHeader .form-select{
+    border: 1px solid #d8e2ef;
+    border-radius: 4px;
+    color: #344050;
+    font-weight: 400;
+    line-height: 1.5;
+    font-size: 14px;
+    outline: none !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.075) !important;
+    height: 40px;
+    background-color: #fff;
+}
+.profileHeader .btn.btn-success{
+padding:10px 15px;
 }
 
 .moreAppsDropdown {
@@ -3765,4 +3782,73 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .surveyQuestions>li .btn.bg-danger {
     color: #dc3545;
     background: #f5181824 !important;
+}
+
+.journeyFilterTab .nav-link {
+    background: #fff;
+}
+
+.tableDiv2 .table thead tr th {
+    background: #f9fafd;
+    color: #344050;
+    border-bottom: 1px solid #d8e2ef;
+    font-weight: 500;
+    font-size: 13px;
+    padding: 15px;
+    white-space: nowrap !important;
+}
+
+.tableDiv2 .table tbody tr td {
+    border-bottom: 1px solid #d8e2ef;
+    color: #5e6e82;
+    background-color: transparent !important;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 15px;
+}
+
+.cstmTabPane {
+    border-bottom: 1px solid #d8e2ef;
+    margin-bottom: 10px;
+}
+
+.cstmTabPane .nav-link {
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    color: #748194;
+    font-size: 13px;
+    font-weight: 400;
+    padding: 0 20px 12px;
+    position: relative;
+}
+
+.cstmTabPane .nav-link.active:after,
+.cstmTabPane .nav-link.active:before {
+    top: 100%;
+    left: 50%;
+    border: solid transparent;
+    content: "";
+    height: 0;
+    width: 0;
+    position: absolute;
+    pointer-events: none;
+}
+
+.cstmTabPane .nav-link.active:after {
+    border-color: rgba(255, 255, 255, 0);
+    border-top-color: #fff;
+    border-width: 7px;
+    margin-left: -7px;
+}
+
+.cstmTabPane .nav-link.active:before {
+    border-color: rgba(116, 129, 148, 0);
+    border-top-color: #748194;
+    border-width: 7px;
+    margin-left: -7px;
+}
+
+.cstmTabPane .nav-link.active {
+    color: #f47321;
 }

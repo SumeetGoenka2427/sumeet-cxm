@@ -1,12 +1,14 @@
 <div>
-    <div class="dashboardMain">
-        <div class="profileHeader">
-            <div class="d-flex align-items-center gap-2">
-                <span id="greeting"></span>
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class="profileHeader position-sticky">
+                <div class="d-flex align-items-center gap-2">
+                    <span id="greeting"></span>
+                </div>
+                <livewire:date-filter :filters="['survey', 'year', 'dateRange']" />
             </div>
-            <livewire:date-filter :filters="['survey', 'year', 'dateRange']" />
-        </div>
-        <div class="container-fluid">
 
             <div class="cardBox mb-3">
 
@@ -81,16 +83,13 @@
                 @endif
             </div>
 
-            <div class="container mt-4">
-                <div class="d-flex align-items-center p-3 rounded shadow-sm mt-4"
-                    style="background-color: #fbe9ea; border-left: 5px solid #004182;">
-                    <i class="bi bi-grid-3x3-gap-fill fs-5 me-3" style="color: #004182;"></i>
-                    <div class="text-dark" style="font-size: 14px; line-height: 1.5;">
-                        <strong>Cross Tab:</strong> use it just like an Excel pivot to perform deeper analysis.
-                    </div>
+            <div class="d-flex align-items-center p-3 rounded shadow-sm mb-3"
+                style="background-color: #fbe9ea; border-left: 5px solid #004182;">
+                <i class="bi bi-grid-3x3-gap-fill fs-5 me-3" style="color: #004182;"></i>
+                <div class="text-dark" style="font-size: 14px; line-height: 1.5;">
+                    <strong>Cross Tab:</strong> use it just like an Excel pivot to perform deeper analysis.
                 </div>
             </div>
-
         </div>
     </div>
 </div>

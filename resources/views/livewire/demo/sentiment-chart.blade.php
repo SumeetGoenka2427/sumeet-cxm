@@ -1,12 +1,14 @@
 <div>
-    <div class="dashboardMain">
-        <div class="profileHeader">
-            <div class="d-flex align-items-center gap-2">
-                <span id="greeting"></span>
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class="profileHeader position-sticky">
+                <div class="d-flex align-items-center gap-2">
+                    <span id="greeting"></span>
+                </div>
+                <livewire:date-filter :filters="['survey', 'year', 'dateRange']" />
             </div>
-            <livewire:date-filter :filters="['survey', 'year', 'dateRange']" />
-        </div>
-        <div class="container-fluid">
 
             <div class="cardBox mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -82,7 +84,7 @@
                 <div class="row px-md-1 mb-4">
                     <div class="col-md-12 px-md-2">
                         <div class="border rounded-3 p-3">
-                            <div id="alluvialChart2" style="width: 900px; height: 500px; margin: 0 auto;"></div>
+                            <div id="alluvialChart2" style="width: 100%; height: 500px; margin: 0 auto;"></div>
                         </div>
                     </div>
                 </div>

@@ -11,15 +11,17 @@
         }
     </style>
 
-    <div class="dashboardMain">
-        <div class="profileHeader">
-            <div class="d-flex align-items-center gap-2">
+    <div class="container">
+        @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class="profileHeader position-sticky">
+                <div class="d-flex align-items-center gap-2">
+
+                </div>
+                <livewire:date-filter :filters="['survey', 'month', 'year']" />
 
             </div>
-            <livewire:date-filter :filters="['survey', 'month', 'year']" />
-
-        </div>
-        <div class="container-fluid">
             <div class="cardBox mb-3">
                 <h3 class="fs-6 fw-bold mb-3">State Wise Performance</h3>
                 <div class="row px-md-1">
