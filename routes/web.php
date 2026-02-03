@@ -67,6 +67,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('ticket', [ClientSettingsController::class, 'ticketIndex'])->name('ticket-index');    
     Route::get('ticket-overview', [ClientSettingsController::class, 'ticketOverview'])->name('ticket-overview');    
     Route::get('alert-template', [ClientSettingsController::class, 'alertTemplate'])->name('alert-template');    
+    Route::get('action-planning', [ClientSettingsController::class, 'actionPlanning'])->name('action-planning');    
+    Route::get('team-support', [ClientSettingsController::class, 'teamSupport'])->name('team-support');    
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
     Route::get('geographical-drilldown', [DemoController::class, 'index']);

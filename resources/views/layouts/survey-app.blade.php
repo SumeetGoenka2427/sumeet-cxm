@@ -104,7 +104,7 @@
                 });
             }
 
-            const themes = ["transparentside", "cardsidebar", "vibrantsidebar"];
+            const themes = ["transparentside", "cardsidebar", "vibrantsidebar", "invertedsidebar"];
 
             themes.forEach(themeId => {
                 const btn = document.getElementById(themeId);

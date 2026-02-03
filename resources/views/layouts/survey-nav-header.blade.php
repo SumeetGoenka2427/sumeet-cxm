@@ -34,6 +34,9 @@
                     <li><button type="button" id='vibrantsidebar' class="dropdown-item sideThemeBtn"><img
                                 src="{{ asset('dashboard-img/vibrant.png') }}" alt="" width="30">
                             Vibrant</button></li>
+                    <li><button type="button" id='invertedsidebar' class="dropdown-item sideThemeBtn"><img
+                                src="{{ asset('dashboard-img/inverted.png') }}" alt="" width="30">
+                            Inverted</button></li>
                 </ul>
             </li>
             <li class="dropdown">

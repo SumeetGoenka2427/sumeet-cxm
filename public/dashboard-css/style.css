@@ -31,7 +31,10 @@ button {
     background: none;
     border: none;
 }
-input,select,textarea {
+
+input,
+select,
+textarea {
     box-shadow: none !important;
     outline: none !important;
 }
@@ -255,6 +258,35 @@ fieldset.btn-primary:disabled {
 .vibrantsidebar .sideBarMenu ul li a[aria-expanded="true"] svg,
 .vibrantsidebar .sideBarMenu ul li a.active svg,
 .vibrantsidebar .sideBarMenu ul li a:hover svg {
+    fill: #fff;
+}
+.invertedsidebar .sideBarMenu {
+    box-shadow: 0 7px 14px 0 rgba(65, 69, 88, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
+    background: #232e3c;
+}
+
+.invertedsidebar .sideBarMenu ul li a {
+    color: #9da9bb;
+}
+
+.invertedsidebar .sideBarMenu .navbar-vertical-divider span {
+    color: #9da9bb;
+}
+
+.invertedsidebar .sideBarMenu ul li a[aria-expanded="true"],
+.invertedsidebar .sideBarMenu ul li a:hover,
+.invertedsidebar .sideBarMenu ul li.current a,
+.invertedsidebar .sideBarMenu ul li a.active {
+    color: #fff;
+}
+
+.invertedsidebar .sideBarMenu ul li svg {
+    fill: #9da9bb;
+}
+
+.invertedsidebar .sideBarMenu ul li a[aria-expanded="true"] svg,
+.invertedsidebar .sideBarMenu ul li a.active svg,
+.invertedsidebar .sideBarMenu ul li a:hover svg {
     fill: #fff;
 }
 
@@ -1265,7 +1297,6 @@ fieldset.btn-primary:disabled {
     line-height: 20px;
     color: #5e6e82;
     border-bottom: 1px solid #EEEEEF;
-    cursor: pointer;
     padding-top: 15px;
     padding-bottom: 15px;
 }
@@ -4338,6 +4369,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     background: #dcfce7;
     color: #16a34a;
 }
+
 .blue-icon {
     background: #e0e7ff;
     color: #4f46e5;
@@ -4453,11 +4485,11 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     white-space: nowrap;
 }
 
-.msgName{
+.msgName {
     min-width: 150px;
 }
 
-.searchInput{
+.searchInput {
     background-image: url(../dashboard-img/search-icon.svg);
     background-position: center left 12px;
     padding-left: 35px;
@@ -4475,6 +4507,248 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     font-size: 13px;
     padding: 8px 15px;
 }
+
 .createModalBox .modal-dialog {
     max-width: 500px;
+}
+
+.actionRadioGroup.customRadioGroup label {
+    font-size: 13px;
+    font-weight: 400;
+    padding-top: 0;
+    color: #000;
+}
+
+.incidentCount .form-control {
+    width: 100px;
+}
+
+.info-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    color: #1e3a8a;
+    font-size: 13px;
+}
+
+.notify-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.template-box {
+    background: #f9fafb;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+}
+
+.escalation-card {
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    padding: 15px;
+    border: 1px solid #e5e7eb;
+    border-left: 2px solid #004182;
+    background: #fffcfc;
+    margin-bottom: 20px;
+}
+
+.step-circle {
+    width: 30px;
+    height: 30px;
+    background: #004182;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.cc-chip {
+    background: #e9f7f1;
+    color: #0f8f64;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.inputGroupText {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+}
+
+.timeInput {
+    background-image: url(../dashboard-img/clock.svg);
+    background-position: center left 12px;
+    background-repeat: no-repeat;
+    background-size: 13px;
+    padding-left: 35px;
+    padding-right: 60px;
+}
+
+.recipientsInput input {
+    width: auto;
+    height: auto;
+    box-shadow: none !important;
+    border: none !important;
+    font-size: 14px;
+}
+
+
+.addEscalationBtn {
+    display: block;
+    border-radius: 8px;
+    border: 2px dashed #b8dbfe;
+    font-size: 14px;
+    padding: 10px 15px;
+    width: 80%;
+    margin: 20px auto 0 auto;
+}
+
+.userCard {
+    background: #f5f5f5;
+    border-radius: 16px;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    max-width: 520px;
+}
+
+.shieldDiv {
+    width: 50px;
+    height: 50px;
+    border-radius: 5px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #004182;
+    font-size: 22px;
+}
+
+
+.memberList {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.memberBox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 10px 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    font-size: 13px;
+}
+
+.memberBox img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.memberBox span {
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.memberBox .remove {
+    margin-left: 6px;
+    color: #9ca3af;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.memberBox .remove:hover {
+    color: #ef4444;
+}
+
+.add-member {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border: 2px dashed #faaf7f;
+    border-radius: 12px;
+    background: #fff;
+    color: #f47321;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.add-member:hover {
+    background: #f47321;
+    border: 2px dashed #f47321;
+    color: #fff;
+}
+
+.memberTabs.nav-tabs {
+    border: none;
+    background: #f0f0f0;
+    padding: 4px;
+    border-radius: 3px;
+}
+
+.memberTabs.nav-tabs .nav-link {
+    border: none;
+    margin: 0;
+    border-radius: 3px;
+    font-size: 13px;
+    min-width: 100px;
+    color: #6b7280;
+}
+
+.memberTabs.nav-tabs .nav-link.active {
+    background: #004182;
+    color: #fff;
+}
+
+
+.autoMemberBox {
+    background: #f9fafb;
+    border-radius: 8px;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.automember-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+.memberName {
+    font-weight: 600;
+    font-size: 13px;
+    color: #000;
+}
+
+.memberRole {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.lockDiv {
+    color: #c7ccd4;
+    font-size: 16px;
 }

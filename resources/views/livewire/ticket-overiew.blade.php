@@ -95,8 +95,8 @@
                                     <div class="timeDiv">30 minutes ago</div>
                                 </div>
                                 <p class="mb-0 fst-italic">
-                                   System assigned ticket to Sam Anderson
- 
+                                    System assigned ticket to Sam Anderson
+
                                 </p>
                             </div>
                         </div>
@@ -112,25 +112,23 @@
                                 </div>
                                 <p class="mb-0">
                                     Thank you for reaching out, Sarah. I've reviewed your account and I can see the
-                                    discrepancies you mentioned. I'm escalating this to our billing team right away. You should
+                                    discrepancies you mentioned. I'm escalating this to our billing team right away. You
+                                    should
                                     receive a corrected invoice within 24 hours.
                                 </p>
                             </div>
                         </div>
-                        
+
                     </div>
                 </div>
             </div>
             <div class="col-md-4 px-md-2">
                 <div class="cardBox mb-3">
-                    <h5 class="fs-6 mb-3">Customer Details</h5>
+                    <h5 class="fs-6 mb-3">Customer Id</h5>
                     <div class="d-flex align-items-center gap-2 mb-3">
                         <div class=""><img class="agent-avatar rounded-pill"
                                 src="{{ asset('dashboard-img/profile.png') }}" alt=""></div>
-                        <div>
-                            <div class="fs-7 fw-semibold text-black">Sarah Mitchell</div>
-                            <div class="fs-8">Premium Account</div>
-                        </div>
+                        <div class="fs-7 fw-semibold text-black">#223345</div>
                     </div>
                     <div class="infoParent">
                         <div class="d-flex align-items-center gap-2 mb-2">
@@ -140,7 +138,7 @@
                     </div>
                 </div>
                 <div class="cardBox mb-3">
-                    <h5 class="fs-6 mb-3">Handler Details</h5>
+                    <h5 class="fs-6 mb-3">Agent Details</h5>
 
                     <div class="d-flex align-items-center gap-2 mb-3">
                         <div class=""><img class="agent-avatar rounded-pill"
@@ -206,8 +204,6 @@
                         </div>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
-
-
                     <!-- Initial Message -->
                     <div class="mb-4 surveyForm">
                         <label class="form-label"> MESSAGE</label>
