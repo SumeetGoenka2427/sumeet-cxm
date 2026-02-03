@@ -6,6 +6,7 @@ use App\Http\Controllers\ActionPlanningController;
 use App\Http\Controllers\dashboard\CrosstabController;
 use App\Http\Controllers\dashboard\DemoController;
 use App\Http\Controllers\dashboard\NewDashboardController;
+use App\Http\Controllers\DeliverySurveyController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Survey\CreateSurveyController;
 use App\Http\Controllers\TicketController;
@@ -68,6 +69,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');    
     Route::get('ticket-overview', [ActionPlanningController::class, 'ticketOverview'])->name('ticket-overview');    
     Route::get('alert-template', [ActionPlanningController::class, 'alertTemplate'])->name('alert-template');    
+  Route::get('action-planning', [ActionPlanningController::class, 'actionPlanning'])->name('action-planning');
+    Route::get('team-support', [ActionPlanningController::class, 'teamSupport'])->name('team-support');
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
     Route::get('geographical-drilldown', [DemoController::class, 'index']);
@@ -139,3 +142,8 @@ Route::post('/survey/category/store', [SurveyController::class, 'storeCategory']
 Route::get('/survey/feedback/{survey_entry_id}', [SurveyController::class, 'feedback'])->name('survey.feedback');
 Route::post('/survey/feedback-submit', [SurveyController::class, 'storeFeedback'])->name('survey.feedback.submit');
 Route::get('/survey/thank-you', [SurveyController::class, 'thankYou'])->name('survey.thankYou');
+
+
+// routes/web.php
+Route::get('/delivery-survey', [DeliverySurveyController::class, 'create']);
+Route::post('/delivery-survey', [DeliverySurveyController::class, 'store'])->name('delivery.survey.store');

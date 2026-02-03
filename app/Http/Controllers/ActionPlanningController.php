@@ -22,4 +22,12 @@ class ActionPlanningController extends Controller
     {
         return view('client.alert-template');
     }
+    public function actionPlanning()
+    {
+        return view('client.action-planning');
+    }
+    public function teamSupport()
+    {
+        return view('client.team-support');
+    }
 }
