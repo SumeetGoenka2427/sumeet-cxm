@@ -48,4 +48,14 @@ return [
         'Puducherry' => 'IN-PY',
     ],
 
+    'SMS_VOC' => [
+        "1" => 'Dear Customer, we would appreciate your feedback regarding your recent experience with our service team. Thank you for your time.',
+
+        "2" => 'Dear Customer, your feedback helps us improve. Please share your recent experience with our customer service team.',
+
+        "3" => 'Dear Customer, we value your association with us. Kindly share your experience with our customer support team.',
+
+        "4" => 'Dear Customer, your opinion matters to us. Please let us know about your experience with our sales staff.',
+    ],
+
 ];

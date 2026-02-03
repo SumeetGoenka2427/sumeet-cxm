@@ -48,151 +48,176 @@
                 </div>
             </div>
         </div>
-        <div class="cardBox ticket-card mb-2">
-            <div class="mail-icon">✉️</div>
-            <div class="flex-grow-1">
+        @forelse ($vocData as $voc)
+            <div class="cardBox ticket-card mb-2">
+                <div class="mail-icon">✉️</div>
+
+                <div class="flex-grow-1">
+                    <div class="d-flex align-items-center">
+                        <span class="senderName">
+                            {{ $voc->emp_name ?? 'Customer' }}
+                        </span>
+                        <span class="emailDiv">
+                            → {{ $voc->cust_acc_no ?? '-' }}
+                        </span>
+                    </div>
+
+                    <div class="preview-text">
+                        {{ \Illuminate\Support\Str::limit($voc->translated_lang ?? $voc->customer_verbatim, 100) }}
+                    </div>
+                </div>
+
                 <div class="d-flex align-items-center">
-                    <span class="senderName">Sarah Mitchell</span>
-                    <span class="emailDiv">→ support@company.com</span>
+                    @php
+                        $status = $voc->tracker->action_status ?? 'PENDING';
+                    @endphp
+
+                    @if ($status === 'CLOSED' || $status === 'COMPLETED')
+                        <span class="badge-resolved">Resolved</span>
+                    @elseif($status === 'IN_PROGRESS')
+                        <span class="badge-progress">In Progress</span>
+                    @elseif($status === 'OPEN')
+                        <span class="badge-urgent">Open</span>
+                    @else
+                        <span class="badge-secondary">{{ $status }}</span>
+                    @endif
+
+                    <span class="msgtime">
+                        {{ $voc->created_at?->diffForHumans() }}
+                    </span>
                 </div>
-                <div class="preview-text">
-                    Thank you for the quick response regarding my billing inquiry...
+
+                <div class="agent-box">
+                    <div class="text-uppercase text-muted small mb-1">Agent</div>
+                    <div class="agent-avatar">
+                        {{ \Illuminate\Support\Str::of($voc->tracker->assgined_to ?? 'NA')->substr(0, 2)->upper() }}
+                    </div>
                 </div>
+
+                <button type="button" class="arrow-btn btn-primary" wire:click="selectVoc({{ $voc->id }})">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
             </div>
-            <div class="d-flex align-items-center">
-                <span class="badge-resolved">Resolved</span>
-                <span class="msgtime">2 hours ago</span>
-            </div>
-            <div class="agent-box">
-                <div class="text-uppercase text-muted small mb-1">Agent</div>
-                <div class="agent-avatar">JD</div>
-            </div>
-            <button type="button" class="arrow-btn btn-primary" data-bs-toggle="modal"
-                data-bs-target="#viewModalBox"><i class="fas fa-chevron-right"></i></button>
-        </div>
-        <div class="cardBox ticket-card mb-2">
-            <div class="mail-icon">✉️</div>
-            <div class="flex-grow-1">
-                <div class="d-flex align-items-center">
-                    <span class="senderName">Sarah Mitchell</span>
-                    <span class="emailDiv">→ support@company.com</span>
+        @empty
+            <div class="cardBox p-5 text-center">
+                <div class="text-muted mb-2">
+                    No VOC records found
                 </div>
-                <div class="preview-text">
-                    Thank you for the quick response regarding my billing inquiry...
-                </div>
+                <small class="text-muted">
+                    Try adjusting your filters or check back later.
+                </small>
             </div>
-            <div class="d-flex align-items-center">
-                <span class="badge-progress">In Progress</span>
-                <span class="msgtime">2 hours ago</span>
-            </div>
-            <div class="agent-box">
-                <div class="text-uppercase text-muted small mb-1">Agent</div>
-                <div class="agent-avatar">JD</div>
-            </div>
-            <button type="button" class="arrow-btn btn-primary" data-bs-toggle="modal"
-                data-bs-target="#viewModalBox"><i class="fas fa-chevron-right"></i></button>
-        </div>
-        <div class="cardBox ticket-card mb-2">
-            <div class="mail-icon">✉️</div>
-            <div class="flex-grow-1">
-                <div class="d-flex align-items-center">
-                    <span class="senderName">Sarah Mitchell</span>
-                    <span class="emailDiv">→ support@company.com</span>
-                </div>
-                <div class="preview-text">
-                    Thank you for the quick response regarding my billing inquiry...
-                </div>
-            </div>
-            <div class="d-flex align-items-center">
-                <span class="badge-urgent">Urgent</span>
-                <span class="msgtime">2 hours ago</span>
-            </div>
-            <div class="agent-box">
-                <div class="text-uppercase text-muted small mb-1">Agent</div>
-                <div class="agent-avatar">JD</div>
-            </div>
-            <button type="button" class="arrow-btn btn-primary" data-bs-toggle="modal"
-                data-bs-target="#viewModalBox"><i class="fas fa-chevron-right"></i></button>
-        </div>
+        @endforelse
+
+
     </div>
+    @if ($showModal && $selectedVoc)
+        <div class="modal fade show d-block viewModalBox modalDesign" style="background: rgba(0,0,0,0.5);">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body">
 
-    <!-- Modal -->
-    <div class="modal fade viewModalBox modalDesign" id="viewModalBox">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <div class="d-flex justify-content-between mb-4">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="mail-icon">✉️</div>
-                            <div>
-                                <div class="d-flex align-items-center gap-2">
-                                    <span class="senderName fs-6">Sarah Mitchell</span>
-                                    <span class="badge-purple">Read-only </span>
-                                </div>
-                                <div class="emailDiv ms-0">To: support@company.com &nbsp;&nbsp;•&nbsp;&nbsp; 2 hours ago
-                                </div>
-                            </div>
-                        </div>
-
-
-                       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-
-
-                    <!-- Initial Message -->
-                    <div class="mb-4">
-                        <div class="labelDiv">INITIAL MESSAGE</div>
-                        <div class="messageBox">
-                            "Thank you for the quick response regarding my billing inquiry. I really appreciate how the
-                            support team handled my concern about the subscription renewal. The explanation was clear
-                            and
-                            the resolution was exactly what I needed."
-                        </div>
-                    </div>
-
-
-                    <!-- Agent Response -->
-                    <div class="mb-5">
-                        <div class="labelDiv">AGENT RESPONSE</div>
-                        <div class="messageBox">
-                            "We're glad we could help resolve your billing concern promptly. Your subscription has been
-                            successfully updated, and you should see the changes reflected in your account within the
-                            next
-                            24 hours. Please don't hesitate to reach out if you have any other questions."
-                        </div>
-                    </div>
-
-
-                    <!-- Bottom Cards -->
-                    <div class="row g-2">
-                        <div class="col-md-4">
-                            <div class="info-card">
-                                <div class="labelDiv mb-2">CHANNEL</div>
-                                <strong class="mb-0">Email Support</strong>
-                            </div>
-                        </div>
-
-
-                        <div class="col-md-4">
-                            <div class="info-card">
-                                <div class="labelDiv mb-2">ASSIGNED AGENT</div>
-                                <div class="d-flex align-items-center gap-2">
-                                    <div class="agent-avatar">JD</div>
-                                    <strong>John Doe</strong>
+                        {{-- Header --}}
+                        <div class="d-flex justify-content-between mb-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="mail-icon">✉️</div>
+                                <div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="senderName fs-6">
+                                            {{ $selectedVoc->emp_name ?? '-' }}
+                                        </span>
+                                        <span class="badge-purple">Read-only</span>
+                                    </div>
+                                    <div class="emailDiv ms-0">
+                                        To: {{ $selectedVoc->cust_acc_no ?? '-' }}
+                                        &nbsp;&nbsp;•&nbsp;&nbsp;
+                                        {{ $selectedVoc->created_at?->diffForHumans() }}
+                                    </div>
                                 </div>
                             </div>
+
+                            <button type="button" class="btn-close" wire:click="closeModal"></button>
                         </div>
 
+                        {{-- Initial Message --}}
+                        <div class="mb-4">
+                            <div class="labelDiv">INITIAL MESSAGE</div>
+                            <div class="messageBox">
+                                @php
+                                    $tracker = $selectedVoc->tracker ?? null;
+                                    $smsId = $tracker->sms_id ?? null;
+                                    $smsTemplates = config('constants.SMS_VOC');
+                                @endphp
 
-                        <div class="col-md-4">
-                            <div class="info-card">
-                                <div class="labelDiv mb-2">STATUS</div>
-                                <span class="badge-resolved">Resolved</span>
+                                {{ $smsTemplates[$smsId] ?? ($selectedVoc->customer_verbatim ?? '-') }}
                             </div>
                         </div>
+
+                        {{-- Agent Response --}}
+                        <div class="mb-5">
+                            <div class="labelDiv">AGENT RESPONSE</div>
+                            <div class="messageBox">
+                                {{ $selectedVoc->observations ?? ($selectedVoc->recommendations ?? '-') }}
+                            </div>
+                        </div>
+
+                        {{-- Bottom Info Cards --}}
+                        <div class="row g-2">
+
+                            {{-- Channel --}}
+                            <div class="col-md-4">
+                                <div class="info-card">
+                                    <div class="labelDiv mb-2">CHANNEL</div>
+                                    <strong class="mb-0">
+                                        {{ $selectedVoc->touchpoint ?? '-' }}
+                                    </strong>
+                                </div>
+                            </div>
+
+                            {{-- Assigned Agent --}}
+                            <div class="col-md-4">
+                                <div class="info-card">
+                                    <div class="labelDiv mb-2">ASSIGNED AGENT</div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="agent-avatar">
+                                            {{ \Illuminate\Support\Str::of($tracker->assgined_to ?? 'NA')->substr(0, 2)->upper() }}
+                                        </div>
+                                        <strong>
+                                            {{ $tracker->assgined_to ?? 'Not Assigned' }}
+                                        </strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- Status --}}
+                            <div class="col-md-4">
+                                <div class="info-card">
+                                    <div class="labelDiv mb-2">STATUS</div>
+
+                                    @php
+                                        $status = $tracker->action_status ?? 'PENDING';
+                                    @endphp
+
+                                    @if ($status === 'CLOSED' || $status === 'COMPLETED')
+                                        <span class="badge-resolved">Resolved</span>
+                                    @elseif($status === 'IN_PROGRESS')
+                                        <span class="badge-progress">In Progress</span>
+                                    @elseif($status === 'OPEN')
+                                        <span class="badge-urgent">Open</span>
+                                    @else
+                                        <span class="badge-secondary">{{ $status }}</span>
+                                    @endif
+
+                                </div>
+                            </div>
+
+                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    @endif
+
 </div>
