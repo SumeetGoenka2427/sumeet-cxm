@@ -256,9 +256,20 @@ select {
     padding: 10px 15px;
     border-radius: 4px;
     color: #fff;
-    display: flex;
+    display: inline-flex;
     gap: 10px;
 
+}
+
+.newChat {
+    position: absolute;
+    bottom: 20px;
+    right: 85px;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    outline: none;
+    background: none;
 }
 
 .queryGroup p {
@@ -543,21 +554,24 @@ select {
     font-weight: 500;
     border-radius: 0;
     color: #818080;
-    padding:10px 0;
+    padding: 10px 0;
     outline: none;
     box-shadow: none;
 }
-.questionTabbing.questionButton .option-btn:last-child{
+
+.questionTabbing.questionButton .option-btn:last-child {
     margin-right: 0 !important;
 }
 
-.questionTabbing.questionButton .option-btn.active{
-    border-bottom-color: #f47321 ;
-    color: #f47321 ;
+.questionTabbing.questionButton .option-btn.active {
+    border-bottom-color: #f47321;
+    color: #f47321;
 }
+
 .questionTabbing.questionButton .option-btn:hover {
-    color: #f47321 ;
+    color: #f47321;
 }
+
 /* .questionTabbing.questionButton .option-btn:first-child{
     border-top-left-radius: 7px;
     border-bottom-left-radius: 7px;
@@ -567,8 +581,8 @@ select {
     border-bottom-right-radius: 7px;
 } */
 
-.surveyQBox{
-        background: #ffffff;
+.surveyQBox {
+    background: #ffffff;
     padding: 6px;
     border-radius: 7px;
 }

@@ -111,7 +111,6 @@
                             </div>
                         @endif
                     </div>
-
                     {{-- Footer --}}
                     @if (!empty($theme['footer_text']) || !empty($theme['branding_text']))
                         <div class="survey-footer text-center justify-content-between w-100"

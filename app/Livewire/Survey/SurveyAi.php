@@ -6,6 +6,7 @@ use App\Models\Option;
 use App\Models\Question;
 use App\Models\Survey;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -39,6 +40,21 @@ class SurveyAi extends Component
     {
         // $this->url = "http://192.168.15.52:5000";
         $this->url = "https://surveyai.qdegrees.com";
+        $cached = Cache::get($this->getCacheKey());
+
+        if ($cached) {
+            $this->steps            = $cached['steps'] ?? [];
+            $this->chatMessages     = $cached['chatMessages'] ?? [];
+            $this->finalAnswers     = $cached['finalAnswers'] ?? [];
+            $this->directChat       = $cached['directChat'] ?? [];
+            $this->currentStep      = $cached['currentStep'] ?? 0;
+            $this->selectedTemplate = $cached['selectedTemplate'] ?? null;
+            $this->chatOn           = $cached['chatOn'] ?? false;
+            $this->typeOfSurvey     = $cached['typeOfSurvey'] ?? null;
+            $this->activeIndex      = $cached['activeIndex'] ?? null;
+            $this->chatFlag         = $cached['chatFlag'] ?? '';
+            $this->focusArea        = $cached['focusArea'] ?? '';
+        }
     }
     public function parsedInputs()
     {
@@ -62,7 +78,28 @@ class SurveyAi extends Component
         return $data;
     }
 
+    #[On('resetSurveyAiChat')]
+    public function resetChat()
+    {
+        Cache::forget($this->getCacheKey());
 
+        $this->reset([
+            'steps',
+            'chatMessages',
+            'finalAnswers',
+            'directChat',
+            'currentStep',
+            'selectedTemplate',
+            'chatOn',
+            'typeOfSurvey',
+            'activeIndex',
+            'chatFlag',
+            'focusArea',
+            'purpose',
+            'isTyping',
+            'isTemplateMore',
+        ]);
+    }
 
     public function genrateQuestionFlow($surveyType)
     {
@@ -79,6 +116,7 @@ class SurveyAi extends Component
 
         // defer the API call
         $this->dispatch('fetchFlowFromApi', surveyType: $surveyType);
+        $this->persistState();
     }
     #[On('fetchFlowFromApi')]
     public function fetchFlowFromApi($surveyType)
@@ -110,6 +148,34 @@ class SurveyAi extends Component
             $this->isTyping = false;
         }
     }
+    protected function getCacheKey()
+    {
+        $userId = Auth::id() ?? 'guest';
+        return "survey_ai_state:{$userId}:{$this->surveyId}";
+    }
+
+    protected function persistState()
+    {
+        $state = [
+            'steps'            => $this->steps,
+            'chatMessages'     => $this->chatMessages,
+            'finalAnswers'     => $this->finalAnswers,
+            'directChat'       => $this->directChat,
+            'currentStep'      => $this->currentStep,
+            'selectedTemplate' => $this->selectedTemplate,
+            'chatOn'           => $this->chatOn,
+            'typeOfSurvey'     => $this->typeOfSurvey,
+            'activeIndex'      => $this->activeIndex,
+            'chatFlag'         => $this->chatFlag,
+            'focusArea'        => $this->focusArea,
+        ];
+
+        Cache::put(
+            $this->getCacheKey(),
+            $state,
+            now()->addMinutes(60) // TTL: auto-expire after 1 hour
+        );
+    }
 
 
     public function addAiMessage($step)
@@ -132,6 +198,7 @@ class SurveyAi extends Component
     public function answerOption($option)
     {
         $this->handleUserAnswer($option);
+        $this->persistState();
     }
 
     public function handleUserAnswer($answer)
@@ -173,6 +240,7 @@ class SurveyAi extends Component
         $this->directChat[] = $input;
         $this->isTyping = true;
         $this->dispatch('callGenerateFlow', input: $input);
+        $this->persistState();
     }
     #[On('callGenerateFlow')]
     public function callGenerateFlow($input)
@@ -254,6 +322,7 @@ class SurveyAi extends Component
             ];
             // dd($this->chatMessages);
             $this->selectedTemplate = $new[0] ?? null;
+            $this->persistState();
         } catch (\Exception $e) {
             $this->js("toastr.error('Template generation error')");
         }
@@ -270,6 +339,7 @@ class SurveyAi extends Component
         ];
 
         $this->dispatch('generateMoreQueued');
+        $this->persistState();
     }
 
     #[On('generateMoreQueued')]
@@ -292,6 +362,7 @@ class SurveyAi extends Component
             'options' => []
         ];
         $this->chatFlag = 'Please type in focus area for explanation of your survey details and press Enter';
+        $this->persistState();
     }
 
     public function selectTemplate($msgIndex, $templateIndex)
@@ -301,6 +372,7 @@ class SurveyAi extends Component
             $this->chatMessages[$msgIndex]['templates'][$templateIndex];
 
         $this->selectedTemplate = $this->chatMessages[$msgIndex]['selected'];
+        $this->persistState();
     }
 
     public function finalizeTemplate()

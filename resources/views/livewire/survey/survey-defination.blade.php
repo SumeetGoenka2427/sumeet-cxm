@@ -21,7 +21,7 @@
                             <option value="1">Active</option>
                             <option value="2">Inactive</option>
                             <option value="3">Paused</option>
-                            <option value="4">Completed</option>
+                            {{-- <option value="4">Completed</option> --}}
                         </select>
                     </div>
                 </div>

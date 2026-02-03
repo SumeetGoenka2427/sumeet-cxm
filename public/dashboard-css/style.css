@@ -217,7 +217,11 @@ fieldset.btn-primary:disabled {
 }
 
 
-
+.dedupe-checkbox {
+    width: 1rem !important;
+    height: 1rem !important;
+    margin-top: 0 !important;
+}
 
 .cardsidebar .sideBarMenu {
     box-shadow: 0 7px 14px 0 rgba(65, 69, 88, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
@@ -502,7 +506,7 @@ fieldset.btn-primary:disabled {
     border-bottom: 1px solid #d8e2ef;
 }
 
-.profileHeader .form-select{
+.profileHeader .form-select {
     border: 1px solid #d8e2ef;
     border-radius: 4px;
     color: #344050;
@@ -514,8 +518,9 @@ fieldset.btn-primary:disabled {
     height: 40px;
     background-color: #fff;
 }
-.profileHeader .btn.btn-success{
-padding:10px 15px;
+
+.profileHeader .btn.btn-success {
+    padding: 10px 15px;
 }
 
 .moreAppsDropdown {
@@ -1376,6 +1381,15 @@ input:checked+label.toggleSwitch:after {
     color: #fff !important;
     min-width: 90px;
     background: #f47321 !important;
+    border-radius: 4px;
+    border: none;
+    font-size: 13px;
+    padding: 10px 15px;
+    text-align: center;
+}
+.newChat {
+    color: #fff !important;
+    min-width: 90px;
     border-radius: 4px;
     border: none;
     font-size: 13px;

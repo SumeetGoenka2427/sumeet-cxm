@@ -36,7 +36,7 @@
 </head>
 
 <body>
-  
+
 
     @include('layouts.toasts')
 
@@ -61,6 +61,13 @@
 
     <script src="{{ asset('quill/quill.min.js') }}"></script>
     <script src="{{ asset('js/main.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default'
+        });
+    </script>
 
 
     <!-- Before closing body tag -->

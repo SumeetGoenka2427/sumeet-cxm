@@ -9,7 +9,7 @@
                             {{-- Question Selector --}}
                             <div class="row justify-content-between align-items-center mb-4">
                                 <div class="col-12 col-md-4 col-lg-4">
-                                    <h3 class="fs-5 fw-bold mb-0">Net Promoter Score</h3>
+                                    <h3 class="fs-5 fw-bold mb-0">Add Logic</h3>
                                 </div>
                                 <div class="col-12 col-md-4 col-lg-6 d-flex align-items-center gap-2">
                                     <label for="question-select" class="form-label text-nowrap mb-0">Select
@@ -76,6 +76,7 @@
                                             <div class="card-body text-start">
                                                 <div class="form-check d-inline-block">
                                                     <input class="form-check-input add-all-checkbox" type="checkbox"
+                                                        wire:key="addAllChecked-{{ microtime(true) . '--' . mt_rand() }}"
                                                         id="addAllCheckbox" wire:model.live="addAllChecked"
                                                         wire:change="toggleAddAll">
                                                     <label class="form-check-label fw-bold " for="addAllCheckbox">
@@ -107,7 +108,7 @@
                                                     <div class="col-6 col-md-4">
                                                         <div class="ps-0 d-block form-check text-center border rounded h-100 option-card
                                     {{ $selectedOptionId == $data->id ? 'bg-blue text-white' : 'bg-light' }}"
-                                                            wire:key="option-{{ $currentQuestion->id }}-{{ $data->id }}"
+                                                            wire:key="addAllChecked-{{ microtime(true) . '--' . mt_rand() }}"
                                                             wire:click="selectOptionAndLoadLogic({{ $data->id }}, '{{ $data->option }}', '{{ $currentQuestion->type }}')"
                                                             style="cursor:pointer;">
                                                             <input class="form-check-input d-none" type="radio"
@@ -214,6 +215,8 @@
                                                 <div class="card border-{{ $group['color'] }}">
                                                     <div class="card-body text-start cstmCheckbox">
                                                         <input type="checkbox" class="form-check-input mb-2 d-none"
+                                                            wire:model="selectedRatingGroups"
+                                                            wire:key="rating-{{ microtime(true) . '--' . mt_rand() }}"
                                                             id="rating_{{ $group['label'] }}"
                                                             value="{{ $groupValue }}"
                                                             wire:click="selectRatingGroup('{{ $groupValue }}', '{{ $group['label'] }}', '{{ $currentQuestion->type }}')"
@@ -237,8 +240,9 @@
                                             <div class="card-body text-start">
                                                 <div class="form-check d-inline-block">
                                                     <input class="form-check-input add-all-checkbox" type="checkbox"
+                                                        wire:key="addAllChecked-{{ microtime(true) . '--' . mt_rand() }}"
                                                         id="addAllCheckbox_{{ $currentQuestion->id }}"
-                                                        wire:model.live="addAllChecked" wire:change="toggleAddAll">
+                                                        wire:model.defer="addAllChecked" wire:change="toggleAddAll">
                                                     <label class="form-check-label fw-bold text-info"
                                                         for="addAllCheckbox_{{ $currentQuestion->id }}">
                                                         <i class="fas fa-list-check me-2"></i>
@@ -308,7 +312,7 @@
                                 @endif
                             </div>
 
-                            {{-- Logic Section --}}
+                            {{-- terminate Section --}}
 
                             @if ($logicTerminateQuestion || $terminateSurvey)
                                 <div class="row justify-content-center">
@@ -355,7 +359,7 @@
                                 </div>
                             @endif
                             {{-- Logic Section --}}
-                            @if (($logicQuestion || $addAllLogicQuestion) && !$closeSkip)
+                            @if (($logicQuestion || $addAllLogicQuestion) && $closeSkip)
                                 <div class="row justify-content-center">
                                     <div class="col-12 col-lg-12">
                                         <div
@@ -421,9 +425,20 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="d-flex justify-content-end gap-2">
+                                                @if (!$addAllLogicQuestion)
+                                                    <button type="button" class="btn orangeBtn btn-sm px-4"
+                                                        wire:click="submitLogic">
+                                                        Save
+                                                    </button>
+                                                @else
+                                                    <button type="button" class="btn orangeBtn btn-sm px-4"
+                                                        wire:click="submitAddAllLogic">
+                                                        Save
+                                                    </button>
+                                                @endif
+                                            </div>
                                         </div>
-
-
                                     </div>
                                 </div>
                             @endif
@@ -452,7 +467,7 @@
                                                 </figure>
                                                 <h6 class="fw-semibold fs-7 mb-1">
                                                     {{ $logics->first()->question->question }}</h6>
-                                                <small class="text-muted">Click to expand options</small>
+                          I                      <small class="text-muted">Click to expand options</small>
                                             </div>
 
                                             @include('layouts.logic-tree', [

@@ -3,6 +3,7 @@
         <div class="dashboardMain mainSection pb-4">
             @include('layouts.survey-nav-header')
 
+
             @if (session()->has('message'))
                 <div class="alert alert-success">{{ session('message') }}</div>
             @endif
@@ -109,17 +110,27 @@
                                             placeholder="e.g. 7">
                                     </div>
 
-                                    <div class="d-flex align-items-center justify-content-between align-items-center">
-                                        <span class="fs-8 fw-medium">Enable Deduplication</span>
+                                    <div class="mb-3">
+                                        <div class="cstmCheckbox form-check d-flex align-items-center gap-2">
+                                            <input class="form-check-input dedupe-checkbox" type="checkbox"
+                                                id="dedupeToggle" wire:model.live="dedupe_enabled"
+                                                @checked($dedupe_enabled)>
 
+                                            <label class="form-check-label mb-0" for="dedupeToggle">
+                                                Enable Deduplication
+                                            </label>
+                                        </div>
                                         @if ($dedupe_enabled)
-                                            <label class="form-label mt-2">Deduplication Period (Days)</label>
-                                            <input type="number" wire:model="dedupe_days" class="form-control"
-                                                placeholder="e.g. 30">
+                                            <div class="mt-2">
+                                                <label class="form-label">Deduplication Period (Days)</label>
+                                                <input type="number" wire:model="dedupe_days" class="form-control"
+                                                    placeholder="e.g. 30">
+                                            </div>
                                         @endif
                                     </div>
                                 </div>
                             </div>
+
                         </div>
 
                         {{-- Social Media --}}

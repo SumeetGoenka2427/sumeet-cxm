@@ -20,7 +20,7 @@ class SurveyBehaviorForm extends Component
     public $error_required, $error_expired, $error_invalid;
     public $success_message;
     public $validity_days;
-    public $dedupe_enabled = false;
+    public $dedupe_enabled;
     public $dedupe_days;
     public $languages;
     public $social_enabled = false;
@@ -37,8 +37,8 @@ class SurveyBehaviorForm extends Component
         $settings = SurveyBehaviorSetting::where('survey_id', $surveyId)->first();
         $surveyData = Survey::find($this->surveyId);
         $this->is_multilingual = $surveyData->is_multilingual ?? 0;
-        $this->social_enabled = $settings->social_enabled ?? false;
-        $this->dedupe_enabled = $settings->dedupe_enabled ?? false;
+        $this->social_enabled  = (bool) ($this->social_enabled ?? false);
+        $this->dedupe_enabled  = (bool) ($this->dedupe_enabled ??  $settings->dedupe_enabled);
         $surveyLang = SurveyLanguage::where('survey_id', $this->surveyId)
             ->pluck('language_id')
             ->toArray();
@@ -110,10 +110,10 @@ class SurveyBehaviorForm extends Component
         $this->social_enabled = !$this->social_enabled;
     }
 
-    public function toggleDedupe()
-    {
-        $this->dedupe_enabled = true;
-    }
+    // public function toggleDedupe()
+    // {
+    //     $this->dedupe_enabled = !$this->dedupe_enabled;
+    // }
 
     public function save()
     {
