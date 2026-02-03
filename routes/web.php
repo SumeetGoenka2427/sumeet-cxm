@@ -66,10 +66,10 @@ Route::middleware(['auth'])->group(function () {
     //Survey Creation routess
 
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
-    Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');    
-    Route::get('ticket-overview', [ActionPlanningController::class, 'ticketOverview'])->name('ticket-overview');    
-    Route::get('alert-template', [ActionPlanningController::class, 'alertTemplate'])->name('alert-template');    
-  Route::get('action-planning', [ActionPlanningController::class, 'actionPlanning'])->name('action-planning');
+    Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');
+    Route::get('ticket-overview', [ActionPlanningController::class, 'ticketOverview'])->name('ticket-overview');
+    Route::get('alert-template', [ActionPlanningController::class, 'alertTemplate'])->name('alert-template');
+    Route::get('action-planning', [ActionPlanningController::class, 'actionPlanning'])->name('action-planning');
     Route::get('team-support', [ActionPlanningController::class, 'teamSupport'])->name('team-support');
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');

@@ -10,6 +10,10 @@ class VocAlert extends Model
 
     public function tracker()
     {
-        return $this->hasOne(VocTracker::class, 'voc_id', 'id')->where('instance_count', 2);
+        return $this->hasOne(VocTracker::class, 'voc_id', 'id')->where('instance_count', 1);
+    }
+    public function customer()
+    {
+        return $this->hasOne(Customer::class, 'voc_id', 'id');
     }
 }

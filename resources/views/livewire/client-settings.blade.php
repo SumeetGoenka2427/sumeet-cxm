@@ -55,7 +55,7 @@
                 <div class="flex-grow-1">
                     <div class="d-flex align-items-center">
                         <span class="senderName">
-                            {{ $voc->emp_name ?? 'Customer' }}
+                            {{ $voc->cust_id ?? 'Customer' }}
                         </span>
                         <span class="emailDiv">
                             → {{ $voc->cust_acc_no ?? '-' }}
@@ -109,6 +109,13 @@
                 </small>
             </div>
         @endforelse
+        <div wire:loading.flex class="justify-content-center p-4">
+            Loading...
+        </div>
+
+        <div class="mt-3">
+            {{ $vocData->links() }}
+        </div>
 
 
     </div>
