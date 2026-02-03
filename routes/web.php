@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AiController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ClientSettingsController;
 use App\Http\Controllers\dashboard\CrosstabController;
 use App\Http\Controllers\dashboard\DemoController;
 use App\Http\Controllers\dashboard\NewDashboardController;
@@ -62,6 +63,11 @@ Route::middleware(['auth'])->group(function () {
         return view('survey.iframe-example');
     })->name('survey.iframe.example');
     //Survey Creation routess
+
+    Route::get('client-settings', [ClientSettingsController::class, 'index'])->name('client-settings');
+    Route::get('ticket', [ClientSettingsController::class, 'ticketIndex'])->name('ticket-index');    
+    Route::get('ticket-overview', [ClientSettingsController::class, 'ticketOverview'])->name('ticket-overview');    
+    Route::get('alert-template', [ClientSettingsController::class, 'alertTemplate'])->name('alert-template');    
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
     Route::get('geographical-drilldown', [DemoController::class, 'index']);
