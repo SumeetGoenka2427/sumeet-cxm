@@ -61,4 +61,16 @@ return [
         "4" => 'Dear Customer, your opinion matters to us. Please let us know about your experience with our sales staff.',
     ],
 
+    'ticket_status' => [
+        'OPEN' => 'Open',
+        'IN_PROGRESS' => 'In Progress',
+        'CLOSED' => 'Closed',
+    ],
+
+    'ticket_badges' => [
+        'OPEN' => 'badge-progress',
+        'In Progress' => 'badge-progress',
+        'Closed' => 'badge-resolved',
+    ],
+
 ];

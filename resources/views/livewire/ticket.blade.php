@@ -57,19 +57,19 @@
                                 </td>
 
                                 <td class="text-start">
-                                    @php $status = $voc->tracker->action_status ?? null; @endphp
+                                    @php
+                                        $status = $voc->action_status ?? null;
+                                        $label = config("constants.ticket_status.$status");
+                                        $badge = config("constants.ticket_badges.$status");
+                                    @endphp
 
-                                    @if ($status == 'Open')
-                                        <span class="badge-progress">Open</span>
-                                    @elseif ($status == 'In Progress')
-                                        <span class="badge-progress">In Progress</span>
-                                    @elseif ($status == 'Closed')
-                                        <span class="badge-resolved">Closed</span>
+                                    @if ($label && $badge)
+                                        <span class="{{ $badge }}">{{ $label }}</span>
                                     @else
                                         <span class="badge-secondary">Unknown</span>
                                     @endif
-
                                 </td>
+
 
                                 <td>
                                     <div class="d-flex align-items-center border-0 gap-2">

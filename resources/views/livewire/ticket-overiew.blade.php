@@ -5,6 +5,10 @@
         <div class="row px-md-2">
             <div class="col-md-8 px-md-2">
                 <div class="cardBox mb-3">
+                    <a href="{{ route('ticket-index') }}" class="btn orangeBtn py-2 mb-3">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </a>
+
                     <div class="d-flex align-items-center justify-content-between mb-4">
                         <h5 class="fs-6 mb-0">Ticket Overview</h5>
                         <div class="d-flex align-items-center gap-2 ticketBtn">
@@ -142,22 +146,29 @@
             <div class="col-md-4 px-md-2">
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 mb-3">Customer Details</h5>
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        {{-- <div class=""><img class="agent-avatar rounded-pill"
-                                src="{{ asset('dashboard-img/profile.png') }}" alt=""></div> --}}
-                        <div class="fs-7 fw-semibold text-black">
-                            {{ $vocTracker->VocAlerts?->customer->cust_acc_no ? '#' . $vocTracker->VocAlerts->customer->cust_acc_no : '-' }}
 
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="fs-7 fw-semibold text-black">
+                            {{ $vocTracker->vocAlerts?->customer?->cust_acc_no ? '#' . $vocTracker->vocAlerts->customer->cust_acc_no : '-' }}
                         </div>
                     </div>
+
                     <div class="infoParent">
                         <div class="d-flex align-items-center gap-2 mb-2">
-                            <div class="iconBox">✉️</div>
-                            <a href="mailto:{{ $vocTracker->vocAlerts->customer->phone ?? '-' }}"
-                                class="emailTxt">{{ $vocTracker->vocAlerts->customer->phone ?? '-' }}</a>
+                            <span class="fw-semibold">Contact Number:</span>
+
+                            @php
+                                $phone = $vocTracker->vocAlerts?->customer?->phone;
+                            @endphp
+
+                            <span class="text-black">
+                                {{ $phone ?? '-' }}
+                            </span>
                         </div>
                     </div>
+
                 </div>
+
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 mb-3">FeedBack</h5>
                     <div class="d-flex align-items-center gap-2 mb-3">
