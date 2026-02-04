@@ -109,9 +109,9 @@
                 </small>
             </div>
         @endforelse
-        <div wire:loading.flex class="justify-content-center p-4">
+        {{-- <div wire:loading.flex class="justify-content-center p-4">
             Loading...
-        </div>
+        </div> --}}
 
         <div class="mt-3">
             {{ $vocData->links() }}
@@ -119,13 +119,12 @@
 
 
     </div>
+
     @if ($showModal && $selectedVoc)
         <div class="modal fade show d-block viewModalBox modalDesign" style="background: rgba(0,0,0,0.5);">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-body">
-
-                        {{-- Header --}}
                         <div class="d-flex justify-content-between mb-4">
                             <div class="d-flex align-items-center gap-3">
                                 <div class="mail-icon">✉️</div>
@@ -147,9 +146,15 @@
                             <button type="button" class="btn-close" wire:click="closeModal"></button>
                         </div>
 
-                        {{-- Initial Message --}}
                         <div class="mb-4">
-                            <div class="labelDiv">INITIAL MESSAGE</div>
+                            <div class="labelDiv">Feedback</div>
+                            <div class="messageBox">
+                                {{ $selectedVoc->tranlated_lang ?? ($selectedVoc->customer_verbatim ?? '-') }}
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <div class="labelDiv">SYSTEM RESPONSE</div>
                             <div class="messageBox">
                                 @php
                                     $tracker = $selectedVoc->tracker ?? null;
@@ -157,74 +162,58 @@
                                     $smsTemplates = config('constants.SMS_VOC');
                                 @endphp
 
-                                {{ $smsTemplates[$smsId] ?? ($selectedVoc->customer_verbatim ?? '-') }}
+                                {{ $smsTemplates[$smsId] ?? '-' }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2">
+
+                        <div class="col-md-4">
+                            <div class="info-card">
+                                <div class="labelDiv mb-2">CHANNEL</div>
+                                <strong class="mb-0">
+                                    {{ $selectedVoc->touchpoint ?? '-' }}
+                                </strong>
                             </div>
                         </div>
 
-                        {{-- Agent Response --}}
-                        <div class="mb-5">
-                            <div class="labelDiv">AGENT RESPONSE</div>
-                            <div class="messageBox">
-                                {{ $selectedVoc->observations ?? ($selectedVoc->recommendations ?? '-') }}
-                            </div>
-                        </div>
-
-                        {{-- Bottom Info Cards --}}
-                        <div class="row g-2">
-
-                            {{-- Channel --}}
-                            <div class="col-md-4">
-                                <div class="info-card">
-                                    <div class="labelDiv mb-2">CHANNEL</div>
-                                    <strong class="mb-0">
-                                        {{ $selectedVoc->touchpoint ?? '-' }}
+                        {{-- <div class="col-md-4">
+                            <div class="info-card">
+                                <div class="labelDiv mb-2">ASSIGNED AGENT</div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="agent-avatar">
+                                        {{ \Illuminate\Support\Str::of($tracker->assgined_to ?? 'NA')->substr(0, 2)->upper() }}
+                                    </div>
+                                    <strong>
+                                        {{ $tracker->assgined_to ?? 'Not Assigned' }}
                                     </strong>
                                 </div>
                             </div>
+                        </div> --}}
 
-                            {{-- Assigned Agent --}}
-                            <div class="col-md-4">
-                                <div class="info-card">
-                                    <div class="labelDiv mb-2">ASSIGNED AGENT</div>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="agent-avatar">
-                                            {{ \Illuminate\Support\Str::of($tracker->assgined_to ?? 'NA')->substr(0, 2)->upper() }}
-                                        </div>
-                                        <strong>
-                                            {{ $tracker->assgined_to ?? 'Not Assigned' }}
-                                        </strong>
-                                    </div>
-                                </div>
+                        <div class="col-md-4">
+                            <div class="info-card">
+                                <div class="labelDiv mb-2">STATUS</div>
+
+                                @php
+                                    $status = $tracker->action_status ?? 'PENDING';
+                                @endphp
+
+                                @if ($status === 'CLOSED' || $status === 'COMPLETED')
+                                    <span class="badge-resolved">Resolved</span>
+                                @elseif($status === 'IN_PROGRESS')
+                                    <span class="badge-progress">In Progress</span>
+                                @elseif($status === 'OPEN')
+                                    <span class="badge-urgent">Open</span>
+                                @else
+                                    <span class="badge-secondary">{{ $status }}</span>
+                                @endif
                             </div>
-
-                            {{-- Status --}}
-                            <div class="col-md-4">
-                                <div class="info-card">
-                                    <div class="labelDiv mb-2">STATUS</div>
-
-                                    @php
-                                        $status = $tracker->action_status ?? 'PENDING';
-                                    @endphp
-
-                                    @if ($status === 'CLOSED' || $status === 'COMPLETED')
-                                        <span class="badge-resolved">Resolved</span>
-                                    @elseif($status === 'IN_PROGRESS')
-                                        <span class="badge-progress">In Progress</span>
-                                    @elseif($status === 'OPEN')
-                                        <span class="badge-urgent">Open</span>
-                                    @else
-                                        <span class="badge-secondary">{{ $status }}</span>
-                                    @endif
-
-                                </div>
-                            </div>
-
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
     @endif
-
 </div>

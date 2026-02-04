@@ -19,52 +19,95 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="text-center fw-semibold">1</td>
-                            <td class="text-start">
-                                <div class="d-flex align-items-center gap-2"><i class="fas fa-star text-primary"></i>
-                                    CSAT Survey</div>
-                            </td>
-                            <td class="text-start"><span class="badge-urgent"><i class="fas fa-exclamation-circle"></i>
-                                    High</span></td>
-                            <td class="text-start">
-                                <span class="badge-progress">In Progress</span>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center border-0 gap-2"><img
-                                        class="agent-avatar rounded-circle" src="{{ asset('dashboard-img/10.jpg') }}"
-                                        alt=""> Alex Thompson</div>
-                            </td>
-                            <td>
-                                #223345
-                            </td>
-                            <td>3</td>
-                            <td><a class="mt-0 btn btn-sm bg-light text-black" href="{{ route('ticket-overview') }}"> <i class="far fa-eye"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td class="text-center fw-semibold">1</td>
-                            <td class="text-start">
-                                <div class="d-flex align-items-center gap-2"><i class="fas fa-star text-primary"></i>
-                                    NPS Survey</div>
-                            </td>
-                            <td class="text-start"><span class="badge-purple"><i class="fas fa-exclamation-circle"></i>
-                                    Low</span></td>
-                            <td class="text-start">
-                                <span class="badge-resolved">Resolved</span>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center border-0 gap-2"><img
-                                        class="agent-avatar rounded-circle" src="{{ asset('dashboard-img/10.jpg') }}"
-                                        alt=""> Alex Thompson</div>
-                            </td>
-                            <td>
-                                #223345
-                            </td>
-                            <td>8</td>
-                            <td><a class="mt-0 btn btn-sm bg-light text-black" href="{{ route('ticket-overview') }}"> <i class="far fa-eye"></i></a></td>
-                        </tr>
+                        @forelse ($vocData as $index => $voc)
+                            <tr>
+                                <td class="text-center fw-semibold">
+                                    {{ $vocData->firstItem() + $index }}
+                                </td>
+
+                                <td class="text-start">
+                                    <div class="d-flex align-items-center gap-2">
+                                        {{-- <i class="fas fa-star text-primary"></i> --}}
+                                        {{ $voc->touchpoint ?? 'NPS Survey' }}
+                                    </div>
+                                </td>
+
+                                <td class="text-start">
+                                    @php
+                                        $priority = $voc->priority_level ?? 'Unknown';
+                                    @endphp
+
+                                    @if ($priority == 'High')
+                                        <span class="badge-urgent">
+                                            <i class="fas fa-exclamation-circle"></i> High
+                                        </span>
+                                    @elseif ($priority == 'Medium')
+                                        <span class="badge-purple">
+                                            <i class="fas fa-exclamation-circle"></i> Medium
+                                        </span>
+                                    @elseif ($priority == 'Low')
+                                        <span class="badge-purple">
+                                            <i class="fas fa-exclamation-circle"></i> Low
+                                        </span>
+                                    @else
+                                        <span class="badge-secondary">
+                                            <i class="fas fa-exclamation-circle"></i> Unknown
+                                        </span>
+                                    @endif
+                                </td>
+
+                                <td class="text-start">
+                                    @php $status = $voc->tracker->action_status ?? null; @endphp
+
+                                    @if ($status == 'Open')
+                                        <span class="badge-progress">Open</span>
+                                    @elseif ($status == 'In Progress')
+                                        <span class="badge-progress">In Progress</span>
+                                    @elseif ($status == 'Closed')
+                                        <span class="badge-resolved">Closed</span>
+                                    @else
+                                        <span class="badge-secondary">Unknown</span>
+                                    @endif
+
+                                </td>
+
+                                <td>
+                                    <div class="d-flex align-items-center border-0 gap-2">
+                                        {{-- <img class="agent-avatar rounded-circle"
+                                            src="{{ asset('dashboard-img/10.jpg') }}" alt=""> --}}
+                                        {{ optional($voc->tracker)->assgin_to ?? '-' }}
+                                    </div>
+                                </td>
+
+                                <td>
+                                    {{ optional($voc->customer)->cust_acc_no ?? '-' }}
+                                </td>
+
+                                <td>
+                                    {{ $voc->nps_score }}
+                                </td>
+
+                                <td>
+                                    <a class="mt-0 btn btn-sm bg-light text-black"
+                                        href="{{ route('ticket-overview', base64_encode($voc->id)) }}">
+                                        <i class="far fa-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="8" class="text-center text-muted">
+                                    No tickets found
+                                </td>
+                            </tr>
+                        @endforelse
                     </tbody>
+
                 </table>
+                <div class="mt-3">
+                    {{ $vocData->links() }}
+                </div>
+
             </div>
         </div>
     </div>

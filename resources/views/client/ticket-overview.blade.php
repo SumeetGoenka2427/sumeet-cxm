@@ -1,6 +1,5 @@
 @extends('layouts.survey-app')
 
 @section('content')
-    <livewire:ticket-overiew />
-
+    <livewire:ticket-overiew :id="$id" />
 @endsection

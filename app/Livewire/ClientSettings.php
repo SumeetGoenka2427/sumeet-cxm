@@ -17,7 +17,7 @@ class ClientSettings extends Component
 
     public function selectVoc($id)
     {
-        $this->selectedVoc = VocAlert::with('tracker')->find($id);
+        $this->selectedVoc = VocAlert::with(['tracker', 'customer'])->find($id);
         $this->showModal = true;
     }
 
@@ -29,7 +29,7 @@ class ClientSettings extends Component
 
     public function render()
     {
-        $vocData = VocAlert::with('tracker')
+        $vocData = VocAlert::with(['tracker', 'customer'])
             ->latest()
             ->paginate(10);
 

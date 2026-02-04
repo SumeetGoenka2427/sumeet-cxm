@@ -22,29 +22,31 @@
                         <div class="col-md-4">
                             <div class="label-small mb-1">ASSIGNED TO</div>
                             <div class="d-flex align-items-center gap-2 select-box">
-                                <div class="agent-avatar">A</div>
-                                <strong>Alex Thompson</strong>
+                                <div class="agent-avatar">
+                                    {{ strtoupper(substr(trim($vocTracker->assigned_to ?? 'U'), 0, 1)) }}
+                                </div>
+                                <strong>{{ $vocTracker->assigned_to ?? 'Unassigned' }}</strong>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="label-small mb-1">STATUS</div>
                             <div
                                 class="d-flex align-items-center justify-content-center select-box badge-progress gap-2">
-                                ● <strong>In Progress</strong>
+                                ● <strong>{{ $vocTracker->action_status ?? '-' }}</strong>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="label-small mb-1">SURVEY TYPE</div>
                             <div
                                 class="d-flex align-items-center justify-content-center select-box badge-soft-primary gap-2">
-                                ⭐ <strong>CSAT Survey</strong>
+                                <strong>NPS</strong>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="label-small mb-2">CATEGORY</div>
                             <div class="d-flex gap-2 flex-wrap">
-                                <span class="badge badge-soft-primary px-3 py-2 rounded-pill">Product Issue</span>
-                                <span class="badge badge-soft-purple px-3 py-2 rounded-pill">Billing</span>
+                                <span class="badge badge-soft-primary px-3 py-2 rounded-pill">{{ $vocTracker->category ?? 'Uncategorized' }}</span>
+                                {{-- <span class="badge badge-soft-purple px-3 py-2 rounded-pill">Billing</span> --}}
                             </div>
                         </div>
                         <div class="col-md-4">
