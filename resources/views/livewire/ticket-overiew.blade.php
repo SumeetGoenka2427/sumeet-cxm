@@ -5,23 +5,36 @@
         <div class="row px-md-2">
             <div class="col-md-8 px-md-2">
                 <div class="cardBox mb-3">
-                    <a href="{{ route('ticket-index') }}" class="btn orangeBtn py-2 mb-3">
-                        <i class="fas fa-arrow-left"></i> Back
-                    </a>
+                    <div class="mb-4">
 
-                    <div class="d-flex align-items-center justify-content-between mb-4">
-                        <h5 class="fs-6 mb-0">Ticket Overview</h5>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h5 class="fs-6 mb-0">Ticket Overview</h5>
+                            <a href="{{ route('ticket-index') }}" class="btn btn-secondary py-2">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+
+
+                        </div>
+
                         <div class="d-flex align-items-center gap-2 ticketBtn">
                             <input type="file" id="attachFile" class="d-none">
-                            <label for="attachFile" class="btn btn-outline-secondary"><i class="fas fa-paperclip"></i>
-                                Attach Files</label>
+
+                            <label for="attachFile" class="btn btn-outline-secondary">
+                                Attach Files
+                            </label>
+
                             <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal"
-                                data-bs-target="#assignModalBox"><i class="fas fa-user-plus"></i>
-                                Assign ⌘A</button>
-                            <button type="button" class="btn btn-outline-danger"><i class="fas fa-times-circle"></i>
-                                Close Ticket</button>
+                                data-bs-target="#assignModalBox">
+                                Assign
+                            </button>
+
+                            <button type="button" class="btn btn-outline-danger" wire:click="closeTicket">
+                                Close Ticket
+                            </button>
                         </div>
+
                     </div>
+
                     <div class="row g-4">
                         <div class="col-md-4">
                             <div class="label-small mb-1">ASSIGNED TO</div>
@@ -181,24 +194,34 @@
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 mb-3">Agent Details</h5>
 
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        {{-- <div class=""><img class="agent-avatar rounded-pill"
-                                src="{{ asset('dashboard-img/profile.png') }}" alt=""></div> --}}
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+
                         <div>
-                            {{-- @dd($vocTracker) --}}
-                            <div class="fs-7 fw-semibold text-black">{{ $vocTracker->employees->emp_name ?? '-' }}
+                            <div class="fs-6 fw-semibold text-black">
+                                {{ $vocTracker->employees->emp_name ?? '-' }}
                             </div>
-                            <div class="fs-8">Senior Support Agent</div>
+                            <div class="fs-8">
+                                {{ $vocTracker->employees->emp_id ?? '-' }}
+                            </div>
                         </div>
+
+                        <div class="text-end">
+                            <div class="fs-8 text-muted">Instances</div>
+                            <div class="fs-5 fw-bold">
+                                {{ $vocTracker->instance_count ?? 0 }}
+                            </div>
+                        </div>
+
                     </div>
 
-                    <div class="infoParent">
+
+                    {{-- <div class="infoParent">
                         <div class="d-flex align-items-center gap-2 mb-2">
                             <div class="iconBox">✉️</div>
                             <a href="mailto:{{ $vocTracker->employees->email ?? '-' }}"
                                 class="emailTxt">{{ $vocTracker->employees->email ?? '-' }}</a>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 mb-3">Ticket Metadata</h5>

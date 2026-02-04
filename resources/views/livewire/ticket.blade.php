@@ -34,7 +34,7 @@
 
                                 <td class="text-start">
                                     @php
-                                        $priority = $voc->priority_level ?? 'Unknown';
+                                        $priority = $voc->vocAlerts->priority_level ?? 'Unknown';
                                     @endphp
 
                                     @if ($priority == 'High')
