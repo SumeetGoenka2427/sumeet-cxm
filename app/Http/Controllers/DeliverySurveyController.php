@@ -40,7 +40,7 @@ class DeliverySurveyController extends Controller
 
         if ($request->nps_score < 7) {
 
-            $emp_id = rand(1, 5);
+            $emp_id = 1;
 
             VocAlert::create([
                 'cust_phone'        => $request->customer_phone,

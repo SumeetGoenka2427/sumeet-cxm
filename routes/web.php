@@ -3,6 +3,7 @@
 use App\Http\Controllers\AiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ActionPlanningController;
+use App\Http\Controllers\AgentBehaviourVocController;
 use App\Http\Controllers\dashboard\CrosstabController;
 use App\Http\Controllers\dashboard\DemoController;
 use App\Http\Controllers\dashboard\NewDashboardController;
@@ -66,9 +67,9 @@ Route::middleware(['auth'])->group(function () {
     //Survey Creation routess
 
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
-    Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');    
-    Route::get('ticket-overview', [ActionPlanningController::class, 'ticketOverview'])->name('ticket-overview');    
-    Route::get('alert-template', [ActionPlanningController::class, 'alertTemplate'])->name('alert-template');    
+    Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');
+    Route::get('ticket-overview', [ActionPlanningController::class, 'ticketOverview'])->name('ticket-overview');
+    Route::get('alert-template', [ActionPlanningController::class, 'alertTemplate'])->name('alert-template');
   Route::get('action-planning', [ActionPlanningController::class, 'actionPlanning'])->name('action-planning');
     Route::get('team-support', [ActionPlanningController::class, 'teamSupport'])->name('team-support');
 
@@ -145,5 +146,6 @@ Route::get('/survey/thank-you', [SurveyController::class, 'thankYou'])->name('su
 
 
 // routes/web.php
+Route::get('/runDailyBehaviourFlow', [AgentBehaviourVocController::class, 'runDailyBehaviourFlow']);
 Route::get('/delivery-survey', [DeliverySurveyController::class, 'create']);
 Route::post('/delivery-survey', [DeliverySurveyController::class, 'store'])->name('delivery.survey.store');
