@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="91" height="109" viewBox="0 0 91 109">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Rectangle_19524" data-name="Rectangle 19524" d="M0,0H71A20,20,0,0,1,91,20v89a0,0,0,0,1,0,0H20A20,20,0,0,1,0,89V0A0,0,0,0,1,0,0Z" transform="translate(8.197 -9.391)" fill="#fff"/>
+    </clipPath>
+    <clipPath id="clip-path-2">
+      <path id="Rectangle_19523" data-name="Rectangle 19523" d="M0,0H82a20,20,0,0,1,20,20V98a0,0,0,0,1,0,0H20A20,20,0,0,1,0,78V0A0,0,0,0,1,0,0Z" transform="translate(0.212 -0.002)" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g id="Mask_Group_25" data-name="Mask Group 25" transform="translate(-8.198 9.391)" opacity="0.2" clip-path="url(#clip-path)">
+    <g id="Group_39510" data-name="Group 39510" transform="translate(53.837 -30.734) rotate(30)">
+      <path id="Path_39922" data-name="Path 39922" d="M49.084,28.543a3.3,3.3,0,0,1-2.61-1.288L29.493,5.418a3.31,3.31,0,1,1,5.253-4.03l16.848,21.9a3.3,3.3,0,0,1-2.511,5.253Zm-45.788,0a3.3,3.3,0,0,1-2.61-5.319l16.848-21.9a3.37,3.37,0,1,1,5.352,4.1L6.038,27.321A3.3,3.3,0,0,1,3.3,28.543Z" transform="translate(20.061 17.707)" fill="#fbb040"/>
+      <rect id="Rectangle_19525" data-name="Rectangle 19525" width="92.501" height="52.858" rx="2" transform="translate(0 39.643)" fill="#71d3b2"/>
+      <rect id="Rectangle_19526" data-name="Rectangle 19526" width="66.072" height="26.429" rx="2" transform="translate(13.214 52.858)" fill="#469b81"/>
+      <path id="Path_39923" data-name="Path 39923" d="M13.215,0A13.214,13.214,0,0,0,0,13.214,13.016,13.016,0,0,0,5.154,23.654a13.214,13.214,0,0,0,16.122,0,13.016,13.016,0,0,0,5.154-10.439A13.214,13.214,0,0,0,13.215,0Z" transform="translate(33.036 0)" fill="#469b81"/>
+    </g>
+    <path id="Path_39924" data-name="Path 39924" d="M5.483,10.365A5.19,5.19,0,1,0,5.483,0a5.19,5.19,0,1,0,0,10.365Zm0-1.976A3.057,3.057,0,0,1,2.348,5.182,3.057,3.057,0,0,1,5.483,1.976,3.057,3.057,0,0,1,8.618,5.182,3.057,3.057,0,0,1,5.483,8.389ZM17.05.172H12.712V10.193h2.319V7.43H17.05c2.677,0,4.352-1.389,4.352-3.622S19.727.172,17.05.172ZM16.921,5.54h-1.89V2.061h1.89c1.417,0,2.133.644,2.133,1.747S18.338,5.54,16.921,5.54Zm8.432,2.792V6.013h4.653v-1.8H25.353V2.033h5.268V.172H23.048V10.193h7.759V8.332Zm14.2-8.16V6.256L34.572.172H32.654V10.193h2.291V4.109l5,6.084h1.9V.172Z" transform="translate(44.784 33.409) rotate(30)"/>
+  </g>
+</svg>

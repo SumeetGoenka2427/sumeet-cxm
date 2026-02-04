@@ -14,8 +14,8 @@
                 </button>
             </div>
         </div>
-        <div class="row g-3">
-            <!-- Card 1 -->
+        {{-- <div class="row g-3">
+          
             <div class="col-md-3 mb-3">
                 <div class="statCard">
                     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -27,7 +27,7 @@
                 </div>
             </div>
 
-            <!-- Card 2 -->
+            
             <div class="col-md-3 mb-3">
                 <div class="statCard">
                     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -40,7 +40,6 @@
             </div>
 
 
-            <!-- Card 3 -->
             <div class="col-md-3 mb-3">
                 <div class="statCard">
                     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -53,7 +52,6 @@
             </div>
 
 
-            <!-- Card 4 -->
             <div class="col-md-3 mb-3">
                 <div class="statCard">
                     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -66,7 +64,7 @@
             </div>
 
 
-        </div>
+        </div> --}}
         <div class="cardBox mb-3">
             <div class="d-flex align-items-center justify-content-between mb-3">
                 <h5 class="fs-6 mb-0 fw-semibold text-capitalize">
@@ -129,11 +127,11 @@
                                         <i class="fa-solid fa-ellipsis"></i>
                                     </button>
                                     <ul class="dropdown-menu">
-                                        <li><a href="" class="">
+                                        <li><a href="#viewModalBox" data-bs-toggle="modal" class="">
                                                 <i class="fas fa-eye me-1"></i> View
                                             </a>
                                         </li>
-                                        <li><a href="" class="">
+                                        <li><a href="#editModalBox" data-bs-toggle="modal" class="">
                                                 <i class="far fa-edit me-1"></i> Edit
                                             </a>
                                         </li>
@@ -177,11 +175,11 @@
                                         <i class="fa-solid fa-ellipsis"></i>
                                     </button>
                                     <ul class="dropdown-menu">
-                                        <li><a href="" class="">
+                                        <li><a href="#viewModalBox" data-bs-toggle="modal" class="">
                                                 <i class="fas fa-eye me-1"></i> View
                                             </a>
                                         </li>
-                                        <li><a href="" class="">
+                                        <li><a href="#editModalBox" data-bs-toggle="modal" class="">
                                                 <i class="far fa-edit me-1"></i> Edit
                                             </a>
                                         </li>
@@ -226,11 +224,11 @@
                                         <i class="fa-solid fa-ellipsis"></i>
                                     </button>
                                     <ul class="dropdown-menu">
-                                        <li><a href="" class="">
+                                        <li><a href="#viewModalBox" data-bs-toggle="modal" class="">
                                                 <i class="fas fa-eye me-1"></i> View
                                             </a>
                                         </li>
-                                        <li><a href="" class="">
+                                        <li><a href="#editModalBox" data-bs-toggle="modal" class="">
                                                 <i class="far fa-edit me-1"></i> Edit
                                             </a>
                                         </li>
@@ -274,11 +272,11 @@
                                         <i class="fa-solid fa-ellipsis"></i>
                                     </button>
                                     <ul class="dropdown-menu">
-                                        <li><a href="" class="">
+                                        <li><a href="#viewModalBox" data-bs-toggle="modal" class="">
                                                 <i class="fas fa-eye me-1"></i> View
                                             </a>
                                         </li>
-                                        <li><a href="" class="">
+                                        <li><a href="#editModalBox" data-bs-toggle="modal" class="">
                                                 <i class="far fa-edit me-1"></i> Edit
                                             </a>
                                         </li>
@@ -310,12 +308,16 @@
                             <input type="text" class="form-control" placeholder="Template Name">
                         </div>
                         <div class="mb-3">
+                            <label for="" class="form-label">Template Sub Name</label>
+                            <input type="text" class="form-control" placeholder="Template Sub Name">
+                        </div>
+                        <div class="mb-3">
                             <label for="" class="form-label">Channel</label>
-                            <select class="form-select">
-                                <option>Select Channel</option>
+                            <select class="form-select js-select2"  multiple="multiple">
                                 <option>SMS</option>
                                 <option>WhatsApp</option>
                                 <option>Email</option>
+                                
                             </select>
                         </div>
                         <div class="mb-3">
@@ -335,5 +337,97 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> 
+
+     <div class="modal fade viewModalBox  createModalBox" id="viewModalBox">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="d-flex justify-content-between mb-4">
+                        <h5 class="fs-5 mb-0">View Template</h5> <button type="button" class="btn-close"
+                            data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="surveyForm">
+                        <div class="mb-3">
+                            <label for="" class="form-label">Template Name</label>
+                            <input type="text" class="form-control" placeholder="Template Name" value="Welcome Message">
+                        </div>
+                        <div class="mb-3">
+                            <label for="" class="form-label">Template Sub Name</label>
+                            <input type="text" class="form-control" placeholder="Template Sub Name" value="Automated greeting for new users">
+                        </div>
+                        <div class="mb-3">
+                            <label for="" class="form-label">Channel</label>
+                            <select class="form-select js-select2"  multiple="multiple">
+                                <option selected>SMS</option>
+                                <option selected>WhatsApp</option>
+                                <option>Email</option>
+                                
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="" class="form-label">Priority</label>
+                            <select class="form-select">
+                                <option>Select Priority</option>
+                                <option selected> Standard Priority</option>
+                                <option>Critical Action Required</option>
+                                <option>High Attention</option>
+                            </select>
+                        </div>
+                        {{-- <div class="">
+                            <button type="button" class="btn orangeBtn"> Create</button>
+                        </div> --}}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div> 
+     <div class="modal fade viewModalBox  createModalBox" id="editModalBox">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="d-flex justify-content-between mb-4">
+                        <h5 class="fs-5 mb-0">Edit Template</h5> <button type="button" class="btn-close"
+                            data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="surveyForm">
+                        <div class="mb-3">
+                            <label for="" class="form-label">Template Name</label>
+                            <input type="text" class="form-control" placeholder="Template Name" value="Welcome Message">
+                        </div>
+                        <div class="mb-3">
+                            <label for="" class="form-label">Template Sub Name</label>
+                            <input type="text" class="form-control" placeholder="Template Sub Name" value="Automated greeting for new users">
+                        </div>
+                        <div class="mb-3">
+                            <label for="" class="form-label">Channel</label>
+                            <select class="form-select js-select2"  multiple="multiple">
+                                <option selected>SMS</option>
+                                <option selected>WhatsApp</option>
+                                <option>Email</option>
+                                
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="" class="form-label">Priority</label>
+                            <select class="form-select">
+                                <option>Select Priority</option>
+                                <option selected> Standard Priority</option>
+                                <option>Critical Action Required</option>
+                                <option>High Attention</option>
+                            </select>
+                        </div>
+                        <div class="">
+                            <button type="button" class="btn orangeBtn"> Edit Template</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div> 
+
 </div>
