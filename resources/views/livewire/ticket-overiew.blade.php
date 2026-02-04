@@ -146,24 +146,23 @@
                         {{-- <div class=""><img class="agent-avatar rounded-pill"
                                 src="{{ asset('dashboard-img/profile.png') }}" alt=""></div> --}}
                         <div class="fs-7 fw-semibold text-black">
-                            {{ $vocTracker->VocAlerts?->cust_id ? '#' . $vocTracker->VocAlerts->cust_id : '-' }}
+                            {{ $vocTracker->VocAlerts?->customer->cust_acc_no ? '#' . $vocTracker->VocAlerts->customer->cust_acc_no : '-' }}
 
                         </div>
                     </div>
                     <div class="infoParent">
                         <div class="d-flex align-items-center gap-2 mb-2">
                             <div class="iconBox">✉️</div>
-                            <a href="mailto:{{ $vocTracker->vocAlerts->customer->email ?? '-' }}"
-                                class="emailTxt">{{ $vocTracker->vocAlerts->customer->email ?? '-' }}</a>
+                            <a href="mailto:{{ $vocTracker->vocAlerts->customer->phone ?? '-' }}"
+                                class="emailTxt">{{ $vocTracker->vocAlerts->customer->phone ?? '-' }}</a>
                         </div>
                     </div>
                 </div>
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 mb-3">FeedBack</h5>
                     <div class="d-flex align-items-center gap-2 mb-3">
-
                         <div class="fs-7 fw-semibold text-black">
-                            {{ $vocTracker->VocAlerts?->translated_lang ? '#' . $vocTracker->VocAlerts->customer_verbatim : '-' }}
+                            {{ $vocTracker->VocAlerts?->translated_lang ?? $vocTracker->VocAlerts->customer_verbatim }}
 
                         </div>
                     </div>
@@ -172,10 +171,12 @@
                     <h5 class="fs-6 mb-3">Agent Details</h5>
 
                     <div class="d-flex align-items-center gap-2 mb-3">
-                        <div class=""><img class="agent-avatar rounded-pill"
-                                src="{{ asset('dashboard-img/profile.png') }}" alt=""></div>
+                        {{-- <div class=""><img class="agent-avatar rounded-pill"
+                                src="{{ asset('dashboard-img/profile.png') }}" alt=""></div> --}}
                         <div>
-                            <div class="fs-7 fw-semibold text-black">{{ $vocTracker->employees->name ?? '-' }}</div>
+                            {{-- @dd($vocTracker) --}}
+                            <div class="fs-7 fw-semibold text-black">{{ $vocTracker->employees->emp_name ?? '-' }}
+                            </div>
                             <div class="fs-8">Senior Support Agent</div>
                         </div>
                     </div>

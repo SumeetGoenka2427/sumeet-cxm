@@ -21,6 +21,6 @@ class VocTracker extends Model
     }
     public function employees()
     {
-        return $this->hasOne(Employee::class, 'emp_id', 'emp_id');
+        return $this->hasOne(Employee::class, 'id', 'emp_id');
     }
 }

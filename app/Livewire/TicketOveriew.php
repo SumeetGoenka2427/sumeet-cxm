@@ -45,6 +45,7 @@ class TicketOveriew extends Component
         $this->vocTracker->update([
             'emp_id' => $agent->emp_id,
             'assigned_to' => $agent->name,
+            'action_status' => 'OPEN',
         ]);
 
         // Save conversation event
