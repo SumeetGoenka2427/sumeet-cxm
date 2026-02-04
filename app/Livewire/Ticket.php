@@ -15,7 +15,7 @@ class Ticket extends Component
 
     public function render()
     {
-        $vocData = VocTracker::with(['vocAlerts'])->where('instance_count', 2)
+        $vocData = VocTracker::with(['vocAlerts.customer', 'employees'])->where('instance_count', 2)
             ->latest()
             ->paginate(10);
         return view('livewire.ticket', compact('vocData'));

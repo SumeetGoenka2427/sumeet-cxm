@@ -75,16 +75,15 @@
                                     <div class="d-flex align-items-center border-0 gap-2">
                                         {{-- <img class="agent-avatar rounded-circle"
                                             src="{{ asset('dashboard-img/10.jpg') }}" alt=""> --}}
-                                        {{ optional($voc->tracker)->assgin_to ?? '-' }}
+                                        {{ optional($voc->vocAlerts->employees)->emp_name ?? '-' }}
                                     </div>
                                 </td>
-
                                 <td>
-                                    {{ optional($voc->customer)->cust_acc_no ?? '-' }}
+                                    {{ optional($voc->vocAlerts->customer)->cust_acc_no ?? '-' }}
                                 </td>
 
                                 <td>
-                                    {{ $voc->nps_score }}
+                                    {{ $voc->vocAlerts->nps_score }}
                                 </td>
 
                                 <td>
@@ -102,12 +101,10 @@
                             </tr>
                         @endforelse
                     </tbody>
-
                 </table>
                 <div class="mt-3">
                     {{ $vocData->links() }}
                 </div>
-
             </div>
         </div>
     </div>
