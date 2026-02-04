@@ -16,7 +16,7 @@
                             <th class="text-start">Customer Id</th>
                             <th class="text-start">Score</th>
                             <th class="text-start">Instance Count</th>
-                            <th class="text-start"><i class="far fa-eye"></i></th>
+                            <th class="text-start">Action</th>
                         </tr>
                     </thead>
                     <tbody>

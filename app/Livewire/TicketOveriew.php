@@ -13,6 +13,13 @@ class TicketOveriew extends Component
     public $vocTracker;
     public $agents = [];
     public $selectedAgent = null;
+    public $closingMessage = 'Ticket has been closed.';
+    public $replyMessage = '';
+
+    public function prepareReply()
+    {
+        $this->replyMessage = '';
+    }
 
     public function mount($id)
     {
@@ -67,6 +74,54 @@ class TicketOveriew extends Component
         $this->vocTracker->load('conversations', 'employees');
 
         $this->dispatch('closeAssignModal');
+    }
+    public function closeTicket()
+    {
+        if (!$this->vocTracker) return;
+
+        $this->vocTracker->update([
+            'action_status' => 'CLOSED',
+        ]);
+
+        VocTicketConversation::create([
+            'voc_id' => $this->vocTracker->voc_id,
+            'tracker_id' => $this->vocTracker->id,
+            'survey_id' => null,
+            'message_type' => 'SYSTEM',
+            'sender_type' => 'SYSTEM',
+            'sender_id' => Auth::id(),
+            'sender_name' => 'System',
+            'message' => 'Ticket has been closed.',
+            'is_internal' => 0,
+            'is_customer_visible' => 1,
+            'attachment_path' => null,
+        ]);
+
+        $this->vocTracker->load('conversations');
+    }
+    public function sendReply()
+    {
+        if (!$this->replyMessage) return;
+
+        VocTicketConversation::create([
+            'voc_id' => $this->vocTracker->voc_id,
+            'tracker_id' => $this->vocTracker->id,
+            'survey_id' => null,
+            'message_type' => 'REPLY',
+            'sender_type' => 'AGENT',
+            'sender_id' => Auth::id(),
+            'sender_name' => Auth::user()->name,
+            'message' => $this->replyMessage,
+            'is_internal' => 0,
+            'is_customer_visible' => 1,
+            'attachment_path' => null,
+        ]);
+
+        $this->replyMessage = '';
+
+        $this->vocTracker->load('conversations');
+
+        $this->dispatch('closeReplyModal');
     }
 
     public function render()

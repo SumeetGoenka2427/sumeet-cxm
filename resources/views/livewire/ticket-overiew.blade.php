@@ -17,6 +17,7 @@
                         </div>
 
                         <div class="d-flex align-items-center gap-2 ticketBtn">
+
                             <input type="file" id="attachFile" class="d-none">
 
                             <label for="attachFile" class="btn btn-outline-secondary">
@@ -27,10 +28,11 @@
                                 data-bs-target="#assignModalBox">
                                 Assign
                             </button>
-
-                            <button type="button" class="btn btn-outline-danger" wire:click="closeTicket">
-                                Close Ticket
-                            </button>
+                            @if ($vocTracker->action_status != 'CLOSED')
+                                <button type="button" class="btn btn-outline-danger" wire:click="closeTicket">
+                                    Close Ticket
+                                </button>
+                            @endif
                         </div>
 
                     </div>
@@ -84,10 +86,11 @@
                 <div class="cardBox mb-3">
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <h5 class="fs-6 mb-0">Conversations</h5>
-                        <button type="button" data-bs-toggle="modal" data-bs-target="#replyModalBox"
-                            class="btn orangeBtn py-2">
-                            <i class="fas fa-reply"></i> Reply
+                        <button type="button" class="btn orangeBtn mt-3" data-bs-toggle="modal"
+                            data-bs-target="#replyModalBox" wire:click="prepareReply">
+                            <i class="fas fa-paper-plane"></i> Send Reply
                         </button>
+
                     </div>
 
                     <div class="chat-wrapper">
@@ -206,7 +209,7 @@
                         </div>
 
                         <div class="text-end">
-                            <div class="fs-8 text-muted">Instances</div>
+                            <div class="fs-8 text-muted">Instance</div>
                             <div class="fs-5 fw-bold">
                                 {{ $vocTracker->instance_count ?? 0 }}
                             </div>
@@ -270,34 +273,46 @@
     </div>
 
     <!-- Modal -->
-    <div class="modal fade viewModalBox replyModalBox" id="replyModalBox">
+    <div class="modal fade viewModalBox replyModalBox" id="replyModalBox" wire:ignore.self>
+
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-body">
+
                     <div class="d-flex justify-content-between mb-4">
                         <div class="d-flex align-items-center gap-3">
                             <div class="mail-icon">✉️</div>
                             <div>
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="senderName fs-6">Sarah Mitchell</span>
+                                    <span class="senderName fs-6">
+                                        {{ auth()->user()->name }}
+                                    </span>
                                 </div>
-                                <div class="emailDiv ms-0">To: alex.t@support.com
+                                <div class="emailDiv ms-0">
+                                    To: {{ $vocTracker->assigned_to ?? '-' }}
                                 </div>
                             </div>
                         </div>
+
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
-                    <!-- Initial Message -->
+
                     <div class="mb-4 surveyForm">
-                        <label class="form-label"> MESSAGE</label>
-                        <textarea class="form-control fs-7" rows="5" readonly>I've been experiencing issues with the billing system. My last three invoices show</textarea>
-                        <button type="button" class="btn orangeBtn mt-3"><i class="fas fa-paper-plane"></i> Send
-                            Reply</button>
+                        <label class="form-label">MESSAGE</label>
+
+                        <textarea class="form-control fs-7" rows="5" wire:model.defer="replyMessage">
+                    </textarea>
+
+                        <button type="button" class="btn orangeBtn mt-3" wire:click="sendReply">
+                            <i class="fas fa-paper-plane"></i> Send Reply
+                        </button>
                     </div>
+
                 </div>
             </div>
         </div>
     </div>
+
     <div class="modal fade viewModalBox assignModalBox" id="assignModalBox">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -307,15 +322,18 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <!-- Initial Message -->
-                    <ul class="cstmCheckbox assignList">
+                    <ul class="assignList list-unstyled">
                         @foreach ($agents as $agent)
                             <li class="mb-2">
-                                <input type="radio" id="agent{{ $agent->emp_id }}" value="{{ $agent->emp_id }}"
-                                    wire:model="selectedAgent">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="assignAgent"
+                                        id="agent{{ $agent->emp_id }}" value="{{ $agent->emp_id }}"
+                                        wire:model="selectedAgent">
 
-                                <label for="agent{{ $agent->emp_id }}">
-                                    {{ $agent->name }}
-                                </label>
+                                    <label class="form-check-label" for="agent{{ $agent->emp_id }}">
+                                        {{ $agent->name }}
+                                    </label>
+                                </div>
                             </li>
                         @endforeach
                     </ul>
@@ -335,5 +353,14 @@
             modal.hide();
         });
     </script>
+    <script>
+        document.addEventListener('livewire:init', () => {
+            Livewire.on('closeReplyModal', () => {
+                const modal = bootstrap.Modal.getInstance(document.getElementById('replyModalBox'));
+                modal.hide();
+            });
+        });
+    </script>
+
 
 </div>
