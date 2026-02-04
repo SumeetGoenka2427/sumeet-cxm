@@ -308,8 +308,8 @@
                             <input type="text" class="form-control" placeholder="Template Name">
                         </div>
                         <div class="mb-3">
-                            <label for="" class="form-label">Template Sub Name</label>
-                            <input type="text" class="form-control" placeholder="Template Sub Name">
+                            <label for="" class="form-label">Template Content</label>
+                            <input type="text" class="form-control" placeholder="Template Content">
                         </div>
                         <div class="mb-3">
                             <label for="" class="form-label">Channel</label>
@@ -354,8 +354,8 @@
                             <input type="text" class="form-control" placeholder="Template Name" value="Welcome Message">
                         </div>
                         <div class="mb-3">
-                            <label for="" class="form-label">Template Sub Name</label>
-                            <input type="text" class="form-control" placeholder="Template Sub Name" value="Automated greeting for new users">
+                            <label for="" class="form-label">Template Content</label>
+                            <input type="text" class="form-control" placeholder="Template Content" value="Automated greeting for new users">
                         </div>
                         <div class="mb-3">
                             <label for="" class="form-label">Channel</label>
@@ -399,8 +399,8 @@
                             <input type="text" class="form-control" placeholder="Template Name" value="Welcome Message">
                         </div>
                         <div class="mb-3">
-                            <label for="" class="form-label">Template Sub Name</label>
-                            <input type="text" class="form-control" placeholder="Template Sub Name" value="Automated greeting for new users">
+                            <label for="" class="form-label">Template Content</label>
+                            <input type="text" class="form-control" placeholder="Template Content" value="Automated greeting for new users">
                         </div>
                         <div class="mb-3">
                             <label for="" class="form-label">Channel</label>
