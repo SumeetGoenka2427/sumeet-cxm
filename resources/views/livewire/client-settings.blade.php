@@ -6,48 +6,70 @@
 
         <div class="cardBox survey-card-header surveylistFilter mb-3 border-0">
             <div class="row">
+
+                <!-- Survey Type -->
                 <div class="col-md-3 mb-3">
-                    <select class="form-select w-100">
-                        <option>All Surveys</option>
-                        <option>Customer Satisfaction</option>
-                        <option>Product Feedback</option>
-                        <option>Support Experience</option>
+                    <select class="form-select w-100" wire:model.defer="surveyType">
+                        <option value="">All Surveys</option>
+                        <option value="Delivery">Delivery Satisfaction</option>
+                        <option value="Product Feedback">Product Feedback</option>
+                        <option value="Support Experience">Support Experience</option>
                     </select>
                 </div>
-                <div class="col-md-3 mb-3"> <select class="form-select w-100">
-                        <option>All Categories</option>
-                        <option>Billing</option>
-                        <option>Technical Support</option>
-                        <option>Feature Request</option>
-                        <option>General Inquiry</option>
-                    </select></div>
-                <div class="col-md-3 mb-3"> <select class="form-select w-100">
-                        <option>All Channels</option>
-                        <option>Email</option>
-                        <option>SMS</option>
-                        <option>WhatsApp</option>
-                        <option>Live Chat</option>
-                    </select></div>
-                <div class="col-md-3 mb-3"> <input type="text" placeholder="Select date range"
-                        class="form-control w-100 dateInput">
-                </div>
-                <div class="col-md-3 mb-3"> <input type="text" placeholder="Enter customer name"
-                        class="form-control w-100">
-                </div>
-                <div class="col-md-3 mb-3"> <input type="text" placeholder="Enter agent name"
-                        class="form-control w-100 ">
+
+                <!-- Category -->
+                <div class="col-md-3 mb-3">
+                    <select class="form-select w-100" wire:model.defer="category">
+                        <option value="">All Categories</option>
+                        <option value="Agent Behaviour">Agent Behaviour</option>
+                        <option value="Technical Support">Technical Support</option>
+                        <option value="Feature Request">Feature Request</option>
+                        <option value="General Inquiry">General Inquiry</option>
+                    </select>
                 </div>
 
+                <!-- Channel -->
+                <div class="col-md-3 mb-3">
+                    <select class="form-select w-100" wire:model.defer="channel">
+                        <option value="">All Channels</option>
+                        <option value="Email">Email</option>
+                        <option value="SMS">SMS</option>
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="Live Chat">Live Chat</option>
+                    </select>
+                </div>
+
+                <!-- Date Range -->
+                <div class="col-md-3 mb-3">
+                    <input type="text" placeholder="Select date range" class="form-control w-100 dateInput"
+                        wire:model.defer="dateRange">
+                </div>
+
+                <!-- Customer -->
+                <div class="col-md-3 mb-3">
+                    <input type="text" placeholder="Enter customer Id" class="form-control w-100"
+                        wire:model.defer="customerId">
+                </div>
+
+                <!-- Agent -->
+                <div class="col-md-3 mb-3">
+                    <input type="text" placeholder="Enter agent name" class="form-control w-100"
+                        wire:model.defer="agentName">
+                </div>
+
+                <!-- Buttons -->
                 <div class="col-md-6 mb-3 d-flex align-items-center gap-2">
-                    <button type="button" class="btn orangeBtn w-100">
+                    <button type="button" class="btn orangeBtn w-100" wire:click="applyFilters">
                         Apply Filters
                     </button>
-                    <button type="button" class="btn btn-secondary  w-100">
+                    <button type="button" class="btn btn-secondary w-100" wire:click="resetFilters">
                         Reset
                     </button>
                 </div>
+
             </div>
         </div>
+
         @forelse ($vocData as $voc)
             <div class="cardBox ticket-card mb-2">
                 <div class="mail-icon">✉️</div>
@@ -55,10 +77,10 @@
                 <div class="flex-grow-1">
                     <div class="d-flex align-items-center">
                         <span class="senderName">
-                            {{ $voc->cust_id ?? 'Customer' }}
+                            Customer ID : {{ $voc->customer->cust_acc_no ?? 'Customer' }}
                         </span>
                         <span class="emailDiv">
-                            → {{ $voc->cust_acc_no ?? '-' }}
+                            NPS Score→ {{ $voc->nps_score ?? '-' }}
                         </span>
                     </div>
 
@@ -72,7 +94,7 @@
                         $status = $voc->tracker->action_status ?? 'PENDING';
                     @endphp
 
-                    @if ($status === 'CLOSED' || $status === 'COMPLETED')
+                    {{-- @if ($status === 'CLOSED' || $status === 'COMPLETED')
                         <span class="badge-resolved">Resolved</span>
                     @elseif($status === 'IN_PROGRESS')
                         <span class="badge-progress">In Progress</span>
@@ -80,7 +102,9 @@
                         <span class="badge-urgent">Open</span>
                     @else
                         <span class="badge-secondary">{{ $status }}</span>
-                    @endif
+                    @endif --}}
+
+                    <span class="badge-resolved">Resolved</span>
 
                     <span class="msgtime">
                         {{ $voc->created_at?->diffForHumans() }}
@@ -90,7 +114,7 @@
                 <div class="agent-box">
                     <div class="text-uppercase text-muted small mb-1">Agent</div>
                     <div class="agent-avatar">
-                        {{ \Illuminate\Support\Str::of($voc->tracker->assgined_to ?? 'NA')->substr(0, 2)->upper() }}
+                        {{ \Illuminate\Support\Str::of($voc->employees->emp_name ?? 'NA')->substr(0, 2)->upper() }}
                     </div>
                 </div>
 
@@ -126,23 +150,35 @@
                 <div class="modal-content">
                     <div class="modal-body">
                         <div class="d-flex justify-content-between mb-4">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="mail-icon">✉️</div>
-                                <div>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <span class="senderName fs-6">
-                                            {{ $selectedVoc->emp_name ?? '-' }}
+                            <div class="d-flex align-items-start gap-3 py-2">
+                                <div class="mail-icon fs-4">✉️</div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <span class="text-muted small">Agent:</span>
+                                        <span class="senderName fw-semibold fs-6">
+                                            {{ $selectedVoc->employees->emp_name ?? '-' }}
                                         </span>
-                                        <span class="badge-purple">Read-only</span>
+                                        ({{ $selectedVoc->employees->emp_id ?? '-' }})
+                                        <span class="badge badge-purple px-2 py-1">
+                                            Read-only
+                                        </span>
                                     </div>
-                                    <div class="emailDiv ms-0">
-                                        To: {{ $selectedVoc->cust_acc_no ?? '-' }}
-                                        &nbsp;&nbsp;•&nbsp;&nbsp;
-                                        {{ $selectedVoc->created_at?->diffForHumans() }}
+
+                                    <div class="emailDiv text-muted small d-flex flex-wrap gap-2">
+                                        <span>
+                                            <strong>Customer ID:</strong>
+                                            {{ $selectedVoc->customer->cust_acc_no ?? '-' }}
+                                        </span>
+
+                                        <span class="mx-1">•</span>
+
+                                        <span>
+                                            <strong>Received:</strong>
+                                            {{ $selectedVoc->created_at?->diffForHumans() }}
+                                        </span>
                                     </div>
                                 </div>
                             </div>
-
                             <button type="button" class="btn-close" wire:click="closeModal"></button>
                         </div>
 
@@ -157,9 +193,9 @@
                             <div class="labelDiv">SYSTEM RESPONSE</div>
                             <div class="messageBox">
                                 @php
-                                    $tracker = $selectedVoc->tracker ?? null;
-                                    $smsId = $tracker->sms_id ?? null;
-                                    $smsTemplates = config('constants.SMS_VOC');
+                                    // $tracker = $selectedVoc->tracker ?? null;
+                                    $smsId = 'ccc';
+                                    $smsTemplates = config('constants.SMS_TEMPLATES');
                                 @endphp
 
                                 {{ $smsTemplates[$smsId] ?? '-' }}
@@ -183,7 +219,7 @@
                                 <div class="labelDiv mb-2">ASSIGNED AGENT</div>
                                 <div class="d-flex align-items-center gap-2">
                                     <div class="agent-avatar">
-                                        {{ \Illuminate\Support\Str::of($tracker->assgined_to ?? 'NA')->substr(0, 2)->upper() }}
+                                        {{ \Illuminate\Support\Str::of($selectedVoc->employees->emp_name ?? 'NA')->substr(0, 2)->upper() }}
                                     </div>
                                     <strong>
                                         {{ $tracker->assgined_to ?? 'Not Assigned' }}
@@ -196,19 +232,20 @@
                             <div class="info-card">
                                 <div class="labelDiv mb-2">STATUS</div>
 
-                                @php
+                                {{-- @php
                                     $status = $tracker->action_status ?? 'PENDING';
                                 @endphp
 
                                 @if ($status === 'CLOSED' || $status === 'COMPLETED')
-                                    <span class="badge-resolved">Resolved</span>
+
                                 @elseif($status === 'IN_PROGRESS')
                                     <span class="badge-progress">In Progress</span>
                                 @elseif($status === 'OPEN')
                                     <span class="badge-urgent">Open</span>
                                 @else
                                     <span class="badge-secondary">{{ $status }}</span>
-                                @endif
+                                @endif --}}
+                                <span class="badge-resolved">Resolved</span>
                             </div>
                         </div>
                     </div>

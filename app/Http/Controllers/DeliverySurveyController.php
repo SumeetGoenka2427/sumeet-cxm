@@ -40,7 +40,7 @@ class DeliverySurveyController extends Controller
 
         if ($request->nps_score < 7) {
 
-            $emp_id = 1;
+            $emp_id = rand(1, 5);
 
             VocAlert::create([
                 'cust_phone'        => $request->customer_phone,
@@ -52,6 +52,7 @@ class DeliverySurveyController extends Controller
                 'subject'           => 'Low NPS – Delivery Feedback',
                 'customer_verbatim' => $request->comments,
             ]);
+            
         }
 
         return redirect()->back()->with('success', 'Thank you for your feedback!');

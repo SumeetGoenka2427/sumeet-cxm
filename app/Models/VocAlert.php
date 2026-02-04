@@ -12,9 +12,13 @@ class VocAlert extends Model
     {
         return $this->hasOne(VocTracker::class, 'voc_id', 'id')->where('instance_count', 1);
     }
-   
+
     public function customer()
     {
         return $this->hasOne(Customer::class, 'id', 'cust_id');
+    }
+    public function employees()
+    {
+        return $this->hasOne(Employee::class, 'id', 'emp_id');
     }
 }
