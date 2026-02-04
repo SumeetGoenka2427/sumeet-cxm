@@ -46,13 +46,13 @@ class DeliverySurveyController extends Controller
                 'cust_phone'        => $request->customer_phone,
                 'cust_id'            => $customer->id,
                 'emp_id'            => $emp_id,
-                'touchpoint'        => 'Delivery',
+                'touchpoint'        => 'NPS Survey',
                 'response_date'     => now()->toDateString(),
                 'nps_score'         => $request->nps_score,
                 'subject'           => 'Low NPS – Delivery Feedback',
                 'customer_verbatim' => $request->comments,
             ]);
-            
+
         }
 
         return redirect()->back()->with('success', 'Thank you for your feedback!');

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
@@ -14,111 +13,125 @@ class AgentBehaviourVocController extends Controller
         $processDate = Carbon::now()->subDay();
         $monthYear   = $processDate->format('Y-m');
 
-        $vocs = DB::table('voc_alerts')
+        $employees = DB::table('voc_alerts')
+            ->select('emp_id')
             ->where('category', 'Agent Behaviour')
-            // ->whereDate('created_at', '<=', $processDate)
+            ->whereMonth('created_at', $processDate->month)
+            ->whereYear('created_at', $processDate->year)
+            ->groupBy('emp_id')
             ->get();
 
-        foreach ($vocs as $voc) {
-
+        foreach ($employees as $emp) {
             DB::beginTransaction();
 
             try {
+                $vocs = DB::table('voc_alerts')
+                    ->where('emp_id', $emp->emp_id)
+                    ->where('category', 'Agent Behaviour')
+                    ->whereMonth('created_at', $processDate->month)
+                    ->whereYear('created_at', $processDate->year)
+                    ->orderBy('created_at')
+                    ->get();
 
-                $exists = DB::table('emp_voc_behaviour_tracker')
-                    ->where('voc_id', $voc->id)
-                    ->exists();
+                $totalCount = $vocs->count();
 
-                if ($exists) {
-                    DB::rollBack();
-                    continue;
+                $milestones = [
+                    1  => 'FEEDBACK',
+                    2  => 'TRAINING',
+                    5  => 'WARNING',
+                    10 => 'OFF_DUTY',
+                ];
+
+                foreach ($milestones as $requiredCount => $actionLevel) {
+
+                    if ($totalCount < $requiredCount) {
+                        continue;
+                    }
+
+                    $exists = DB::table('emp_voc_behaviour_tracker')
+                        ->where('emp_id', $emp->emp_id)
+                        ->where('month_year', $monthYear)
+                        ->where('action_level', $actionLevel)
+                        ->exists();
+
+                    if ($exists) {
+                        continue;
+                    }
+
+                    $triggerVoc = $vocs[$requiredCount - 1];
+
+                    DB::table('emp_voc_behaviour_tracker')->insert([
+                        'emp_id'               => $emp->emp_id,
+                        'voc_id'               => $triggerVoc->id,
+                        'category'             => 'Agent Behaviour',
+                        'instance_count'       => $requiredCount,
+                        'action_level'         => $actionLevel,
+                        'month_year'           => $monthYear,
+                        'assigned_to'          => $requiredCount > 1 ? 'Sarah Mitchell' : null,
+                        'stakeholder_notified' => $requiredCount > 4 ? 1 : null,
+                        'customer_notified'    => 1,
+                        'created_at'           => now(),
+                        'updated_at'           => now(),
+                    ]);
+
+                    $this->notifyStakeholder($emp->emp_id, $actionLevel);
+                    $this->notifyCustomer($triggerVoc->cust_phone, $actionLevel);
+
+                    if ($requiredCount === 5) {
+                        $this->sendMailToL2($emp->emp_id, $triggerVoc->id);
+                    }
+
+                    if ($requiredCount === 10) {
+                        $this->sendMailToHR($emp->emp_id, $triggerVoc->id);
+                    }
                 }
-
-                $instanceCount = DB::table('emp_voc_behaviour_tracker')
-                    ->where('emp_id', $voc->emp_id)
-                    ->where('month_year', $monthYear)
-                    ->count() + 1;
-
-                $actionLevel = $this->decideAction($instanceCount);
-                $assigned_to = $instanceCount > 1 ? 'Sarah Mitchell' : null;
-
-                if (!$actionLevel) {
-                    DB::rollBack();
-                    continue;
-                }
-
-                DB::table('emp_voc_behaviour_tracker')->insert([
-                    'emp_id'                => $voc->emp_id,
-                    'voc_id'                => $voc->id,
-                    'category'              => 'Agent Behaviour',
-                    'instance_count'        => $instanceCount,
-                    'action_level'          => $actionLevel,
-                    'month_year'            => $monthYear,
-                    'stakeholder_notified'  => 0,
-                    'assigned_to'  => $assigned_to,
-                    'customer_notified'     => 1,
-                    'created_at'            => now(),
-                    'updated_at'            => now(),
-                ]);
-
-                $this->notifyStakeholder($voc, $actionLevel);
-                $this->notifyCustomer($voc, $actionLevel);
 
                 DB::commit();
             } catch (\Exception $e) {
                 DB::rollBack();
                 Log::error('Agent Behaviour VOC Flow Failed', [
-                    'voc_id' => $voc->id,
-                    'error'  => $e->getMessage()
+                    'emp_id' => $emp->emp_id,
+                    'error'  => $e->getMessage(),
                 ]);
             }
         }
 
+
         return response()->json([
-            'status' => 'SUCCESS',
-            'message' => 'Agent Behaviour VOC flow executed'
+            'status'  => 'SUCCESS',
+            'message' => 'Agent Behaviour VOC flow executed successfully',
         ]);
     }
 
-    private function decideAction(int $count): ?string
+    private function notifyStakeholder(int $empId, string $actionLevel): void
     {
-        return match ($count) {
-            1  => 'FEEDBACK',
-            2  => 'TRAINING',
-            5  => 'WARNING',
-            10 => 'OFF_DUTY',
-            default => null,
-        };
-    }
-
-    private function notifyStakeholder($voc, string $actionLevel): void
-    {
-        $map = [
-            'FEEDBACK' => 'L1 Manager',
-            'TRAINING' => 'Training Team',
-            'WARNING'  => 'L2 Supervisor',
-            'OFF_DUTY' => 'HR Team',
-        ];
-
         Log::info('Stakeholder Alert Sent', [
-            'emp_id' => $voc->emp_id,
+            'emp_id' => $empId,
             'action' => $actionLevel,
-            'to'     => $map[$actionLevel] ?? 'Admin',
         ]);
     }
 
-    private function notifyCustomer($voc, string $actionLevel): void
+    private function notifyCustomer(string $phone, string $actionLevel): void
     {
-        $messages = [
-            'FEEDBACK' => 'Thank you for your feedback. It has been shared with our team.',
-            'TRAINING' => 'Corrective training has been initiated based on your feedback.',
-            'WARNING'  => 'Strict action has been taken to address your concern.',
-            'OFF_DUTY' => 'Your concern has been escalated and handled by senior management.',
-        ];
+        Log::info('Customer Notification Sent', [
+            'phone'  => $phone,
+            'action' => $actionLevel,
+        ]);
+    }
 
-        Log::info('Customer Communication Sent', [
-            'phone' => $voc->cust_phone,
-            'msg'   => $messages[$actionLevel] ?? 'Thank you for your feedback.',
+    private function sendMailToL2(int $empId, int $vocId): void
+    {
+        Log::info('L2 Mail Triggered', [
+            'emp_id' => $empId,
+            'voc_id' => $vocId,
+        ]);
+    }
+
+    private function sendMailToHR(int $empId, int $vocId): void
+    {
+        Log::info('HR Mail Triggered', [
+            'emp_id' => $empId,
+            'voc_id' => $vocId,
         ]);
     }
 }
