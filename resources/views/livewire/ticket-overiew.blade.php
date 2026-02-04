@@ -5,6 +5,10 @@
         <div class="row px-md-2">
             <div class="col-md-8 px-md-2">
                 <div class="cardBox mb-3">
+                    <a href="{{ route('ticket-index') }}" class="btn orangeBtn py-2 mb-3">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </a>
+
                     <div class="d-flex align-items-center justify-content-between mb-4">
                         <h5 class="fs-6 mb-0">Ticket Overview</h5>
                         <div class="d-flex align-items-center gap-2 ticketBtn">
