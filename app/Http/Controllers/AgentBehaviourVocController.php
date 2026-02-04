@@ -40,6 +40,7 @@ class AgentBehaviourVocController extends Controller
                     ->count() + 1;
 
                 $actionLevel = $this->decideAction($instanceCount);
+                $assigned_to = $instanceCount > 1 ? 'Sarah Mitchell' : null;
 
                 if (!$actionLevel) {
                     DB::rollBack();
@@ -54,6 +55,7 @@ class AgentBehaviourVocController extends Controller
                     'action_level'          => $actionLevel,
                     'month_year'            => $monthYear,
                     'stakeholder_notified'  => 0,
+                    'assigned_to'  => $assigned_to,
                     'customer_notified'     => 1,
                     'created_at'            => now(),
                     'updated_at'            => now(),
