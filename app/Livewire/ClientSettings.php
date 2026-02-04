@@ -8,28 +8,31 @@ use Livewire\WithPagination;
 
 class ClientSettings extends Component
 {
+    use WithPagination;
+
+    protected $paginationTheme = 'bootstrap';
+
     public $showModal = false;
-    public $selectedVocId;
-    public $selectedVoc;
-    public $vocData;
-    public function mount()
-    {
-        $this->vocData = VocAlert::with('tracker')->get();
-    }
+    public $selectedVoc = null;
+
     public function selectVoc($id)
     {
         $this->selectedVoc = VocAlert::with('tracker')->find($id);
         $this->showModal = true;
     }
+
     public function closeModal()
     {
         $this->showModal = false;
         $this->selectedVoc = null;
     }
 
-
     public function render()
     {
-        return view('livewire.client-settings');
+        $vocData = VocAlert::with('tracker')
+            ->latest()
+            ->paginate(10);
+
+        return view('livewire.client-settings', compact('vocData'));
     }
 }
