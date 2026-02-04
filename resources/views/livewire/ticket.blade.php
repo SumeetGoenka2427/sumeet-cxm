@@ -15,7 +15,8 @@
                             <th class="text-start">Assigned To</th>
                             <th class="text-start">Customer Id</th>
                             <th class="text-start">Score</th>
-                            <th class="text-start"></th>
+                            <th class="text-start">Instance Count</th>
+                            <th class="text-start"><i class="far fa-eye"></i></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -28,7 +29,7 @@
                                 <td class="text-start">
                                     <div class="d-flex align-items-center gap-2">
                                         {{-- <i class="fas fa-star text-primary"></i> --}}
-                                        {{ $voc->touchpoint ?? 'NPS Survey' }}
+                                        {{ $voc->vocAlerts->touchpoint ?? 'NPS Survey' }}
                                     </div>
                                 </td>
 
@@ -85,6 +86,31 @@
                                 <td>
                                     {{ $voc->vocAlerts->nps_score }}
                                 </td>
+
+                                <td>
+                                    @php
+                                        $action_level = $voc->action_level ?? 'Unknown';
+                                    @endphp
+
+                                    @if ($action_level == 'WARNING')
+                                        <span class="badge-urgent">
+                                            <i class="fas fa-exclamation-circle"></i> WARNING
+                                        </span>
+                                    @elseif ($action_level == 'OFF_DUTY')
+                                        <span class="badge-urgent">
+                                            <i class="fas fa-exclamation-circle"></i> OFF_DUTY
+                                        </span>
+                                    @elseif ($action_level == 'TRAINING')
+                                        <span class="badge-purple">
+                                            <i class="fas fa-exclamation-circle"></i> TRAINING
+                                        </span>
+                                    @else
+                                        <span class="badge-secondary">
+                                            <i class="fas fa-exclamation-circle"></i> Unknown
+                                        </span>
+                                    @endif
+                                </td>
+
 
                                 <td>
                                     <a class="mt-0 btn btn-sm bg-light text-black"
