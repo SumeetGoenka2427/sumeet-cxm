@@ -162,6 +162,10 @@ class AgentBehaviourVocController extends Controller
 
                     $this->notifyCustomer($triggerVoc->cust_phone, $actionLevel);
 
+                    if ($requiredCount === 2) {
+                        $this->notifyStakeholder($emp->emp_id, $actionLevel);
+                    }
+
                     if ($requiredCount === 5) {
                         $this->notifyStakeholder($emp->emp_id, $actionLevel);
                     }

@@ -18,11 +18,11 @@
 
                         <div class="d-flex align-items-center gap-2 ticketBtn">
 
-                            <input type="file" id="attachFile" class="d-none">
+                            {{-- <input type="file" id="attachFile" class="d-none">
 
                             <label for="attachFile" class="btn btn-outline-secondary">
                                 Attach Files
-                            </label>
+                            </label> --}}
                             @if (!in_array($vocTracker->action_status, ['OPEN', 'IN_PROGRESS']))
                                 <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal"
                                     data-bs-target="#assignModalBox">
@@ -80,15 +80,15 @@
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div class="label-small mb-1">LINE OF BUSINESS</div>
+                            <div class="label-small mb-1">Instance Count</div>
                             <div class="d-flex align-items-center justify-content-center select-box gap-2">
-                                <strong>{{ $vocTracker->vocAlerts->touchpoint ?? '-' }}</strong>
+                                <strong>{{ $vocTracker->instance_count ?? '-' }}</strong>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="label-small mb-1">PRIORITY</div>
                             <div class="badge-urgent d-flex align-items-center justify-content-center select-box gap-2">
-                                <strong>{{ $vocTracker->vocAlerts->priority ?? '-' }}</strong>
+                                <strong>{{ $vocTracker->vocAlerts->priority_level ?? '-' }}</strong>
                             </div>
                         </div>
                     </div>
@@ -99,7 +99,7 @@
                         <h5 class="fs-6 mb-0">Conversations</h5>
                         <button type="button" class="btn orangeBtn mt-3" data-bs-toggle="modal"
                             data-bs-target="#replyModalBox" wire:click="prepareReply">
-                            <i class="fas fa-paper-plane"></i> Send Reply
+                            <i class="fas fa-paper-plane"></i> Add Note
                         </button>
                     </div>
 
@@ -264,12 +264,12 @@
                             </div>
                         </div>
 
-                        <div class="text-end">
+                        {{-- <div class="text-end">
                             <div class="fs-8 text-muted">Instance</div>
                             <div class="fs-5 fw-bold">
                                 {{ $vocTracker->instance_count ?? 0 }}
                             </div>
-                        </div>
+                        </div> --}}
 
                     </div>
 
@@ -360,7 +360,7 @@
                     </textarea>
 
                         <button type="button" class="btn orangeBtn mt-3" wire:click="sendReply">
-                            <i class="fas fa-paper-plane"></i> Send Reply
+                            <i class="fas fa-paper-plane"></i> Add Note
                         </button>
                     </div>
 

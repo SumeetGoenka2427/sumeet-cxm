@@ -54,6 +54,7 @@ class DeliverySurveyController extends Controller
                 'customer_verbatim' => $request->comments,
             ]);
         }
+        app(AgentBehaviourVocController::class)->apiForCategory();
 
         return redirect()->back()->with('success', 'Thank you for your feedback!');
     }

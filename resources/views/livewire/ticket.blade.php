@@ -56,7 +56,7 @@
                             <th class="text-start">Assigned To</th>
                             {{-- <th class="text-start">Customer Id</th> --}}
                             <th class="text-start">NPS Score</th>
-                            <th class="text-start">Instance Count</th>
+                            <th class="text-start">Instance Type</th>
                             <th class="text-start">Action</th>
                         </tr>
                     </thead>

@@ -48,8 +48,8 @@
                                 </p>
 
                                 <p style="font-size: 16px; line-height: 1.6; margin-bottom: 15px;">
-                                    This email is to formally notify you that an employee has reached a
-                                    <strong>{{ strtoupper($actionLevel) }}</strong>
+                                    This email is to formally notify you that an employee has reached a&nbsp;
+                                    <strong>{{ strtoupper($actionLevel) }}</strong>&nbsp;
                                     threshold under the Agent Behaviour VOC policy.
                                 </p>
 
