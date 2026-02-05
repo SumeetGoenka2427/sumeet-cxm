@@ -49,7 +49,7 @@ class DeliverySurveyController extends Controller
                 'touchpoint'        => 'NPS Survey',
                 'response_date'     => now()->toDateString(),
                 'nps_score'         => $request->nps_score,
-                'category'         => 'Agent Behaviour',
+                // 'category'         => 'Agent Behaviour',
                 'subject'           => 'Low NPS – Delivery Feedback',
                 'customer_verbatim' => $request->comments,
             ]);
