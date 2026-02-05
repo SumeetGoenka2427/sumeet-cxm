@@ -82,6 +82,9 @@
                         <span class="emailDiv">
                             NPS Score→ {{ $voc->nps_score ?? '-' }}
                         </span>
+                        {{-- <span class="emailDiv">
+                            Category: {{ $voc->category ?? '-' }}
+                        </span> --}}
                     </div>
 
                     <div class="preview-text">
@@ -212,19 +215,16 @@
                             </div>
                         </div>
 
-                        {{-- <div class="col-md-4">
+                        <div class="col-md-4">
                             <div class="info-card">
-                                <div class="labelDiv mb-2">ASSIGNED AGENT</div>
+                                <div class="labelDiv mb-2">Category</div>
                                 <div class="d-flex align-items-center gap-2">
-                                    <div class="agent-avatar">
-                                        {{ \Illuminate\Support\Str::of($selectedVoc->employees->emp_name ?? 'NA')->substr(0, 2)->upper() }}
-                                    </div>
                                     <strong>
-                                        {{ $tracker->assgined_to ?? 'Not Assigned' }}
+                                        {{ $selectedVoc->category ?? 'Not Assigned' }}
                                     </strong>
                                 </div>
                             </div>
-                        </div> --}}
+                        </div>
 
                         <div class="col-md-4">
                             <div class="info-card">
