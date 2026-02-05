@@ -14,6 +14,7 @@ use App\Http\Controllers\TicketController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -150,3 +151,20 @@ Route::get('/runDailyBehaviourFlow', [AgentBehaviourVocController::class, 'runDa
 Route::get('/notifyStakeholder', [AgentBehaviourVocController::class, 'notifyStakeholder']);
 Route::get('/delivery-survey', [DeliverySurveyController::class, 'create']);
 Route::post('/delivery-survey', [DeliverySurveyController::class, 'store'])->name('delivery.survey.store');
+
+Route::get('/warning-pdf/{employee}', function ($employee) {
+
+    $filePath = "attachment/warning_{$employee}.pdf";
+
+    if (!Storage::disk('local')->exists($filePath)) {
+        abort(404);
+    }
+
+    return response()->file(
+        storage_path('app/' . $filePath),
+        [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="warning_'.$employee.'.pdf"',
+        ]
+    );
+});

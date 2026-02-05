@@ -35,6 +35,13 @@
                                     Close Ticket
                                 </button>
                             @endif
+                            @if (in_array($vocTracker->action_status, ['OPEN', 'IN_PROGRESS']))
+                                <a href="{{ url('/warning-pdf/' . $vocTracker->employees->emp_id) }}" target="_blank"
+                                    style="color:#1a73e8; text-decoration: underline;">
+                                    View Warning PDF
+                                </a>
+                            @endif
+
 
                         </div>
 
