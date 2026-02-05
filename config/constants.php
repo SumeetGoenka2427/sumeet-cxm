@@ -69,8 +69,8 @@ return [
 
     'ticket_badges' => [
         'OPEN' => 'badge-progress',
-        'In Progress' => 'badge-progress',
-        'Closed' => 'badge-resolved',
+        'IN_PROGRESS' => 'badge-progress',
+        'CLOSED' => 'badge-resolved',
     ],
 
 ];

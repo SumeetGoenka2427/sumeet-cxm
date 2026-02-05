@@ -5,23 +5,38 @@
         <div class="row px-md-2">
             <div class="col-md-8 px-md-2">
                 <div class="cardBox mb-3">
-                    <a href="{{ route('ticket-index') }}" class="btn orangeBtn py-2 mb-3">
-                        <i class="fas fa-arrow-left"></i> Back
-                    </a>
+                    <div class="mb-4">
 
-                    <div class="d-flex align-items-center justify-content-between mb-4">
-                        <h5 class="fs-6 mb-0">Ticket Overview</h5>
-                        <div class="d-flex align-items-center gap-2 ticketBtn">
-                            <input type="file" id="attachFile" class="d-none">
-                            <label for="attachFile" class="btn btn-outline-secondary"><i class="fas fa-paperclip"></i>
-                                Attach Files</label>
-                            <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal"
-                                data-bs-target="#assignModalBox"><i class="fas fa-user-plus"></i>
-                                Assign ⌘A</button>
-                            <button type="button" class="btn btn-outline-danger"><i class="fas fa-times-circle"></i>
-                                Close Ticket</button>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h5 class="fs-6 mb-0">Ticket Overview</h5>
+                            <a href="{{ route('ticket-index') }}" class="btn btn-secondary py-2">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+
+
                         </div>
+
+                        <div class="d-flex align-items-center gap-2 ticketBtn">
+
+                            <input type="file" id="attachFile" class="d-none">
+
+                            <label for="attachFile" class="btn btn-outline-secondary">
+                                Attach Files
+                            </label>
+
+                            <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal"
+                                data-bs-target="#assignModalBox">
+                                Assign
+                            </button>
+                            @if ($vocTracker->action_status != 'CLOSED')
+                                <button type="button" class="btn btn-outline-danger" wire:click="closeTicket">
+                                    Close Ticket
+                                </button>
+                            @endif
+                        </div>
+
                     </div>
+
                     <div class="row g-4">
                         <div class="col-md-4">
                             <div class="label-small mb-1">ASSIGNED TO</div>
@@ -69,19 +84,31 @@
                     </div>
                 </div>
                 <div class="cardBox mb-3">
+
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <h5 class="fs-6 mb-0">Conversations</h5>
-                        <button type="button" data-bs-toggle="modal" data-bs-target="#replyModalBox"
-                            class="btn orangeBtn py-2">
-                            <i class="fas fa-reply"></i> Reply
+                        <button type="button" class="btn orangeBtn mt-3" data-bs-toggle="modal"
+                            data-bs-target="#replyModalBox" wire:click="prepareReply">
+                            <i class="fas fa-paper-plane"></i> Send Reply
                         </button>
                     </div>
 
-                    <div class="chat-wrapper">
+                    <div class="chat-wrapper position-relative">
 
-                        @forelse($vocTracker->conversations as $conversation)
-                            @continue($conversation->is_internal == 1)
+                        @php
+                            $conversations = $vocTracker->conversations
+                                ->where('is_internal', 0)
+                                ->sortByDesc('created_at');
 
+                            $displayed = $showAllConversations ? $conversations : $conversations->take(5);
+                        @endphp
+
+
+                        {{-- Loader (ONLY for Read More) --}}
+
+
+
+                        @forelse($displayed as $conversation)
                             @php
                                 $type = strtolower($conversation->sender_type);
                                 $isSystem = $conversation->sender_type === 'SYSTEM';
@@ -131,6 +158,7 @@
                                         </div>
                                     @endif
                                 </div>
+
                             </div>
 
                         @empty
@@ -139,8 +167,25 @@
                             </div>
                         @endforelse
 
+                        <div wire:loading.flex wire:target="showAllChats"
+                            class="justify-content-center align-items-center py-4">
+
+                            <div class="spinner-border text-warning" role="status"></div>
+                        </div>
+                        {{-- Read More Button --}}
+                        @if (!$showAllConversations && $conversations->count() > 5)
+                            <div class="text-center mt-3">
+                                <button class="btn btn-outline-secondary btn-sm" wire:click="showAllChats"
+                                    wire:loading.attr="disabled" wire:target="showAllChats">
+                                    Read More
+                                </button>
+                            </div>
+                        @endif
+
                     </div>
+
                 </div>
+
 
             </div>
             <div class="col-md-4 px-md-2">
@@ -181,24 +226,34 @@
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 mb-3">Agent Details</h5>
 
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        {{-- <div class=""><img class="agent-avatar rounded-pill"
-                                src="{{ asset('dashboard-img/profile.png') }}" alt=""></div> --}}
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+
                         <div>
-                            {{-- @dd($vocTracker) --}}
-                            <div class="fs-7 fw-semibold text-black">{{ $vocTracker->employees->emp_name ?? '-' }}
+                            <div class="fs-6 fw-semibold text-black">
+                                {{ $vocTracker->employees->emp_name ?? '-' }}
                             </div>
-                            <div class="fs-8">Senior Support Agent</div>
+                            <div class="fs-8">
+                                {{ $vocTracker->employees->emp_id ?? '-' }}
+                            </div>
                         </div>
+
+                        <div class="text-end">
+                            <div class="fs-8 text-muted">Instance</div>
+                            <div class="fs-5 fw-bold">
+                                {{ $vocTracker->instance_count ?? 0 }}
+                            </div>
+                        </div>
+
                     </div>
 
-                    <div class="infoParent">
+
+                    {{-- <div class="infoParent">
                         <div class="d-flex align-items-center gap-2 mb-2">
                             <div class="iconBox">✉️</div>
                             <a href="mailto:{{ $vocTracker->employees->email ?? '-' }}"
                                 class="emailTxt">{{ $vocTracker->employees->email ?? '-' }}</a>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 mb-3">Ticket Metadata</h5>
@@ -247,34 +302,46 @@
     </div>
 
     <!-- Modal -->
-    <div class="modal fade viewModalBox replyModalBox" id="replyModalBox">
+    <div class="modal fade viewModalBox replyModalBox" id="replyModalBox" wire:ignore.self>
+
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-body">
+
                     <div class="d-flex justify-content-between mb-4">
                         <div class="d-flex align-items-center gap-3">
                             <div class="mail-icon">✉️</div>
                             <div>
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="senderName fs-6">Sarah Mitchell</span>
+                                    <span class="senderName fs-6">
+                                        {{ auth()->user()->name }}
+                                    </span>
                                 </div>
-                                <div class="emailDiv ms-0">To: alex.t@support.com
+                                <div class="emailDiv ms-0">
+                                    To: {{ $vocTracker->assigned_to ?? '-' }}
                                 </div>
                             </div>
                         </div>
+
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
-                    <!-- Initial Message -->
+
                     <div class="mb-4 surveyForm">
-                        <label class="form-label"> MESSAGE</label>
-                        <textarea class="form-control fs-7" rows="5" readonly>I've been experiencing issues with the billing system. My last three invoices show</textarea>
-                        <button type="button" class="btn orangeBtn mt-3"><i class="fas fa-paper-plane"></i> Send
-                            Reply</button>
+                        <label class="form-label">MESSAGE</label>
+
+                        <textarea class="form-control fs-7" rows="5" wire:model.defer="replyMessage">
+                    </textarea>
+
+                        <button type="button" class="btn orangeBtn mt-3" wire:click="sendReply">
+                            <i class="fas fa-paper-plane"></i> Send Reply
+                        </button>
                     </div>
+
                 </div>
             </div>
         </div>
     </div>
+
     <div class="modal fade viewModalBox assignModalBox" id="assignModalBox">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -284,15 +351,18 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <!-- Initial Message -->
-                    <ul class="cstmCheckbox assignList">
+                    <ul class="assignList list-unstyled">
                         @foreach ($agents as $agent)
                             <li class="mb-2">
-                                <input type="radio" id="agent{{ $agent->emp_id }}" value="{{ $agent->emp_id }}"
-                                    wire:model="selectedAgent">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="assignAgent"
+                                        id="agent{{ $agent->emp_id }}" value="{{ $agent->emp_id }}"
+                                        wire:model="selectedAgent">
 
-                                <label for="agent{{ $agent->emp_id }}">
-                                    {{ $agent->name }}
-                                </label>
+                                    <label class="form-check-label" for="agent{{ $agent->emp_id }}">
+                                        {{ $agent->name }}
+                                    </label>
+                                </div>
                             </li>
                         @endforeach
                     </ul>
@@ -312,5 +382,14 @@
             modal.hide();
         });
     </script>
+    <script>
+        document.addEventListener('livewire:init', () => {
+            Livewire.on('closeReplyModal', () => {
+                const modal = bootstrap.Modal.getInstance(document.getElementById('replyModalBox'));
+                modal.hide();
+            });
+        });
+    </script>
+
 
 </div>

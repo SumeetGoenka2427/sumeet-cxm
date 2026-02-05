@@ -2,6 +2,47 @@
     @livewire('survey.survey-sidebar')
     <div class="dashboardMain mainSection">
         @include('layouts.survey-nav-header')
+        <div class="row ticketsAll px-1">
+
+            <div class="col px-2 mb-3">
+                <div class="cardBox h-100">
+                    <div class="d-flex justify-content-between w-100">
+                        <div>
+                            <p class="fs-8 fw-medium">Open Tickets</p>
+                            <span class="fs-4 fw-bold text-black">
+                                {{ $openCount }}
+                            </span>
+                        </div>
+                        {{-- <div>
+                            <p class="fs-8 fw-medium text-end pb-2">Overdue</p>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input d-none" type="checkbox" id="overdueCheck0">
+                                <label for="overdueCheck0" class="toggleSwitch"></label>
+                            </div>
+                        </div> --}}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col px-2 mb-3">
+                <div class="cardBox h-100">
+                    <p class="fs-8 fw-medium">In-Progress Tickets</p>
+                    <span class="fs-4 fw-bold text-black">
+                        {{ $inProgressCount }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="col px-2 mb-3">
+                <div class="cardBox h-100">
+                    <p class="fs-8 fw-medium">Closed Tickets</p>
+                    <span class="fs-4 fw-bold text-black">
+                        {{ $closedCount }}
+                    </span>
+                </div>
+            </div>
+
+        </div>
 
         <div class="cardBox">
             <div class="table-responsive">
@@ -16,7 +57,7 @@
                             <th class="text-start">Customer Id</th>
                             <th class="text-start">Score</th>
                             <th class="text-start">Instance Count</th>
-                            <th class="text-start"><i class="far fa-eye"></i></th>
+                            <th class="text-start">Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -35,7 +76,7 @@
 
                                 <td class="text-start">
                                     @php
-                                        $priority = $voc->priority_level ?? 'Unknown';
+                                        $priority = $voc->vocAlerts->priority_level ?? 'Unknown';
                                     @endphp
 
                                     @if ($priority == 'High')
