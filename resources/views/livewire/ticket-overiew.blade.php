@@ -35,13 +35,12 @@
                                     Close Ticket
                                 </button>
                             @endif
-                            {{-- @if ($vocTracker->action_level == 'WARNING') --}}
-                            <a class="btn btn-outline-primary"
-                                href="{{ url('/warning-pdf/' . $vocTracker->employees->emp_id) }}" target="_blank">
-                                View Warning PDF
-                            </a>
-
-                            {{-- @endif --}}
+                            @if ($vocTracker->action_level == 'WARNING')
+                                <a class="btn btn-outline-primary"
+                                    href="{{ url('/warning-pdf/' . $vocTracker->employees->emp_id) }}" target="_blank">
+                                    View Warning PDF
+                                </a>
+                            @endif
 
 
                         </div>
@@ -89,7 +88,7 @@
                         <div class="col-md-4">
                             <div class="label-small mb-1">PRIORITY</div>
                             <div class="badge-urgent d-flex align-items-center justify-content-center select-box gap-2">
-                                <strong>{{ $vocTracker->priority ?? '-' }}</strong>
+                                <strong>{{ $vocTracker->vocAlerts->priority ?? '-' }}</strong>
                             </div>
                         </div>
                     </div>
