@@ -190,7 +190,7 @@ class AgentBehaviourVocController extends Controller
 
     private function notifyStakeholder(int $empId, string $actionLevel): void
     {
-        $toEmail = 'jitesh.chouhan@qdegrees.org';
+        $toEmail = 'sumeet.goenka@qdegrees.org';
 
         $vocs = DB::table('voc_alerts')
             ->where('emp_id', $empId)
