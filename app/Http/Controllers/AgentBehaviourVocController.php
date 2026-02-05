@@ -59,6 +59,12 @@ class AgentBehaviourVocController extends Controller
                     }
 
                     $triggerVoc = $vocs[$requiredCount - 1];
+                    $assigned_to = match ($requiredCount) {
+                        2  => 'Sarah Mitchell',
+                        5  => 'Stakeholder',
+                        10 => 'HR Department',
+                        default => null,
+                    };
 
                     DB::table('emp_voc_behaviour_tracker')->insert([
                         'emp_id'               => $emp->emp_id,
@@ -68,7 +74,7 @@ class AgentBehaviourVocController extends Controller
                         'action_level'         => $actionLevel,
                         'action_status'         => "OPEN",
                         'month_year'           => $monthYear,
-                        'assigned_to'          => $requiredCount > 1 ? 'Sarah Mitchell' : null,
+                        'assigned_to'          => $assigned_to,
                         'stakeholder_notified' => $requiredCount > 4 ? 1 : null,
                         'customer_notified'    => 1,
                         'created_at'           => now(),
