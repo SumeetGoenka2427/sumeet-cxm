@@ -10,8 +10,83 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Mail;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Http;
+
 class AgentBehaviourVocController extends Controller
 {
+    public function apiForCategory()
+    {
+        $vocs = DB::table('voc_alerts')
+            ->select('id', 'customer_verbatim')
+            ->whereNull('category')
+            ->whereNotNull('customer_verbatim')
+            ->limit(50)
+            ->get();
+
+        if ($vocs->isEmpty()) {
+            return response()->json([
+                'status' => 'SUCCESS',
+                'message' => 'No VOCs pending for analysis',
+            ]);
+        }
+
+        $payload = [
+            'data' => $vocs->map(function ($voc) {
+                return [
+                    'id'     => $voc->id,
+                    'remark' => (string) ($voc->customer_verbatim ?? ''),
+                ];
+            })->values()->toArray(),
+        ];
+
+        try {
+            $response = Http::timeout(30)
+                ->post('http://188.241.187.49:3006/analyze', $payload);
+
+            if (!$response->successful()) {
+                Log::error('VOC Analyze API Failed', [
+                    'response' => $response->body(),
+                ]);
+
+                return response()->json([
+                    'status' => 'FAILED',
+                    'message' => 'External API error',
+                ], 500);
+            }
+
+            $results = $response->json();
+
+            foreach ($results as $result) {
+                DB::table('voc_alerts')
+                    ->where('id', $result['id'])
+                    ->update([
+                        'category'         => $result['category'],
+                        'priority_level'   => $result['priority'],
+                        'sentiment'        => $result['sentiment'],
+                        'emotions'         => $result['emotion'],
+                        'confidence_score' => $result['confidence_score'],
+                        'updated_at'       => now(),
+                    ]);
+            }
+
+            $this->runDailyBehaviourFlow();
+
+            return response()->json([
+                'status' => 'SUCCESS',
+                'updated_records' => count($results),
+            ]);
+        } catch (\Exception $e) {
+            Log::error('VOC Analyze Exception', [
+                'error' => $e->getMessage(),
+            ]);
+
+            return response()->json([
+                'status' => 'FAILED',
+                'message' => 'Internal server error',
+            ], 500);
+        }
+    }
+
     public function runDailyBehaviourFlow()
     {
         $processDate = Carbon::now()->subDay();
@@ -124,7 +199,7 @@ class AgentBehaviourVocController extends Controller
             ->limit(5)
             ->get();
 
-        $employee= Employee::where('id',$empId)->value('emp_id');
+        $employee = Employee::where('id', $empId)->value('emp_id');
         $pdf = Pdf::loadView('pdf.agent-warning', [
             'empId' => $employee,
             'vocs'  => $vocs,
