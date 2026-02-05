@@ -35,12 +35,13 @@
                                     Close Ticket
                                 </button>
                             @endif
-                            @if (in_array($vocTracker->action_status, ['OPEN', 'IN_PROGRESS']))
-                                <a href="{{ url('/warning-pdf/' . $vocTracker->employees->emp_id) }}" target="_blank"
-                                    style="color:#1a73e8; text-decoration: underline;">
-                                    View Warning PDF
-                                </a>
-                            @endif
+                            {{-- @if ($vocTracker->action_level == 'WARNING') --}}
+                            <a class="btn btn-outline-primary"
+                                href="{{ url('/warning-pdf/' . $vocTracker->employees->emp_id) }}" target="_blank">
+                                View Warning PDF
+                            </a>
+
+                            {{-- @endif --}}
 
 
                         </div>
@@ -226,13 +227,30 @@
 
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 mb-3">FeedBack</h5>
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        <div class="fs-7 fw-semibold text-black">
-                            {{ $vocTracker->VocAlerts?->translated_lang ?? $vocTracker->VocAlerts->customer_verbatim }}
 
+                    <div class="d-flex align-items-start gap-2 mb-3">
+                        <div class="fs-7 fw-semibold text-black">
+                            {{ $vocTracker->vocAlerts?->translated_lang ?? ($vocTracker->vocAlerts?->customer_verbatim ?? '-') }}
                         </div>
                     </div>
+
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+
+                        @if ($vocTracker->vocAlerts?->sentiment)
+                            <span class="badge px-3 py-2 border border-warning text-warning bg-transparent">
+                                Sentiment: {{ ucfirst($vocTracker->vocAlerts->sentiment) }}
+                            </span>
+                        @endif
+
+                        @if ($vocTracker->vocAlerts?->emotions)
+                            <span class="badge px-3 py-2 border border-warning text-warning bg-transparent">
+                                Emotion: {{ $vocTracker->vocAlerts->emotions }}
+                            </span>
+                        @endif
+
+                    </div>
                 </div>
+
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 mb-3">Agent Details</h5>
 
