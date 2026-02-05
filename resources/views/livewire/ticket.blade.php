@@ -54,8 +54,8 @@
                             <th class="text-start">Priority</th>
                             <th class="text-start">Status</th>
                             <th class="text-start">Assigned To</th>
-                            <th class="text-start">Customer Id</th>
-                            <th class="text-start">Score</th>
+                            {{-- <th class="text-start">Customer Id</th> --}}
+                            <th class="text-start">NPS Score</th>
                             <th class="text-start">Instance Count</th>
                             <th class="text-start">Action</th>
                         </tr>
@@ -120,11 +120,11 @@
                                         {{ optional($voc->vocAlerts->employees)->emp_name ?? '-' }}
                                     </div>
                                 </td>
-                                <td>
+                                {{-- <td>
                                     {{ optional($voc->vocAlerts->customer)->cust_acc_no ?? '-' }}
-                                </td>
+                                </td> --}}
 
-                                <td>
+                                <td class="text-center">
                                     {{ $voc->vocAlerts->nps_score }}
                                 </td>
 

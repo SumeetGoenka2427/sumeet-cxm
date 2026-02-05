@@ -23,16 +23,19 @@
                             <label for="attachFile" class="btn btn-outline-secondary">
                                 Attach Files
                             </label>
+                            @if (!in_array($vocTracker->action_status, ['OPEN', 'IN_PROGRESS']))
+                                <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal"
+                                    data-bs-target="#assignModalBox">
+                                    Assign
+                                </button>
+                            @endif
 
-                            <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal"
-                                data-bs-target="#assignModalBox">
-                                Assign
-                            </button>
-                            @if ($vocTracker->action_status != 'CLOSED')
+                            @if (in_array($vocTracker->action_status, ['OPEN', 'IN_PROGRESS']))
                                 <button type="button" class="btn btn-outline-danger" wire:click="closeTicket">
                                     Close Ticket
                                 </button>
                             @endif
+
                         </div>
 
                     </div>
