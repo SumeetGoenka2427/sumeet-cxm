@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\StakeholderAlertMail;
+use App\Models\Employee;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
-
+use Illuminate\Support\Facades\Mail;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Storage;
 class AgentBehaviourVocController extends Controller
 {
     public function runDailyBehaviourFlow()
@@ -80,11 +84,10 @@ class AgentBehaviourVocController extends Controller
                         'updated_at'           => now(),
                     ]);
 
-                    $this->notifyStakeholder($emp->emp_id, $actionLevel);
                     $this->notifyCustomer($triggerVoc->cust_phone, $actionLevel);
 
                     if ($requiredCount === 5) {
-                        $this->sendMailToL2($emp->emp_id, $triggerVoc->id);
+                        $this->notifyStakeholder($emp->emp_id, $actionLevel);
                     }
 
                     if ($requiredCount === 10) {
@@ -111,10 +114,43 @@ class AgentBehaviourVocController extends Controller
 
     private function notifyStakeholder(int $empId, string $actionLevel): void
     {
-        Log::info('Stakeholder Alert Sent', [
-            'emp_id' => $empId,
-            'action' => $actionLevel,
+        $toEmail = 'sumeet.goenka@qdegrees.org';
+
+        $vocs = DB::table('voc_alerts')
+            ->where('emp_id', $empId)
+            ->where('category', 'Agent Behaviour')
+            ->orderBy('created_at')
+            ->limit(5)
+            ->get();
+
+        $employee= Employee::where('id',$empId)->value('emp_id');
+        $pdf = Pdf::loadView('pdf.agent-warning', [
+            'empId' => $employee,
+            'vocs'  => $vocs,
         ]);
+
+        $pdfPath = "attachment/warning_{$employee}.pdf";
+        Storage::disk('local')->put($pdfPath, $pdf->output());
+
+        try {
+            Mail::to($toEmail)->send(
+                new StakeholderAlertMail(
+                    (string) $employee,
+                    $actionLevel,
+                    $pdfPath
+                )
+            );
+
+            Log::info('Stakeholder Warning Mail Sent', [
+                'emp_id' => $employee,
+                'pdf' => $pdfPath,
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Stakeholder Warning Mail Failed', [
+                'emp_id' => $employee,
+                'error' => $e->getMessage(),
+            ]);
+        }
     }
 
     private function notifyCustomer(string $phone, string $actionLevel): void
@@ -122,14 +158,6 @@ class AgentBehaviourVocController extends Controller
         Log::info('Customer Notification Sent', [
             'phone'  => $phone,
             'action' => $actionLevel,
-        ]);
-    }
-
-    private function sendMailToL2(int $empId, int $vocId): void
-    {
-        Log::info('L2 Mail Triggered', [
-            'emp_id' => $empId,
-            'voc_id' => $vocId,
         ]);
     }
 

@@ -147,5 +147,6 @@ Route::get('/survey/thank-you', [SurveyController::class, 'thankYou'])->name('su
 
 // routes/web.php
 Route::get('/runDailyBehaviourFlow', [AgentBehaviourVocController::class, 'runDailyBehaviourFlow']);
+Route::get('/notifyStakeholder', [AgentBehaviourVocController::class, 'notifyStakeholder']);
 Route::get('/delivery-survey', [DeliverySurveyController::class, 'create']);
 Route::post('/delivery-survey', [DeliverySurveyController::class, 'store'])->name('delivery.survey.store');
