@@ -111,12 +111,10 @@
                     </span>
                 </div>
 
-                <div class="agent-box">
-                    <div class="text-uppercase text-muted small mb-1">Agent</div>
-                    <div class="agent-avatar">
-                        {{ \Illuminate\Support\Str::of($voc->employees->emp_name ?? 'NA')->substr(0, 2)->upper() }}
-                    </div>
-                </div>
+                <span class="msgtime">Agent ID:
+                    {{ $voc->employees->emp_id ?? '-' }}
+                </span>
+                {{-- </div> --}}
 
                 <button type="button" class="arrow-btn btn-primary" wire:click="selectVoc({{ $voc->id }})">
                     <i class="fas fa-chevron-right"></i>
@@ -154,11 +152,11 @@
                                 <div class="mail-icon fs-4">✉️</div>
                                 <div class="flex-grow-1">
                                     <div class="d-flex align-items-center gap-2 mb-1">
-                                        <span class="text-muted small">Agent:</span>
-                                        <span class="senderName fw-semibold fs-6">
+                                        <span class="text-muted small">Agent ID:</span>
+                                        {{-- <span class="senderName fw-semibold fs-6">
                                             {{ $selectedVoc->employees->emp_name ?? '-' }}
-                                        </span>
-                                        ({{ $selectedVoc->employees->emp_id ?? '-' }})
+                                        </span> --}}
+                                        {{ $selectedVoc->employees->emp_id ?? '-' }}
                                         <span class="badge badge-purple px-2 py-1">
                                             Read-only
                                         </span>

@@ -76,6 +76,7 @@ class AgentBehaviourVocController extends Controller
                         'category'             => 'Agent Behaviour',
                         'instance_count'       => $requiredCount,
                         'action_level'         => $actionLevel,
+                        'action_status'         => "OPEN",
                         'month_year'           => $monthYear,
                         'assigned_to'          => $assigned_to,
                         'stakeholder_notified' => $requiredCount > 4 ? 1 : null,
