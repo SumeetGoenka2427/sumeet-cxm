@@ -15,10 +15,15 @@ class TicketOveriew extends Component
     public $selectedAgent = null;
     public $closingMessage = 'Ticket has been closed.';
     public $replyMessage = '';
+    public $showAllConversations = false;
 
     public function prepareReply()
     {
         $this->replyMessage = '';
+    }
+    public function showAllChats()
+    {
+        $this->showAllConversations = true;
     }
 
     public function mount($id)

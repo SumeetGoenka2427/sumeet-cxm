@@ -15,9 +15,20 @@ class Ticket extends Component
 
     public function render()
     {
-        $vocData = VocTracker::with(['vocAlerts.customer', 'employees'])->whereIn('instance_count', [2,5,10])
+        $vocData = VocTracker::with(['vocAlerts.customer', 'employees'])
+            ->whereIn('instance_count', [2, 5, 10])
             ->latest()
             ->paginate(10);
-        return view('livewire.ticket', compact('vocData'));
+
+        $openCount = VocTracker::where('action_status', 'OPEN')->count();
+        $inProgressCount = VocTracker::where('action_status', 'IN_PROGRESS')->count();
+        $closedCount = VocTracker::where('action_status', 'CLOSED')->count();
+
+        return view('livewire.ticket', compact(
+            'vocData',
+            'openCount',
+            'inProgressCount',
+            'closedCount'
+        ));
     }
 }

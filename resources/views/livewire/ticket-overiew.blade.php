@@ -84,20 +84,31 @@
                     </div>
                 </div>
                 <div class="cardBox mb-3">
+
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <h5 class="fs-6 mb-0">Conversations</h5>
                         <button type="button" class="btn orangeBtn mt-3" data-bs-toggle="modal"
                             data-bs-target="#replyModalBox" wire:click="prepareReply">
                             <i class="fas fa-paper-plane"></i> Send Reply
                         </button>
-
                     </div>
 
-                    <div class="chat-wrapper">
+                    <div class="chat-wrapper position-relative">
 
-                        @forelse($vocTracker->conversations as $conversation)
-                            @continue($conversation->is_internal == 1)
+                        @php
+                            $conversations = $vocTracker->conversations
+                                ->where('is_internal', 0)
+                                ->sortByDesc('created_at');
 
+                            $displayed = $showAllConversations ? $conversations : $conversations->take(5);
+                        @endphp
+
+
+                        {{-- Loader (ONLY for Read More) --}}
+
+
+
+                        @forelse($displayed as $conversation)
                             @php
                                 $type = strtolower($conversation->sender_type);
                                 $isSystem = $conversation->sender_type === 'SYSTEM';
@@ -147,6 +158,7 @@
                                         </div>
                                     @endif
                                 </div>
+
                             </div>
 
                         @empty
@@ -155,8 +167,25 @@
                             </div>
                         @endforelse
 
+                        <div wire:loading.flex wire:target="showAllChats"
+                            class="justify-content-center align-items-center py-4">
+
+                            <div class="spinner-border text-warning" role="status"></div>
+                        </div>
+                        {{-- Read More Button --}}
+                        @if (!$showAllConversations && $conversations->count() > 5)
+                            <div class="text-center mt-3">
+                                <button class="btn btn-outline-secondary btn-sm" wire:click="showAllChats"
+                                    wire:loading.attr="disabled" wire:target="showAllChats">
+                                    Read More
+                                </button>
+                            </div>
+                        @endif
+
                     </div>
+
                 </div>
+
 
             </div>
             <div class="col-md-4 px-md-2">
