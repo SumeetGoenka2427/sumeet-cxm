@@ -212,7 +212,7 @@
                                 <strong class="mb-0">
                                     {{ $selectedVoc->touchpoint ?? '-' }}
                                 </strong>
-                            </div>
+                            </div>  
                         </div>
 
                         <div class="col-md-4">
