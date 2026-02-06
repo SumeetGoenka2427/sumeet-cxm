@@ -20,7 +20,7 @@ class SurveyBehaviorForm extends Component
     public $error_required, $error_expired, $error_invalid;
     public $success_message;
     public $validity_days;
-    public $dedupe_enabled;
+    public $dedupe_enabled = false;
     public $dedupe_days;
     public $languages;
     public $social_enabled = false;
