@@ -63,7 +63,7 @@
 <body>
 
     <div class="container mt-5 mb-5">
-        <div class="survey-box">
+        <div class="survey-box p-3">
             <div class="nps5Rating6">
 
                 <!-- STEP 1 -->
@@ -128,53 +128,53 @@
                         </ul>
                     </div>
 
-                    <div class="btn-group-footer">
+                    <div class="btn-group-footer text-center">
                         <button class="btn btn-primary px-4" id="next-1" disabled>Next</button>
                     </div>
                 </div>
 
                 <!-- STEP 2 -->
-                <div class="survey-step" id="step-2">
+                <div class="survey-step text-start" id="step-2">
                     <p>
                         <strong>Choose the most relevant option based on your experience:</strong>
                     </p>
 
-                    <div class="form-check">
+                    <div class="form-check mb-2">
                         <input class="form-check-input" type="radio" name="reason" id="rA">
                         <label class="form-check-label" for="rA">
                             Difficulty in understanding the issue / miscommunication
                         </label>
                     </div>
 
-                    <div class="form-check">
+                    <div class="form-check mb-2">
                         <input class="form-check-input" type="radio" name="reason" id="rB">
                         <label class="form-check-label" for="rB">
                             Incorrect information provided
                         </label>
                     </div>
 
-                    <div class="form-check">
+                    <div class="form-check mb-2">
                         <input class="form-check-input" type="radio" name="reason" id="rC">
                         <label class="form-check-label" for="rC">
                             Irrelevant response for claim rejection
                         </label>
                     </div>
 
-                    <div class="form-check">
+                    <div class="form-check mb-2">
                         <input class="form-check-input" type="radio" name="reason" id="rD">
                         <label class="form-check-label" for="rD">
                             Agent was not professional
                         </label>
                     </div>
 
-                    <div class="form-check">
+                    <div class="form-check mb-2">
                         <input class="form-check-input" type="radio" name="reason" id="rE">
                         <label class="form-check-label" for="rE">
                             Higher TAT for claim decision
                         </label>
                     </div>
 
-                    <div class="btn-group-footer">
+                    <div class="btn-group-footer text-center">
                         <button class="btn btn-primary px-4" id="next-2" disabled>Next</button>
                     </div>
                 </div>
@@ -187,7 +187,7 @@
 
                     <textarea class="form-control" rows="4" placeholder="Type your feedback here..."></textarea>
 
-                    <div class="btn-group-footer">
+                    <div class="btn-group-footer text-center">
                         <button class="btn btn-success px-4" id="submitBtn">Submit</button>
                     </div>
                 </div>

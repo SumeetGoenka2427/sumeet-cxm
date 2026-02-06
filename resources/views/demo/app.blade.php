@@ -105,13 +105,18 @@
             const sidebarToggle = document.getElementById("sidebarToggle");
             const bodyEl = document.body;
 
+            const themes = ["invertedsidebar", "transparentside", "cardsidebar", "vibrantsidebar"];
+
+            // 🔹 Set default theme
+            themes.forEach(t => bodyEl.classList.remove(t));
+            bodyEl.classList.add("invertedsidebar");
+
+
             if (sidebarToggle) {
                 sidebarToggle.addEventListener("click", function() {
                     bodyEl.classList.toggle("siderbar-open");
                 });
             }
-
-            const themes = ["transparentside", "cardsidebar", "vibrantsidebar"];
 
             themes.forEach(themeId => {
                 const btn = document.getElementById(themeId);
