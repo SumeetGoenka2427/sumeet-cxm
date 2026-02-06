@@ -8,6 +8,7 @@ use App\Http\Controllers\dashboard\CrosstabController;
 use App\Http\Controllers\dashboard\DemoController;
 use App\Http\Controllers\dashboard\NewDashboardController;
 use App\Http\Controllers\DeliverySurveyController;
+use App\Http\Controllers\DemoSurveyController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Survey\CreateSurveyController;
 use App\Http\Controllers\TicketController;
@@ -39,6 +40,8 @@ Route::post('/chat/query', [AiController::class, 'handleQuery'])->name('chat.que
 
 Route::get('demo-ai-analyzer', [AiController::class, 'demo'])->name('ai.demo');
 Route::get('ai-analyzer-demo', [AiController::class, 'demoAi'])->name('ai.demoAi');
+Route::get('csat-demo-survey', [DemoSurveyController::class, 'demoSurvey']);
+Route::get('handleSample/{number}', [DemoSurveyController::class, 'handleSample']);
 
 Route::middleware(['auth'])->group(function () {
     //Survey Creation routes
@@ -152,6 +155,7 @@ Route::get('/notifyStakeholder', [AgentBehaviourVocController::class, 'notifySta
 Route::get('/delivery-survey', [DeliverySurveyController::class, 'create']);
 Route::post('/delivery-survey', [DeliverySurveyController::class, 'store'])->name('delivery.survey.store');
 Route::get('/voc/analyze-category', [AgentBehaviourVocController::class, 'apiForCategory']);
+
 
 Route::get('/warning-pdf/{employee}', function ($employee) {
 
