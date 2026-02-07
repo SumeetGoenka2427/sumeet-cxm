@@ -57,10 +57,10 @@ class DemoSurveyController extends Controller
             }
             // }
 
-            echo "Sample SMS process completed.";
+            return redirect()->back();
         } catch (\Exception $e) {
             Log::error('Sample SMS exception: ' . $e->getMessage());
-            echo "Sample SMS process failed.";
+            return redirect()->back();
         }
     }
 }

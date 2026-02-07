@@ -27,6 +27,10 @@ class SurveyList extends Component
 
     public $perPage = 10;
 
+    public $showSampleModal = false;
+    public $sampleNumber;
+
+
     protected $queryString = [
         'search' => ['except' => ''],
         'filtPublished' => ['except' => ''],
@@ -36,6 +40,27 @@ class SurveyList extends Component
 
     public function mount() {}
 
+    public function openSampleModal()
+    {
+        $this->reset('sampleNumber');
+        $this->showSampleModal = true;
+    }
+
+    public function closeSampleModal()
+    {
+        $this->showSampleModal = false;
+    }
+
+    public function sendSampleSurvey()
+    {
+        $this->validate([
+            'sampleNumber' => 'required|numeric'
+        ]);
+
+        return redirect()->to(
+            url('handleSample/' . $this->sampleNumber)
+        );
+    }
     public function updatingSearch()
     {
         $this->resetPage();
