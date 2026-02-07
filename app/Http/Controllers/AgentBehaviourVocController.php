@@ -162,12 +162,15 @@ class AgentBehaviourVocController extends Controller
 
                     $this->notifyCustomer($triggerVoc->cust_phone, $actionLevel);
 
+                    if ($requiredCount === 1) {
+                        $this->notifyStakeholder($emp->emp_id, $actionLevel, $requiredCount);
+                    }
                     if ($requiredCount === 2) {
-                        $this->notifyStakeholder($emp->emp_id, $actionLevel);
+                        $this->notifyStakeholder($emp->emp_id, $actionLevel, $requiredCount);
                     }
 
                     if ($requiredCount === 5) {
-                        $this->notifyStakeholder($emp->emp_id, $actionLevel);
+                        $this->notifyStakeholder($emp->emp_id, $actionLevel, $requiredCount);
                     }
 
                     if ($requiredCount === 10) {
@@ -192,7 +195,7 @@ class AgentBehaviourVocController extends Controller
         ]);
     }
 
-    private function notifyStakeholder(int $empId, string $actionLevel): void
+    private function notifyStakeholder(int $empId, string $actionLevel, int $count): void
     {
         $toEmail = 'sumeet.goenka@qdegrees.org';
 
@@ -217,7 +220,8 @@ class AgentBehaviourVocController extends Controller
                 new StakeholderAlertMail(
                     (string) $employee,
                     $actionLevel,
-                    $pdfPath
+                    $pdfPath,
+                    $count
                 )
             );
 

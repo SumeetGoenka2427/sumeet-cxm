@@ -16,18 +16,24 @@ class StakeholderAlertMail extends Mailable
     public string $empId;
     public string $actionLevel;
     public string $relativeFilePath;
+    public string $instanceCount;
 
-    public function __construct(string $empId, string $actionLevel, string $relativeFilePath)
+    public function __construct(string $empId, string $actionLevel, string $relativeFilePath, string $instanceCount)
     {
         $this->empId = $empId;
         $this->actionLevel = $actionLevel;
         $this->relativeFilePath = $relativeFilePath;
+        $this->instanceCount = $instanceCount;
     }
 
     public function build()
     {
         return $this->subject("Stakeholder Alert | {$this->actionLevel}")
-            ->view('emails.stakeholder-alert')
+            ->view('emails.stakeholder-alert', [
+                'empId' => $this->empId,
+                'actionLevel' => $this->actionLevel,
+                'instanceCount' => $this->instanceCount,
+            ])
             ->attachFromStorageDisk(
                 'local',
                 $this->relativeFilePath,

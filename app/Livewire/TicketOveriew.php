@@ -6,9 +6,13 @@ use App\Models\VocTicketConversation;
 use App\Models\VocTracker;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class TicketOveriew extends Component
 {
+    use WithFileUploads;
+    public $attachments = [];
+
     public $id;
     public $vocTracker;
     public $agents = [];
@@ -106,8 +110,19 @@ class TicketOveriew extends Component
     }
     public function sendReply()
     {
-        if (!$this->replyMessage) return;
+        $this->validate([
+            'replyMessage' => 'required|string',
+            'attachments.*' => 'nullable|file|max:10240|mimes:jpg,jpeg,png,mp3,wav,mp4,pdf'
+        ]);
 
+        $savedFiles = [];
+
+        if ($this->attachments) {
+            foreach ($this->attachments as $file) {
+                $path = $file->store('ticket_replies', 'public');
+                $savedFiles[] = $path;
+            }
+        }
         VocTicketConversation::create([
             'voc_id' => $this->vocTracker->voc_id,
             'tracker_id' => $this->vocTracker->id,
@@ -118,8 +133,8 @@ class TicketOveriew extends Component
             'sender_name' => Auth::user()->name,
             'message' => $this->replyMessage,
             'is_internal' => 0,
+            'attachment_path' => json_encode($savedFiles),
             'is_customer_visible' => 1,
-            'attachment_path' => null,
         ]);
 
         $this->replyMessage = '';
@@ -127,6 +142,11 @@ class TicketOveriew extends Component
         $this->vocTracker->load('conversations');
 
         $this->dispatch('closeReplyModal');
+    }
+    public function removeAttachment($index)
+    {
+        unset($this->attachments[$index]);
+        $this->attachments = array_values($this->attachments);
     }
 
     public function render()

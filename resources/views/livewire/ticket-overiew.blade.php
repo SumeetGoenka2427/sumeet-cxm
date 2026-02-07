@@ -18,11 +18,7 @@
 
                         <div class="d-flex align-items-center gap-2 ticketBtn">
 
-                            {{-- <input type="file" id="attachFile" class="d-none">
 
-                            <label for="attachFile" class="btn btn-outline-secondary">
-                                Attach Files
-                            </label> --}}
                             @if (!in_array($vocTracker->action_status, ['OPEN', 'IN_PROGRESS']))
                                 <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal"
                                     data-bs-target="#assignModalBox">
@@ -158,15 +154,44 @@
                                     <p class="mb-0 {{ $isSystem ? 'fst-italic' : '' }}">
                                         {{ $conversation->message }}
                                     </p>
-
                                     @if ($conversation->attachment_path)
-                                        <div class="mt-2">
-                                            <a href="{{ asset('storage/' . $conversation->attachment_path) }}"
-                                                target="_blank">
-                                                📎 View Attachment
-                                            </a>
-                                        </div>
+                                        @php
+                                            $files = json_decode($conversation->attachment_path, true);
+                                        @endphp
+
+                                        @if (is_array($files))
+                                            <div class="mt-2 d-flex flex-column gap-1">
+
+                                                @foreach ($files as $file)
+                                                    @php
+                                                        $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+                                                    @endphp
+
+                                                    @if (in_array($extension, ['jpg', 'jpeg', 'png']))
+                                                        <img src="{{ asset('storage/' . $file) }}"
+                                                            class="img-fluid rounded cursor-pointer"
+                                                            style="max-width:150px; cursor:pointer;"
+                                                            onclick="showPreview('{{ asset('storage/' . $file) }}')">
+                                                    @elseif (in_array($extension, ['mp3', 'wav']))
+                                                        <audio controls style="max-width:250px;">
+                                                            <source src="{{ asset('storage/' . $file) }}">
+                                                        </audio>
+                                                    @elseif (in_array($extension, ['mp4']))
+                                                        <video controls
+                                                            style="width:250px; height:150px; object-fit:cover; border-radius:8px;">
+                                                            <source src="{{ asset('storage/' . $file) }}">
+                                                        </video>
+                                                    @else
+                                                        <a href="{{ asset('storage/' . $file) }}" target="_blank">
+                                                            📎 {{ basename($file) }}
+                                                        </a>
+                                                    @endif
+                                                @endforeach
+
+                                            </div>
+                                        @endif
                                     @endif
+
                                 </div>
 
                             </div>
@@ -354,14 +379,65 @@
                     </div>
 
                     <div class="mb-4 surveyForm">
+
                         <label class="form-label">MESSAGE</label>
 
                         <textarea class="form-control fs-7" rows="5" wire:model.defer="replyMessage">
                     </textarea>
+                        {{-- Upload Loader --}}
+                        <div wire:loading wire:target="attachments" class="mt-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="spinner-border spinner-border-sm text-warning"></div>
+                                <small class="text-muted">Uploading...</small>
+                            </div>
+                        </div>
 
-                        <button type="button" class="btn orangeBtn mt-3" wire:click="sendReply">
-                            <i class="fas fa-paper-plane"></i> Add Note
-                        </button>
+                        {{-- Preview Section --}}
+                        @if ($attachments)
+                            <div class="mt-3 d-flex flex-wrap gap-2">
+
+                                @foreach ($attachments as $index => $file)
+                                    <div class="position-relative">
+
+                                        {{-- Image Preview --}}
+                                        @if (str_contains($file->getMimeType(), 'image'))
+                                            <img src="{{ $file->temporaryUrl() }}" class="rounded shadow-sm border"
+                                                style="width:80px; height:80px; object-fit:cover;">
+                                        @else
+                                            <div class="border rounded px-2 py-1 small bg-light"
+                                                style="width:80px; height:80px; display:flex; align-items:center; justify-content:center; text-align:center;">
+                                                {{ Str::limit($file->getClientOriginalName(), 10) }}
+                                            </div>
+                                        @endif
+
+                                        {{-- Remove Button --}}
+                                        <button type="button" wire:click="removeAttachment({{ $index }})"
+                                            class="btn btn-sm btn-danger position-absolute"
+                                            style="top:-6px; right:-6px; border-radius:50%; width:20px; height:20px; padding:0; font-size:12px; line-height:18px;">
+                                            ×
+                                        </button>
+
+                                    </div>
+                                @endforeach
+
+                            </div>
+                        @endif
+
+                        <div class="d-flex justify-content-end gap-2 mt-3">
+
+                            <input type="file" id="attachFile" class="d-none" wire:model="attachments" multiple>
+
+
+                            <label for="attachFile" class="btn btn-secondary mb-0">
+                                <i class="fas fa-paperclip me-1"></i> Attach
+                            </label>
+
+                            <button type="button" class="btn orangeBtn" wire:click="sendReply">
+                                <i class="fas fa-paper-plane me-1"></i> Add Note
+                            </button>
+
+                        </div>
+
                     </div>
 
                 </div>
@@ -401,6 +477,23 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="mediaPreviewModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body text-center p-0">
+                    <img id="previewImage" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showPreview(src) {
+            document.getElementById('previewImage').src = src;
+            var myModal = new bootstrap.Modal(document.getElementById('mediaPreviewModal'));
+            myModal.show();
+        }
+    </script>
+
     <script>
         window.addEventListener('closeAssignModal', () => {
             const modal = bootstrap.Modal.getInstance(
