@@ -13,31 +13,32 @@ class StakeholderAlertMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public string $empId;
-    public string $actionLevel;
-    public string $relativeFilePath;
-    public string $instanceCount;
-
-    public function __construct(string $empId, string $actionLevel, string $relativeFilePath, string $instanceCount)
-    {
-        $this->empId = $empId;
-        $this->actionLevel = $actionLevel;
-        $this->relativeFilePath = $relativeFilePath;
-        $this->instanceCount = $instanceCount;
-    }
+    public function __construct(
+        public string $empId,
+        public string $actionLevel,
+        public ?string $relativeFilePath,
+        public int $instanceCount,
+        public string $viewTemplate
+    ) {}
 
     public function build()
     {
-        return $this->subject("Stakeholder Alert | {$this->actionLevel}")
-            ->view('emails.stakeholder-alert', [
+        $mail = $this->subject("Agent Behaviour Alert | {$this->actionLevel}")
+            ->view($this->viewTemplate)
+            ->with([
                 'empId' => $this->empId,
                 'actionLevel' => $this->actionLevel,
                 'instanceCount' => $this->instanceCount,
-            ])
-            ->attachFromStorageDisk(
+            ]);
+
+        if ($this->relativeFilePath) {
+            $mail->attachFromStorageDisk(
                 'local',
                 $this->relativeFilePath,
                 'Employee_Report.pdf'
             );
+        }
+
+        return $mail;
     }
 }
