@@ -89,10 +89,9 @@ class AiController extends Controller
 
     public function testSMS()
     {
-        $sms = new SendCustomerCareSms();
-        $response = $sms
-            ->template('ccc')
-            ->to(['7014700834'])
+        $response = (new SendCustomerCareSms())
+            ->to(['7023543843'])
+            ->template('cc3')
             ->send();
         dd($response);
     }

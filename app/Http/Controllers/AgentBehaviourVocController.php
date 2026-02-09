@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\StakeholderAlertMail;
 use App\Models\Employee;
+use App\SMS\SendCustomerCareSms;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
@@ -178,7 +179,7 @@ class AgentBehaviourVocController extends Controller
                         $count
                     );
 
-                    $this->notifyCustomer($triggerVoc->cust_phone, $config['level']);
+                    $this->notifyCustomer($triggerVoc->cust_phone, $triggerVoc->id);
                 }
 
                 DB::commit();
@@ -260,11 +261,18 @@ class AgentBehaviourVocController extends Controller
     }
 
 
-    private function notifyCustomer(string $phone, string $actionLevel): void
+    private function notifyCustomer(string $phone, int $vocId): void
     {
-        Log::info('Customer SMS Sent', [
-            'phone' => $phone,
-            'action' => $actionLevel,
-        ]);
+        $response = (new SendCustomerCareSms())
+            ->to([$phone])
+            ->template('cc3')
+            ->send();
+
+        DB::table('emp_voc_behaviour_tracker')
+            ->where('voc_id', $vocId)
+            ->update([
+                'customer_notified' => 1,
+                'updated_at' => now(),
+            ]);
     }
 }
