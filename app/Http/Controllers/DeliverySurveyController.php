@@ -56,7 +56,12 @@ class DeliverySurveyController extends Controller
         }
         // app(AgentBehaviourVocController::class)->apiForCategory();
 
-        return redirect()->back()->with('success', 'Thank you for your feedback!');
+        return redirect()->to('thankyou');
+    }
+
+    public function thankyou()
+    {
+        return view('survey.thankyou');
     }
 
     private function generateCustomerAccountNo()

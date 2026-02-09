@@ -1,33 +1,61 @@
 <!DOCTYPE html>
 <html>
 
-<body style="font-family: Arial; background:#f5f5f5; padding:20px;">
-    <div style="max-width:600px; background:#ffffff; padding:25px; margin:auto;">
+<head>
+    <meta charset="UTF-8">
+</head>
 
-        <h2 style="color:#d9534f;">Official Warning – Agent Behaviour</h2>
+<body style="margin:0;padding:0;background-color:#f4f6f8;font-family:Arial,Helvetica,sans-serif;">
+    <table width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+            <td align="center">
 
-        <p>Dear Team,</p>
+                <table width="600" cellpadding="0" cellspacing="0"
+                    style="background:#ffffff;margin:30px auto;border-radius:6px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.06);">
 
-        <p>
-            This is to formally notify that <strong>Employee ID {{ $empId }}</strong>
-            has reached the <strong>WARNING</strong> level under Agent Behaviour policy.
-        </p>
+                    <tr>
+                        <td style="padding:25px;border-bottom:1px solid #eaeaea;">
+                            <h2 style="margin:0;color:#d9534f;">
+                                Official Warning – Agent Behaviour
+                            </h2>
+                        </td>
+                    </tr>
 
-        <p>
-            Please find the attached warning letter containing detailed observations
-            and VOC history.
-        </p>
+                    <tr>
+                        <td style="padding:25px;color:#333333;font-size:14px;line-height:1.6;">
+                            <p>Dear Team,</p>
 
-        <p>
-            Immediate corrective action is required.
-        </p>
+                            <p>
+                                This is to formally notify you that <strong>Employee ID: {{ $empId }}</strong>
+                                has reached the <strong>Warning</strong> level under the
+                                <strong>Agent Behaviour Policy</strong>, based on repeated customer feedback
+                                received within the defined review period.
+                            </p>
 
-        <p style="margin-top:30px;">
-            Regards,<br>
-            <strong>Compliance & Quality Team</strong>
-        </p>
+                            <p>
+                                An official warning letter is attached to this communication, detailing
+                                the AI-generated observations and the relevant Voice of Customer (VOC) history
+                                supporting this action.
+                            </p>
 
-    </div>
+                            <p>
+                                Immediate and sustained corrective action is required. Failure to demonstrate
+                                improvement may result in further escalation in line with company policy.
+                            </p>
+
+                            <p style="margin-top:30px;">
+                                Regards,<br>
+                                <strong>Compliance & Quality Team</strong>
+                            </p>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
 </body>
 
 </html>
