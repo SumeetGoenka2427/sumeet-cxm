@@ -237,24 +237,28 @@ class AgentBehaviourVocController extends Controller
     {
         $emails = [];
 
+        // If agent role included, send to that specific employee
         if (in_array('agent', $roles)) {
-            $emails[] = Employee::where('id', $empId)->value('email');
+            $agentEmail = Employee::where('id', $empId)->value('email');
+            if ($agentEmail) {
+                $emails[] = $agentEmail;
+            }
         }
 
-        if (in_array('l1', $roles)) {
-            $emails[] = 'sumeet.goenka@qdegrees.org';
+        // Other roles (l1, l2, hr)
+        $otherRoles = array_diff($roles, ['agent']);
+
+        if (!empty($otherRoles)) {
+            $roleEmails = Employee::whereIn('role', $otherRoles)
+                ->pluck('email')
+                ->toArray();
+
+            $emails = array_merge($emails, $roleEmails);
         }
 
-        if (in_array('l2', $roles)) {
-            $emails[] = 'akhil.kumawat@qdegrees.com';
-        }
-
-        if (in_array('hr', $roles)) {
-            $emails[] = 'jitesh.chouhan@qdegrees.org';
-        }
-
-        return array_filter($emails);
+        return array_unique(array_filter($emails));
     }
+
 
     private function notifyCustomer(string $phone, string $actionLevel): void
     {
