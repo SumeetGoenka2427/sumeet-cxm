@@ -55,6 +55,9 @@ class SurveyAi extends Component
             $this->chatFlag         = $cached['chatFlag'] ?? '';
             $this->focusArea        = $cached['focusArea'] ?? '';
         }
+        if (request()->get('reset')) {
+            $this->resetChat();
+        }
     }
     public function parsedInputs()
     {
