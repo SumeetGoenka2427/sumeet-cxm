@@ -7,9 +7,10 @@ return [
         "sample" => 'Please take a quick moment to share your recent experience with QDegrees by clicking {$link}',
         "survey" => 'Greetings from {$client}. We value your trust. Please tell us about your experience with us. Click {$link}',
         "OTP" => 'Please use this OTP to login (QDegrees): {#var#}',
-        "ccc" => 'Dear Customer, We regret the inconvenience caused during your delivery experience.
-                  Your feedback was shared with the concerned team and corrective action was taken to avoid further recurrence.
-                  Thank you for helping us in improving our services.',
+        "ccc" => 'Dear Customer, We regret the inconvenience caused during your {#alphanumeric#} experience with QDegrees Services.
+                  Your feedback was shared with the concerned team and corrective action was taken to avoid further recurrence. Thank you for helping us in improving our services.
+                  - QDegrees',
+        "cc3" => 'Dear Customer, We regret the inconvenience caused during your experience with QDegrees Services. Your feedback was shared with the concerned team and corrective action was taken to avoid further recurrence. Thank you for helping us in improving our services. - QDegrees',
     ],
 
     'stateMap' => [
