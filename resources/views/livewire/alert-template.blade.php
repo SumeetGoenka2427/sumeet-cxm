@@ -4,14 +4,16 @@
         @include('layouts.survey-nav-header')
 
         <div class="cardBox d-flex justify-content-between align-items-center surveylistFilter mb-3 border-0">
-            <h3 class="fs-6 mb-0">Templates</h3>
+            <h3 class="fs-6 mb-0">Alert Templates</h3>
             <div class="templatefilters d-flex align-items-center gap-2">
-                <button type="button" class="btn btn-outline-secondary">
+                {{-- <button type="button" class="btn btn-outline-secondary">
                     <i class="fas fa-filter"></i> Filters
                 </button>
-                <button type="button" class="btn orangeBtn" data-bs-toggle="modal" data-bs-target="#createModalBox">
-                    Create Template
+     --}}
+                <button type="button" class="btn orangeBtn" wire:click="openCreate">
+                    Create
                 </button>
+
             </div>
         </div>
         {{-- <div class="row g-3">
@@ -68,16 +70,17 @@
         <div class="cardBox mb-3">
             <div class="d-flex align-items-center justify-content-between mb-3">
                 <h5 class="fs-6 mb-0 fw-semibold text-capitalize">
-                    Template Lifecycle
+                    Alert Template Lifecycle
                 </h5>
 
                 <div class="tableFilter surveyForm d-flex align-items-center gap-2">
-                    <input type="text" class="form-control searchInput" placeholder="Search templates...">
-                    <select class="form-select">
-                        <option>All Channels</option>
-                        <option>SMS</option>
-                        <option>WhatsApp</option>
-                        <option>Email</option>
+                    <input type="text" class="form-control" placeholder="Search templates..."
+                        wire:model.live.debounce.300ms="search">
+                    <select class="form-select" wire:model.live="channelFilter">
+                        <option value="">All Channels</option>
+                        <option value="SMS">SMS</option>
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="Email">Email</option>
                     </select>
                 </div>
             </div>
@@ -95,339 +98,276 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td width="35%">
-                                <div class="d-flex gap-3">
-                                    <div class="iconBox blue-icon">💬</div>
-                                    <div class="msgName">
-                                        <div class="fs-7 fw-medium text-black">Welcome Message</div>
-                                        <div class="fs-8">Automated greeting for new users</div>
+                        @forelse($templates as $template)
+                            <tr wire:key="template-{{ $template->id }}">
+                                <td>
+                                    <div class="fs-7 fw-medium text-black">
+                                        {{ $template->name }}
                                     </div>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="channel">📩 SMS</span>
-                                <span class="channel">✉ Email</span>
-                            </td>
-                            <td>
-                                <span class="badge-purple">● Standard Priority</span>
-                            </td>
-                            <td>
-                                <span class="badge-resolved">✔ Active & Ready</span>
-                            </td>
-                            <td>
-                                <span class="text-nowrap"><b class="text-black fw-medium">1,284</b> sends</span> <span
-                                    class="subtitle"></span>
-                            </td>
-                            <td>2 hours ago</td>
-                            <td>
-                                <div class="dropdown actionDropdown">
-                                    <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown"
-                                        aria-expanded="false">
-                                        <i class="fa-solid fa-ellipsis"></i>
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                        <li><a href="#viewModalBox" data-bs-toggle="modal" class="">
-                                                <i class="fas fa-eye me-1"></i> View
-                                            </a>
-                                        </li>
-                                        <li><a href="#editModalBox" data-bs-toggle="modal" class="">
-                                                <i class="far fa-edit me-1"></i> Edit
-                                            </a>
-                                        </li>
-                                        <li><a href="" class="">
-                                                <i class="fas fa-trash-alt me-1"></i> Delete
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </td>
-                        </tr>
+                                    {{-- <div class="fs-8">
+                                        {!! $template->content !!}
+                                    </div> --}}
+                                </td>
 
-                        <!-- Row 2 -->
-                        <tr>
-                            <td>
-                                <div class="d-flex gap-3">
-                                    <div class="iconBox purple-icon">🛡</div>
-                                    <div class="msgName">
-                                        <div class="fs-7 fw-medium text-black">Security Alert</div>
-                                        <div class="fs-8">Critical security notifications</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="channel">✉ Email</span>
-                            </td>
-                            <td>
-                                <span class="badge-urgent">● Critical Action Required</span>
-                            </td>
-                            <td>
-                                <span class="badge-resolved">✔ Live Template</span>
-                            </td>
-                            <td>
-                                <span class="text-nowrap"><b class="text-black fw-medium">342</b> sends</span>
-                            </td>
-                            <td>5 hours ago</td>
-                            <td>
-                                <div class="dropdown actionDropdown">
-                                    <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown"
-                                        aria-expanded="false">
-                                        <i class="fa-solid fa-ellipsis"></i>
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                        <li><a href="#viewModalBox" data-bs-toggle="modal" class="">
-                                                <i class="fas fa-eye me-1"></i> View
-                                            </a>
-                                        </li>
-                                        <li><a href="#editModalBox" data-bs-toggle="modal" class="">
-                                                <i class="far fa-edit me-1"></i> Edit
-                                            </a>
-                                        </li>
-                                        <li><a href="" class="">
-                                                <i class="fas fa-trash-alt me-1"></i> Delete
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </td>
-                        </tr>
+                                <td>
+                                    @foreach ($template->channels ?? [] as $channel)
+                                        <span class="channel">{{ $channel }}</span>
+                                    @endforeach
+                                </td>
 
-                        <!-- Row 3 -->
-                        <tr>
-                            <td>
-                                <div class="d-flex gap-3">
-                                    <div class="iconBox green-icon">✔</div>
-                                    <div class="msgName">
-                                        <div class="fs-7 fw-medium text-black">Order Confirmation</div>
-                                        <div class="fs-8">Purchase success notification</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="channel">📩 SMS</span>
-                                <span class="channel">💬 WhatsApp</span>
-                            </td>
-                            <td>
-                                <span class="badge-progress">● High Attention</span>
-                            </td>
-                            <td>
-                                <span class="badge-resolved">✔ Active & Ready</span>
-                            </td>
-                            <td>
-                                <span class="text-nowrap"><b class="text-black fw-medium">892</b> sends</span>
-                            </td>
-                            <td>1 day ago</td>
-                            <td>
-                                <div class="dropdown actionDropdown">
-                                    <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown"
-                                        aria-expanded="false">
-                                        <i class="fa-solid fa-ellipsis"></i>
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                        <li><a href="#viewModalBox" data-bs-toggle="modal" class="">
-                                                <i class="fas fa-eye me-1"></i> View
-                                            </a>
-                                        </li>
-                                        <li><a href="#editModalBox" data-bs-toggle="modal" class="">
-                                                <i class="far fa-edit me-1"></i> Edit
-                                            </a>
-                                        </li>
-                                        <li><a href="" class="">
-                                                <i class="fas fa-trash-alt me-1"></i> Delete
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </td>
-                        </tr>
+                                <td>
+                                    {{ $template->priority }}
+                                </td>
 
-                        <!-- Row 4 -->
-                        <tr>
-                            <td>
-                                <div class="d-flex gap-3">
-                                    <div class="iconBox yellow-icon">⚠</div>
-                                    <div class="msgName">
-                                        <div class="fs-7 fw-medium text-black">Payment Failed</div>
-                                        <div class="fs-8">Transaction error notification</div>
+                                <td>
+                                    <span class="{{ $template->status == 1 ? 'badge-resolved' : 'badge-urgent' }}">
+                                        {{ config('constants.status')[$template->status] ?? '-' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {{ $template->usages?->count() ?? 0 }}
+                                </td>
+
+                                <td>
+                                    {{ $template->updated_at?->diffForHumans() }}
+                                </td>
+
+                                <td>
+                                    <div class="dropdown actionDropdown">
+                                        <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown"
+                                            aria-expanded="false">
+                                            <i class="fa-solid fa-ellipsis"></i>
+                                        </button>
+
+                                        <ul class="dropdown-menu">
+
+                                            {{-- View --}}
+                                            <li>
+                                                <button type="button" class="dropdown-item"
+                                                    wire:click="openView({{ $template->id }})">
+                                                    <i class="fas fa-eye me-1"></i> View
+                                                </button>
+                                            </li>
+
+                                            {{-- Edit --}}
+                                            <li>
+                                                <button type="button" class="dropdown-item"
+                                                    wire:click="openEdit({{ $template->id }})">
+                                                    <i class="far fa-edit me-1"></i> Edit
+                                                </button>
+                                            </li>
+
+                                            {{-- Delete --}}
+                                            <li>
+                                                <a href="#" wire:click.prevent="delete({{ $template->id }})"
+                                                    class="dropdown-item text-danger">
+                                                    <i class="fas fa-trash-alt me-1"></i> Delete
+                                                </a>
+                                            </li>
+
+                                        </ul>
                                     </div>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="channel">✉ Email</span>
-                            </td>
-                            <td>
-                                <span class="badge-progress">● High Attention</span>
-                            </td>
-                            <td>
-                                <span class="badge-secondary">⏸ Temporarily Disabled</span>
-                            </td>
-                            <td>
-                                <span class="text-nowrap"><b class="text-black fw-medium">127</b> sends</span>
-                            </td>
-                            <td>3 days ago</td>
-                            <td>
-                                <div class="dropdown actionDropdown">
-                                    <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown"
-                                        aria-expanded="false">
-                                        <i class="fa-solid fa-ellipsis"></i>
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                        <li><a href="#viewModalBox" data-bs-toggle="modal" class="">
-                                                <i class="fas fa-eye me-1"></i> View
-                                            </a>
-                                        </li>
-                                        <li><a href="#editModalBox" data-bs-toggle="modal" class="">
-                                                <i class="far fa-edit me-1"></i> Edit
-                                            </a>
-                                        </li>
-                                        <li><a href="" class="">
-                                                <i class="fas fa-trash-alt me-1"></i> Delete
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </td>
-                        </tr>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="text-center py-4">
+                                    <div class="text-muted">
+                                        No templates found.
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
+                {{ $templates->links() }}
+
             </div>
         </div>
     </div>
-    <div class="modal fade viewModalBox  createModalBox" id="createModalBox">
+    <div class="modal fade" id="templateModal">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-body">
                     <div class="d-flex justify-content-between mb-4">
-                        <h5 class="fs-5 mb-0">Create Template</h5> <button type="button" class="btn-close"
-                            data-bs-dismiss="modal" aria-label="Close"></button>
+                        <h5 class="fs-5 mb-0">
+                            @if ($mode === 'create')
+                                Create Template
+                            @elseif($mode === 'edit')
+                                Edit Template
+                            @else
+                                View Template
+                            @endif
+                        </h5>
+
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
 
                     <div class="surveyForm">
                         <div class="mb-3">
                             <label for="" class="form-label">Template Name</label>
-                            <input type="text" class="form-control" placeholder="Template Name">
+                            <input type="text" id="templateName" class="form-control" placeholder="Template Name"
+                                @if ($mode === 'view') disabled @endif>
+                            @error('name')
+                                <div class="text-danger small">{{ $message }}</div>
+                            @enderror
                         </div>
                         <div class="mb-3">
-                            <label for="" class="form-label">Template Sub Name</label>
-                            <input type="text" class="form-control" placeholder="Template Sub Name">
+                            <label for="" class="form-label">Template Content</label>
+                            {{-- @livewire(
+                                'livewire-quill',
+                                [
+                                    'quillId' => 'alertTemplateQuill',
+                                    'data' => $content,
+                                    'placeholder' => 'Enter Template Content...',
+                                    'classes' => 'bg-white text-primary',
+                                ],
+                                key('quill-' . $mode . '-' . $templateId)
+                            )
+                            @error('content')
+                                <div class="text-danger small">{{ $message }}</div>
+                            @enderror --}}
+                            <textarea type="text" id="templateContent" class="form-control" placeholder="Template Content"
+                                @if ($mode === 'view') disabled @endif></textarea>
                         </div>
                         <div class="mb-3">
-                            <label for="" class="form-label">Channel</label>
-                            <select class="form-select js-select2"  multiple="multiple">
-                                <option>SMS</option>
-                                <option>WhatsApp</option>
-                                <option>Email</option>
-                                
-                            </select>
+                            <label class="form-label">Channel</label>
+                            <div class="d-flex gap-2">
+                                @foreach (['SMS', 'WhatsApp', 'Email'] as $ch)
+                                    <button type="button" class="btn btn-sm btn-outline-secondary channel-btn"
+                                        data-channel="{{ $ch }}"
+                                        @if ($mode === 'view') disabled @endif>
+                                        {{ $ch }}
+
+                                    </button>
+                                @endforeach
+                            </div>
                         </div>
                         <div class="mb-3">
                             <label for="" class="form-label">Priority</label>
-                            <select class="form-select">
-                                <option>Select Priority</option>
-                                <option> Standard Priority</option>
-                                <option>Critical Action Required</option>
-                                <option>High Attention</option>
+                            <select id="templatePriority" class="form-select mb-3"
+                                @if ($mode === 'view') disabled @endif>
+                                <option value="">Select</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
                             </select>
-                        </div>
-                        <div class="">
-                            <button type="button" class="btn orangeBtn"> Create</button>
-                        </div>
-                    </div>
 
+                            @error('priority')
+                                <div class="text-danger small">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select id="templateStatus" class="form-select mb-3"
+                                @if ($mode === 'view') disabled @endif>
+                                <option value="">Select</option>
+                                @foreach (config('constants.status') as $value => $label)
+                                    <option value="{{ $value }}">{{ $label }}</option>
+                                @endforeach
+                            </select>
+                            @error('status')
+                                <div class="text-danger small">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        @if ($mode !== 'view')
+                            <button type="button" onclick="saveTemplate()" class="btn orangeBtn">
+                                {{ $mode === 'edit' ? 'Update' : 'Create' }}
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>
-    </div> 
+    </div>
+    <script>
+        function saveTemplate() {
+            let selectedChannels = [];
+            document.querySelectorAll('.channel-btn').forEach(btn => {
+                if (btn.classList.contains('btn-secondary')) {
+                    selectedChannels.push(btn.dataset.channel);
+                }
+            });
 
-     <div class="modal fade viewModalBox  createModalBox" id="viewModalBox">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <div class="d-flex justify-content-between mb-4">
-                        <h5 class="fs-5 mb-0">View Template</h5> <button type="button" class="btn-close"
-                            data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
+            Livewire.dispatch('save-template-from-js', {
+                data: {
+                    name: document.getElementById('templateName').value,
+                    priority: document.getElementById('templatePriority').value,
+                    channels: selectedChannels,
+                    content: document.getElementById('templateContent').value,
+                    status: document.getElementById('templateStatus').value
+                }
+            });
+        }
+        window.addEventListener('closeTemplateModal', () => {
+            const modalEl = document.getElementById('templateModal');
+            const modal = bootstrap.Modal.getInstance(modalEl);
 
-                    <div class="surveyForm">
-                        <div class="mb-3">
-                            <label for="" class="form-label">Template Name</label>
-                            <input type="text" class="form-control" placeholder="Template Name" value="Welcome Message">
-                        </div>
-                        <div class="mb-3">
-                            <label for="" class="form-label">Template Sub Name</label>
-                            <input type="text" class="form-control" placeholder="Template Sub Name" value="Automated greeting for new users">
-                        </div>
-                        <div class="mb-3">
-                            <label for="" class="form-label">Channel</label>
-                            <select class="form-select js-select2"  multiple="multiple">
-                                <option selected>SMS</option>
-                                <option selected>WhatsApp</option>
-                                <option>Email</option>
-                                
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label for="" class="form-label">Priority</label>
-                            <select class="form-select">
-                                <option>Select Priority</option>
-                                <option selected> Standard Priority</option>
-                                <option>Critical Action Required</option>
-                                <option>High Attention</option>
-                            </select>
-                        </div>
-                        {{-- <div class="">
-                            <button type="button" class="btn orangeBtn"> Create</button>
-                        </div> --}}
-                    </div>
+            if (modal) {
+                modal.hide();
+            }
 
-                </div>
-            </div>
-        </div>
-    </div> 
-     <div class="modal fade viewModalBox  createModalBox" id="editModalBox">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <div class="d-flex justify-content-between mb-4">
-                        <h5 class="fs-5 mb-0">Edit Template</h5> <button type="button" class="btn-close"
-                            data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
+            document.body.classList.remove('modal-open');
+            document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+        });
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('channel-btn')) {
+                e.target.classList.toggle('btn-secondary');
+                e.target.classList.toggle('btn-outline-secondary');
+            }
+        });
+        document.addEventListener('livewire:init', () => {
 
-                    <div class="surveyForm">
-                        <div class="mb-3">
-                            <label for="" class="form-label">Template Name</label>
-                            <input type="text" class="form-control" placeholder="Template Name" value="Welcome Message">
-                        </div>
-                        <div class="mb-3">
-                            <label for="" class="form-label">Template Sub Name</label>
-                            <input type="text" class="form-control" placeholder="Template Sub Name" value="Automated greeting for new users">
-                        </div>
-                        <div class="mb-3">
-                            <label for="" class="form-label">Channel</label>
-                            <select class="form-select js-select2"  multiple="multiple">
-                                <option selected>SMS</option>
-                                <option selected>WhatsApp</option>
-                                <option>Email</option>
-                                
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label for="" class="form-label">Priority</label>
-                            <select class="form-select">
-                                <option>Select Priority</option>
-                                <option selected> Standard Priority</option>
-                                <option>Critical Action Required</option>
-                                <option>High Attention</option>
-                            </select>
-                        </div>
-                        <div class="">
-                            <button type="button" class="btn orangeBtn"> Edit Template</button>
-                        </div>
-                    </div>
+            Livewire.on('openTemplateModal', (payload) => {
+                const modalEl = document.getElementById('templateModal');
+                const modal = new bootstrap.Modal(modalEl);
+                const mode = payload[0];
 
-                </div>
-            </div>
-        </div>
-    </div> 
+                if (mode == 'create') {
+                    resetTemplateModal();
+                }
+
+                modal.show();
+            });
+
+            function resetTemplateModal() {
+                document.getElementById('templateName').value = '';
+                document.getElementById('templatePriority').value = '';
+                document.getElementById('templateContent').value = '';
+
+                document.querySelectorAll('.channel-btn').forEach(btn => {
+                    btn.classList.remove('btn-secondary');
+                    btn.classList.add('btn-outline-secondary');
+                });
+            }
+
+
+            Livewire.on('fill-template-modal', (payload) => {
+                const data = payload[0];
+
+                console.log('Filling modal with data:', data.name);
+
+                document.getElementById('templateName').value = data.name ?? '';
+                document.getElementById('templatePriority').value = data.priority ?? '';
+                document.getElementById('templateContent').value = data.content ?? '';
+                document.getElementById('templateStatus').value = data.status ?? '';
+
+                document.querySelectorAll('.channel-btn').forEach(btn => {
+                    btn.classList.remove('btn-secondary');
+                    btn.classList.add('btn-outline-secondary');
+                });
+
+                (data.channels || []).forEach(channel => {
+                    const btn = document.querySelector(
+                        `.channel-btn[data-channel="${channel}"]`
+                    );
+                    if (btn) {
+                        btn.classList.remove('btn-outline-secondary');
+                        btn.classList.add('btn-secondary');
+                    }
+                });
+            });
+
+        });
+    </script>
 
 </div>

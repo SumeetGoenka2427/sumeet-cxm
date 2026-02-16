@@ -73,5 +73,9 @@ return [
         'IN_PROGRESS' => 'badge-progress',
         'CLOSED' => 'badge-resolved',
     ],
+    'status' => [
+        1 => 'Active',
+        2 => 'Inactive',
+    ],
 
 ];

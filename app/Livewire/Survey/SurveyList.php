@@ -229,8 +229,8 @@ class SurveyList extends Component
             $this->closeModal();
             return redirect()->route('survey.templates');
         } elseif ($type == 'ai') {
-            return redirect()->route('survey-ai');
             $this->closeModal();
+            return redirect()->route('survey-ai', ['reset' => 1]);
         }
     }
 
