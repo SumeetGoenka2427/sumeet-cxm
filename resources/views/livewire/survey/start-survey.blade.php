@@ -1,13 +1,13 @@
 <div class="" style="">
-    <header class="headermain"
+    {{-- <header class="headermain"
         style="background: {{ $this->survey->surveyBehaviour->header_bg_color ?? null }};
             border-bottom: 5px solid {{ $this->survey->surveyBehaviour->header_border_color ?? null }};">
         @if (!empty($this->survey->surveyBehaviour))
-            <img src="{{ Storage::url($this->survey->surveyBehaviour->logo) }}"alt="Company Logo" width="120">
+            <img src="{{ Storage::url($this->survey->surveyTheme->logo) }}"alt="Company Logo" width="120">
         @else
             <img src="{{ asset('dashboard-img/logo-old.svg') }}" alt="Default Logo" width="120">
         @endif
-    </header>
+    </header> --}}
     @php
         $theme = $this->survey->surveyTheme;
     @endphp
@@ -19,7 +19,7 @@
                         color: {{ $theme->header_text_color ?? '#000000' }};">
 
                 <div class="d-flex flex-column iframeInnerMain"
-                    style="height:100%;width:100%; 
+                    style="height:100%;width:100%;
                         @if (!empty($theme->color_mode) && $theme->color_mode === 'gradient') background: {{ $theme->background_style ??
                             'linear-gradient(' .
                                 ($theme->gradient_angle ?? 90) .
