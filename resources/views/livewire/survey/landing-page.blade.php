@@ -121,9 +121,19 @@
                     <div class="col-md-4 mb-3">
                         <div class="card border-0 shadow-sm rounded-4 p-3">
                             <div class="d-flex justify-content-between align-items-start">
-                                <span class="badge-resolved">
-                                    Active
-                                </span>
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <span class="{{ $data->is_published ? 'badge-resolved' : 'badge bg-secondary' }}">
+                                        {{ $data->is_published ? 'Active' : 'Draft' }}
+                                    </span>
+
+                                    <div class="form-check form-switch m-0">
+                                        <input class="form-check-input" type="checkbox" role="switch"
+                                            wire:click="published({{ $data->id }})"
+                                            {{ $data->is_published ? 'checked' : '' }}>
+                                    </div>
+
+                                </div>
 
                                 <div class="dropdown actionDropdown">
                                     <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown">
@@ -148,10 +158,10 @@
                             <h6 class="mt-3 fw-semibold">
                                 Q{{ $loop->iteration . ' ' . $data->name }}
                             </h6>
-
+                            {{-- 
                             <p class="text-muted small mb-3">
                                 Quarterly feedback survey sent to all enterprise customers regarding...
-                            </p>
+                            </p> --}}
 
                             <div class="d-flex justify-content-between text-muted small">
 

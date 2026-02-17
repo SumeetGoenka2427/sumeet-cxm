@@ -9,48 +9,7 @@
 
                     <div class="cardBox mb-3">
 
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div>
-                                <h5 class="fs-6 mb-1 fw-semibold text-capitalize">Customer Satisfaction Survey 2024
-                                </h5>
-                                <div class="small-text">Help us improve our services by sharing your feedback</div>
-                                <div class="small-text">Last updated: 2 minutes ago</div>
-                            </div>
-
-                            <div class="live">Live</div>
-                        </div>
-
-                        <!-- PREVIEW -->
-                        <div class="preview-box mt-4">
-
-                            <h6 class="mb-1">Customer Satisfaction Survey</h6>
-
-                            <p class="small-text fs-8">We value your feedback! Please take a moment to share your
-                                experience.</p>
-
-                            <label class="mb-2 text-black fw-medium">How satisfied are you with our service?</label>
-
-                            <div class="d-flex gap-2 mb-3">
-                                <div class="emoji">😐</div> <!-- 0 -->
-                                <div class="emoji">😐</div> <!-- 1 -->
-                                <div class="emoji">😐</div> <!-- 2 -->
-                                <div class="emoji">😐</div> <!-- 3 -->
-                                <div class="emoji">😐</div> <!-- 4 -->
-                                <div class="emoji">😐</div> <!-- 5 -->
-                                <div class="emoji">😐</div> <!-- 6 -->
-                                <div class="emoji">😊</div> <!-- 7 -->
-                                <div class="emoji">😊</div> <!-- 8 -->
-                                <div class="emoji">😁</div> <!-- 9 -->
-                                <div class="emoji">😁</div> <!-- 10 -->
-                            </div>
-
-                        </div>
-
-                        <div class="mt-4 d-flex gap-3">
-                            <button class="btn btn-primary">Preview Survey</button>
-                            <button class="orangeBtn px-4">Edit Survey</button>
-                        </div>
-
+                        @livewire('survey.survey-preview', ['surveyId' => $surveyId])
                     </div>
 
                 </div>
