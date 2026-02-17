@@ -79,11 +79,11 @@
         <div class="cardBox">
             <ul class="nav nav-tabs cstmTabPane">
                 <li class="nav-item">
-                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#autoTabs">Table</button>
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#autoTabs">Auto</button>
                 </li>
                 <li class="nav-item">
                     <button class="nav-link" data-bs-toggle="tab" data-bs-target="#manualTabs"
-                        type="button">Chart</button>
+                        type="button">Manual</button>
                 </li>
             </ul>
             <div class="tab-content mt-3">
