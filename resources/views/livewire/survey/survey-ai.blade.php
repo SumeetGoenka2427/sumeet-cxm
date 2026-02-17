@@ -1,5 +1,7 @@
-<div>
-    <div class="mainDiv d-flex flex-column h-100">
+<div class="container">
+    @livewire('survey.survey-sidebar')
+    <div class="dashboardMain mainSection d-flex flex-column h-100">
+        @include('layouts.survey-nav-header')
         <div class="contentDiv d-flex justify-content-center overflow-hidden">
             {{-- previewShow --}}
             <div class="newChatLeft w-100 d-flex flex-column justify-content-center overflow-hidden align-items-start">
@@ -45,7 +47,7 @@
                                                         @if (!empty($chat['options']))
                                                             <div class="queryTxt">
                                                                 <div
-                                                                    class="d-flex align-items-center gap-2 questionButton">
+                                                                    class="d-flex flex-wrap align-items-center gap-2 questionButton">
                                                                     @foreach ($chat['options'] as $opt)
                                                                         <button type="button" class="option-btn"
                                                                             wire:click="answerOption(@js($opt))"
@@ -147,8 +149,8 @@
                         @endif
                     </div>
                 </div>
-                <div class="entertxt">
-                    <div class="position-relative d-flex align-items-center gap-2">
+                <div class="entertxt d-flex align-items-center gap-2 mt-auto flex-row">
+                    <div class="position-relative d-flex align-items-center gap-2 w-100">
                         <input type="text" id="userTypedInput" class="form-control"
                             placeholder="Ask me anything..." />
 
@@ -159,7 +161,7 @@
                         </button>
                     </div>
                     @if ($chatOn)
-                        <button type="button" class="btn btn-secondary text-nowrap newChat" onclick="startNewChat()"
+                        <button type="button" class="btn btn-secondary text-nowrap " onclick="startNewChat()"
                             title="Start a new chat">
                             New chat
                         </button>
