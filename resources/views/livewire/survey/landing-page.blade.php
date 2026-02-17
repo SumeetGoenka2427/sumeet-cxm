@@ -54,7 +54,7 @@
 
                     <div class="hero h-100">
 
-                        <span class="badge bg-light text-dark mb-3">
+                        <span class="badge  text-dark mb-3 px-3 py-2">
                             ⚡ AI-Powered Builder
                         </span>
 
@@ -69,7 +69,7 @@
                             <i class="bi bi-magic"></i> Generate with AI
                         </button>
 
-                        <button class="btn btn-outline-light fs-7">
+                        <button class="btn  btn-outline-dark fs-7">
                             + Start from Scratch
                         </button>
 
@@ -109,133 +109,80 @@
             <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
                 <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Recent Surveys
                 </h5>
-                <div>
+                {{-- <div>
                     <button type="button"><i class="bi bi-funnel me-3 text-muted"></i></button>
                     <button type="button"> <i class="bi bi-grid text-muted"></i></button>
-                </div>
+                </div> --}}
 
             </div>
 
-
             <div class="row g-3">
+                @foreach ($surveys as $data)
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-0 shadow-sm rounded-4 p-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="d-flex align-items-center gap-2">
 
-                <!-- CARD 1 -->
-                <div class="col-md-4 mb-3">
+                                    <span class="{{ $data->is_published ? 'badge-resolved' : 'badge bg-secondary' }}">
+                                        {{ $data->is_published ? 'Active' : 'Draft' }}
+                                    </span>
 
-                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                                    <div class="form-check form-switch m-0">
+                                        <input class="form-check-input" type="checkbox" role="switch"
+                                            wire:click="published({{ $data->id }})"
+                                            {{ $data->is_published ? 'checked' : '' }}>
+                                    </div>
 
-                        <div class="d-flex justify-content-between align-items-start">
+                                </div>
 
-                            <span class="badge-resolved">
-                                Active
-                            </span>
-
-                            <i class="bi bi-three-dots text-muted"></i>
-
-                        </div>
-
-                        <h6 class="mt-3 fw-semibold">
-                            Q3 Customer Satisfaction
-                        </h6>
-
-                        <p class="text-muted small mb-3">
-                            Quarterly feedback survey sent to all enterprise customers regarding...
-                        </p>
-
-                        <div class="d-flex justify-content-between text-muted small">
-
-                            <div>
-                                <i class="bi bi-chat-left-text"></i>
-                                1,240 responses
+                                <div class="dropdown actionDropdown">
+                                    <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown">
+                                        <i class="fa-solid fa-ellipsis"></i>
+                                    </button>
+                                    <ul class="dropdown-menu" data-popper-placement="top-start">
+                                        <li> <a href="{{ route('create-survey', ['surveyId' => base64_encode($data->id)]) }}"
+                                                class="">
+                                                Survey Edit
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class=""
+                                                href="{{ route('survey-qr-code', ['surveyId' => base64_encode($data->id)]) }}">
+                                                QR Code
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
                             </div>
 
-                            <div>
-                                <i class="bi bi-clock"></i>
-                                2d ago
-                            </div>
+                            <h6 class="mt-3 fw-semibold">
+                                Q{{ $loop->iteration . ' ' . $data->name }}
+                            </h6>
+                            {{-- 
+                            <p class="text-muted small mb-3">
+                                Quarterly feedback survey sent to all enterprise customers regarding...
+                            </p> --}}
 
-                        </div>
+                            <div class="d-flex justify-content-between text-muted small">
 
-                    </div>
+                                <div>
+                                    <i class="bi bi-chat-left-text"></i>
+                                    1,240 responses
+                                </div>
 
-                </div>
+                                <div>
+                                    <i class="bi bi-clock"></i>
+                                    2d ago
+                                </div>
 
-
-                <!-- CARD 2 -->
-                <div class="col-md-4 mb-3">
-
-                    <div class="card border-0 shadow-sm rounded-4 p-3">
-
-                        <div class="d-flex justify-content-between align-items-start">
-
-                            <span class="badge-secondary">
-                                Draft
-                            </span>
-
-                            <i class="bi bi-three-dots text-muted"></i>
-
-                        </div>
-
-                        <h6 class="mt-3 fw-semibold">
-                            Product Market Fit
-                        </h6>
-
-                        <p class="text-muted small mb-3">
-                            Initial research for the upcoming mobile application launch targeting...
-                        </p>
-
-                        <div class="text-muted small">
-
-                            <i class="bi bi-pencil"></i>
-                            Edited just now
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- CARD 3 -->
-                <div class="col-md-4 mb-3">
-
-                    <div class="card border-0 shadow-sm rounded-4 p-3">
-
-                        <div class="d-flex justify-content-between align-items-start">
-
-                            <span class="badge-purple">
-                                Closed
-                            </span>
-
-                            <i class="bi bi-three-dots text-muted"></i>
-
-                        </div>
-
-                        <h6 class="mt-3 fw-semibold">
-                            Employee Engagement
-                        </h6>
-
-                        <p class="text-muted small mb-3">
-                            Annual internal survey to measure team satisfaction and workplace...
-                        </p>
-
-                        <div class="d-flex justify-content-between text-muted small">
-
-                            <div>
-                                <i class="bi bi-chat-left-text"></i>
-                                342 responses
-                            </div>
-
-                            <div>
-                                <i class="bi bi-calendar"></i>
-                                Ended Oct 12
                             </div>
 
                         </div>
 
                     </div>
+                @endforeach
 
-                </div>
+
 
             </div>
 

@@ -1,7 +1,7 @@
 body {
     font-family: "Poppins", sans-serif;
     font-size: 14px;
-    background: transparent linear-gradient(119deg, #EFEDF7 0%, #F5E6ED 44%, #EFEDF9 100%) 0% 0% no-repeat padding-box;
+    /* background: transparent linear-gradient(119deg, #EFEDF7 0%, #F5E6ED 44%, #EFEDF9 100%) 0% 0% no-repeat padding-box; */
 }
 
 html,
@@ -164,7 +164,7 @@ select {
 .chatInner {
     padding: 30px;
     height: 100%;
-    width: calc(100% - 300px);
+    width: 100%;
     margin: auto;
 
 }
@@ -228,7 +228,7 @@ select {
 
 
 .entertxt {
-    width: calc(100% - 300px);
+    width:100%;
     margin: auto;
     padding: 15px 30px;
     flex-grow: 1;
