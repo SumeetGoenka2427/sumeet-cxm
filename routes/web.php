@@ -69,6 +69,8 @@ Route::middleware(['auth'])->group(function () {
         return view('survey.iframe-example');
     })->name('survey.iframe.example');
     //Survey Creation routess
+    Route::get('landing-page', [CreateSurveyController::class, 'landingPage'])->name('landing-page');
+    Route::get('ai-analysis', [CreateSurveyController::class, 'aiAnalysis'])->name('ai-analysis');
 
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
     Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');

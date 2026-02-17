@@ -125,10 +125,11 @@
                                                     class="">Lang</a>
                                             </li>
                                         @endif
-                                        <li><a class="" data-bs-toggle="modal"
-                                                href="#qrModal-{{ $survey->id }}">
-                                                QR Code
-                                            </a></li> --}}
+                                         --}}
+                                            <li><a class="" data-bs-toggle="modal"
+                                                    href="#qrModal-{{ $survey->id }}">
+                                                    QR Code
+                                                </a></li>
                                         </ul>
                                     </div>
                                 </td>

@@ -97,4 +97,12 @@ class CreateSurveyController extends Controller
         $surveyId = base64_decode($surveyId);
         return view('survey.survey-defination', compact('surveyId'));
     }
+    public function landingPage()
+    {
+        return view('survey.landing-page');
+    }
+    public function aiAnalysis()
+    {
+        return view('survey.ai-analysis');
+    }
 }

@@ -15,6 +15,7 @@ class StartSurvey extends Component
 
     public int $survey_id;
     public $survey;
+    public $selectedScore;
     public $socialSection = false;
     public $hoverRating;
     public $currentQuestions = [];
@@ -282,6 +283,8 @@ class StartSurvey extends Component
     protected function addQuestionDefaults($questionData)
     {
         switch ($questionData['type']) {
+            case 'ces':
+            case 'csat':
             case 'radio':
             case 'nps':
             case 'text':
@@ -350,6 +353,8 @@ class StartSurvey extends Component
     protected function storeAnswer($question, $answer)
     {
         switch ($question['type']) {
+            case 'ces':
+            case 'csat':
             case 'nps':
             case 'radio':
             case 'rating':
@@ -453,7 +458,6 @@ class StartSurvey extends Component
         $insertData = array_merge($updateData, [
             'created_at' => now(),
         ]);
-
         DB::table("survey_responses_{$this->survey_id}")
             ->updateOrInsert($baseData, $insertData);
     }
@@ -489,12 +493,11 @@ class StartSurvey extends Component
 
     protected function formatResponseValue($question)
     {
-        // dd($question);
         return match ($question['type']) {
             'datetime' => $question['timedate_copy'] ?? null,
             'file' => $this->handleFileUpload($question),
             'mcq', 'matrix' => isset($question['selected']) ? json_encode($question['selected']) : null,
-            'radio', 'nps', 'rating', 'text' => $question['answer'] ?? null,
+            'radio', 'nps', 'rating', 'ces', 'csat', 'text' => $question['answer'] ?? null,
             default => null,
         };
     }

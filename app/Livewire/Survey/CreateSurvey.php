@@ -237,7 +237,7 @@ class CreateSurvey extends Component
         }
 
         array_splice($this->questions, $index + 1, 0, [$question]);
-        }
+    }
 
     public function handleQuestionDrop(string $type)
     {
@@ -504,20 +504,25 @@ class CreateSurvey extends Component
             foreach ($this->questions as $q) {
                 $sort_order++;
 
-                $question = Question::updateOrCreate(
-                    ['id' => $q['id'] ?? null],
-                    [
-                        'survey_id' => $this->surveyId,
-                        'type' => $q['type'],
-                        'sort_order' => $sort_order,
-                        'question' => $q['question_text'],
-                        'scale' => $q['rating_scale'] ?? null,
-                        'design' => $q['rating_design'] ?? null,
-                        'slug' => $q['slug'] ?? Str::uuid(),
-                        'survey_page_id' => $q['survey_page_id'] ?? null,
-                        'page_number'    => $q['page_number'] ?? null,
-                    ]
-                );
+                $question = Question::firstOrNew([
+                    'id' => $q['id'] ?? null,
+                ]);
+
+                // Set slug ONLY if creating
+                if (!$question->exists) {
+                    $question->slug = $q['slug'] ?? Str::uuid();
+                }
+
+                $question->survey_id      = $this->surveyId;
+                $question->type           = $q['type'];
+                $question->sort_order     = $sort_order;
+                $question->question       = $q['question_text'];
+                $question->scale          = $q['rating_scale'] ?? null;
+                $question->design         = $q['rating_design'] ?? null;
+                $question->survey_page_id = $q['survey_page_id'] ?? null;
+                $question->page_number    = $q['page_number'] ?? null;
+
+                $question->save();
 
                 // Handle MCQ/Radio options
                 if (in_array($q['type'], ['mcq', 'radio'])) {
