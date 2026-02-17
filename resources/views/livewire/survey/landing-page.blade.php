@@ -54,7 +54,7 @@
 
                     <div class="hero h-100">
 
-                        <span class="badge bg-light text-dark mb-3">
+                        <span class="badge  text-dark mb-3 px-3 py-2">
                             ⚡ AI-Powered Builder
                         </span>
 
@@ -69,7 +69,7 @@
                             <i class="bi bi-magic"></i> Generate with AI
                         </button>
 
-                        <button class="btn btn-outline-light fs-7">
+                        <button class="btn  btn-outline-dark fs-7">
                             + Start from Scratch
                         </button>
 
