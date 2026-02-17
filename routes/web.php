@@ -2,17 +2,20 @@
 
 use App\Http\Controllers\AiController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\ClientSettingsController;
+use App\Http\Controllers\ActionPlanningController;
+use App\Http\Controllers\AgentBehaviourVocController;
 use App\Http\Controllers\dashboard\CrosstabController;
 use App\Http\Controllers\dashboard\DemoController;
 use App\Http\Controllers\dashboard\NewDashboardController;
 use App\Http\Controllers\DeliverySurveyController;
+use App\Http\Controllers\DemoSurveyController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Survey\CreateSurveyController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -37,6 +40,8 @@ Route::post('/chat/query', [AiController::class, 'handleQuery'])->name('chat.que
 
 Route::get('demo-ai-analyzer', [AiController::class, 'demo'])->name('ai.demo');
 Route::get('ai-analyzer-demo', [AiController::class, 'demoAi'])->name('ai.demoAi');
+Route::get('csat-demo-survey', [DemoSurveyController::class, 'demoSurvey']);
+Route::get('handleSample/{number}', [DemoSurveyController::class, 'handleSample']);
 
 Route::middleware(['auth'])->group(function () {
     //Survey Creation routes
@@ -45,6 +50,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('survey-templates-category', [CreateSurveyController::class, 'surveyTemplatesCategory'])->name('survey.templates.category');
     Route::get('survey-add-templates/{category_id}', [CreateSurveyController::class, 'surveyAddTemplates'])->name('survey.add.templates');
     Route::get('create-survey/{surveyId}', [CreateSurveyController::class, 'index'])->name('create-survey');
+    Route::get('survey-defination/{surveyId}', [CreateSurveyController::class, 'surveyDefination'])->name('survey-defination');
     Route::get('survey-theming/{surveyId}', [CreateSurveyController::class, 'surveyTheming'])->name('survey.theming');
     Route::get('survey-behavior/{surveyId}', [CreateSurveyController::class, 'surveybehavior'])->name('survey.behavior');
     Route::get('survey-landing/{surveyId}', [CreateSurveyController::class, 'surveyLanding'])->name('survey-landing');
@@ -63,13 +69,15 @@ Route::middleware(['auth'])->group(function () {
         return view('survey.iframe-example');
     })->name('survey.iframe.example');
     //Survey Creation routess
+    Route::get('landing-page', [CreateSurveyController::class, 'landingPage'])->name('landing-page');
+    Route::get('ai-analysis', [CreateSurveyController::class, 'aiAnalysis'])->name('ai-analysis');
 
-    Route::get('client-settings', [ClientSettingsController::class, 'index'])->name('client-settings');
-    Route::get('ticket', [ClientSettingsController::class, 'ticketIndex'])->name('ticket-index');
-    Route::get('ticket-overview', [ClientSettingsController::class, 'ticketOverview'])->name('ticket-overview');
-    Route::get('alert-template', [ClientSettingsController::class, 'alertTemplate'])->name('alert-template');
-    Route::get('action-planning', [ClientSettingsController::class, 'actionPlanning'])->name('action-planning');
-    Route::get('team-support', [ClientSettingsController::class, 'teamSupport'])->name('team-support');
+    Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
+    Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');
+    Route::get('ticket-overview/{id}', [ActionPlanningController::class, 'ticketOverview'])->name('ticket-overview');
+    Route::get('alert-template', [ActionPlanningController::class, 'alertTemplate'])->name('alert-template');
+    Route::get('action-planning', [ActionPlanningController::class, 'actionPlanning'])->name('action-planning');
+    Route::get('team-support', [ActionPlanningController::class, 'teamSupport'])->name('team-support');
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
     Route::get('geographical-drilldown', [DemoController::class, 'index']);
@@ -144,5 +152,27 @@ Route::get('/survey/thank-you', [SurveyController::class, 'thankYou'])->name('su
 
 
 // routes/web.php
+Route::get('/runDailyBehaviourFlow', [AgentBehaviourVocController::class, 'runDailyBehaviourFlow']);
+Route::get('/notifyStakeholder', [AgentBehaviourVocController::class, 'notifyStakeholder']);
 Route::get('/delivery-survey', [DeliverySurveyController::class, 'create']);
+Route::get('/thankyou', [DeliverySurveyController::class, 'thankYou']);
 Route::post('/delivery-survey', [DeliverySurveyController::class, 'store'])->name('delivery.survey.store');
+Route::get('/voc/analyze-category', [AgentBehaviourVocController::class, 'apiForCategory']);
+
+
+Route::get('/warning-pdf/{employee}', function ($employee) {
+
+    $filePath = "attachment/warning_{$employee}.pdf";
+
+    if (!Storage::disk('local')->exists($filePath)) {
+        abort(404);
+    }
+
+    return response()->file(
+        storage_path('app/' . $filePath),
+        [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="warning_'.$employee.'.pdf"',
+        ]
+    );
+});

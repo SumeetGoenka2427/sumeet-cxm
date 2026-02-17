@@ -31,6 +31,7 @@ class SurveyThemingForm extends Component
     public $color_mode = 'solid';
     public $logo;
     public $existing_logo;
+    public $survey_page = 'multi';
     public $gradient_opacity;
 
     // Gradient
@@ -46,7 +47,11 @@ class SurveyThemingForm extends Component
     public function mount($surveyId)
     {
         $this->surveyId = $surveyId;
-        if ($settings = SurveyThemingSetting::where('survey_id', $surveyId)->first()) {
+        $this->themeData();
+    }
+    public function themeData()
+    {
+        if ($settings = SurveyThemingSetting::where('survey_id',  $this->surveyId)->first()) {
             $this->fill(collect($settings->toArray())->except('logo')->toArray());
             $this->existing_logo = $settings->logo;
         }
@@ -73,11 +78,16 @@ class SurveyThemingForm extends Component
 
     public function updatedThemeName($theme)
     {
+        if ($theme == 'custom') {
+            return;
+        }
         if (!$theme || !isset($this->themes[$theme])) return;
 
         $this->fill($this->themes[$theme]);
         $this->livePreview = true;
         $this->save();
+        $this->themeData();
+        // dd($this->font_family, $this->font_size);
     }
 
     public function contentChanged($editorId, $content)
@@ -89,15 +99,27 @@ class SurveyThemingForm extends Component
 
     public function updated($name, $value)
     {
-        if (!in_array($name, ['logo'])) {
-            $this->livePreview = true;
-            $this->save();
+        if ($name == 'font_size') {
+
+            if ($value === null || $value === '') {
+                $this->resetErrorBag('font_size');
+                return;
+            }
+
+            if ($value < 8 || $value > 30) {
+                $this->addError('font_size', 'Font size must be between 8 and 30.');
+                return;
+            } else {
+                $this->resetErrorBag('font_size');
+            }
         }
+        $this->livePreview = true;
+        $this->save();
     }
 
     public function save()
     {
-
+        // dd($this->logo);
         $validated = $this->validate([
             'theme_name' => 'nullable|string|max:255',
             'show_next_prev' => 'boolean',
@@ -122,6 +144,7 @@ class SurveyThemingForm extends Component
             'gradient_end' => 'nullable|string|max:20',
             'gradient_angle' => 'nullable|integer|min:0|max:360',
             'gradient_opacity' => 'nullable',
+            'survey_page' => 'nullable',
         ]);
         // 🖼️ Handle file upload
         if ($this->logo instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile) {

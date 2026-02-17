@@ -99,6 +99,38 @@
 
     @livewireScripts
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const sidebarToggle = document.getElementById("sidebarToggle");
+            const bodyEl = document.body;
+
+            const themes = ["invertedsidebar", "transparentside", "cardsidebar", "vibrantsidebar"];
+
+            // 🔹 Set default theme
+            themes.forEach(t => bodyEl.classList.remove(t));
+            bodyEl.classList.add("invertedsidebar");
+
+
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener("click", function() {
+                    bodyEl.classList.toggle("siderbar-open");
+                });
+            }
+
+            themes.forEach(themeId => {
+                const btn = document.getElementById(themeId);
+
+                if (btn) {
+                    btn.addEventListener("click", function() {
+                        themes.forEach(t => bodyEl.classList.remove(t));
+                        bodyEl.classList.add(themeId);
+                    });
+                }
+            });
+
+        });
+    </script>
     @stack('scripts')
 
 </body>

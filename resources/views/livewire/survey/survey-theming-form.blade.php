@@ -2,7 +2,7 @@
         @livewire('survey.survey-sidebar', ['surveyId' => $surveyId])
         <div class="dashboardMain mainSection pb-4">
             @include('layouts.survey-nav-header')
-            <form wire:submit.prevent="save" class="surveyForm">
+            <form wire:submit.prevent="save" class="surveyForm" enctype="multipart/form-data">
                 <div class="row px-md-1">
                     <div class="col-md-12 px-md-2">
                         <div class="row px-md-1">
@@ -12,13 +12,13 @@
 
                                 {{-- BASIC THEMING --}}
                                 <div class="cardBox mb-3">
-                                    <h5 class="fs-6 mb-3">Basic Theming</h5>
+           w                         <h5 class="fs-6 mb-3">Basic Theming</h5>
 
                                     {{-- Theme Selector --}}
                                     <div class="mb-4">
                                         <label class="form-label">Theme Name</label>
                                         <select wire:model.lazy="theme_name" class="form-select">
-                                            <option value="">Select Theme</option>
+                                            <option value="custom">Custom</option>
                                             @foreach (array_keys($themes) as $theme)
                                                 <option value="{{ $theme }}">{{ $theme }}</option>
                                             @endforeach
@@ -26,11 +26,23 @@
                                     </div>
 
                                     {{-- Show Next/Prev Buttons --}}
-                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                    {{-- <div class="d-flex align-items-center justify-content-between mb-3">
                                         <span class="fs-8 fw-medium">Show Next/Previous Buttons</span>
                                         <input type="checkbox" id="showNextPrev" class="d-none"
                                             wire:model.lazy="show_next_prev">
                                         <label for="showNextPrev" class="form-check-label toggleSwitch"></label>
+                                    </div> --}}
+                                </div>
+                                <div class="cardBox mb-3">
+                                    <h5 class="fs-6 mb-3">Survey Pages</h5>
+
+                                    {{-- Theme Selector --}}
+                                    <div class="mb-4">
+                                        <label class="form-label">Survey Page Type</label>
+                                        <select wire:model.lazy="survey_page" class="form-select">
+                                            <option value="single">Single Page</option>
+                                            <option value="multi">Multi Page</option>
+                                        </select>
                                     </div>
                                 </div>
 
@@ -40,22 +52,28 @@
                                     <div class="row g-3">
                                         <div class="col-md-6">
                                             <label class="form-label">Font Family</label>
-                                            <select wire:model.lazy="font_family" class="form-select">
+                                            <select wire:model.lazy="font_family"
+                                                wire:key="font_family-{{ $font_family }}" class="form-select">
                                                 <option value="">Select Font</option>
-                                                @foreach (['Arial', 'Verdana', 'Times New Roman', 'Georgia', 'Courier New', 'Tahoma', 'Trebuchet MS', 'Comic Sans MS', 'Lucida Sans', 'Montserrat'] as $font)
+                                                @foreach (['Arial', 'Verdana', 'Times New Roman', 'Georgia', 'Helvetica Neue', 'Courier New', 'Dancing Script', 'Tahoma', 'Open Sans', 'Trebuchet MS', 'Comic Sans MS', 'Lucida Sans', 'Montserrat', 'Roboto Mono'] as $font)
                                                     <option value="{{ $font }}">{{ $font }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
 
                                         <div class="col-md-6">
-                                            <label class="form-label">Font Size</label>
-                                            <select wire:model.lazy="font_size" class="form-select">
-                                                <option value="">Select Size</option>
-                                                @foreach ([12, 14, 16, 18, 20, 22, 24, 26, 28, 30] as $size)
-                                                    <option value="{{ $size }}">{{ $size }}px</option>
-                                                @endforeach
-                                            </select>
+                                            <label class="form-label">Font Size (8-30px)</label>
+
+                                            <input type="number" min="8" max="30" step="1"
+                                                wire:model.lazy="font_size" wire:key="font_size-{{ $font_size }}"
+                                                class="form-control @error('font_size') is-invalid @enderror"
+                                                placeholder="e.g. 16">
+                                            @error('font_size')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+
                                         </div>
                                     </div>
                                 </div>
@@ -155,7 +173,8 @@
                                                         <div class="input-group">
                                                             <input type="color" wire:model="gradient_start"
                                                                 class="form-control form-control-color">
-                                                            <span class="input-group-text">{{ $gradient_start }}</span>
+                                                            <span
+                                                                class="input-group-text">{{ $gradient_start }}</span>
                                                         </div>
                                                     </div>
 
@@ -200,12 +219,12 @@
                                                     <div class="col-12 mt-3">
                                                         <div class="p-2 rounded border"
                                                             style="height:45px;
-                            background: linear-gradient({{ $gradient_angle }}deg,
-                                {{ $gradient_start }} 0%,
-                                @if ($gradient_middle) {{ $gradient_middle }} 50%, @endif
-                                {{ $gradient_end }} 100%);
-                            opacity: {{ $gradient_opacity }};
-                        ">
+                                                                    background: linear-gradient({{ $gradient_angle }}deg,
+                                                                        {{ $gradient_start }} 0%,
+                                                                        @if ($gradient_middle) {{ $gradient_middle }} 50%, @endif
+                                                                        {{ $gradient_end }} 100%);
+                                                                    opacity: {{ $gradient_opacity }};
+                                                                ">
                                                         </div>
                                                         <small class="text-muted d-block mt-1">
                                                             Preview: linear-gradient({{ $gradient_angle }}deg,

@@ -6,7 +6,11 @@ return [
     'SMS_TEMPLATES' => [
         "sample" => 'Please take a quick moment to share your recent experience with QDegrees by clicking {$link}',
         "survey" => 'Greetings from {$client}. We value your trust. Please tell us about your experience with us. Click {$link}',
-        "OTP" => 'Please use this OTP to login (QDegrees): {#var#}'
+        "OTP" => 'Please use this OTP to login (QDegrees): {#var#}',
+        "ccc" => 'Dear Customer, We regret the inconvenience caused during your {#alphanumeric#} experience with QDegrees Services.
+                  Your feedback was shared with the concerned team and corrective action was taken to avoid further recurrence. Thank you for helping us in improving our services.
+                  - QDegrees',
+        "cc3" => 'Dear Customer, We regret the inconvenience caused during your experience with QDegrees Services. Your feedback was shared with the concerned team and corrective action was taken to avoid further recurrence. Thank you for helping us in improving our services. - QDegrees',
     ],
 
     'stateMap' => [
@@ -46,6 +50,32 @@ return [
         'Ladakh' => 'IN-LA',
         'Lakshadweep' => 'IN-LD',
         'Puducherry' => 'IN-PY',
+    ],
+
+    'SMS_VOC' => [
+        "1" => 'Dear Customer, we would appreciate your feedback regarding your recent experience with our service team. Thank you for your time.',
+
+        "2" => 'Dear Customer, your feedback helps us improve. Please share your recent experience with our customer service team.',
+
+        "3" => 'Dear Customer, we value your association with us. Kindly share your experience with our customer support team.',
+
+        "4" => 'Dear Customer, your opinion matters to us. Please let us know about your experience with our sales staff.',
+    ],
+
+    'ticket_status' => [
+        'OPEN' => 'Open',
+        'IN_PROGRESS' => 'In Progress',
+        'CLOSED' => 'Closed',
+    ],
+
+    'ticket_badges' => [
+        'OPEN' => 'badge-progress',
+        'IN_PROGRESS' => 'badge-progress',
+        'CLOSED' => 'badge-resolved',
+    ],
+    'status' => [
+        1 => 'Active',
+        2 => 'Inactive',
     ],
 
 ];

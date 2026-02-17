@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\SMS\SendCustomerCareSms;
 use App\SMS\SendSurvey;
 use App\SMS\ShortUrlConverter;
 use App\SMS\TwoStepVerification;
@@ -88,10 +89,10 @@ class AiController extends Controller
 
     public function testSMS()
     {
-        $SUService = new ShortUrlConverter();
-        $short_link = $SUService->convertUrl('https://www.amazon.in/ASUS-i9-12900H-Gaming-Windows-G533ZXZ-LN116WS/dp/B0B93WJV6Z/ref=sr_1_1_sspa?keywords=asus%2Brog%2Bstrix%2Bg512li%2Bhn180t&qid=1672379482&sr=8-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1#');
-        $sms = new SendSurvey();
-        $response = $sms->clientName('Jitesh')->link($short_link)->template('survey')->to(['7023543843'])->send();
+        $response = (new SendCustomerCareSms())
+            ->to(['7023543843'])
+            ->template('cc3')
+            ->send();
         dd($response);
     }
 }

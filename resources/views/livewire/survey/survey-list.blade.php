@@ -18,8 +18,45 @@
                 <button wire:click="openModal" class="btn orangeBtn">
                     Create Survey
                 </button>
+
+                <button wire:click="openSampleModal" class="btn btn-outline-primary">
+                    Send Sample Survey
+                </button>
             </div>
         </div>
+
+        @if ($showSampleModal)
+            <div class="modal fade show d-block" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Send Sample Survey</h5>
+                            <button type="button" class="btn-close" wire:click="closeSampleModal"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            <input type="text" class="form-control" placeholder="Enter number"
+                                wire:model.defer="sampleNumber">
+
+                            @error('sampleNumber')
+                                <small class="text-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" wire:click="closeSampleModal">
+                                Cancel
+                            </button>
+                            <button class="btn btn-primary" wire:click="sendSampleSurvey">
+                                Submit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-backdrop fade show"></div>
+        @endif
         <div class="survey-card cardBox overflow-visible">
             <div class="survey-table-wrapper overflow-visible">
                 <table class="table align-middle tableDivBox">
@@ -59,7 +96,7 @@
                                                     class="">
                                                     Survey Edit
                                                 </a></li>
-                                            {{-- 
+                                            {{--
                                         <li><a href="{{ route('survey-preview', ['surveyId' => base64_encode($survey->id)]) }}"
                                                 class="" title="Preview">
                                                 Survey Preview
@@ -88,10 +125,11 @@
                                                     class="">Lang</a>
                                             </li>
                                         @endif
-                                        <li><a class="" data-bs-toggle="modal"
-                                                href="#qrModal-{{ $survey->id }}">
-                                                QR Code
-                                            </a></li> --}}
+                                         --}}
+                                            <li><a class="" data-bs-toggle="modal"
+                                                    href="#qrModal-{{ $survey->id }}">
+                                                    QR Code
+                                                </a></li>
                                         </ul>
                                     </div>
                                 </td>

@@ -2,11 +2,12 @@
 
 namespace App\Livewire\Survey;
 
-use App\Models\{OtpVerification, Question, Survey, SurveyQuestionLogic, SurveyQuestionsLanguage};
+use App\Models\{OtpVerification, Question, Survey, SurveyQuestionLogic, SurveyQuestionsLanguage, SurveyThemingSetting};
 use App\SMS\TwoStepVerification;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\{DB, Schema, Storage};
 use Livewire\{Component, WithFileUploads};
+use Illuminate\Support\Str;
 
 class StartSurvey extends Component
 {
@@ -14,6 +15,7 @@ class StartSurvey extends Component
 
     public int $survey_id;
     public $survey;
+    public $selectedScore;
     public $socialSection = false;
     public $hoverRating;
     public $currentQuestions = [];
@@ -29,6 +31,7 @@ class StartSurvey extends Component
     public $infoFieldsData = [];
     protected $listeners = ['setDeviceInfo', 'startSurvey'];
     public $otp;
+    public array $theme = [];
     public $surveyStart = false;
     public $otpTimer = 0; // seconds remaining
     public $otpTimerActive = false;
@@ -132,7 +135,12 @@ class StartSurvey extends Component
     public function mount($surveyId, $surveyResponse)
     {
         $this->survey_id = $surveyId;
-        $this->surveyResponse = $surveyResponse;
+        if (empty($surveyResponse)) {
+            $token = Str::upper(Str::random(9));
+            $this->surveyResponse = $token;
+        } else {
+            $this->surveyResponse = $surveyResponse;
+        }
         $this->selectedLanguage = session('locale', 'en');
         $this->loadQuestions();
     }
@@ -156,10 +164,9 @@ class StartSurvey extends Component
             ->where('tokken', $this->surveyResponse)
             ->update(['is_click' => 1]);
 
-        $this->survey = Survey::with('languages', 'otherConfig')
+        $this->survey = Survey::with('languages', 'surveyBehaviour', 'surveyTheme')
             ->where('is_published', '1')
             ->find($this->survey_id);
-
         if (!$this->survey) {
             return redirect()->route('error-page');
         }
@@ -276,6 +283,8 @@ class StartSurvey extends Component
     protected function addQuestionDefaults($questionData)
     {
         switch ($questionData['type']) {
+            case 'ces':
+            case 'csat':
             case 'radio':
             case 'nps':
             case 'text':
@@ -299,7 +308,6 @@ class StartSurvey extends Component
 
     public function nextQuestion($answer = null)
     {
-        // dd($answer);
         if ($this->completed) return;
 
         $currentQuestion = $this->currentQuestions[$this->currentQuestionIndex];
@@ -309,6 +317,11 @@ class StartSurvey extends Component
         }
         // Store the answer
         $this->storeAnswer($currentQuestion, $answer);
+
+        // 🔥 AUTOSAVE HERE
+        $this->saveSingleAnswer(
+            $this->currentQuestions[$this->currentQuestionIndex]
+        );
 
         // Handle question jumping logic
         $jumped = $this->handleQuestionJump($currentQuestion, $answer);
@@ -340,6 +353,8 @@ class StartSurvey extends Component
     protected function storeAnswer($question, $answer)
     {
         switch ($question['type']) {
+            case 'ces':
+            case 'csat':
             case 'nps':
             case 'radio':
             case 'rating':
@@ -353,8 +368,6 @@ class StartSurvey extends Component
 
     protected function handleQuestionJump($question, $answer)
     {
-        // dd($answer);
-
         if ($question['type'] === 'nps') {
             if ($answer > 8) {
                 $this->socialSection = true;
@@ -422,46 +435,69 @@ class StartSurvey extends Component
 
         if ($this->currentQuestionIndex >= count($this->currentQuestions)) {
             $this->completed = true;
-            $this->saveResponses();
+            // $this->saveResponses();
         }
     }
 
-    protected function saveResponses()
+    protected function saveSingleAnswer($question)
     {
-        // Map userInfo values with their corresponding field labels
-        $infoFields = [];
-        foreach ($this->infoFieldsData as $index => $field) {
-            $label = $field->label ?? "field_$index";
-            $infoFields[$label] = $this->userInfo[$index] ?? null;
-        }
-
-        $data = [
-            'survey_id' => $this->survey['id'],
+        $value = $this->formatResponseValue($question);
+        $baseData = [
+            'survey_id'       => $this->survey_id,
             'survey_response' => $this->surveyResponse,
-            'lang_code' => $this->selectedLanguage,
-            'device_id' => $this->device_id,
-            'device_info' => $this->device_info,
-            'info_fields' => json_encode($infoFields),
-            'created_at' => now(),
-            'updated_at' => now(),
         ];
 
-        foreach ($this->currentQuestions as $question) {
-            $data[$question['slug']] = $this->formatResponseValue($question);
-        }
+        $updateData = [
+            $question['slug'] => $value,
+            'lang_code'       => $this->selectedLanguage,
+            'device_id'       => $this->device_id,
+            'device_info'     => $this->device_info,
+            'updated_at'      => now(),
+        ];
 
-        DB::table("survey_responses_{$this->survey['id']}")->insert($data);
+        $insertData = array_merge($updateData, [
+            'created_at' => now(),
+        ]);
+        DB::table("survey_responses_{$this->survey_id}")
+            ->updateOrInsert($baseData, $insertData);
     }
+
+
+    // protected function saveResponses()
+    // {
+    //     // Map userInfo values with their corresponding field labels
+    //     $infoFields = [];
+    //     foreach ($this->infoFieldsData as $index => $field) {
+    //         $label = $field->label ?? "field_$index";
+    //         $infoFields[$label] = $this->userInfo[$index] ?? null;
+    //     }
+
+    //     $data = [
+    //         'survey_id' => $this->survey['id'],
+    //         'survey_response' => $this->surveyResponse,
+    //         'lang_code' => $this->selectedLanguage,
+    //         'device_id' => $this->device_id,
+    //         'device_info' => $this->device_info,
+    //         'info_fields' => json_encode($infoFields),
+    //         'created_at' => now(),
+    //         'updated_at' => now(),
+    //     ];
+
+    //     foreach ($this->currentQuestions as $question) {
+    //         $data[$question['slug']] = $this->formatResponseValue($question);
+    //     }
+
+    //     DB::table("survey_responses_{$this->survey['id']}")->insert($data);
+    // }
 
 
     protected function formatResponseValue($question)
     {
-        // dd($question);
         return match ($question['type']) {
             'datetime' => $question['timedate_copy'] ?? null,
             'file' => $this->handleFileUpload($question),
             'mcq', 'matrix' => isset($question['selected']) ? json_encode($question['selected']) : null,
-            'radio', 'nps', 'rating', 'text' => $question['answer'] ?? null,
+            'radio', 'nps', 'rating', 'ces', 'csat', 'text' => $question['answer'] ?? null,
             default => null,
         };
     }

@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class ClientSettingsController extends Controller
+class ActionPlanningController extends Controller
 {
     public function index()
     {
@@ -14,9 +14,10 @@ class ClientSettingsController extends Controller
     {
         return view('client.ticket');
     }
-    public function ticketOverview()
+    public function ticketOverview($id)
     {
-        return view('client.ticket-overview');
+        $id = base64_decode($id);
+        return view('client.ticket-overview', compact('id'));
     }
     public function alertTemplate()
     {

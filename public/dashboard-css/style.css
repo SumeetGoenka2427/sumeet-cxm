@@ -224,7 +224,11 @@ fieldset.btn-primary:disabled {
 }
 
 
-
+.dedupe-checkbox {
+    width: 1rem !important;
+    height: 1rem !important;
+    margin-top: 0 !important;
+}
 
 .cardsidebar .sideBarMenu {
     box-shadow: 0 7px 14px 0 rgba(65, 69, 88, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
@@ -1426,6 +1430,15 @@ input:checked+label.toggleSwitch:after {
     color: #fff !important;
     min-width: 90px;
     background: #f47321 !important;
+    border-radius: 4px;
+    border: none;
+    font-size: 13px;
+    padding: 10px 15px;
+    text-align: center;
+}
+.newChat {
+    color: #fff !important;
+    min-width: 90px;
     border-radius: 4px;
     border: none;
     font-size: 13px;

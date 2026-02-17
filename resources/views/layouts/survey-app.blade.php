@@ -18,7 +18,7 @@
 
     <!-- Font Awesome Icons CDN -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css"
         rel="stylesheet">
     <link href="{{ asset('quill/quill.snow.css') }}" rel="stylesheet">
@@ -53,7 +53,7 @@
     @livewireChartsScripts
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-   
+
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/livewire/sortable@v1.x.x/dist/livewire-sortable.js"></script>
     <!-- Bootstrap 5 JS -->
@@ -64,6 +64,13 @@
 
     <script src="{{ asset('quill/quill.min.js') }}"></script>
     <script src="{{ asset('js/main.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default'
+        });
+    </script>
 
 
     <!-- Before closing body tag -->
@@ -101,13 +108,18 @@
             const sidebarToggle = document.getElementById("sidebarToggle");
             const bodyEl = document.body;
 
+            const themes = ["invertedsidebar", "transparentside", "cardsidebar", "vibrantsidebar"];
+
+            // 🔹 Set default theme
+            themes.forEach(t => bodyEl.classList.remove(t));
+            bodyEl.classList.add("invertedsidebar");
+
+
             if (sidebarToggle) {
                 sidebarToggle.addEventListener("click", function() {
                     bodyEl.classList.toggle("siderbar-open");
                 });
             }
-
-            const themes = ["transparentside", "cardsidebar", "vibrantsidebar", "invertedsidebar"];
 
             themes.forEach(themeId => {
                 const btn = document.getElementById(themeId);
@@ -122,6 +134,7 @@
 
         });
     </script>
+
     <script>
         $(document).ready(function() {
             $(".js-select2").select2({

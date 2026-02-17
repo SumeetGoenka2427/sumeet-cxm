@@ -41,10 +41,12 @@ class AddLogic extends Component
     public $selectedAllLogicQuestion = null;
     public $selectAllRequired = null;
     public $selectedQuestionText = null;
+    public $addAllResetTime = null;
 
     public function mount($surveyId)
     {
         $this->surveyId = $surveyId;
+        $this->addAllResetTime = time();
 
         $this->questions = Question::where('survey_id', $surveyId)
             ->whereIn('type', ['nps', 'radio', 'csat', 'ces', 'rating', 'mcq'])
@@ -110,13 +112,24 @@ class AddLogic extends Component
             ->where('question_id', $this->currentQuestion->id)
             ->where('trigger_option', $triggerOption)
             ->first();
-
+        // dd($this->selectedQuestionType);
         // UI must always open when CLICK any option
-        $this->logicQuestion = true;
-        $this->logicTerminateQuestion = true;
-        $this->terminateSurvey = true;
-        $this->closeSkip = false;
-
+        if (!empty($this->selectedRatingGroups)) {
+            $this->logicQuestion = true;
+            $this->logicTerminateQuestion = true;
+            $this->terminateSurvey = true;
+            $this->closeSkip = false;
+        } elseif ($this->selectedQuestionType == 'nps') {
+            $this->logicQuestion = true;
+            $this->logicTerminateQuestion = true;
+            $this->terminateSurvey = true;
+            $this->closeSkip = false;
+        } else {
+            $this->logicQuestion = false;
+            $this->logicTerminateQuestion = false;
+            $this->terminateSurvey = false;
+            $this->closeSkip = true;
+        }
         if ($logic) {
             // Prefill values
             $this->terminate = $logic->terminate ? 'on' : 'off';
@@ -176,8 +189,7 @@ class AddLogic extends Component
     public function selectNpsOptionAndLoadLogic($optionText, $type)
     {
 
-        $this->resetAddAllState();
-
+        // $this->resetAddAllState();
         $this->selectedOptionId = null;
         $this->selectedOptionText = $optionText;
         $this->selectedQuestionType = $type;
@@ -187,16 +199,10 @@ class AddLogic extends Component
     }
     public function selectRatingGroup($values, $label, $type)
     {
-        if (in_array($label, $this->selectedRatingGroups)) {
-            $this->selectedRatingGroups = array_diff($this->selectedRatingGroups, [$label]);
-        } else {
-            $this->selectedRatingGroups[] = $label;
-        }
-
         $this->selectedOptionText = $label;
         $this->currentQuestion->type = $type;
 
-        $this->resetAddAllState();
+        // $this->resetAddAllState();
         $this->loadOptionLogic($label);
     }
 
@@ -273,77 +279,85 @@ class AddLogic extends Component
 
     public function submitAddAllLogic()
     {
-        if (!$this->selectedAllLogicQuestion || $this->selectAllRequired === null) {
-            $this->js("toastr.warning('Please select a logic question and required field.')");
+        try {
+            if (!$this->selectedAllLogicQuestion || $this->selectAllRequired == null) {
+                $this->js("toastr.warning('Please select a logic question and required field.')");
+                return;
+            }
+
+            $triggerOptions = [];
+
+            switch ($this->currentQuestion->type) {
+                case 'radio':
+                case 'mcq':
+                    if ($this->options && $this->options->isNotEmpty()) {
+                        foreach ($this->options as $opt) {
+                            $triggerOptions[] = ['value' => $opt->id, 'label' => $opt->option];
+                        }
+                    }
+                    break;
+
+                case 'nps':
+                    $triggerOptions = [
+                        ['value' => 'Promoter(9-10)', 'label' => 'Promoter (9-10)'],
+                        ['value' => 'Passive(7-8)', 'label' => 'Passive (7-8)'],
+                        ['value' => 'Detractor(0-6)', 'label' => 'Detractor (0-6)'],
+                    ];
+                    break;
+
+                case 'csat':
+                case 'ces':
+                case 'rating':
+                    $scale = (int)($this->currentQuestion->scale ?? 5);
+                    for ($i = 1; $i <= $scale; $i++) {
+                        $triggerOptions[] = ['value' => (string)$i, 'label' => "Rating {$i}"];
+                    }
+                    break;
+            }
+
+            $createdCount = 0;
+            $skippedCount = 0;
+            foreach ($triggerOptions as $triggerOption) {
+                $exists = SurveyQuestionLogic::where('survey_id', $this->surveyId)
+                    ->where('question_id', $this->currentQuestion->id)
+                    ->where('trigger_option', $triggerOption['value'])
+                    ->where('next_question_id', $this->selectedAllLogicQuestion)
+                    ->first();
+
+                if (!$exists) {
+                    SurveyQuestionLogic::create([
+                        'survey_id' => $this->surveyId,
+                        'question_id' => $this->currentQuestion->id,
+                        'trigger_option' => $triggerOption['value'],
+                        'next_question_id' => $this->selectedAllLogicQuestion,
+                        'is_required' => $this->selectAllRequired,
+                    ]);
+                    $createdCount++;
+                } else {
+                    $skippedCount++;
+                }
+            }
+
+            if ($createdCount > 0)
+                $this->js("toastr.success('Logic added for {$createdCount} options successfully.')");
+
+            if ($skippedCount > 0)
+                $this->js("toastr.info('{$skippedCount} options already had logic and were skipped.')");
+
+            $this->loadTable();
+            $this->resetAddAllState();
+        } catch (\Exception $e) {
+            $this->js("toastr.error('Something went wrong')");
             return;
         }
-
-        $triggerOptions = [];
-
-        switch ($this->currentQuestion->type) {
-            case 'radio':
-            case 'mcq':
-                if ($this->options && $this->options->isNotEmpty()) {
-                    foreach ($this->options as $opt) {
-                        $triggerOptions[] = ['value' => $opt->id, 'label' => $opt->option];
-                    }
-                }
-                break;
-
-            case 'nps':
-                $triggerOptions = [
-                    ['value' => 'Promoter(9-10)', 'label' => 'Promoter (9-10)'],
-                    ['value' => 'Passive(7-8)', 'label' => 'Passive (7-8)'],
-                    ['value' => 'Detractor(0-6)', 'label' => 'Detractor (0-6)'],
-                ];
-                break;
-
-            case 'csat':
-            case 'ces':
-            case 'rating':
-                $scale = (int)($this->currentQuestion->scale ?? 5);
-                for ($i = 1; $i <= $scale; $i++) {
-                    $triggerOptions[] = ['value' => (string)$i, 'label' => "Rating {$i}"];
-                }
-                break;
-        }
-
-        $createdCount = 0;
-        $skippedCount = 0;
-
-        foreach ($triggerOptions as $triggerOption) {
-            $exists = SurveyQuestionLogic::where('survey_id', $this->surveyId)
-                ->where('question_id', $this->currentQuestion->id)
-                ->where('trigger_option', $triggerOption['value'])
-                ->where('next_question_id', $this->selectedAllLogicQuestion)
-                ->first();
-
-            if (!$exists) {
-                SurveyQuestionLogic::create([
-                    'survey_id' => $this->surveyId,
-                    'question_id' => $this->currentQuestion->id,
-                    'trigger_option' => $triggerOption['value'],
-                    'next_question_id' => $this->selectedAllLogicQuestion,
-                    'is_required' => $this->selectAllRequired,
-                ]);
-                $createdCount++;
-            } else {
-                $skippedCount++;
-            }
-        }
-
-        if ($createdCount > 0)
-            $this->js("toastr.success('Logic added for {$createdCount} options successfully.')");
-
-        if ($skippedCount > 0)
-            $this->js("toastr.info('{$skippedCount} options already had logic and were skipped.')");
-
-        $this->loadTable();
-        $this->resetAddAllState();
     }
     public function disableSkip()
     {
-        $this->closeSkip = true;
+        if ($this->closeSkip) {
+            $this->closeSkip = false;
+        } else {
+            $this->closeSkip = true;
+        }
     }
     public function disableTerminate()
     {
@@ -386,9 +400,9 @@ class AddLogic extends Component
 
         // 🚫 DO NOT RESET THESE THREE FLAGS ANYMORE
         // $this->logicQuestion = false;
-        // $this->logicTerminateQuestion = false;
-        // $this->terminateSurvey = false;
-
+        $this->logicTerminateQuestion = false;
+        $this->terminateSurvey = false;
+        $this->selectedRatingGroups = [];
         $this->selectedAllLogicQuestion = null;
         $this->selectAllRequired = null;
     }

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Builder;
+
 class Survey extends Model
 {
     use HasFactory;
@@ -30,7 +31,14 @@ class Survey extends Model
     {
         return $this->hasOne(OtherConfig::class, 'survey_id');
     }
-
+    public function surveyBehaviour()
+    {
+        return $this->hasOne(SurveyBehaviorSetting::class, 'survey_id');
+    }
+    public function surveyTheme()
+    {
+        return $this->hasOne(SurveyThemingSetting::class, 'survey_id');
+    }
 
     public function languages()
     {

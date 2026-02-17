@@ -164,10 +164,9 @@ class CreateSurvey extends Component
             })->toArray();
     }
     #[On('add-question')]
-    public function addQuestionFromSidebar($data)
+    public function addQuestionFromSidebar($type, $index = 0)
     {
-        // dd($data);
-        $this->addQuestion($data, null);
+        $this->addQuestion($type, null, $index);
     }
 
     public function updateSurveyStyles($data)
@@ -184,7 +183,7 @@ class CreateSurvey extends Component
         $this->js("toastr.info('Question order updated!')");
     }
 
-    public function addQuestion($type, $page = null)
+    public function addQuestion($type, $page = null, $index)
     {
         $question = [
             'id' => null,
@@ -237,7 +236,7 @@ class CreateSurvey extends Component
             $question['score'] = 1;
         }
 
-        $this->questions[] = $question;
+        array_splice($this->questions, $index + 1, 0, [$question]);
     }
 
     public function handleQuestionDrop(string $type)
@@ -249,7 +248,7 @@ class CreateSurvey extends Component
             'id' => $this->pages[0]['id'] ?? null,
             'page_number' => $this->pages[0]['page_number'] ?? 1,
         ];
-        $this->addQuestion($type, $page);
+        $this->addQuestion($type, $page, null);
     }
 
 
@@ -505,20 +504,25 @@ class CreateSurvey extends Component
             foreach ($this->questions as $q) {
                 $sort_order++;
 
-                $question = Question::updateOrCreate(
-                    ['id' => $q['id'] ?? null],
-                    [
-                        'survey_id' => $this->surveyId,
-                        'type' => $q['type'],
-                        'sort_order' => $sort_order,
-                        'question' => $q['question_text'],
-                        'scale' => $q['rating_scale'] ?? null,
-                        'design' => $q['rating_design'] ?? null,
-                        'slug' => $q['slug'] ?? Str::uuid(),
-                        'survey_page_id' => $q['survey_page_id'] ?? null,
-                        'page_number'    => $q['page_number'] ?? null,
-                    ]
-                );
+                $question = Question::firstOrNew([
+                    'id' => $q['id'] ?? null,
+                ]);
+
+                // Set slug ONLY if creating
+                if (!$question->exists) {
+                    $question->slug = $q['slug'] ?? Str::uuid();
+                }
+
+                $question->survey_id      = $this->surveyId;
+                $question->type           = $q['type'];
+                $question->sort_order     = $sort_order;
+                $question->question       = $q['question_text'];
+                $question->scale          = $q['rating_scale'] ?? null;
+                $question->design         = $q['rating_design'] ?? null;
+                $question->survey_page_id = $q['survey_page_id'] ?? null;
+                $question->page_number    = $q['page_number'] ?? null;
+
+                $question->save();
 
                 // Handle MCQ/Radio options
                 if (in_array($q['type'], ['mcq', 'radio'])) {

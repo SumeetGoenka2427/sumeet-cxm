@@ -23,7 +23,7 @@
                                     <div class="queryOut">
                                         <div class="d-flex align-items-center gap-2 justify-content-end w-100">
                                             <div class="queryTxt">
-                                                <h4>📘 {{ $typeOfSurvey }}</h4>
+                                                <h4>{{ $typeOfSurvey }}</h4>
                                             </div>
                                             <div class="profile">
                                                 <img src="{{ asset('ai-images/user-1.png') }}" alt="">
@@ -127,18 +127,6 @@
                                                         </div>
                                                     @endif
                                                 </div>
-                                                @if (!empty($activeIndex))
-                                                    <div class="queryIn ">
-                                                        <div class="profile">
-                                                            <img src="{{ asset('ai-images/cxm.png') }}" alt="">
-                                                        </div>
-                                                        <div>
-                                                            <div class="queryTxt mb-2">
-                                                                <p> {{ $chatFlag }}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                @endif
                                             @endif
                                         @endforeach
                                     </div>
@@ -160,19 +148,53 @@
                     </div>
                 </div>
                 <div class="entertxt">
-                    <div class="position-relative">
-                        <input type="text" id="userTypedInput"  class="form-control"
+                    <div class="position-relative d-flex align-items-center gap-2">
+                        <input type="text" id="userTypedInput" class="form-control"
                             placeholder="Ask me anything..." />
+
 
 
                         <button type="button" class="sendBtn orangeBtn" onclick="sendTypedMessage()">
                             Send <img src="{{ asset('ai-images/send-white-icon.svg') }}" alt="" width="16">
                         </button>
                     </div>
+                    @if ($chatOn)
+                        <button type="button" class="btn btn-secondary text-nowrap newChat" onclick="startNewChat()"
+                            title="Start a new chat">
+                            New chat
+                        </button>
+                    @endif
+
                 </div>
+
             </div>
         </div>
     </div>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notiflix/dist/notiflix-3.2.7.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notiflix/dist/notiflix-3.2.7.min.js"></script>
+
+    <script>
+        Notiflix.Confirm.init({
+            titleColor: '#f47321',
+            okButtonBackground: '#f47321',
+            okButtonColor: '#f8f8f8',
+            okButtonFontSize: '15px'
+        });
+
+        function startNewChat() {
+            Notiflix.Confirm.show(
+                'Start a new chat?',
+                'This will clear the current conversation.',
+                'Yes, start fresh',
+                'Cancel',
+                function() {
+                    Livewire.dispatch('resetSurveyAiChat');
+                    const input = document.getElementById('userTypedInput');
+                    if (input) input.value = '';
+                }
+            );
+        }
+    </script>
     <script>
         function sendTypedMessage() {
             const input = document.getElementById('userTypedInput');
@@ -406,5 +428,6 @@
             log("Auto-scroll debug helper initialized. Call window.__performAutoScroll() to force run.");
         })();
     </script>
+
 
 </div>

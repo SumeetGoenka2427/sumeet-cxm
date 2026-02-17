@@ -5,216 +5,446 @@
         <div class="row px-md-2">
             <div class="col-md-8 px-md-2">
                 <div class="cardBox mb-3">
-                    <div class="d-flex align-items-center justify-content-between mb-4">
-                        <h5 class="fs-6 mb-0">Ticket Overview</h5>
-                        <div class="d-flex align-items-center gap-2 ticketBtn">
-                            <input type="file" id="attachFile" class="d-none">
-                            <label for="attachFile" class="btn btn-outline-secondary"><i class="fas fa-paperclip"></i>
-                                Attach Files</label>
-                            <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal"
-                                data-bs-target="#assignModalBox"><i class="fas fa-user-plus"></i>
-                                Assign ⌘A</button>
-                            <button type="button" class="btn btn-outline-danger"><i class="fas fa-times-circle"></i>
-                                Close Ticket</button>
+                    <div class="mb-4">
+
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h5 class="fs-6 mb-0">Ticket Overview</h5>
+                            <a href="{{ route('ticket-index') }}" class="btn btn-secondary py-2">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+
+
                         </div>
+
+                        <div class="d-flex align-items-center gap-2 ticketBtn">
+
+
+                            @if (!in_array($vocTracker->action_status, ['OPEN', 'IN_PROGRESS']))
+                                <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal"
+                                    data-bs-target="#assignModalBox">
+                                    Assign
+                                </button>
+                            @endif
+
+                            @if (in_array($vocTracker->action_status, ['OPEN', 'IN_PROGRESS']))
+                                <button type="button" class="btn btn-outline-danger" wire:click="closeTicket">
+                                    Close Ticket
+                                </button>
+                            @endif
+                            @if ($vocTracker->action_level == 'WARNING')
+                                <a class="btn btn-outline-primary"
+                                    href="{{ url('/warning-pdf/' . $vocTracker->employees->emp_id) }}" target="_blank">
+                                    View Warning PDF
+                                </a>
+                            @endif
+
+
+                        </div>
+
                     </div>
+
                     <div class="row g-4">
                         <div class="col-md-4">
                             <div class="label-small mb-1">ASSIGNED TO</div>
                             <div class="d-flex align-items-center gap-2 select-box">
-                                <div class="agent-avatar">A</div>
-                                <strong>Alex Thompson</strong>
+                                <div class="agent-avatar">
+                                    {{ strtoupper(substr(trim($vocTracker->assigned_to ?? 'U'), 0, 1)) }}
+                                </div>
+                                <strong>{{ $vocTracker->assigned_to ?? 'Unassigned' }}</strong>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="label-small mb-1">STATUS</div>
                             <div
                                 class="d-flex align-items-center justify-content-center select-box badge-progress gap-2">
-                                ● <strong>In Progress</strong>
+                                <strong>{{ $vocTracker->action_status ?? '-' }}</strong>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="label-small mb-1">SURVEY TYPE</div>
                             <div
                                 class="d-flex align-items-center justify-content-center select-box badge-soft-primary gap-2">
-                                ⭐ <strong>CSAT Survey</strong>
+                                <strong>NPS</strong>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="label-small mb-2">CATEGORY</div>
                             <div class="d-flex gap-2 flex-wrap">
-                                <span class="badge badge-soft-primary px-3 py-2 rounded-pill">Product Issue</span>
-                                <span class="badge badge-soft-purple px-3 py-2 rounded-pill">Billing</span>
+                                <span
+                                    class="badge badge-soft-primary px-3 py-2 rounded-pill">{{ $vocTracker->category ?? 'Uncategorized' }}</span>
+                                {{-- <span class="badge badge-soft-purple px-3 py-2 rounded-pill">Billing</span> --}}
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div class="label-small mb-1">LINE OF BUSINESS</div>
+                            <div class="label-small mb-1">Instance Count</div>
                             <div class="d-flex align-items-center justify-content-center select-box gap-2">
-                                🏢 <strong>Enterprise Sales</strong>
+                                <strong>{{ $vocTracker->instance_count ?? '-' }}</strong>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="label-small mb-1">PRIORITY</div>
                             <div class="badge-urgent d-flex align-items-center justify-content-center select-box gap-2">
-                                ❗ <strong>High</strong>
+                                <strong>{{ $vocTracker->vocAlerts->priority_level ?? '-' }}</strong>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="cardBox mb-3">
+
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <h5 class="fs-6 mb-0">Conversations</h5>
-                        <button type="button" data-bs-toggle="modal" data-bs-target="#replyModalBox"
-                            class="btn orangeBtn py-2"><i class="fas fa-reply"></i> Reply</button>
+                        <button type="button" class="btn orangeBtn mt-3" data-bs-toggle="modal"
+                            data-bs-target="#replyModalBox" wire:click="prepareReply">
+                            <i class="fas fa-paper-plane"></i> Add Note
+                        </button>
                     </div>
-                    <div class="chat-wrapper">
-                        <div class="chat-item">
-                            <div class="avatarImage user">S</div>
-                            <div class="bubbleBox user">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <div>
-                                        <strong class="fw-semibold text-black">Sarah Mitchell</strong>
-                                        <span class="tagDiv customer ms-2">CUSTOMER</span>
-                                    </div>
-                                    <div class="timeDiv">2 hours ago</div>
-                                </div>
-                                <p class="mb-0">
-                                    I've been experiencing issues with the billing system. My last three invoices show
-                                    incorrect amounts, and I need this resolved urgently before the end of the quarter.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="chat-item">
-                            <div class="avatarImage system"><i class="fa-solid fa-robot"></i></div>
-                            <div class="bubbleBox">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <div>
-                                        <strong class="fw-semibold text-black">System</strong>
-                                        <span class="tagDiv system ms-2">AUTOMATED</span>
-                                    </div>
-                                    <div class="timeDiv">30 minutes ago</div>
-                                </div>
-                                <p class="mb-0 fst-italic">
-                                    System assigned ticket to Sam Anderson
 
-                                </p>
-                            </div>
-                        </div>
-                        <div class="chat-item">
-                            <div class="avatarImage agent">A</div>
-                            <div class="bubbleBox agent">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <div>
-                                        <strong class="fw-semibold text-black">Alex Thompson</strong>
-                                        <span class="tagDiv agent ms-2">AGENT</span>
+                    <div class="chat-wrapper position-relative">
+
+                        @php
+                            $conversations = $vocTracker->conversations
+                                ->where('is_internal', 0)
+                                ->sortByDesc('created_at');
+
+                            $displayed = $showAllConversations ? $conversations : $conversations->take(5);
+                        @endphp
+
+
+                        {{-- Loader (ONLY for Read More) --}}
+
+
+
+                        @forelse($displayed as $conversation)
+                            @php
+                                $type = strtolower($conversation->sender_type);
+                                $isSystem = $conversation->sender_type === 'SYSTEM';
+                            @endphp
+
+                            <div class="chat-item">
+
+                                {{-- Avatar --}}
+                                @if ($isSystem)
+                                    <div class="avatarImage system">
+                                        <i class="fa-solid fa-robot"></i>
                                     </div>
-                                    <div class="timeDiv">1 hour ago</div>
+                                @else
+                                    <div class="avatarImage {{ $type }}">
+                                        {{ strtoupper(substr(trim($conversation->sender_name ?? 'U'), 0, 1)) }}
+                                    </div>
+                                @endif
+
+                                {{-- Bubble --}}
+                                <div class="bubbleBox {{ $type }}">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <div>
+                                            <strong class="fw-semibold text-black">
+                                                {{ $conversation->sender_name ?? 'System' }}
+                                            </strong>
+
+                                            <span class="tagDiv {{ $type }} ms-2">
+                                                {{ $conversation->sender_type }}
+                                            </span>
+                                        </div>
+
+                                        <div class="timeDiv">
+                                            {{ \Carbon\Carbon::parse($conversation->created_at)->diffForHumans() }}
+                                        </div>
+                                    </div>
+
+                                    <p class="mb-0 {{ $isSystem ? 'fst-italic' : '' }}">
+                                        {{ $conversation->message }}
+                                    </p>
+                                    @if ($conversation->attachment_path)
+                                        @php
+                                            $files = json_decode($conversation->attachment_path, true);
+                                        @endphp
+
+                                        @if (is_array($files))
+                                            <div class="mt-2 d-flex flex-column gap-1">
+
+                                                @foreach ($files as $file)
+                                                    @php
+                                                        $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+                                                    @endphp
+
+                                                    @if (in_array($extension, ['jpg', 'jpeg', 'png']))
+                                                        <img src="{{ asset('storage/' . $file) }}"
+                                                            class="img-fluid rounded cursor-pointer"
+                                                            style="max-width:150px; cursor:pointer;"
+                                                            onclick="showPreview('{{ asset('storage/' . $file) }}')">
+                                                    @elseif (in_array($extension, ['mp3', 'wav']))
+                                                        <audio controls style="max-width:250px;">
+                                                            <source src="{{ asset('storage/' . $file) }}">
+                                                        </audio>
+                                                    @elseif (in_array($extension, ['mp4']))
+                                                        <video controls
+                                                            style="width:250px; height:150px; object-fit:cover; border-radius:8px;">
+                                                            <source src="{{ asset('storage/' . $file) }}">
+                                                        </video>
+                                                    @else
+                                                        <a href="{{ asset('storage/' . $file) }}" target="_blank">
+                                                            📎 {{ basename($file) }}
+                                                        </a>
+                                                    @endif
+                                                @endforeach
+
+                                            </div>
+                                        @endif
+                                    @endif
+
                                 </div>
-                                <p class="mb-0">
-                                    Thank you for reaching out, Sarah. I've reviewed your account and I can see the
-                                    discrepancies you mentioned. I'm escalating this to our billing team right away. You
-                                    should
-                                    receive a corrected invoice within 24 hours.
-                                </p>
+
                             </div>
+
+                        @empty
+                            <div class="text-center text-muted py-4">
+                                No conversations yet.
+                            </div>
+                        @endforelse
+
+                        <div wire:loading.flex wire:target="showAllChats"
+                            class="justify-content-center align-items-center py-4">
+
+                            <div class="spinner-border text-warning" role="status"></div>
                         </div>
+                        {{-- Read More Button --}}
+                        @if (!$showAllConversations && $conversations->count() > 5)
+                            <div class="text-center mt-3">
+                                <button class="btn btn-outline-secondary btn-sm" wire:click="showAllChats"
+                                    wire:loading.attr="disabled" wire:target="showAllChats">
+                                    Read More
+                                </button>
+                            </div>
+                        @endif
 
                     </div>
+
                 </div>
+
+
             </div>
             <div class="col-md-4 px-md-2">
                 <div class="cardBox mb-3">
-                    <h5 class="fs-6 mb-3">Customer Id</h5>
+                    <h5 class="fs-6 mb-3">Customer Details</h5>
+
                     <div class="d-flex align-items-center gap-2 mb-3">
-                        <div class=""><img class="agent-avatar rounded-pill"
-                                src="{{ asset('dashboard-img/profile.png') }}" alt=""></div>
-                        <div class="fs-7 fw-semibold text-black">#223345</div>
-                    </div>
-                    <div class="infoParent">
-                        <div class="d-flex align-items-center gap-2 mb-2">
-                            <div class="iconBox">✉️</div>
-                            <a href="mailto:sarah.mitchell@company.com" class="emailTxt">sarah.mitchell@company.com</a>
+                        <div class="fs-7 fw-semibold text-black">
+                            {{ $vocTracker->vocAlerts?->customer?->cust_acc_no ? '#' . $vocTracker->vocAlerts->customer->cust_acc_no : '-' }}
                         </div>
                     </div>
+
+                    <div class="infoParent">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="fw-semibold">Contact Number:</span>
+
+                            @php
+                                $phone = $vocTracker->vocAlerts?->customer?->phone;
+                            @endphp
+
+                            <span class="text-black">
+                                {{ $phone ?? '-' }}
+                            </span>
+                        </div>
+                    </div>
+
                 </div>
+
+                <div class="cardBox mb-3">
+                    <h5 class="fs-6 mb-3">FeedBack</h5>
+
+                    <div class="d-flex align-items-start gap-2 mb-3">
+                        <div class="fs-7 fw-semibold text-black">
+                            {{ $vocTracker->vocAlerts?->translated_lang ?? ($vocTracker->vocAlerts?->customer_verbatim ?? '-') }}
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+
+                        @if ($vocTracker->vocAlerts?->sentiment)
+                            <span class="badge px-3 py-2 border border-warning text-warning bg-transparent">
+                                Sentiment: {{ ucfirst($vocTracker->vocAlerts->sentiment) }}
+                            </span>
+                        @endif
+
+                        @if ($vocTracker->vocAlerts?->emotions)
+                            <span class="badge px-3 py-2 border border-warning text-warning bg-transparent">
+                                Emotion: {{ $vocTracker->vocAlerts->emotions }}
+                            </span>
+                        @endif
+
+                    </div>
+                </div>
+
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 mb-3">Agent Details</h5>
 
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        <div class=""><img class="agent-avatar rounded-pill"
-                                src="{{ asset('dashboard-img/profile.png') }}" alt=""></div>
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+
                         <div>
-                            <div class="fs-7 fw-semibold text-black">Alex Thompson</div>
-                            <div class="fs-8">Senior Support Agent</div>
+                            <div class="fs-6 fw-semibold text-black">
+                                {{ $vocTracker->employees->emp_name ?? '-' }}
+                            </div>
+                            <div class="fs-8">
+                                {{ $vocTracker->employees->emp_id ?? '-' }}
+                            </div>
                         </div>
+
+                        {{-- <div class="text-end">
+                            <div class="fs-8 text-muted">Instance</div>
+                            <div class="fs-5 fw-bold">
+                                {{ $vocTracker->instance_count ?? 0 }}
+                            </div>
+                        </div> --}}
+
                     </div>
 
-                    <div class="infoParent">
+
+                    {{-- <div class="infoParent">
                         <div class="d-flex align-items-center gap-2 mb-2">
                             <div class="iconBox">✉️</div>
-                            <a href="mailto:alex.t@support.com" class="emailTxt">alex.t@support.com</a>
+                            <a href="mailto:{{ $vocTracker->employees->email ?? '-' }}"
+                                class="emailTxt">{{ $vocTracker->employees->email ?? '-' }}</a>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 mb-3">Ticket Metadata</h5>
 
                     <div class="d-flex align-items-center justify-content-between gap-2 mb-2 fs-8">
                         <div class="label">Created</div>
-                        <div class="value text-black">Jan 15, 2024 09:23 AM</div>
+                        <div class="value text-black">
+                            {{ $vocTracker->created_at?->format('M d, Y h:i A') ?? '-' }}
+                        </div>
                     </div>
-
 
                     <div class="d-flex align-items-center justify-content-between gap-2 mb-2 fs-8">
                         <div class="label">Last Updated</div>
-                        <div class="value text-black">2 hours ago</div>
+                        <div class="value text-black">
+                            {{ $vocTracker->updated_at?->diffForHumans() ?? '-' }}
+                        </div>
                     </div>
 
-
-                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2 fs-8">
+                    {{-- <div class="d-flex align-items-center justify-content-between gap-2 mb-2 fs-8">
                         <div class="label">SLA Deadline</div>
-                        <div class="text-orange warning text-black">22 hours remaining</div>
-                    </div>
-
+                        <div class="value text-black">
+                            @if ($vocTracker->sla_deadline)
+                                {{ now()->lt($vocTracker->sla_deadline)
+                                    ? now()->diffForHumans($vocTracker->sla_deadline, true) . ' remaining'
+                                    : 'Expired' }}
+                            @else
+                                -
+                            @endif
+                        </div>
+                    </div> --}}
 
                     <div class="d-flex align-items-center justify-content-between gap-2 mb-2 fs-8">
                         <div class="label">Resolution Time</div>
-                        <div class="value text-black">Pending</div>
+                        <div class="value text-black">
+                            @if ($vocTracker->resolved_at)
+                                {{ $vocTracker->created_at->diffForHumans($vocTracker->resolved_at, true) }}
+                            @else
+                                Pending
+                            @endif
+                        </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </div>
 
     <!-- Modal -->
-    <div class="modal fade viewModalBox replyModalBox" id="replyModalBox">
+    <div class="modal fade viewModalBox replyModalBox" id="replyModalBox" wire:ignore.self>
+
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-body">
+
                     <div class="d-flex justify-content-between mb-4">
                         <div class="d-flex align-items-center gap-3">
                             <div class="mail-icon">✉️</div>
                             <div>
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="senderName fs-6">Sarah Mitchell</span>
+                                    <span class="senderName fs-6">
+                                        {{ auth()->user()->name }}
+                                    </span>
                                 </div>
-                                <div class="emailDiv ms-0">To: alex.t@support.com
+                                <div class="emailDiv ms-0">
+                                    To: {{ $vocTracker->assigned_to ?? '-' }}
                                 </div>
                             </div>
                         </div>
+
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
-                    <!-- Initial Message -->
+
                     <div class="mb-4 surveyForm">
-                        <label class="form-label"> MESSAGE</label>
-                        <textarea class="form-control fs-7" rows="5" readonly>I've been experiencing issues with the billing system. My last three invoices show</textarea>
-                        <button type="button" class="btn orangeBtn mt-3"><i class="fas fa-paper-plane"></i> Send
-                            Reply</button>
+
+                        <label class="form-label">MESSAGE</label>
+
+                        <textarea class="form-control fs-7" rows="5" wire:model.defer="replyMessage">
+                    </textarea>
+                        {{-- Upload Loader --}}
+                        <div wire:loading wire:target="attachments" class="mt-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="spinner-border spinner-border-sm text-warning"></div>
+                                <small class="text-muted">Uploading...</small>
+                            </div>
+                        </div>
+
+                        {{-- Preview Section --}}
+                        @if ($attachments)
+                            <div class="mt-3 d-flex flex-wrap gap-2">
+
+                                @foreach ($attachments as $index => $file)
+                                    <div class="position-relative">
+
+                                        {{-- Image Preview --}}
+                                        @if (str_contains($file->getMimeType(), 'image'))
+                                            <img src="{{ $file->temporaryUrl() }}" class="rounded shadow-sm border"
+                                                style="width:80px; height:80px; object-fit:cover;">
+                                        @else
+                                            <div class="border rounded px-2 py-1 small bg-light"
+                                                style="width:80px; height:80px; display:flex; align-items:center; justify-content:center; text-align:center;">
+                                                {{ Str::limit($file->getClientOriginalName(), 10) }}
+                                            </div>
+                                        @endif
+
+                                        {{-- Remove Button --}}
+                                        <button type="button" wire:click="removeAttachment({{ $index }})"
+                                            class="btn btn-sm btn-danger position-absolute"
+                                            style="top:-6px; right:-6px; border-radius:50%; width:20px; height:20px; padding:0; font-size:12px; line-height:18px;">
+                                            ×
+                                        </button>
+
+                                    </div>
+                                @endforeach
+
+                            </div>
+                        @endif
+
+                        <div class="d-flex justify-content-end gap-2 mt-3">
+
+                            <input type="file" id="attachFile" class="d-none" wire:model="attachments" multiple>
+
+
+                            <label for="attachFile" class="btn btn-secondary mb-0">
+                                <i class="fas fa-paperclip me-1"></i> Attach
+                            </label>
+
+                            <button type="button" class="btn orangeBtn" wire:click="sendReply">
+                                <i class="fas fa-paper-plane me-1"></i> Add Note
+                            </button>
+
+                        </div>
+
                     </div>
+
                 </div>
             </div>
         </div>
     </div>
+
     <div class="modal fade viewModalBox assignModalBox" id="assignModalBox">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -224,44 +454,62 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <!-- Initial Message -->
-                    <ul class="cstmCheckbox assignList">
-                        <li class="mb-2">
-                            <input type="checkbox" id="agent1" name="agent1">
-                            <label for="agent1">Sarah Mitchell</label>
-                        </li>
-                        <li class="mb-2">
-                            <input type="checkbox" id="agent2" name="agent1">
-                            <label for="agent2">Alex Thompson</label>
-                        </li>
-                        <li class="mb-2">
-                            <input type="checkbox" id="agent3" name="agent1">
-                            <label for="agent3">Sarah Mitchell</label>
-                        </li>
-                        <li class="mb-2">
-                            <input type="checkbox" id="agent4" name="agent1">
-                            <label for="agent4">Alex Thompson</label>
-                        </li>
-                        <li class="mb-2">
-                            <input type="checkbox" id="agent1" name="agent1">
-                            <label for="agent1">Sarah Mitchell</label>
-                        </li>
-                        <li class="mb-2">
-                            <input type="checkbox" id="agent2" name="agent1">
-                            <label for="agent2">Alex Thompson</label>
-                        </li>
-                        <li class="mb-2">
-                            <input type="checkbox" id="agent3" name="agent1">
-                            <label for="agent3">Sarah Mitchell</label>
-                        </li>
-                        <li class="mb-2">
-                            <input type="checkbox" id="agent4" name="agent1">
-                            <label for="agent4">Alex Thompson</label>
-                        </li>
+                    <ul class="assignList list-unstyled">
+                        @foreach ($agents as $agent)
+                            <li class="mb-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="assignAgent"
+                                        id="agent{{ $agent->emp_id }}" value="{{ $agent->emp_id }}"
+                                        wire:model="selectedAgent">
+
+                                    <label class="form-check-label" for="agent{{ $agent->emp_id }}">
+                                        {{ $agent->name }}
+                                    </label>
+                                </div>
+                            </li>
+                        @endforeach
                     </ul>
                     <hr>
-                    <button type="button" class="btn orangeBtn">Assign</button>
+                    <button type="button" class="btn orangeBtn" wire:click="assignAgent">
+                        Assign
+                    </button>
                 </div>
             </div>
         </div>
     </div>
+    <div class="modal fade" id="mediaPreviewModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body text-center p-0">
+                    <img id="previewImage" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showPreview(src) {
+            document.getElementById('previewImage').src = src;
+            var myModal = new bootstrap.Modal(document.getElementById('mediaPreviewModal'));
+            myModal.show();
+        }
+    </script>
+
+    <script>
+        window.addEventListener('closeAssignModal', () => {
+            const modal = bootstrap.Modal.getInstance(
+                document.getElementById('assignModalBox')
+            );
+            modal.hide();
+        });
+    </script>
+    <script>
+        document.addEventListener('livewire:init', () => {
+            Livewire.on('closeReplyModal', () => {
+                const modal = bootstrap.Modal.getInstance(document.getElementById('replyModalBox'));
+                modal.hide();
+            });
+        });
+    </script>
+
+
 </div>
