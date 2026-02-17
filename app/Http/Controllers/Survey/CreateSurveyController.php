@@ -105,8 +105,9 @@ class CreateSurveyController extends Controller
     {
         return view('survey.ai-analysis');
     }
-    public function surveyQrCode()
+    public function surveyQrCode($surveyId)
     {
-        return view('survey.survey-qr-code');
+        $surveyId = base64_decode($surveyId);
+        return view('survey.survey-qr-code', compact('surveyId'));
     }
 }

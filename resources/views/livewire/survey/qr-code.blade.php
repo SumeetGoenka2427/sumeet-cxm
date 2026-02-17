@@ -79,20 +79,13 @@
                     <!-- LINK -->
                     <div class="cardBox mb-3">
                         <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Survey Link</h5>
-
                         <div class="input-group mt-2">
                             <input class="form-control input-light fs-8" value="https://survey.app/cs-2024">
                             <button class="btn-primary text-center justify-content-center">Copy</button>
                         </div>
-
                         <div class="small-text mt-2">Open link • Regenerate</div>
-
                     </div>
-
-
-
                 </div>
-
             </div>
         </div>
     </div>

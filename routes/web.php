@@ -71,7 +71,7 @@ Route::middleware(['auth'])->group(function () {
     //Survey Creation routess
     Route::get('landing-page', [CreateSurveyController::class, 'landingPage'])->name('landing-page');
     Route::get('ai-analysis', [CreateSurveyController::class, 'aiAnalysis'])->name('ai-analysis');
-    Route::get('survey-qr-code', [CreateSurveyController::class, 'surveyQrCode'])->name('survey-qr-code');
+    Route::get('survey-qr-code/{surveyId}', [CreateSurveyController::class, 'surveyQrCode'])->name('survey-qr-code');
 
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
     Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');
