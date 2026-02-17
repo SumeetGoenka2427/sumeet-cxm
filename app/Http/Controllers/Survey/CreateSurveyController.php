@@ -105,4 +105,8 @@ class CreateSurveyController extends Controller
     {
         return view('survey.ai-analysis');
     }
+    public function surveyQrCode()
+    {
+        return view('survey.survey-qr-code');
+    }
 }
