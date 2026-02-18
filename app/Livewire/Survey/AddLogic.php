@@ -49,7 +49,7 @@ class AddLogic extends Component
         $this->addAllResetTime = time();
 
         $this->questions = Question::where('survey_id', $surveyId)
-            ->whereIn('type', ['nps', 'radio', 'csat', 'ces', 'rating', 'mcq'])
+            ->whereIn('type', ['nps', 'radio', 'csat', 'ces', 'rating'])
             ->get();
         if ($this->questions->isNotEmpty()) {
             $this->currentQuestion = $this->questions->first();
@@ -119,11 +119,11 @@ class AddLogic extends Component
             $this->logicTerminateQuestion = true;
             $this->terminateSurvey = true;
             $this->closeSkip = false;
-        } elseif ($this->selectedQuestionType == 'nps') {
+        } elseif (in_array($this->selectedQuestionType, ['nps', 'radio'])) {
             $this->logicQuestion = true;
             $this->logicTerminateQuestion = true;
             $this->terminateSurvey = true;
-            $this->closeSkip = false;
+            $this->closeSkip = true;
         } else {
             $this->logicQuestion = false;
             $this->logicTerminateQuestion = false;
