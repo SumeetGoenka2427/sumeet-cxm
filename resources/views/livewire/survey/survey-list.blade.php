@@ -19,7 +19,7 @@
                     Create Survey
                 </button>
 
-                <button wire:click="openSampleModal" class="btn btn-outline-primary">
+                <button wire:click="openSampleModal" class="btn btn-primary">
                     Send Sample Survey
                 </button>
             </div>

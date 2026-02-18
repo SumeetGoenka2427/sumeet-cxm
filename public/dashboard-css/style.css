@@ -1292,7 +1292,7 @@ fieldset.btn-primary:disabled {
     color: #32363A;
     padding-top: 15px;
     padding-bottom: 15px;
-    border-bottom: 1px solid #ededed;
+    border-bottom: 1px solid #edf2f9;
     background: #edf2f9;
     font-weight: 500;
 }
@@ -5232,4 +5232,12 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     margin-right: 10px;
     color: #f47321;
     font-size: 16px;
+}
+
+
+.droffCard .border-danger{
+        background: #ffecec;
+}
+.droffCard .border-warning{
+        background: #fbf3dc;
 }

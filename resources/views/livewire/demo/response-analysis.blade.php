@@ -12,9 +12,9 @@
 
             <div>
 
-                <div class="cardBox border-0 p-3 mb-4 bg-primary bg-opacity-10 border-start border-4 border-primary">
+                <div class="cardBox mb-4 bg-primary bg-opacity-10 border-start border-4 border-primary mt-3 shadow-none">
                     <div class="d-flex align-items-start gap-3">
-                        <div class="p-2 bg-white rounded-circle shadow-sm text-primary">
+                        <div class="p-2 bg-white rounded-circle text-primary">
                             {{-- AI Icon --}}
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
                                 class="bi bi-robot" viewBox="0 0 16 16">
@@ -25,30 +25,30 @@
                             </svg>
                         </div>
                         <div>
-                            <h5 class="fw-bold text-primary mb-1">{{ $aiInsight['title'] }}</h5>
-                            <p class="mb-0 text-dark" style="font-size: 14px;">
+                            <h5 class="fw-semibold fs-6 text-primary mb-1">{{ $aiInsight['title'] }}</h5>
+                            <p class="mb-0 text-dark fs-8">
                                 {!! $aiInsight['message'] !!}
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <div class="row g-3">
+                <div class="row g-3 mb-3">
 
                     {{-- 2. Channel Response Efficacy --}}
                     <div class="col-lg-8">
-                        <div class="cardBox border-0 p-3 h-100">
+                        <div class="cardBox h-100">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <div>
-                                    <h6 class="fw-bold m-0">Channel Response Efficacy</h6>
-                                    <small class="text-muted">Volume vs. Optimal Time</small>
+                                    <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Channel Response Efficacy</h5>
+                                    <small class="text-muted fs-8">Volume vs. Optimal Time</small>
                                 </div>
                                 {{-- <button class="btn btn-sm btn-light border" wire:click="exportChannelData">
                                     <i class="bi bi-download me-1"></i> Export
                                 </button> --}}
                             </div>
 
-                            <div class="table-responsive tableDiv">
+                            <div class="table-responsive tableDiv2">
                                 <table class="table align-middle">
                                     <thead class="bg-light">
                                         <tr>
@@ -62,12 +62,12 @@
                                     <tbody>
                                         @foreach ($channelPerformance as $channel)
                                             <tr>
-                                                <td>
+                                                <td class="text-black">
                                                     <div class="d-flex align-items-center gap-2">
                                                         {{-- Dynamic Icon based on channel name --}}
                                                         <i
                                                             class="bi bi-{{ strtolower($channel['icon']) }} text-{{ $channel['color'] }}"></i>
-                                                        <span class="fw-bold">{{ $channel['name'] }}</span>
+                                                        <span class="fw-medium">{{ $channel['name'] }}</span>
                                                     </div>
                                                 </td>
                                                 <td>
@@ -105,23 +105,22 @@
 
                     {{-- 3. User Friction Signals (Qualitative Insight) --}}
                     <div class="col-lg-4">
-                        <div class="cardBox border-0 p-3 h-100">
+                        <div class="cardBox h-100">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h6 class="fw-bold m-0">Why Users Drop Off</h6>
+                                <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Why Users Drop Off</h5>
                                 {{-- <small class="text-muted">Behavioral Signals</small> --}}
                             </div>
 
-                            <div class="d-flex flex-column gap-3">
+                            <div class="d-flex flex-column gap-3 droffCard">
 
                                 @foreach ($dropOffInsights as $insight)
                                     <div
-                                        class="p-2 rounded bg-light border-start border-3 border-{{ $insight['severity_color'] }}">
+                                        class="p-2 rounded border-start border-3 border-{{ $insight['severity_color'] }}">
                                         <div class="d-flex justify-content-between align-items-start mb-1">
-                                            <span class="small fw-bold text-dark">
+                                            <span class="small fw-semibold text-dark">
                                                 {{ $insight['label'] }}
                                             </span>
-                                            <span
-                                                class="badge bg-primary bg-opacity-10 text-primary">
+                                            <span class="badge bg-{{ $insight['severity_color'] }} text-white fw-medium">
                                                 {{ $insight['impact'] }}%
                                             </span>
                                         </div>
@@ -141,11 +140,12 @@
 
                     {{-- 4. Hourly Heatmap Analysis --}}
                     <div class="col-lg-12">
-                        <div class="cardBox border-0 p-3">
+                        <div class="cardBox">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h6 class="fw-bold m-0">Hourly Response Heatmap (Local User Time)</h6>
+                                <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Hourly Response Heatmap (Local User
+                                    Time)</h5>
                                 @if ($goldenHour)
-                                    <span class="badge bg-success bg-opacity-10 text-success">
+                                    <span class="badge bg-success bg-opacity-10 text-success text-white fw-medium py-2 px-3">
                                         <i class="bi bi-lightning-charge-fill me-1"></i>Golden Hour:
                                         {{ $goldenHour }}
                                     </span>
@@ -158,7 +158,7 @@
 
                                         {{-- Hour Row --}}
                                         <tr>
-                                            <td class="bg-light text-muted fw-bold p-2">Hour</td>
+                                            <td class="bg-light fw-semibold p-2 text-black">Hour</td>
                                             @foreach ($hourlyHeatmap as $hour)
                                                 <td class="p-2 text-muted">
                                                     {{ $hour['time'] }}
@@ -168,7 +168,7 @@
 
                                         {{-- NPS Heatmap Row --}}
                                         <tr>
-                                            <td class="bg-light text-muted fw-bold p-2">NPS</td>
+                                            <td class="bg-light fw-semibold p-2 text-black">NPS</td>
                                             @foreach ($hourlyHeatmap as $hour)
                                                 <td class="p-2
                             {{ $hour['is_peak'] ? 'fw-bold border border-success' : '' }}"
@@ -180,7 +180,7 @@
 
                                         {{-- Response Count Row --}}
                                         <tr>
-                                            <td class="bg-light text-muted fw-bold p-2">Responses</td>
+                                            <td class="bg-light fw-semibold p-2 text-black">Responses</td>
                                             @foreach ($hourlyHeatmap as $hour)
                                                 <td class="p-2 text-muted">
                                                     {{ $hour['count'] }}
@@ -197,26 +197,26 @@
 
                     {{-- 5. NEW: Survey Abandonment Funnel (Operational Issue Detection) --}}
                     <div class="col-lg-6">
-                        <div class="cardBox border-0 p-3 h-100">
+                        <div class="cardBox h-100">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h6 class="fw-bold m-0 text-danger">Abandonment Analysis</h6>
-                                <small class="text-muted">Where do users drop off?</small>
+                                <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Abandonment Analysis</h5>
+                                <small class="text-muted fs-8">Where do users drop off?</small>
                             </div>
 
                             <div class="d-flex flex-column gap-3">
                                 @foreach ($abandonmentFunnel as $step)
                                     <div>
-                                        <div class="d-flex justify-content-between small mb-1">
-                                            <span class="fw-bold text-dark">{{ $step['step_name'] }}</span>
+                                        <div class="d-flex justify-content-between small mb-2">
+                                            <span class="fw-semibold text-muted">{{ $step['step_name'] }}</span>
                                             <span class="text-muted">{{ $step['retention_rate'] }}% Retained</span>
                                         </div>
-                                        <div class="progress" style="height: 10px;">
-                                            <div class="progress-bar {{ $step['is_drop_off_point'] ? 'bg-danger' : 'bg-primary' }}"
+                                        <div class="progress mb-2" style="height: 10px;">
+                                            <div class="progress-bar {{ $step['is_drop_off_point'] ? 'bg-danger' : 'bg-blue' }}"
                                                 role="progressbar" style="width: {{ $step['retention_rate'] }}%">
                                             </div>
                                         </div>
                                         @if ($step['is_drop_off_point'])
-                                            <div class="mt-1 text-danger small fst-italic">
+                                            <div class="mb-2 text-danger small fst-italic">
                                                 <i class="bi bi-exclamation-circle me-1"></i>Highest Drop-off
                                                 (-{{ $step['drop_rate'] }}%)
                                             </div>
@@ -229,13 +229,13 @@
 
                     {{-- 6. Response Latency & Intent --}}
                     <div class="col-lg-6">
-                        <div class="cardBox border-0 p-3 h-100">
+                        <div class="cardBox h-100">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h6 class="fw-bold m-0">Response Latency</h6>
-                                <small class="text-muted">Speed vs Intent Quality</small>
+                                <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Response Latency</h5>
+                                <small class="text-muted fs-8">Speed vs Intent Quality</small>
                             </div>
 
-                            <div class="table-responsive tableDiv">
+                            <div class="table-responsive tableDiv2">
                                 <table class="table table-sm align-middle">
                                     <thead class="bg-light">
                                         <tr>
@@ -248,17 +248,17 @@
                                     <tbody>
                                         @foreach ($responseLatency as $row)
                                             <tr>
-                                                <td>
-                                                    <i class="bi bi-clock-history me-2 text-muted"></i>
+                                                <td class="text-black">
+                                                    <i class="bi bi-clock-history me-1 text-muted"></i>
                                                     {{ $row['bucket'] }}
                                                 </td>
 
-                                                <td class="text-center fw-bold">
+                                                <td class="text-center ">
                                                     {{ $row['responses'] }}
                                                 </td>
 
                                                 <td
-                                                    class="text-center fw-bold
+                                                    class="text-center 
                                 {{ $row['nps'] >= 55 ? 'text-success' : ($row['nps'] >= 40 ? 'text-warning' : 'text-danger') }}">
                                                     {{ $row['nps'] }}
                                                 </td>
