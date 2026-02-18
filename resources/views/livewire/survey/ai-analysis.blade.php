@@ -10,12 +10,12 @@
                 <div class="fs-8">Comprehensive analysis of Q3 Customer Satisfaction Survey</div>
             </div>
 
-            <div class="d-flex justify-content-center text-center">
+            {{-- <div class="d-flex justify-content-center text-center">
                 <button class="btn btn-primary border btn-sm me-2 justify-content-center">Share</button>
                 <button class="btn orangeBtn border btn-sm justify-content-center" wire:click="loadData">
                     Refresh Analysis
                 </button>
-            </div>
+            </div> --}}
         </div>
 
         {{-- ================= TOP SUMMARY CARDS ================= --}}
