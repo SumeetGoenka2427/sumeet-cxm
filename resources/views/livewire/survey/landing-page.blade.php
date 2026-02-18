@@ -13,8 +13,8 @@
                             <h3 class="fw-semibold">12,450</h3>
                             <div class="text-success small">↗ +12.5%</div>
                         </div>
-                        <div class="icon-box">
-                            <i class="bi bi-people"></i>
+                        <div class="icon-box bg-soft-green">
+                            <img src="{{ asset('dashboard-img/total-responce.svg') }}" alt="" width="20">
                         </div>
                     </div>
                 </div>
@@ -27,7 +27,7 @@
                             <div class="text-success small">↗ +4.1%</div>
                         </div>
                         <div class="icon-box">
-                            <i class="bi bi-check-circle"></i>
+                           <img src="{{ asset('dashboard-img/responce-rate.svg') }}" alt="" width="20">
                         </div>
                     </div>
                 </div>
@@ -39,8 +39,8 @@
                             <h3 class="fw-semibold">72</h3>
                             <span class="badge bg-light text-dark fw-normal">Stable</span>
                         </div>
-                        <div class="icon-box">
-                            <i class="bi bi-heart"></i>
+                        <div class="icon-box bg-soft-purple">
+                           <img src="{{ asset('dashboard-img/nps.svg') }}" alt="" width="25">
                         </div>
                     </div>
                 </div>
@@ -50,7 +50,7 @@
             <!-- HERO + INSIGHTS -->
             <div class="row g-3">
 
-                <div class="col-lg-8 mb-3">
+                <div class="col-lg-8">
 
                     <div class="hero h-100">
 
@@ -108,7 +108,7 @@
 
                 </div>
 
-                <div class="col-lg-4 mb-3">
+                <div class="col-lg-4">
 
                     <div class="ui-card cardBox">
 
@@ -149,8 +149,8 @@
 
             <div class="row g-3">
                 @foreach ($surveys as $data)
-                    <div class="col-md-4 mb-3">
-                        <div class="card border-0 shadow-sm rounded-4 p-3">
+                    <div class="col-md-4">
+                        <div class="cardBox h-100">
                             <div class="d-flex justify-content-between align-items-start">
                                 <div class="d-flex align-items-center gap-2">
 
