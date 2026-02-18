@@ -116,6 +116,7 @@
                         'demo.crosstab',
                         'googleReviews',
                         'wordTree',
+                        'demo.response.analysis',
                     );
                 @endphp
 
@@ -135,18 +136,22 @@
                         </svg><span>Analysis</span>
                     </a>
                     <ul id="dasboardSubmenu" class="accordion-collapse collapse {{ $analysisActive ? 'show' : '' }}">
-                        <li>
+                        {{-- <li>
                             <a class="{{ request()->routeIs('sentiment.chart') ? 'active' : '' }}"
                                 href="{{ route('sentiment.chart') }}"><span>Category & Sentiment</span></a>
-                        </li>
+                        </li> --}}
                         <li>
                             <a class="{{ request()->routeIs('demo.nps.search') ? 'active' : '' }}"
                                 href="{{ route('demo.nps.search') }}"><span>NPS Search</span></a>
                         </li>
                         <li>
+                            <a class="{{ request()->routeIs('demo.response.analysis') ? 'active' : '' }}"
+                                href="{{ route('demo.response.analysis') }}"><span>Response Analysis</span></a>
+                        </li>
+                        {{-- <li>
                             <a class="{{ request()->routeIs('regionNps') ? 'active' : '' }}"
                                 href="{{ route('regionNps') }}"><span>State Wise NPS</span></a>
-                        </li>
+                        </li> --}}
                         <li>
                             <a class="{{ request()->routeIs('demo.crosstab') ? 'active' : '' }}"
                                 href="{{ route('demo.crosstab') }}"><span>Crosstab</span></a>
@@ -155,10 +160,10 @@
                             <a class="{{ request()->routeIs('googleReviews') ? 'active' : '' }}"
                                 href="{{ route('googleReviews') }}"><span>Google Reviews</span></a>
                         </li>
-                        <li>
+                        {{-- <li>
                             <a class="{{ request()->routeIs('wordTree') ? 'active' : '' }}"
                                 href="{{ route('wordTree') }}"><span>Keyword Trends</span></a>
-                        </li>
+                        </li> --}}
 
                     </ul>
                 </li>

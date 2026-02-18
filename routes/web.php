@@ -89,6 +89,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/nps/touchpoints', [DemoController::class, 'getTouchpoints']);
     Route::get('sentiment-chart', [DemoController::class, 'sentimentChart'])->name('sentiment.chart');
     Route::get('nps-search', [DemoController::class, 'npsSearch'])->name('demo.nps.search');
+    Route::get('response-analysis', [DemoController::class, 'responseAnalysis'])->name('demo.response.analysis');
     Route::get('social-media-tabs', [DemoController::class, 'socialMediaTabs'])->name('demo.social.media.tabs');
     Route::get('quadrant-analysis', [DemoController::class, 'quadrant'])->name('demo.quadrant');
     Route::get('state-nps', [NewDashboardController::class, 'regionNps'])->name('regionNps');

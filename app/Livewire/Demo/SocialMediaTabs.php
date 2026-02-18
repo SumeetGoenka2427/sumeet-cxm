@@ -7,18 +7,18 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class SocialMediaTabs extends Component
 {
-    public $tab = 'Instagram';
-    public $data = [];
-    public $categorySentimentScores = [];
-    public $platformSummaryScores = [];
-    public $overallSummary = [];
-    public $selectedPlatform = null;
-    public $sentimentScores = [];
+        public $tab = 'Instagram';
+        public $data = [];
+        public $categorySentimentScores = [];
+        public $platformSummaryScores = [];
+        public $overallSummary = [];
+        public $selectedPlatform = null;
+        public $sentimentScores = [];
 
-    public function mount()
-    {
-        $this->loadExcelData();
-    }
+        public function mount()
+        {
+            $this->loadExcelData();
+        }
 
     public function selectPlatform($platform)
     {

@@ -48,6 +48,11 @@ class DemoController extends Controller
         return view('demo.social-media-tabs');
     }
 
+    public function responseAnalysis()
+    {
+        return view('demo.response-analysis');
+    }
+
     public function aiAnalysis()
     {
         return view('demo.ai-analysis');
