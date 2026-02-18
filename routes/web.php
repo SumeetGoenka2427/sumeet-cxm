@@ -14,8 +14,10 @@ use App\Http\Controllers\Survey\CreateSurveyController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\UserController;
+use App\Imports\NpsFeedbackImport;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
+use Maatwebsite\Excel\Facades\Excel;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -177,4 +179,10 @@ Route::get('/warning-pdf/{employee}', function ($employee) {
             'Content-Disposition' => 'inline; filename="warning_'.$employee.'.pdf"',
         ]
     );
+});
+
+
+Route::get('/import-nps', function () {
+    Excel::import(new NpsFeedbackImport, storage_path('app/nps_data.xlsx'));
+    return 'NPS Data Imported Successfully';
 });
