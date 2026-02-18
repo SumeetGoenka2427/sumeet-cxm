@@ -3861,9 +3861,9 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 }
 
 .tableDiv2 .table thead tr th {
-    background: #f9fafd;
+    background: #edf2f9;
     color: #344050;
-    border-bottom: 1px solid #d8e2ef;
+    border-bottom: 1px solid #edf2f9;
     font-weight: 500;
     font-size: 13px;
     padding: 15px;

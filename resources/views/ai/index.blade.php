@@ -5,15 +5,15 @@
         @livewire('survey.survey-sidebar')
         <div class="dashboardMain  mainSection">
             @include('layouts.survey-nav-header')
-            <div class="chat-container">
+            <div class="chat-container cardBox p-0">
 
-                <div class="chat-header bg-white p-3 d-flex align-items-center border-bottom">
+                {{-- <div class="chat-header bg-white p-3 d-flex align-items-center border-bottom">
                     <div class="chatbot-icon mr-2">
                     </div>
                     <h5 class="mb-0">QDex AI</h5>
-                </div>
+                </div> --}}
 
-                <div class="chat-box border" id="chatBox">
+                <div class="chat-box " id="chatBox">
                     <div class="welcome-message text-center">
                         <div class="welcome-icon mb-3">
                             <lottie-player src="{{ asset('dashboard-img/ai-robot-chatbot.json') }}" background="transparent"
@@ -24,51 +24,46 @@
                         <p class="text-muted">Ask me anything about data or analytics</p>
 
                         <div class="suggestions d-flex flex-wrap justify-content-center gap-2 mt-3">
-                            <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            <button class="suggestion-chip">
                                 What are the top-performing branches based on response count?
                             </button>
-                            <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            <button class="suggestion-chip">
                                 What are the top 5 negative feedback comments?
                             </button>
-                            <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            <button class="suggestion-chip">
                                 What is the complaint trend by branch over the last 7 days?
                             </button>
-                            <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            <button class="suggestion-chip">
                                 What is the NPS by region?
                             </button>
-                            <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            <button class="suggestion-chip">
                                 What is the NPS by city?
                             </button>
-                            <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            <button class="suggestion-chip">
                                 What are the top 10 branches by NPS?
                             </button>
-                            <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            <button class="suggestion-chip">
                                 What are the bottom 10 service centers by NPS?
                             </button>
-                            <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            <button class="suggestion-chip">
                                 What are the most common negative feedback?
                             </button>
-                            <button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">
+                            <button class="suggestion-chip">
                                 What are the most common positive feedback?
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <div class="chat-input bg-white p-3 border-top mt-auto">
-                    <div class="input-group">
-                        <input type="text" id="userMessage" class="form-control rounded-pill"
+                <div class="chat-input entertxt w-100 mt-auto p-3 border-top mt-3">
+                    <div class="position-relative">
+                        <input type="text" id="userMessage" class="form-control"
                             placeholder="Ask me anything..." autocomplete="off" style="height: 50px">
-                        <div class="input-group-append position-absolute top-0 end-0 me-1 mt-1" style="z-index: 14">
-                            <button class="btn btn-primary rounded-circle ml-2 z-2" id="sendMessageBtn"
-                                style="width: 42px; height: 42px;min-width: 42px;padding: 10px;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576 6.636 10.07Zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z" />
-                                </svg>
+                         <button type="button" class="sendBtn orangeBtn d-flex justify-content-center gap-2" id="sendMessageBtn"
+                                style="">
+                            Send 
+                                <img src="{{ asset('ai-images/send-white-icon.svg') }}" alt="" width="15">
                             </button>
-                        </div>
                     </div>
                     <div class="disclaimer text-muted small mt-2 text-center">
                         CXM Assistant can make mistakes. Consider checking important information.
@@ -166,7 +161,7 @@
                                 '<div class="mt-3"><p class="small text-muted">You may also ask:</p><div class="d-flex flex-wrap gap-2">';
                             response.suggestions.forEach(suggestion => {
                                 suggestionsHtml +=
-                                    `<button class="suggestion-chip btn btn-outline-primary btn-sm rounded-pill">${suggestion}</button>`;
+                                    `<button class="suggestion-chip">${suggestion}</button>`;
                             });
                             suggestionsHtml += '</div></div>';
 
