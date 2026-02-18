@@ -299,8 +299,8 @@ class SurveyPreview extends Component
         if ($this->completed) {
             return;
         }
-
         $currentQuestion = $this->currentQuestions[$this->currentQuestionIndex];
+        // dd($currentQuestion);
         $isRequired = $currentQuestion['is_required'] ?? false;
 
         if ($isRequired) {

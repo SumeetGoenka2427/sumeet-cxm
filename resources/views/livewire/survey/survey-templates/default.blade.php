@@ -14,22 +14,22 @@
                             <input type="radio" name="question_{{ $currentQuestionIndex }}" value="{{ $option['id'] }}"
                                 wire:model="currentQuestions.{{ $currentQuestionIndex }}.answer"
                                 wire:change="nextQuestion('{{ $option['id'] }}')" class="d-none"
-                                id="radioCheck{{ $currentQuestionIndex }}">
+                                id="radioCheck{{ $currentQuestionIndex }}_{{ $option['id'] }}">
+
                             <label class="start mb-2 fw-medium"
-                                for="radioCheck{{ $currentQuestionIndex }}">{{ $option['option'] }}</label>
-                            {{-- <span class="p-2 rounded"
-                            style="background-color: {{ $survey['button_color'] }}; color: white; display: inline-block;">
-                            {{ $option['option'] }}
-                        </span> --}}
+                                for="radioCheck{{ $currentQuestionIndex }}_{{ $option['id'] }}">
+                                {{ $option['option'] }}
+                            </label>
+                            @if (!empty($option['image']))
+                                <div class="p-2 border rounded shadow-sm mb-2 d-inline-block bg-white"
+                                    style="border-color: #ddd; width: 160px;">
+                                    <img src="{{ Storage::url($option['image']) }}" alt="Option Image"
+                                        class="img-fluid rounded" style="max-height: 130px; object-fit: contain;">
+                                </div>
+                            @endif
                         </div>
-                        @if (!empty($option['image']))
-                            <div class="p-2 border rounded shadow-sm mb-2 d-inline-block bg-white"
-                                style="border-color: #ddd; width: 160px;">
-                                <img src="{{ Storage::url($option['image']) }}" alt="Option Image"
-                                    class="img-fluid rounded" style="max-height: 130px; object-fit: contain;">
-                            </div>
-                        @endif
                     @endforeach
+
                     @error("currentQuestions.{$currentQuestionIndex}.answer")
                         <div class="text-danger mt-2">{{ $message }}</div>
                     @enderror

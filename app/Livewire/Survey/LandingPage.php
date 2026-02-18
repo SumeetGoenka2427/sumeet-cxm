@@ -10,8 +10,43 @@ use Livewire\Component;
 
 class LandingPage extends Component
 {
-    public $surveyId;
+    public $surveyId, $surveyName;
+    public $showTemplateModal = false;
 
+    public function openTemplateModal()
+    {
+        $this->showTemplateModal = true;
+    }
+
+    public function closeTemplateModal()
+    {
+        $this->showTemplateModal = false;
+    }
+    public function saveSurvey()
+    {
+        $this->validate([
+            'surveyName' => 'required|string|max:255',
+        ]);
+
+        $userId = Auth::id();
+        if (!$userId) {
+            abort(403);
+        }
+        $survey = Survey::create([
+            'name' => $this->surveyName,
+            'client_id' => $userId,
+        ]);
+
+
+
+        $redirectUrl = 'create-survey';
+
+        return redirect()->route(
+            $redirectUrl,
+            ['surveyId' => base64_encode($survey->id)]
+        );
+        $this->closeModal();
+    }
 
     public function published($surveyId)
     {

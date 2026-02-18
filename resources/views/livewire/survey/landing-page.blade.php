@@ -65,13 +65,44 @@
                             you.
                         </p>
 
-                        <button class="btn btn-light me-2 fs-7">
+                        <a href="{{ route('survey-ai') }}"
+                            class="btn btn-light me-2 fs-7 text-dark text-decoration-none">
                             <i class="bi bi-magic"></i> Generate with AI
-                        </button>
+                        </a>
 
-                        <button class="btn  btn-outline-dark fs-7">
+                        <button class="btn btn-outline-dark fs-7" wire:click="openTemplateModal">
                             + Start from Scratch
                         </button>
+                        @if ($showTemplateModal)
+                            <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,.5);">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content rounded-4">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Create Survey</h5>
+                                            <button type="button" class="btn-close"
+                                                wire:click="closeTemplateModal"></button>
+                                        </div>
+
+                                        <div class="modal-body">
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Survey Name</label>
+                                                <input type="text" class="form-control"
+                                                    placeholder="Enter survey name" wire:model="surveyName">
+                                            </div>
+
+                                        </div>
+
+                                        <div class="modal-footer">
+                                            <button class="btn btn-secondary"
+                                                wire:click="closeTemplateModal">Cancel</button>
+                                            <button class="btn orangebtn" wire:click="saveSurvey">Create Survey</button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
 
                     </div>
 
@@ -128,9 +159,11 @@
                                     </span>
 
                                     <div class="form-check form-switch m-0">
-                                        <input class="form-check-input" type="checkbox" role="switch"
-                                            wire:click="published({{ $data->id }})"
+                                        <input class="form-check-input" type="checkbox"
+                                            wire:key="surveys.{{ $loop->index }}.is_published"
+                                            wire:change="published({{ $data->id }})"
                                             {{ $data->is_published ? 'checked' : '' }}>
+
                                     </div>
 
                                 </div>
@@ -156,7 +189,7 @@
                             </div>
 
                             <h6 class="mt-3 fw-semibold">
-                                Q{{ $loop->iteration . ' ' . $data->name }}
+                                {{ $data->name }}
                             </h6>
                             {{-- 
                             <p class="text-muted small mb-3">
@@ -172,8 +205,9 @@
 
                                 <div>
                                     <i class="bi bi-clock"></i>
-                                    2d ago
+                                    {{ $data->created_at->diffForHumans() }}
                                 </div>
+
 
                             </div>
 
@@ -181,8 +215,6 @@
 
                     </div>
                 @endforeach
-
-
 
             </div>
 
