@@ -43,6 +43,7 @@
                     </select>
                 </div>
                 <div><input type="date" class="form-control" placeholder="12-2-2020"></div>
+                <div><input type="date" class="form-control" placeholder="12-2-2020"></div>
             </div>
         </div>
 
