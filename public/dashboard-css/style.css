@@ -817,7 +817,7 @@ fieldset.btn-primary:disabled {
 }
 
 .breadcrumb-item.active {
-    color: #00adef !important;
+    color: #f47321  !important;
     font-weight: 700;
 }
 
@@ -1344,6 +1344,7 @@ fieldset.btn-primary:disabled {
     font-size: 20px;
 }
 
+.actionDropdown .dropdown-menu li button,
 .actionDropdown .dropdown-menu li a {
     padding: 8px 12px;
     color: #32363a;
@@ -1352,6 +1353,7 @@ fieldset.btn-primary:disabled {
     border-radius: 3px;
 }
 
+.actionDropdown .dropdown-menu li button:hover,
 .actionDropdown .dropdown-menu li a:hover {
     background-color: #fef9f6;
     color: #f47321;
@@ -5230,4 +5232,10 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 }
 .droffCard .border-warning{
         background: #fbf3dc;
+}
+
+.tableDiv2 .table tbody tr.section-head td{
+    background-color: #f4f8ff !important;
+        font-weight: 500;
+        color: #000;
 }

@@ -113,7 +113,7 @@
 
                         {{-- Emotion Row 1 --}}
                         <div class="d-flex align-items-center mb-3">
-                            <small class="me-3 text-muted" style="width:70px;">
+                            <small class="me-3 text-muted" style="min-width:100px;">
                                 {{ $emotionRows[0]['emotion'] ?? '' }}
                             </small>
                             <div class="flex-grow-1 bg-success trend-bar me-2"
@@ -126,7 +126,7 @@
 
                         {{-- Emotion Row 2 --}}
                         <div class="d-flex align-items-center mb-3">
-                            <small class="me-3 text-muted" style="width:70px;">
+                            <small class="me-3 text-muted" style="min-width:100px;">
                                 {{ $emotionRows[1]['emotion'] ?? '' }}
                             </small>
                             <div class="flex-grow-1 bg-success trend-bar me-2"
@@ -139,7 +139,7 @@
 
                         {{-- Emotion Row 3 --}}
                         <div class="d-flex align-items-center">
-                            <small class="me-3 text-muted" style="width:70px;">
+                            <small class="me-3 text-muted" style="min-width:100px;">
                                 {{ $emotionRows[2]['emotion'] ?? '' }}
                             </small>
                             <div class="flex-grow-1 bg-success trend-bar me-2"
@@ -226,6 +226,12 @@
                         </div>
                     </div>
 
+                    <div class="text-center mt-4">
+                                <a href="#" class="text-orange">
+                                   View All 12 Themes →
+                                </a>
+                            </div>
+
                 </div>
 
                 {{-- ================= PAIN POINTS ================= --}}
@@ -258,6 +264,11 @@
                             {{ $painPointCards[2]['observation'] ?? '' }}
                         </p>
                     </div>
+                    <div class="text-center mt-3">
+                                <a href="#" class="text-orange">
+                                    View All Pain Points →
+                                </a>
+                            </div>
                 </div>
             </div>
 
@@ -293,20 +304,24 @@
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 mb-3 fw-semibold text-capitalize">⚡ AI Recommendations</h5>
 
-                    <div class="rec-card">
+                    <div class="rec-card d-flex align-items-start gap-1">
                         <div class="num-badge">1</div>
                         <p class="fs-8 mb-0">{{ $recommendationCards[0]['main_recommendation'] ?? '' }}</p>
                     </div>
 
-                    <div class="rec-card">
+                    <div class="rec-card d-flex align-items-start gap-1">
                         <div class="num-badge">2</div>
                         <p class="fs-8 mb-0">{{ $recommendationCards[1]['main_recommendation'] ?? '' }}</p>
                     </div>
 
-                    <div class="rec-card">
+                    <div class="rec-card d-flex align-items-start gap-1">
                         <div class="num-badge">3</div>
                         <p class="fs-8 mb-0">{{ $recommendationCards[2]['main_recommendation'] ?? '' }}</p>
                     </div>
+
+                    <a href="#" class="btn orangeBtn w-100 justify-content-center">
+                        View All
+                    </a>
 
                 </div>
             </div>

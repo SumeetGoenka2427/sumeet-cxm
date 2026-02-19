@@ -1,21 +1,15 @@
 @extends('demo.app')
 @section('content')
-    <div class="dashboardMainNew">
-        <div class="content-wrapper">
-            <div class="content-header">
-                <div class="container-fluid">
-                    <div class="row mb-2">
-                        <div class="col-sm-6">
-                            <h1 class="m-0">Roles</h1>
-                        </div>
-                        <div class="col-sm-6">
-                            <ol class="breadcrumb float-sm-right">
-                                <li class="breadcrumb-item"><a href="{{ route('user') }}">Users</a></li>
-                                <li class="breadcrumb-item active">Roles</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
+    <div class="container">
+         @livewire('survey.survey-sidebar')
+        <div class="dashboardMain mainSection">
+            @include('layouts.survey-nav-header')
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 mb-3">
+                <h1 class="section-title mb-0 fs-4">Roles</h1>
+                <ol class="breadcrumb float-sm-right mb-0">
+                    <li class="breadcrumb-item"><a href="{{ route('user') }}">Users</a></li>
+                    <li class="breadcrumb-item active">Roles</li>
+                </ol>
             </div>
             <livewire:auth.roles>
         </div>
