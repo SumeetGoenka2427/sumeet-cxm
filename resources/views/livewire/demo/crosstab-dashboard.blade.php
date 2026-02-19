@@ -3,7 +3,7 @@
         @livewire('survey.survey-sidebar')
         <div class="dashboardMain mainSection">
             @include('layouts.survey-nav-header')
-            <div class="profileHeader position-sticky">
+            <div class="profileHeader position-sticky mb-3">
                 <div class="d-flex align-items-center gap-2">
                     <span id="greeting"></span>
                 </div>
@@ -16,7 +16,7 @@
                     <div class="d-flex gap-3">
                         <div>
                             <label>Row Field</label>
-                            <select wire:model="rowField" class="border p-1">
+                            <select wire:model="rowField" class="form-select">
                                 @foreach ($headers as $header)
                                     <option value="{{ trim($header) }}">{{ $header }}</option>
                                 @endforeach
@@ -24,7 +24,7 @@
                         </div>
                         <div>
                             <label>Column Field</label>
-                            <select wire:model="columnField" class="border p-1">
+                            <select wire:model="columnField" class="form-select">
                                 @foreach ($headers as $header)
                                     <option value="{{ trim($header) }}">{{ $header }}</option>
                                 @endforeach
@@ -32,13 +32,13 @@
                         </div>
                         <div>
                             <label>Metric</label>
-                            <select wire:model="metricType" class="border p-1">
+                            <select wire:model="metricType" class="form-select">
                                 <option value="NPS">NPS</option>
                                 <option value="Count">Count</option>
                             </select>
                         </div>
                     </div>
-                    <div class="self-end">
+                    <div class="mt-auto">
                         <button wire:click="generateCrosstab" class="btn btn-primary">
                             Generate Table
                         </button>

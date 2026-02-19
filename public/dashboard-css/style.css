@@ -728,35 +728,25 @@ fieldset.btn-primary:disabled {
     padding: 10px 15px;
 }
 
-.tableDiv {
-    border: 1px solid #dedede;
-    border-radius: 8px;
-}
 
-.tableDiv .table {
-    overflow: hidden;
-    border-radius: 8px;
-    margin: 0;
-}
 
 .tableDiv .table thead tr th {
+    background: #edf2f9;
+    color: #344050;
+    border-bottom: 1px solid #edf2f9;
+    font-weight: 500;
     font-size: 13px;
-    font-weight: 600;
-    color: #fff;
-    background: #004182;
-    padding: 10px 12px;
-    vertical-align: middle;
-    border: none;
-    white-space: nowrap;
+    padding: 15px;
+    white-space: nowrap !important;
 }
 
 .tableDiv .table tbody tr td {
-    font-size: 12px;
+    border-bottom: 1px solid #d8e2ef;
+    color: #5e6e82;
+    background-color: transparent !important;
+    font-size: 13px;
     font-weight: 500;
-    color: #4b4b4b;
-    padding: 10px 12px;
-    border: none;
-    vertical-align: middle;
+    padding: 15px;
 }
 
 .tdLink {

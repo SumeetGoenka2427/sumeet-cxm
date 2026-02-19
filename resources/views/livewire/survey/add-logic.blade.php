@@ -9,7 +9,7 @@
                             {{-- Question Selector --}}
                             <div class="row justify-content-between align-items-center mb-4">
                                 <div class="col-12 col-md-4 col-lg-4">
-                                    <h3 class="fs-5 fw-bold mb-0">Add Logic</h3>
+                                    <h3 class="fs-6 mb-0 fw-semibold text-capitalize">Add Logic</h3>
                                 </div>
                                 <div class="col-12 col-md-4 col-lg-6 d-flex align-items-center gap-2">
                                     <label for="question-select" class="form-label text-nowrap mb-0">Select

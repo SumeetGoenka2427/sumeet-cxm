@@ -7,7 +7,8 @@
                         <h3 class="card-title">Roles</h3>
                     </div>
                     <div class="card-body">
-                        <table class="table table-bordered">
+                    <div class="table-responsive tableDiv">
+                        <table class="table">
                             <thead>
                                 <tr>
                                     <th>#</th>
@@ -43,6 +44,7 @@
                                 @endforeach
                             </tbody>
                         </table>
+                    </div>
                     </div>
                     <div class="card-footer clearfix">
                         {{ $roles->links() }}

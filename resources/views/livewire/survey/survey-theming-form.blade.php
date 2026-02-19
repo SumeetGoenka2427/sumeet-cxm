@@ -12,7 +12,7 @@
 
                                 {{-- BASIC THEMING --}}
                                 <div class="cardBox mb-3">
-           w                         <h5 class="fs-6 mb-3">Basic Theming</h5>
+                                 <h5 class="fs-6 mb-3">Basic Theming</h5>
 
                                     {{-- Theme Selector --}}
                                     <div class="mb-4">

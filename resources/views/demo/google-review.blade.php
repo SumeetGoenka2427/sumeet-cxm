@@ -18,7 +18,7 @@
 
                 <div class="col-md-8 mb-3 px-md-2">
                     <div class="cardBox h-100">
-                        <h3 class="fw-semibold mb-3 fs-6">Rating Trend (Monthly)</h3>
+                        <h5 class="fs-6 mb-3 fw-semibold text-capitalize">Rating Trend (Monthly)</h5>
                         <canvas id="ratingTrendChart" height="100"></canvas>
                     </div>
                 </div>
@@ -27,7 +27,7 @@
             <div class="row px-md-1">
                 <div class="col-md-6 px-md-2 mb-3">
                     <div class="cardBox">
-                        <h3 class="fw-semibold mb-3 fs-6">Most Relevant Reviews</h3>
+                        <h5 class="fs-6 mb-3 fw-semibold text-capitalize">Most Relevant Reviews</h5>
                         @foreach (array_slice($relevantReviews, 0, 5) as $review)
                             @php
                                 $rating = $review['rating'];
@@ -63,7 +63,7 @@
 
                 <div class="col-md-6 px-md-2 mb-3">
                     <div class="cardBox">
-                        <h3 class="fw-semibold mb-3 fs-6">Newest Reviews</h3>
+                        <h5 class="fw-semibold mb-3 fs-6 text-capitalize">Newest Reviews</h5>
                         @foreach (array_slice(collect($newestReviews)->sortByDesc('time')->values()->all(), 0, 5) as $review)
                             @php
                                 $rating = $review['rating'];

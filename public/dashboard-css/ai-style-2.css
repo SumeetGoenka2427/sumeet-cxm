@@ -67,12 +67,6 @@ select {
     box-shadow: none !important;
 }
 
-.cardBox {
-    background: #ffffff;
-    box-shadow: 0px 0px 6px #7a8e9c36;
-    border-radius: 10px;
-    padding: 13px;
-}
 
 .mainDiv {
     background: #f4f7fc;

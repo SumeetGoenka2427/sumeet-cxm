@@ -3,22 +3,22 @@
         @livewire('survey.survey-sidebar')
         <div class="dashboardMain mainSection">
             @include('layouts.survey-nav-header')
-            <div class="profileHeader position-sticky">
+            <div class="profileHeader position-sticky mb-3">
                 <div class="d-flex align-items-center gap-2">
                     <span id="greeting"></span>
                 </div>
                 <livewire:date-filter :filters="['survey', 'year', 'dateRange']" />
             </div>
 
-            <div class="cardBox mb-3 border-0 p-2">
+            <div class="cardBox mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="fs-6 fw-bold m-0">Overall Platform Summary</h3>
+                    <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Overall Platform Summary</h5>
                 </div>
                 <div class="table-responsive tableDiv">
                     <table class="table">
-                        <thead class="bg-gray-100">
+                        <thead>
                             <tr>
-                                <th class="text-center">Platform</th>
+                                <th class="text-start">Platform</th>
                                 <th class="text-center">Sentiment Score</th>
                                 <th class="text-center">Positive</th>
                                 <th class="text-center">Neutral</th>
@@ -29,7 +29,7 @@
                         <tbody>
                             @foreach ($platformSummaryScores as $platform => $summary)
                                 <tr>
-                                    <td class="text-center text-primary "
+                                    <td class="text-start text-black "
                                         style="text-decoration: underline; cursor: pointer;"
                                         wire:click="selectPlatform('{{ $platform }}')">
                                         {{ $platform }}
@@ -43,7 +43,7 @@
                                 </tr>
                             @endforeach
                             <tr>
-                                <td class="text-center font-semibold">Overall</td>
+                                <td class="text-start text-black font-semibold">Overall</td>
                                 <td class="text-center font-semibold">{{ $overallSummary['score'] }}</td>
                                 <td class="text-center">{{ $overallSummary['positive'] }}</td>
                                 <td class="text-center">{{ $overallSummary['neutral'] }}</td>
@@ -57,13 +57,13 @@
             </div>
 
             @if ($selectedPlatform)
-                <div class="cardBox mb-3 border-0 p-2">
-                    <h4 class="fs-6 fw-bold mb-3">Category-wise Sentiment Score ({{ $selectedPlatform }})</h4>
+                <div class="cardBox mb-3">
+                    <h5 class="fs-6 mb-3 fw-semibold text-capitalize">Category-wise Sentiment Score ({{ $selectedPlatform }})</h5>
                     <div class="table-responsive tableDiv">
                         <table class="table">
-                            <thead class="bg-gray-100">
+                            <thead>
                                 <tr>
-                                    <th class="text-center">Category</th>
+                                    <th class="text-start">Category</th>
                                     <th class="text-center">Sentiment Score</th>
                                     <th class="text-center">Positive</th>
                                     <th class="text-center">Neutral</th>
@@ -74,7 +74,7 @@
                             <tbody>
                                 @foreach ($sentimentScores as $item)
                                     <tr>
-                                        <td class="text-center">{{ $item['category'] }}</td>
+                                        <td class="text-start text-black">{{ $item['category'] }}</td>
                                         <td class="text-center font-semibold">{{ $item['score'] }}</td>
                                         <td class="text-center">{{ $item['positive'] }}</td>
                                         <td class="text-center">{{ $item['neutral'] }}</td>

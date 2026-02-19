@@ -5,7 +5,7 @@
         @livewire('survey.survey-sidebar')
         <div class="dashboardMain mainSection">
             @include('layouts.survey-nav-header')
-            <div class="profileHeader position-sticky">
+            <div class="profileHeader position-sticky mb-3">
                 <div class="d-flex align-items-center gap-2">
 
                 </div>

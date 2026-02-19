@@ -14,7 +14,7 @@
         @livewire('survey.survey-sidebar')
         <div class="dashboardMain mainSection">
             @include('layouts.survey-nav-header')
-            <div class="profileHeader position-sticky">
+            <div class="profileHeader position-sticky mb-3">
             <div class="d-flex align-items-center gap-2">
                 <span id="greeting"></span>
             </div>
@@ -70,16 +70,16 @@
                             <table class="table">
                                 <thead class="bg-gray-100">
                                     <tr>
-                                        <th class="border px-4 py-2 w-1/3">Question</th>
-                                        <th class="border px-4 py-2">Insight</th>
+                                        <th class="w-1/3">Question</th>
+                                        <th class="">Insight</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($computed as $question => $insight)
-                                        <tr class="border-t">
-                                            <td class="border px-4 py-3 align-top font-medium text-gray-800">
+                                        <tr>
+                                            <td class="align-top font-medium text-black">
                                                 {{ $question }}</td>
-                                            <td class="border px-4 py-3 text-sm text-gray-700">
+                                            <td>
                                                 @if (is_array($insight) || $insight instanceof \Illuminate\Support\Collection)
                                                     <ul class="list-disc pl-5 space-y-1">
                                                         @foreach ($insight as $key => $val)

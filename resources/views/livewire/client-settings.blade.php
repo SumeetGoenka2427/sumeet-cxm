@@ -202,7 +202,7 @@
                                 {{ $smsTemplates[$smsId] ?? '-' }}
                             </div>
                         </div>
-                    </div>
+                  
 
                     <div class="row g-2">
 
@@ -246,7 +246,7 @@
                                 <span class="badge-resolved">Resolved</span>
                             </div>
                         </div>
-                    </div>
+                    </div>  </div>
                 </div>
             </div>
         </div>

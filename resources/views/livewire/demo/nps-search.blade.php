@@ -3,7 +3,7 @@
         @livewire('survey.survey-sidebar')
         <div class="dashboardMain mainSection">
             @include('layouts.survey-nav-header')
-            <div class="profileHeader position-sticky">
+            <div class="profileHeader position-sticky mb-3">
                 <div class="d-flex align-items-center gap-2">
                     <span id="greeting"></span>
                 </div>
@@ -33,30 +33,30 @@
 
                     <table class="table">
                         <thead>
-                            <tr class="bg-gray-100 text-left">
-                                <th class="border px-4 py-2">Lead ID</th>
-                                <th class="border px-4 py-2">State</th>
-                                <th class="border px-4 py-2">City</th>
-                                <th class="border px-4 py-2">Source</th>
-                                <th class="border px-4 py-2">Status</th>
-                                <th class="border px-4 py-2">Branch</th>
-                                <th class="border px-4 py-2">NPS Rating</th>
+                            <tr>
+                                <th>Lead ID</th>
+                                <th>State</th>
+                                <th>City</th>
+                                <th>Source</th>
+                                <th>Status</th>
+                                <th>Branch</th>
+                                <th>NPS Rating</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse ($results as $row)
                                 <tr>
-                                    <td class="border px-4 py-2">{{ $row['Lead ID'] }}</td>
-                                    <td class="border px-4 py-2">{{ $row['Lead State'] }}</td>
-                                    <td class="border px-4 py-2">{{ $row['Lead City'] }}</td>
-                                    <td class="border px-4 py-2">{{ $row['Lead Source'] }}</td>
-                                    <td class="border px-4 py-2">{{ $row['Lead Status'] }}</td>
-                                    <td class="border px-4 py-2">{{ $row['Branch Name'] }}</td>
-                                    <td class="border px-4 py-2">{{ $row['NPS Rating'] }}</td>
+                                    <td class="text-black">{{ $row['Lead ID'] }}</td>
+                                    <td>{{ $row['Lead State'] }}</td>
+                                    <td>{{ $row['Lead City'] }}</td>
+                                    <td>{{ $row['Lead Source'] }}</td>
+                                    <td>{{ $row['Lead Status'] }}</td>
+                                    <td>{{ $row['Branch Name'] }}</td>
+                                    <td>{{ $row['NPS Rating'] }}</td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="7" class="border px-4 py-2 text-center">No results found.</td>
+                                    <td colspan="7" class="text-center">No results found.</td>
                                 </tr>
                             @endforelse
                         </tbody>

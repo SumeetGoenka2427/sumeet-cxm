@@ -61,7 +61,7 @@
                     <span class="fs-4 fw-bold text-black">
                         {{ $closedCount }}
                     </span>
-                    <hr class="my-2">
+                    {{-- <hr class="my-2">
                     <div class="d-flex justify-content-between align-items-center">
                         <p class="fs-8 fw-medium mb-0">Auto <span class="fs-7 fw-bold text-black d-block">
                                 132
@@ -70,7 +70,7 @@
                                 213
                             </span></p>
 
-                    </div>
+                    </div> --}}
                 </div>
 
             </div>

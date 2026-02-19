@@ -222,8 +222,8 @@
                 </div>
             </div>
             <div class="tablePreDiction cardBox tableCustomer2 mb-3">
-                <div class="w-100 table-responsive table-view ">
-                    <table class="w-100">
+                <div class="w-100 table-responsive tableDiv2 ">
+                    <table class="table">
                         <thead>
                             <tr>
                                 <th>Customer Name</th>

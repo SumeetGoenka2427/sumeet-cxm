@@ -154,12 +154,12 @@
                             <div class="d-flex justify-content-between align-items-start">
                                 <div class="d-flex align-items-center gap-2">
 
-                                    <span class="{{ $data->is_published ? 'badge-resolved' : 'badge bg-secondary' }}">
+                                    <span class="fw-medium {{ $data->is_published ? 'badge-resolved' : 'badge-secondary' }}">
                                         {{ $data->is_published ? 'Active' : 'Draft' }}
                                     </span>
 
-                                    <div class="form-check form-switch m-0">
-                                        <input class="form-check-input" type="checkbox"
+                                    <div class="form-switch m-0 p-0">
+                                        <input class="form-check-input fs-5 m-0" type="checkbox"
                                             wire:key="surveys.{{ $loop->index }}.is_published"
                                             wire:change="published({{ $data->id }})"
                                             {{ $data->is_published ? 'checked' : '' }}>
@@ -188,7 +188,7 @@
                                 </div>
                             </div>
 
-                            <h6 class="mt-3 fw-semibold">
+                            <h6 class="mt-3 fw-semibold fs-7">
                                 {{ $data->name }}
                             </h6>
                             {{-- 

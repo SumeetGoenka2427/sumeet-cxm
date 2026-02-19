@@ -3,7 +3,7 @@
         @livewire('survey.survey-sidebar')
         <div class="dashboardMain mainSection">
             @include('layouts.survey-nav-header')
-            <div class="profileHeader position-sticky">
+            <div class="profileHeader position-sticky mb-3">
                 <div class="d-flex align-items-center gap-2">
                     <span id="greeting">Geographical Drilldown</span>
                 </div>
@@ -11,60 +11,60 @@
             </div>
             <div class="cardBox mb-3">
                 <div class="table-responsive tableDiv h-100">
-                    <table class="table table-bordered">
-                        <thead class="table-dark">
+                    <table class="table">
+                        <thead>
                             <tr>
-                                <th class="text-center border">Branch</th>
-                                <th class="text-center border">Customer Interactions</th>
-                                <th class="text-center border">Feedback Received</th>
-                                <th class="text-center border">Feedback %</th>
-                                <th class="text-center border">NPS</th>
-                                <th class="text-center border">Promoters</th>
-                                <th class="text-center border">Passives</th>
-                                <th class="text-center border">Detractors</th>
+                                <th class="text-start">Branch</th>
+                                <th class="text-center">Customer Interactions</th>
+                                <th class="text-center">Feedback Received</th>
+                                <th class="text-center">Feedback %</th>
+                                <th class="text-center">NPS</th>
+                                <th class="text-center">Promoters</th>
+                                <th class="text-center">Passives</th>
+                                <th class="text-center">Detractors</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="text-center border">Central</td>
-                                <td class="text-center border">520</td>
-                                <td class="text-center border">65</td>
-                                <td class="text-center border">12%</td>
-                                <td class="text-center border">82</td>
-                                <td class="text-center border">70%</td>
-                                <td class="text-center border">20%</td>
-                                <td class="text-center border">10%</td>
+                                <td class="text-start text-black">Central</td>
+                                <td class="text-center">520</td>
+                                <td class="text-center">65</td>
+                                <td class="text-center">12%</td>
+                                <td class="text-center">82</td>
+                                <td class="text-center">70%</td>
+                                <td class="text-center">20%</td>
+                                <td class="text-center">10%</td>
                             </tr>
                             <tr>
-                                <td class="text-center border">East</td>
-                                <td class="text-center border">480</td>
-                                <td class="text-center border">42</td>
-                                <td class="text-center border">9%</td>
-                                <td class="text-center border">78</td>
-                                <td class="text-center border">65%</td>
-                                <td class="text-center border">25%</td>
-                                <td class="text-center border">10%</td>
+                                <td class="text-start text-black">East</td>
+                                <td class="text-center">480</td>
+                                <td class="text-center">42</td>
+                                <td class="text-center">9%</td>
+                                <td class="text-center">78</td>
+                                <td class="text-center">65%</td>
+                                <td class="text-center">25%</td>
+                                <td class="text-center">10%</td>
                             </tr>
                             <tr>
-                                <td class="text-center border fw-bold" onclick="toggleElement('northStates')"
+                                <td class="text-start text-black" onclick="toggleElement('northStates')"
                                     style="text-decoration: underline; cursor: pointer;">North</td>
-                                <td class="text-center border">600</td>
-                                <td class="text-center border">55</td>
-                                <td class="text-center border">9%</td>
-                                <td class="text-center border">75</td>
-                                <td class="text-center border">60%</td>
-                                <td class="text-center border">30%</td>
-                                <td class="text-center border">10%</td>
+                                <td class="text-center">600</td>
+                                <td class="text-center">55</td>
+                                <td class="text-center">9%</td>
+                                <td class="text-center">75</td>
+                                <td class="text-center">60%</td>
+                                <td class="text-center">30%</td>
+                                <td class="text-center">10%</td>
                             </tr>
                             <tr>
-                                <td class="text-center border">South</td>
-                                <td class="text-center border">510</td>
-                                <td class="text-center border">50</td>
-                                <td class="text-center border">10%</td>
-                                <td class="text-center border">88</td>
-                                <td class="text-center border">80%</td>
-                                <td class="text-center border">15%</td>
-                                <td class="text-center border">5%</td>
+                                <td class="text-start text-black">South</td>
+                                <td class="text-center">510</td>
+                                <td class="text-center">50</td>
+                                <td class="text-center">10%</td>
+                                <td class="text-center">88</td>
+                                <td class="text-center">80%</td>
+                                <td class="text-center">15%</td>
+                                <td class="text-center">5%</td>
                             </tr>
                         </tbody>
                     </table>
@@ -77,38 +77,38 @@
                     <table class="table">
                         <thead>
                             <tr>
-                                <th class="text-center border">Region</th>
-                                <th class="text-center border">Interactions</th>
-                                <th class="text-center border">Feedback</th>
-                                <th class="text-center border">Feedback %</th>
-                                <th class="text-center border">NPS</th>
-                                <th class="text-center border">Promoters</th>
-                                <th class="text-center border">Passives</th>
-                                <th class="text-center border">Detractors</th>
+                                <th class="text-start">Region</th>
+                                <th class="text-center">Interactions</th>
+                                <th class="text-center">Feedback</th>
+                                <th class="text-center">Feedback %</th>
+                                <th class="text-center">NPS</th>
+                                <th class="text-center">Promoters</th>
+                                <th class="text-center">Passives</th>
+                                <th class="text-center">Detractors</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="text-center border fw-bold"
+                                <td class="text-start text-black"
                                     style="text-decoration: underline; cursor: pointer;"
                                     onclick="toggleElement('delhiJourney')">Delhi</td>
-                                <td class="text-center border">400</td>
-                                <td class="text-center border">45</td>
-                                <td class="text-center border">11%</td>
-                                <td class="text-center border">80</td>
-                                <td class="text-center border">70%</td>
-                                <td class="text-center border">20%</td>
-                                <td class="text-center border">10%</td>
+                                <td class="text-center">400</td>
+                                <td class="text-center">45</td>
+                                <td class="text-center">11%</td>
+                                <td class="text-center">80</td>
+                                <td class="text-center">70%</td>
+                                <td class="text-center">20%</td>
+                                <td class="text-center">10%</td>
                             </tr>
                             <tr>
-                                <td class="text-center border">Haryana</td>
-                                <td class="text-center border">200</td>
-                                <td class="text-center border">10</td>
-                                <td class="text-center border">5%</td>
-                                <td class="text-center border">70</td>
-                                <td class="text-center border">60%</td>
-                                <td class="text-center border">30%</td>
-                                <td class="text-center border">10%</td>
+                                <td class="text-start text-black">Haryana</td>
+                                <td class="text-center">200</td>
+                                <td class="text-center">10</td>
+                                <td class="text-center">5%</td>
+                                <td class="text-center">70</td>
+                                <td class="text-center">60%</td>
+                                <td class="text-center">30%</td>
+                                <td class="text-center">10%</td>
                             </tr>
                         </tbody>
                     </table>
@@ -121,38 +121,38 @@
                     <table class="table">
                         <thead>
                             <tr>
-                                <th class="text-center border">Service Journey</th>
-                                <th class="text-center border">Interactions</th>
-                                <th class="text-center border">Feedback</th>
-                                <th class="text-center border">Feedback %</th>
-                                <th class="text-center border">NPS</th>
-                                <th class="text-center border">Promoters</th>
-                                <th class="text-center border">Passives</th>
-                                <th class="text-center border">Detractors</th>
+                                <th class="text-start">Service Journey</th>
+                                <th class="text-center">Interactions</th>
+                                <th class="text-center">Feedback</th>
+                                <th class="text-center">Feedback %</th>
+                                <th class="text-center">NPS</th>
+                                <th class="text-center">Promoters</th>
+                                <th class="text-center">Passives</th>
+                                <th class="text-center">Detractors</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="text-center border fw-bold"
+                                <td class="text-start text-black"
                                     style="text-decoration: underline; cursor: pointer;"
                                     onclick="toggleElement('accountOpeningSubtypes')">Account Opening</td>
-                                <td class="text-center border">150</td>
-                                <td class="text-center border">20</td>
-                                <td class="text-center border">13%</td>
-                                <td class="text-center border">78</td>
-                                <td class="text-center border">65%</td>
-                                <td class="text-center border">25%</td>
-                                <td class="text-center border">10%</td>
+                                <td class="text-center">150</td>
+                                <td class="text-center">20</td>
+                                <td class="text-center">13%</td>
+                                <td class="text-center">78</td>
+                                <td class="text-center">65%</td>
+                                <td class="text-center">25%</td>
+                                <td class="text-center">10%</td>
                             </tr>
                             <tr>
-                                <td class="text-center border">Loan Processing</td>
-                                <td class="text-center border">100</td>
-                                <td class="text-center border">10</td>
-                                <td class="text-center border">10%</td>
-                                <td class="text-center border">82</td>
-                                <td class="text-center border">70%</td>
-                                <td class="text-center border">20%</td>
-                                <td class="text-center border">10%</td>
+                                <td class="text-start text-black">Loan Processing</td>
+                                <td class="text-center">100</td>
+                                <td class="text-center">10</td>
+                                <td class="text-center">10%</td>
+                                <td class="text-center">82</td>
+                                <td class="text-center">70%</td>
+                                <td class="text-center">20%</td>
+                                <td class="text-center">10%</td>
                             </tr>
                         </tbody>
                     </table>
@@ -165,30 +165,30 @@
                     <table class="table">
                         <thead>
                             <tr>
-                                <th class="text-center border">Touchpoint</th>
-                                <th class="text-center border">Feedback</th>
-                                <th class="text-center border">NPS</th>
-                                <th class="text-center border">Promoters</th>
-                                <th class="text-center border">Passives</th>
-                                <th class="text-center border">Detractors</th>
+                                <th class="text-start">Touchpoint</th>
+                                <th class="text-center">Feedback</th>
+                                <th class="text-center">NPS</th>
+                                <th class="text-center">Promoters</th>
+                                <th class="text-center">Passives</th>
+                                <th class="text-center">Detractors</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="text-center border">KYC Process</td>
-                                <td class="text-center border">12</td>
-                                <td class="text-center border">80</td>
-                                <td class="text-center border">70%</td>
-                                <td class="text-center border">20%</td>
-                                <td class="text-center border">10%</td>
+                                <td class="text-start text-black">KYC Process</td>
+                                <td class="text-center">12</td>
+                                <td class="text-center">80</td>
+                                <td class="text-center">70%</td>
+                                <td class="text-center">20%</td>
+                                <td class="text-center">10%</td>
                             </tr>
                             <tr>
-                                <td class="text-center border">Staff Behavior</td>
-                                <td class="text-center border">8</td>
-                                <td class="text-center border">75</td>
-                                <td class="text-center border">60%</td>
-                                <td class="text-center border">30%</td>
-                                <td class="text-center border">10%</td>
+                                <td class="text-start text-black">Staff Behavior</td>
+                                <td class="text-center">8</td>
+                                <td class="text-center">75</td>
+                                <td class="text-center">60%</td>
+                                <td class="text-center">30%</td>
+                                <td class="text-center">10%</td>
                             </tr>
                         </tbody>
                     </table>
@@ -196,7 +196,7 @@
             </div>
 
             <div class="d-flex align-items-center p-3 rounded shadow-sm mb-3"
-                style="background-color: #fbe9ea; border-left: 5px solid #004182;">
+                style="background-color: #fbe9ea;-left: 5px solid #004182;">
                 <i class="bi bi-info-circle-fill fs-5 me-3" style="color: #004182;"></i>
                 <div class="text-dark" style="font-size: 14px; line-height: 1.5;">
                     <strong>Drill down:</strong> provides further breakdown of feedback data at journey and

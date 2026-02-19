@@ -58,7 +58,7 @@
                     <div class="cardBox countResponase h-100 position-relative">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <p>Data Triggered</p>
-                            <div class="icon-box bg-soft-green">😊</div>
+                            <div class="icon-box bg-soft-red">😊</div>
                         </div>
 
                         <div class="row">
@@ -73,7 +73,9 @@
                     <div class="cardBox countResponase h-100 position-relative">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <p>Response Received</p>
-                            <div class="icon-box bg-soft-blue">😊</div>
+                           <div class="icon-box bg-soft-green">
+                            <img src="{{ asset('dashboard-img/total-responce.svg') }}" alt="" width="20">
+                        </div>
                         </div>
 
                         <div class="row">
@@ -88,7 +90,9 @@
                     <div class="cardBox countResponase h-100 position-relative">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <p>Response %</p>
-                            <div class="icon-box bg-soft-red">😊</div>
+                           <div class="icon-box">
+                           <img src="{{ asset('dashboard-img/responce-rate.svg') }}" alt="" width="20">
+                        </div>
                         </div>
 
                         <div class="row">
@@ -103,7 +107,9 @@
                     <div class="cardBox countResponase h-100 position-relative">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <p>NPS Score</p>
-                            <div class="icon-box bg-soft-purple">😊</div>
+                            <div class="icon-box bg-soft-purple">
+                           <img src="{{ asset('dashboard-img/nps.svg') }}" alt="" width="25">
+                        </div>
                         </div>
 
                         <div class="row">
@@ -118,7 +124,7 @@
 
 
             <div class="cardBox mb-3">
-                <h3 class="fs-6 mb-3">Channel Performance Summary</h3>
+                <h5 class="fs-6 mb-3 fw-semibold text-capitalize">Channel Performance Summary</h5>
 
                 <ul class="nav nav-tabs cstmTabPane mb-3">
                     <li class="nav-item">
@@ -175,7 +181,7 @@
                 </div>
             </div>
             <div class="cardBox mb-3">
-                <h3 class="fs-6 mb-3">Month Wise Summary</h3>
+                <h5 class="fs-6 mb-3 fw-semibold text-capitalize">Month Wise Summary</h5>
                 <ul class="nav nav-tabs cstmTabPane mb-3" id="summaryTabs" role="tablist">
                     <li class="nav-item">
                         <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#retail"
@@ -346,7 +352,7 @@
 
 
             <div class="cardBox mb-3 ">
-                <h3 class="fs-6 mb-3">Journey Wise Breakdown</h3>
+                <h5 class="fs-6 mb-3 fw-semibold text-capitalize">Journey Wise Breakdown</h5>
                 <ul class="nav nav-tabs cstmTabPane" id="journeyTab" role="tablist">
                     <li class="nav-item">
                         <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#journeyTableContent"
@@ -459,7 +465,7 @@
 
 
             <div class="cardBox mb-3">
-                <h3 class="fs-6 mb-3">State Wise Breakdown</h3>
+                <h5 class="fs-6 mb-3 fw-semibold text-capitalize">State Wise Breakdown</h5>
                 <ul class="nav nav-tabs cstmTabPane" id="stateTab" role="tablist">
                     <li class="nav-item">
                         <button class="nav-link active" id="table-tab" data-bs-toggle="tab"
@@ -579,7 +585,7 @@
             </div>
 
             <div class="cardBox mb-3 ">
-                <h3 class="fs-6 mb-3">Customer Journey - Banking Touchpoint Analysis</h3>
+                <h5 class="fs-6 mb-3 fw-semibold text-capitalize">Customer Journey - Banking Touchpoint Analysis</h5>
                 <div class="cstmTabPane journeyTbDiv mb-3 d-flex">
                     <button type="button" class="nav-link active"
                         onclick="showStage('Account Opening', this)">Account
@@ -623,7 +629,7 @@
             </div>
 
             <div class="cardBox mb-3">
-                <h3 class="fs-6 mb-3">Customer Feedback Word Cloud</h3>
+                <h5 class="fs-6 mb-3 fw-semibold text-capitalize">Customer Feedback Word Cloud</h5>
                 <ul class="nav nav-tabs cstmTabPane" id="wordCloudTabs" role="tablist">
                     <li class="nav-item">
                         <button class="nav-link active" data-type="promoter">Positive Feedback</button>
@@ -1215,7 +1221,7 @@
         },
 
         title: {
-            text: 'Channel Performance Summary'
+            text: null
         },
 
         xAxis: [{

@@ -5,7 +5,7 @@
         @livewire('survey.survey-sidebar')
         <div class="dashboardMain mainSection">
             @include('layouts.survey-nav-header')
-            <div class="profileHeader position-sticky">
+            <div class="profileHeader position-sticky mb-3">
                 <div class="d-flex align-items-center gap-2">
                     <span id="greeting"></span>
                 </div>
@@ -55,11 +55,11 @@
                                     <div id="NPS-Impact-Analysis" style="height: 300px; width: 100%"></div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="Nps_Attr_Tbl mt-4 scroll-bE border rounded"
+                                    <div class="Nps_Attr_Tbl mt-4 scroll-bE  "
                                         style="max-height: 343px; overflow: auto">
-                                        <div class="table-responsive tableDiv p-1 border-0">
-                                            <table class="table table-bordered">
-                                                <thead class="bg-primary text-white sticky-top">
+                                        <div class="table-responsive tableDiv">
+                                            <table class="table">
+                                                <thead class="sticky-top">
                                                     <tr>
                                                         <th>Attribute</th>
                                                         <th>Impact</th>

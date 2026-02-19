@@ -7,43 +7,45 @@
                         <h3 class="card-title">Users</h3>
                     </div>
                     <div class="card-body">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Name</th>
-                                    <th>Username</th>
-                                    <th>Role</th>
-                                    <th>Status</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($users as $k => $v)
-                                    <tr wire:key={{ $k }}>
-                                        <td>{{ $k + 1 }}.</td>
-                                        <td>{{ $v->name }}</td>
-                                        <td>{{ $v->user_name }}</td>
-                                        <td>{{ $v->role_name?->role }}</td>
-                                        <td>{!! $v->trashed() ? "<i class='fas fa-minus-circle red'></i>" : "<i class='fas fa-check-circle green'></i>" !!}</td>
-                                        <td>
-                                            {{-- @do('ur_user_edit') --}}
-                                            <i class="bi bi-key pointer text-primary table-icons"
-                                                wire:click="showPermissions({{ $v->id }})"></i>
-                                            <i class="bi bi-pencil-square {{ $v->trashed() ? 'disabled' : '' }} pointer table-icons"
-                                                wire:click="editUser({{ $v->id }})"></i>
-                                            {{-- @enddo --}}
-                                            {{-- @do('ur_user_delete') --}}
-                                            <i class="bi {{ $v->trashed() ? 'bi-arrow-counterclockwise text-success' : 'bi-trash text-danger' }} pointer table-icons"
-                                                wire:click="deleteUser({{ $v->id }})"
-                                                wire:confirm="Do you really want to {{ $v->trashed() ? 'active' : 'de-active' }}?"></i>
-                                            {{-- @enddo --}}
-                                        </td>
-
+                        <div class="table-responsive tableDiv">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Username</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
                                     </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    @foreach ($users as $k => $v)
+                                        <tr wire:key={{ $k }}>
+                                            <td>{{ $k + 1 }}.</td>
+                                            <td>{{ $v->name }}</td>
+                                            <td>{{ $v->user_name }}</td>
+                                            <td>{{ $v->role_name?->role }}</td>
+                                            <td>{!! $v->trashed() ? "<i class='fas fa-minus-circle red'></i>" : "<i class='fas fa-check-circle green'></i>" !!}</td>
+                                            <td>
+                                                {{-- @do('ur_user_edit') --}}
+                                                <i class="bi bi-key pointer text-primary table-icons"
+                                                    wire:click="showPermissions({{ $v->id }})"></i>
+                                                <i class="bi bi-pencil-square {{ $v->trashed() ? 'disabled' : '' }} pointer table-icons"
+                                                    wire:click="editUser({{ $v->id }})"></i>
+                                                {{-- @enddo --}}
+                                                {{-- @do('ur_user_delete') --}}
+                                                <i class="bi {{ $v->trashed() ? 'bi-arrow-counterclockwise text-success' : 'bi-trash text-danger' }} pointer table-icons"
+                                                    wire:click="deleteUser({{ $v->id }})"
+                                                    wire:confirm="Do you really want to {{ $v->trashed() ? 'active' : 'de-active' }}?"></i>
+                                                {{-- @enddo --}}
+                                            </td>
+
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                     <div class="card-footer clearfix">
                         {{ $users->links() }}
