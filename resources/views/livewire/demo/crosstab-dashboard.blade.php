@@ -13,40 +13,40 @@
             <div class="cardBox mb-3">
 
                 <div class="d-flex justify-content-between space-x-4 mb-4">
-                    <div class="d-flex gap-3">
-                        <div>
-                            <label>Row Field</label>
+                    <div class="row surveyForm">
+                        <div class="col">
+                            <label class="form-label">Row Field</label>
                             <select wire:model="rowField" class="form-select">
                                 @foreach ($headers as $header)
                                     <option value="{{ trim($header) }}">{{ $header }}</option>
                                 @endforeach
                             </select>
                         </div>
-                        <div>
-                            <label>Column Field</label>
+                        <div class="col">
+                            <label class="form-label">Column Field</label>
                             <select wire:model="columnField" class="form-select">
                                 @foreach ($headers as $header)
                                     <option value="{{ trim($header) }}">{{ $header }}</option>
                                 @endforeach
                             </select>
                         </div>
-                        <div>
-                            <label>Metric</label>
+                        <div class="col">
+                            <label class="form-label">Metric</label>
                             <select wire:model="metricType" class="form-select">
                                 <option value="NPS">NPS</option>
                                 <option value="Count">Count</option>
                             </select>
                         </div>
-                    </div>
-                    <div class="mt-auto">
+                    <div class="col mt-auto mb-2 pb-1">
                         <button wire:click="generateCrosstab" class="btn btn-primary">
                             Generate Table
                         </button>
                     </div>
+                    </div>
                 </div>
 
                 @if ($crosstab)
-                    <div class="table-responsive tableDiv">
+                    <div class="table-responsive tableDiv2">
                         @php
                             $allColumns = collect($crosstab)
                                 ->flatMap(function ($cols) {
@@ -57,21 +57,21 @@
                                 ->values();
                         @endphp
 
-                        <table class="table table-hover">
-                            <thead class="bg-gray-100">
+                        <table class="table">
+                            <thead>
                                 <tr>
-                                    <th class="border p-1 text-center">{{ $rowField }}</th>
+                                    <th class="text-center">{{ $rowField }}</th>
                                     @foreach ($allColumns as $colKey)
-                                        <th class="border p-1 text-center">{{ $colKey }}</th>
+                                        <th class="text-center">{{ $colKey }}</th>
                                     @endforeach
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($crosstab as $rowKey => $cols)
                                     <tr>
-                                        <td class="border p-1 font-medium text-center">{{ $rowKey }}</td>
+                                        <td class="text-center">{{ $rowKey }}</td>
                                         @foreach ($allColumns as $colKey)
-                                            <td class="border p-1 text-center">
+                                            <td class="text-center">
                                                 {{ $cols[$colKey] ?? '-' }}
                                             </td>
                                         @endforeach

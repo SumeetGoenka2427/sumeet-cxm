@@ -4,19 +4,34 @@
     <div class="dashboardMain mainSection pb-4">
         @include('layouts.survey-nav-header')
 
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="profileHeader position-relative top-0 d-flex justify-content-between align-items-center mb-4">
             <div>
                 <h1 class="mb-1 fs-5">AI Insights Deep Dive</h1>
                 <div class="fs-8">Comprehensive analysis of Q3 Customer Satisfaction Survey</div>
             </div>
+            <div class="d-flex align-items-center gap-2">
+                <div>
+                    <select class="form-select" style="font-size:14px">
+                        <option value="">Select Survey</option>
+                        <option value="account_opening">Account Opening Experience</option>
+                        <option value="loan_services">Loan Services</option>
+                        <option value="net_banking">Net Banking Usability</option>
+                        <option value="mobile_app">Mobile App Experience</option>
+                        <option value="customer_support">Customer Support</option>
+                        <option value="atm_experience">ATM Experience</option>
+                        <option value="feedback">General Feedback</option>
+                    </select>
+                </div>
+                <div><input type="date" class="form-control" placeholder="12-2-2020"></div>
+            </div>
+        </div>
 
-            {{-- <div class="d-flex justify-content-center text-center">
+        {{-- <div class="d-flex justify-content-center text-center">
                 <button class="btn btn-primary border btn-sm me-2 justify-content-center">Share</button>
                 <button class="btn orangeBtn border btn-sm justify-content-center" wire:click="loadData">
                     Refresh Analysis
                 </button>
             </div> --}}
-        </div>
 
         {{-- ================= TOP SUMMARY CARDS ================= --}}
         <div class="row g-3">
@@ -119,7 +134,8 @@
                             <div class="flex-grow-1 bg-success trend-bar me-2"
                                 style="width: {{ $emotionRows[0]['positive'] ?? 0 }}%"></div>
                             <div class="bg-secondary trend-bar me-2"
-                                style="width: {{ $emotionRows[0]['neutral'] ?? 0 }}%"></div>
+                                style="width: {{ $emotionRows[0]['neutral'] ?? 0 }}%">
+                            </div>
                             <div class="bg-danger trend-bar" style="width: {{ $emotionRows[0]['negative'] ?? 0 }}%">
                             </div>
                         </div>
@@ -132,7 +148,8 @@
                             <div class="flex-grow-1 bg-success trend-bar me-2"
                                 style="width: {{ $emotionRows[1]['positive'] ?? 0 }}%"></div>
                             <div class="bg-secondary trend-bar me-2"
-                                style="width: {{ $emotionRows[1]['neutral'] ?? 0 }}%"></div>
+                                style="width: {{ $emotionRows[1]['neutral'] ?? 0 }}%">
+                            </div>
                             <div class="bg-danger trend-bar" style="width: {{ $emotionRows[1]['negative'] ?? 0 }}%">
                             </div>
                         </div>
@@ -145,7 +162,8 @@
                             <div class="flex-grow-1 bg-success trend-bar me-2"
                                 style="width: {{ $emotionRows[2]['positive'] ?? 0 }}%"></div>
                             <div class="bg-secondary trend-bar me-2"
-                                style="width: {{ $emotionRows[2]['neutral'] ?? 0 }}%"></div>
+                                style="width: {{ $emotionRows[2]['neutral'] ?? 0 }}%">
+                            </div>
                             <div class="bg-danger trend-bar" style="width: {{ $emotionRows[2]['negative'] ?? 0 }}%">
                             </div>
                         </div>
@@ -227,10 +245,10 @@
                     </div>
 
                     <div class="text-center mt-4">
-                                <a href="#" class="text-orange">
-                                   View All 12 Themes →
-                                </a>
-                            </div>
+                        <a href="#" class="text-orange">
+                            View All 12 Themes →
+                        </a>
+                    </div>
 
                 </div>
 
@@ -265,10 +283,10 @@
                         </p>
                     </div>
                     <div class="text-center mt-3">
-                                <a href="#" class="text-orange">
-                                    View All Pain Points →
-                                </a>
-                            </div>
+                        <a href="#" class="text-orange">
+                            View All Pain Points →
+                        </a>
+                    </div>
                 </div>
             </div>
 
