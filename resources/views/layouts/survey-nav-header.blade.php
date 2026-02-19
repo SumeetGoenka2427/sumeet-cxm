@@ -3,15 +3,15 @@
         <figure class="mb-0 d-md-none">
             <img src="{{ asset('dashboard-img/logo-old.svg') }}" alt="">
         </figure>
-        <div class="headSearch d-none d-md-block">
+        {{-- <div class="headSearch d-none d-md-block">
             <input type="text" class="form-control" placeholder="Search...">
-        </div>
+        </div> --}}
         <ul class="d-flex align-items-center gap-3 mb-0 list-unstyled headrRightMenu justify-content-end ms-auto">
             <li class="dropdown">
                 <button type="button" class="dropdown-toggle" data-bs-toggle="dropdown"><i
                         class="bi bi-gear-fill"></i></button>
                 <ul class="dropdown-menu">
-                    <li><button type="button" id='light' class="dropdown-item"><i
+                    {{-- <li><button type="button" id='light' class="dropdown-item"><i
                                 class="bi bi-brightness-high-fill me-2"></i>
                             Light</button></li>
                     <li><button type="button" id='dark' class="dropdown-item"><i class="bi bi-moon-fill me-2"></i>
@@ -24,7 +24,7 @@
                         <span class="w-100">
                             <hr class="my-0">
                         </span>
-                    </li>
+                    </li> --}}
                     <li><button type="button" id='transparentside'class="dropdown-item sideThemeBtn">
                             <img src="{{ asset('dashboard-img/default.png') }}" alt="" width="30">
                             Transparent</button></li>
@@ -125,7 +125,7 @@
                     </div>
                 </div>
             </li>
-            <li class="dropdown">
+            {{-- <li class="dropdown">
                 <button type="button" class="dropdown-toggle" data-bs-toggle="dropdown"><i
                         class="bi bi-grid-3x3-gap-fill"></i></button>
                 <div class="dropdown-menu moreAppsDropdown p-3">
@@ -180,7 +180,7 @@
 
                     </div>
                 </div>
-            </li>
+            </li> --}}
 
             <li class="dropdown">
                 <button class="dropdown-toggle profileToggle" type="button" id="profileDropdown"

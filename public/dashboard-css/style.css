@@ -237,7 +237,8 @@ fieldset.btn-primary:disabled {
 
 .vibrantsidebar .sideBarMenu {
     box-shadow: 0 7px 14px 0 rgba(65, 69, 88, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
-    background: linear-gradient(-45deg, rgb(253 114 20), #fd1171);
+    background: linear-gradient(-45deg, rgba(0, 160, 255, 0.86), #0048a2);
+    
 }
 
 .vibrantsidebar .sideBarMenu ul li a {
@@ -542,7 +543,7 @@ fieldset.btn-primary:disabled {
     border-top: 1px solid #d8e2ef;
     border-bottom: 1px solid #d8e2ef;
 }
-
+.profileHeader .form-control,
 .profileHeader .form-select {
     border: 1px solid #d8e2ef;
     border-radius: 4px;
@@ -555,6 +556,7 @@ fieldset.btn-primary:disabled {
     height: 40px;
     background-color: #fff;
 }
+
 
 .profileHeader .btn.btn-success {
     padding: 10px 15px;
