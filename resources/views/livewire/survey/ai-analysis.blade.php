@@ -97,7 +97,7 @@
                         <span class="card-title-small">Action Items</span>
                         <div class="icon-box bg-soft-purple">✔️</div>
                     </div>
-                    <div class="fs-5 text-black fw-bold">{{ $totalRecommendations }}</div>
+                    <div class="fs-5 text-black fw-bold">{{ $allTickets }}</div>
                     <div class="text-purple small">Recommendations</div>
                 </div>
             </div>

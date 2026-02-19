@@ -5,11 +5,13 @@ namespace App\Livewire\Survey;
 use Livewire\Component;
 use App\Models\CustomerVocSummary;
 use App\Models\NpsFeedback;
+use App\Models\VocTracker;
 use Illuminate\Support\Facades\DB;
 
 class AiAnalysis extends Component
 {
     public $surveyId;
+    public $allTickets;
 
     public $totalResponses = 0;
     public $emotionRows = [];
@@ -96,6 +98,8 @@ class AiAnalysis extends Component
         $this->totalThemes = CustomerVocSummary::distinct('category')->count('category');
         $this->totalPainPoints = NpsFeedback::where('sentiment', 'Negative')->where('priority', 'High')->count();
         $this->totalRecommendations = CustomerVocSummary::count();
+        $this->allTickets = VocTracker::whereIn('instance_count', [2, 5, 10])->count();
+
         $this->themeCards = CustomerVocSummary::select(
             'category',
             'main_observation',
