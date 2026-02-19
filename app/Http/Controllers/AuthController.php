@@ -36,10 +36,10 @@ class AuthController extends Controller
             $user = Auth::user();
 
             if (in_array($user->id, [1, 2])) {
-                return redirect()->route('surveyList');
+                return redirect()->route('summary.dashboard');
                 // return redirect()->route('summary.dashboard');
             }
-            return redirect()->route('surveyList');
+            return redirect()->route('summary.dashboard');
             // return redirect()->route('new-dashboard');
         }
 
