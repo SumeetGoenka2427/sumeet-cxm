@@ -30,6 +30,39 @@ class AiAnalysis extends Component
     public $painPointCards = [];
     public $highlightCards = [];
     public $recommendationCards = [];
+    public $showThemesModal = false;
+    public $showPainPointsModal = false;
+    public $showRecommendationsModal = false;
+
+    public function openRecommendationsModal()
+    {
+        $this->showRecommendationsModal = true;
+    }
+
+    public function closeRecommendationsModal()
+    {
+        $this->showRecommendationsModal = false;
+    }
+
+    public function openPainPointsModal()
+    {
+        $this->showPainPointsModal = true;
+    }
+
+    public function closePainPointsModal()
+    {
+        $this->showPainPointsModal = false;
+    }
+
+    public function feedBackThemes()
+    {
+        $this->showThemesModal = true;
+    }
+
+    public function closeThemesModal()
+    {
+        $this->showThemesModal = false;
+    }
 
     public function mount($surveyId = null)
     {
@@ -71,7 +104,7 @@ class AiAnalysis extends Component
         )
             ->groupBy('category', 'main_observation')
             ->orderByDesc('mentions')
-            ->limit(3)
+            // ->limit(3)
             ->get()
             ->toArray();
 
@@ -107,7 +140,7 @@ class AiAnalysis extends Component
         $this->painPointCards = NpsFeedback::where('sentiment', 'Negative')
             ->where('priority', 'High')
             ->orderByDesc('confidence_score')
-            ->limit(3)
+            // ->limit(3)
             ->get()
             ->toArray();
 
@@ -117,8 +150,8 @@ class AiAnalysis extends Component
             ->get()
             ->toArray();
 
-        $this->recommendationCards = CustomerVocSummary::select('main_recommendation')
-            ->limit(3)
+        $this->recommendationCards = CustomerVocSummary::select('main_recommendation', 'category')
+            // ->limit(3)
             ->get()
             ->toArray();
     }

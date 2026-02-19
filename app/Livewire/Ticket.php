@@ -31,6 +31,7 @@ class Ticket extends Component
             ->latest()
             ->paginate(10);
 
+        $allTickets = VocTracker::whereIn('instance_count', [ 2, 5, 10])->count();
         $openCount = VocTracker::where('action_status', 'OPEN')->where('instance_count', '>', 1)->count();
         $inProgressCount = VocTracker::where('action_status', 'IN_PROGRESS')->where('instance_count', '>', 1)->count();
         $closedCount = VocTracker::where('action_status', 'CLOSED')->where('instance_count', '>', 1)->count();
@@ -40,7 +41,8 @@ class Ticket extends Component
             'vocDataManual',
             'openCount',
             'inProgressCount',
-            'closedCount'
+            'closedCount',
+            'allTickets'
         ));
     }
 }

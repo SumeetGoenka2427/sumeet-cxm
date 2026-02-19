@@ -6,12 +6,12 @@
             <div class="col px-2 mb-3">
                 <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
-                        <p class="fs-8 fw-medium mb-0">Overall Sentiment</p>
+                        <p class="fs-8 fw-medium mb-0">All Tickets</p>
                         <div class="icon-box bg-soft-green">😊</div>
                     </div>
 
                     <span class="fs-4 fw-bold text-black">
-                        {{ $inProgressCount }}
+                        {{ $allTickets }}
                     </span>
                 </div>
             </div>
