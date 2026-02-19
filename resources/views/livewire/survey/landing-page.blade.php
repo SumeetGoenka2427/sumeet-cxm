@@ -203,12 +203,12 @@
 
                                 <div>
                                     <i class="bi bi-chat-left-text"></i>
-                                    1,240 responses
+                                    {{ number_format(rand(50, 5000)) }} responses
                                 </div>
 
                                 <div>
-                                    <i class="bi bi-clock"></i>
-                                    {{ $data->created_at->diffForHumans() }}
+
+                                    NPS: {{ rand(1, 100) }}
                                 </div>
 
 

@@ -7,83 +7,7 @@
         </div>
         <div id="surveySidebar" class="sideBarMenu">
             <ul class="">
-                <li class="d-flex align-items-center gap-2 navbar-vertical-divider my-2">
-                    <span class="fs-8 fw-medium">Survey Creation</span>
-                    <span class="w-100">
-                        <hr class="my-0" />
-                    </span>
-                </li>
 
-
-                <li>
-                    <a href="{{ route('landing-page') }}" class="{{ Route::is('landing-page') ? 'active' : '' }}"><svg
-                            xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 17"
-                            fill="none">
-                            <path
-                                d="M13.75 0H1.25C0.918479 0 0.600537 0.149255 0.366116 0.414932C0.131696 0.680609 0 1.04094 0 1.41667V15.5833C0 15.9591 0.131696 16.3194 0.366116 16.5851C0.600537 16.8507 0.918479 17 1.25 17H13.75C14.0815 17 14.3995 16.8507 14.6339 16.5851C14.8683 16.3194 15 15.9591 15 15.5833V1.41667C15 1.04094 14.8683 0.680609 14.6339 0.414932C14.3995 0.149255 14.0815 0 13.75 0ZM12.5 13.4583H2.5C2.33424 13.4583 2.17527 13.3837 2.05806 13.2509C1.94085 13.118 1.875 12.9379 1.875 12.75C1.875 12.5621 1.94085 12.382 2.05806 12.2491C2.17527 12.1163 2.33424 12.0417 2.5 12.0417H12.5C12.6658 12.0417 12.8247 12.1163 12.9419 12.2491C13.0592 12.382 13.125 12.5621 13.125 12.75C13.125 12.9379 13.0592 13.118 12.9419 13.2509C12.8247 13.3837 12.6658 13.4583 12.5 13.4583ZM12.5 9.20833H2.5C2.33424 9.20833 2.17527 9.13371 2.05806 9.00087C1.94085 8.86803 1.875 8.68786 1.875 8.5C1.875 8.31214 1.94085 8.13197 2.05806 7.99913C2.17527 7.86629 2.33424 7.79167 2.5 7.79167H12.5C12.6658 7.79167 12.8247 7.86629 12.9419 7.99913C13.0592 8.13197 13.125 8.31214 13.125 8.5C13.125 8.68786 13.0592 8.86803 12.9419 9.00087C12.8247 9.13371 12.6658 9.20833 12.5 9.20833ZM12.5 4.95833H2.5C2.33424 4.95833 2.17527 4.88371 2.05806 4.75087C1.94085 4.61803 1.875 4.43786 1.875 4.25C1.875 4.06214 1.94085 3.88197 2.05806 3.74913C2.17527 3.61629 2.33424 3.54167 2.5 3.54167H12.5C12.6658 3.54167 12.8247 3.61629 12.9419 3.74913C13.0592 3.88197 13.125 4.06214 13.125 4.25C13.125 4.43786 13.0592 4.61803 12.9419 4.75087C12.8247 4.88371 12.6658 4.95833 12.5 4.95833Z" />
-                        </svg><span>Survey</span>
-                    </a>
-                </li>
-                @if ($surveyId != null)
-                    @php
-                        $surveyMenuActive = request()->routeIs(
-                            'create-survey',
-                            'survey.theming',
-                            'survey.behavior',
-                            'survey-language',
-                            'survey-add-logic',
-                            'survey-metadata',
-                            'survey-defination',
-                        );
-                    @endphp
-                    <li>
-                        <a href="#surveySubmenu" class="collapseBtn"data-bs-toggle="collapse"
-                            aria-expanded="{{ $surveyMenuActive ? 'true' : 'false' }}"><svg
-                                xmlns="http://www.w3.org/2000/svg" width="15" height="15"
-                                viewBox="0 0 72.808 72.8">
-                                <g id="Group_66886" data-name="Group 66886" transform="translate(-147 -179)">
-                                    <path id="Path_85006" data-name="Path 85006"
-                                        d="M11.545,36.409a6.034,6.034,0,1,0,12.069,0,1.255,1.255,0,0,1,1.265-1.246H35.137l0-9.115a8.559,8.559,0,0,1,0-16.932V0H7.178A7.2,7.2,0,0,0,0,7.178V35.163H10.28a1.253,1.253,0,0,1,1.265,1.246Z"
-                                        transform="translate(147 179)" />
-                                    <path id="Path_85007" data-name="Path 85007"
-                                        d="M42.449,69.316a6.034,6.034,0,0,0-6.034-6.034,1.266,1.266,0,0,1-1.265-1.265V51.75h-9.1a8.559,8.559,0,0,1-16.932,0H0V79.721a7.184,7.184,0,0,0,7.178,7.155H35.149V76.641a1.266,1.266,0,0,1,1.265-1.265,6.054,6.054,0,0,0,6.034-6.06Z"
-                                        transform="translate(147 164.924)" />
-                                    <path id="Path_85008" data-name="Path 85008"
-                                        d="M75.376,47.749a6.046,6.046,0,1,0-12.092,0,1.266,1.266,0,0,1-1.265,1.265H51.761v9.1a8.572,8.572,0,0,1,0,16.954V84.14H79.733a7.162,7.162,0,0,0,7.155-7.155V49.014H76.621a1.25,1.25,0,0,1-1.246-1.265Z"
-                                        transform="translate(132.921 167.66)" />
-                                    <path id="Path_85009" data-name="Path 85009"
-                                        d="M76.989,0H49.026V10.28a1.266,1.266,0,0,1-1.265,1.265,6.035,6.035,0,1,0,0,12.069,1.266,1.266,0,0,1,1.265,1.265V35.163H58.1a8.581,8.581,0,0,1,16.977,0h9.069V7.178A7.178,7.178,0,0,0,76.988,0Z"
-                                        transform="translate(135.657 179)" />
-                                </g>
-                            </svg><span>CreateSurvey</span>
-                        </a>
-
-                        <ul id="surveySubmenu"
-                            class="accordion-collapse collapse {{ $surveyMenuActive ? 'show' : '' }}">
-                            <li class="{{ request()->routeIs('survey-defination') ? 'current' : '' }}"> <a
-                                    href="{{ route('survey-defination', ['surveyId' => base64_encode($surveyId)]) }}"><span>Definition</span></a>
-                            </li>
-                            <li> <a class="{{ request()->routeIs('create-survey') ? 'active' : '' }}"
-                                    href="{{ route('create-survey', ['surveyId' => base64_encode($surveyId)]) }}"><span>Questions</span></a>
-                            </li>
-                            <li> <a class="{{ request()->routeIs('survey.theming') ? 'active' : '' }}"
-                                    href="{{ route('survey.theming', ['surveyId' => base64_encode($surveyId)]) }}"><span>Appearance</span></a>
-                            </li>
-                            <li> <a class="{{ request()->routeIs('survey.behavior') ? 'active' : '' }}"
-                                    href="{{ route('survey.behavior', ['surveyId' => base64_encode($surveyId)]) }}"><span>Settings</span></a>
-                            </li>
-                            <li> <a class="{{ request()->routeIs('survey-language') ? 'active' : '' }}"
-                                    href="{{ route('survey-language', ['surveyId' => base64_encode($surveyId)]) }}"><span>Language</span></a>
-                            </li>
-                            <li> <a class="{{ request()->routeIs('survey-add-logic') ? 'active' : '' }}"
-                                    href="{{ route('survey-add-logic', ['surveyId' => base64_encode($surveyId)]) }}"><span>Logics</span></a>
-                            </li>
-                            {{-- <li> <a class="{{ request()->routeIs('survey-metadata') ? 'active' : '' }}"
-                                    href="{{ route('survey-metadata', ['surveyId' => base64_encode($surveyId)]) }}"><span>Metadata</span></a>
-                            </li> --}}
-                        </ul>
-                    </li>
-                @endif
                 {{-- <li>
                     <a class="{{ request()->routeIs('landing-page', 'create-survey') ? 'active' : '' }}"
                         href="{{ route('landing-page') }}">
@@ -256,15 +180,91 @@
                 <li>
                     <a class="{{ request()->routeIs('demo.social.media.tabs') ? 'active' : '' }}"
                         href="{{ route('demo.social.media.tabs') }}"><svg class="svg-inline--fa fa-share-alt fa-w-14"
-                            aria-hidden="true" focusable="false" data-prefix="fas" data-icon="share-alt"
-                            role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="15"
-                            height="15">
+                            aria-hidden="true" focusable="false" data-prefix="fas" data-icon="share-alt" role="img"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="15" height="15">
                             <path fill="currentColor"
                                 d="M352 320c-22.608 0-43.387 7.819-59.79 20.895l-102.486-64.054a96.551 96.551 0 0 0 0-41.683l102.486-64.054C308.613 184.181 329.392 192 352 192c53.019 0 96-42.981 96-96S405.019 0 352 0s-96 42.981-96 96c0 7.158.79 14.13 2.276 20.841L155.79 180.895C139.387 167.819 118.608 160 96 160c-53.019 0-96 42.981-96 96s42.981 96 96 96c22.608 0 43.387-7.819 59.79-20.895l102.486 64.054A96.301 96.301 0 0 0 256 416c0 53.019 42.981 96 96 96s96-42.981 96-96-42.981-96-96-96z">
                             </path>
                         </svg><span>Social VOC</span>
                     </a>
                 </li>
+                <li class="d-flex align-items-center gap-2 navbar-vertical-divider my-2">
+                    <span class="fs-8 fw-medium">Survey Creation</span>
+                    <span class="w-100">
+                        <hr class="my-0" />
+                    </span>
+                </li>
+
+
+                <li>
+                    <a href="{{ route('landing-page') }}" class="{{ Route::is('landing-page') ? 'active' : '' }}"><svg
+                            xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 17"
+                            fill="none">
+                            <path
+                                d="M13.75 0H1.25C0.918479 0 0.600537 0.149255 0.366116 0.414932C0.131696 0.680609 0 1.04094 0 1.41667V15.5833C0 15.9591 0.131696 16.3194 0.366116 16.5851C0.600537 16.8507 0.918479 17 1.25 17H13.75C14.0815 17 14.3995 16.8507 14.6339 16.5851C14.8683 16.3194 15 15.9591 15 15.5833V1.41667C15 1.04094 14.8683 0.680609 14.6339 0.414932C14.3995 0.149255 14.0815 0 13.75 0ZM12.5 13.4583H2.5C2.33424 13.4583 2.17527 13.3837 2.05806 13.2509C1.94085 13.118 1.875 12.9379 1.875 12.75C1.875 12.5621 1.94085 12.382 2.05806 12.2491C2.17527 12.1163 2.33424 12.0417 2.5 12.0417H12.5C12.6658 12.0417 12.8247 12.1163 12.9419 12.2491C13.0592 12.382 13.125 12.5621 13.125 12.75C13.125 12.9379 13.0592 13.118 12.9419 13.2509C12.8247 13.3837 12.6658 13.4583 12.5 13.4583ZM12.5 9.20833H2.5C2.33424 9.20833 2.17527 9.13371 2.05806 9.00087C1.94085 8.86803 1.875 8.68786 1.875 8.5C1.875 8.31214 1.94085 8.13197 2.05806 7.99913C2.17527 7.86629 2.33424 7.79167 2.5 7.79167H12.5C12.6658 7.79167 12.8247 7.86629 12.9419 7.99913C13.0592 8.13197 13.125 8.31214 13.125 8.5C13.125 8.68786 13.0592 8.86803 12.9419 9.00087C12.8247 9.13371 12.6658 9.20833 12.5 9.20833ZM12.5 4.95833H2.5C2.33424 4.95833 2.17527 4.88371 2.05806 4.75087C1.94085 4.61803 1.875 4.43786 1.875 4.25C1.875 4.06214 1.94085 3.88197 2.05806 3.74913C2.17527 3.61629 2.33424 3.54167 2.5 3.54167H12.5C12.6658 3.54167 12.8247 3.61629 12.9419 3.74913C13.0592 3.88197 13.125 4.06214 13.125 4.25C13.125 4.43786 13.0592 4.61803 12.9419 4.75087C12.8247 4.88371 12.6658 4.95833 12.5 4.95833Z" />
+                        </svg><span>Survey</span>
+                    </a>
+                </li>
+                @if ($surveyId != null)
+                    @php
+                        $surveyMenuActive = request()->routeIs(
+                            'create-survey',
+                            'survey.theming',
+                            'survey.behavior',
+                            'survey-language',
+                            'survey-add-logic',
+                            'survey-metadata',
+                            'survey-defination',
+                        );
+                    @endphp
+                    <li>
+                        <a href="#surveySubmenu" class="collapseBtn"data-bs-toggle="collapse"
+                            aria-expanded="{{ $surveyMenuActive ? 'true' : 'false' }}"><svg
+                                xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                viewBox="0 0 72.808 72.8">
+                                <g id="Group_66886" data-name="Group 66886" transform="translate(-147 -179)">
+                                    <path id="Path_85006" data-name="Path 85006"
+                                        d="M11.545,36.409a6.034,6.034,0,1,0,12.069,0,1.255,1.255,0,0,1,1.265-1.246H35.137l0-9.115a8.559,8.559,0,0,1,0-16.932V0H7.178A7.2,7.2,0,0,0,0,7.178V35.163H10.28a1.253,1.253,0,0,1,1.265,1.246Z"
+                                        transform="translate(147 179)" />
+                                    <path id="Path_85007" data-name="Path 85007"
+                                        d="M42.449,69.316a6.034,6.034,0,0,0-6.034-6.034,1.266,1.266,0,0,1-1.265-1.265V51.75h-9.1a8.559,8.559,0,0,1-16.932,0H0V79.721a7.184,7.184,0,0,0,7.178,7.155H35.149V76.641a1.266,1.266,0,0,1,1.265-1.265,6.054,6.054,0,0,0,6.034-6.06Z"
+                                        transform="translate(147 164.924)" />
+                                    <path id="Path_85008" data-name="Path 85008"
+                                        d="M75.376,47.749a6.046,6.046,0,1,0-12.092,0,1.266,1.266,0,0,1-1.265,1.265H51.761v9.1a8.572,8.572,0,0,1,0,16.954V84.14H79.733a7.162,7.162,0,0,0,7.155-7.155V49.014H76.621a1.25,1.25,0,0,1-1.246-1.265Z"
+                                        transform="translate(132.921 167.66)" />
+                                    <path id="Path_85009" data-name="Path 85009"
+                                        d="M76.989,0H49.026V10.28a1.266,1.266,0,0,1-1.265,1.265,6.035,6.035,0,1,0,0,12.069,1.266,1.266,0,0,1,1.265,1.265V35.163H58.1a8.581,8.581,0,0,1,16.977,0h9.069V7.178A7.178,7.178,0,0,0,76.988,0Z"
+                                        transform="translate(135.657 179)" />
+                                </g>
+                            </svg><span>CreateSurvey</span>
+                        </a>
+
+                        <ul id="surveySubmenu"
+                            class="accordion-collapse collapse {{ $surveyMenuActive ? 'show' : '' }}">
+                            <li class="{{ request()->routeIs('survey-defination') ? 'current' : '' }}"> <a
+                                    href="{{ route('survey-defination', ['surveyId' => base64_encode($surveyId)]) }}"><span>Definition</span></a>
+                            </li>
+                            <li> <a class="{{ request()->routeIs('create-survey') ? 'active' : '' }}"
+                                    href="{{ route('create-survey', ['surveyId' => base64_encode($surveyId)]) }}"><span>Questions</span></a>
+                            </li>
+                            <li> <a class="{{ request()->routeIs('survey.theming') ? 'active' : '' }}"
+                                    href="{{ route('survey.theming', ['surveyId' => base64_encode($surveyId)]) }}"><span>Appearance</span></a>
+                            </li>
+                            <li> <a class="{{ request()->routeIs('survey.behavior') ? 'active' : '' }}"
+                                    href="{{ route('survey.behavior', ['surveyId' => base64_encode($surveyId)]) }}"><span>Settings</span></a>
+                            </li>
+                            <li> <a class="{{ request()->routeIs('survey-language') ? 'active' : '' }}"
+                                    href="{{ route('survey-language', ['surveyId' => base64_encode($surveyId)]) }}"><span>Language</span></a>
+                            </li>
+                            <li> <a class="{{ request()->routeIs('survey-add-logic') ? 'active' : '' }}"
+                                    href="{{ route('survey-add-logic', ['surveyId' => base64_encode($surveyId)]) }}"><span>Logics</span></a>
+                            </li>
+                            {{-- <li> <a class="{{ request()->routeIs('survey-metadata') ? 'active' : '' }}"
+                                    href="{{ route('survey-metadata', ['surveyId' => base64_encode($surveyId)]) }}"><span>Metadata</span></a>
+                            </li> --}}
+                        </ul>
+                    </li>
+                @endif
                 <li class="d-flex align-items-center gap-2 navbar-vertical-divider my-2">
                     <span class="fs-8 fw-medium">Survey Response</span>
                     <span class="w-100">
@@ -288,7 +288,7 @@
                             <path
                                 d="M569.517 440.013C587.975 472.007 564.806 512 527.94 512H48.054c-36.937 0-59.999-40.055-41.577-71.987L246.423 23.985c18.467-32.009 64.72-31.951 83.154 0l239.94 416.028zM288 354c-25.405 0-46 20.595-46 46s20.595 46 46 46 46-20.595 46-46-20.595-46-46-46zm-43.673-165.346l7.418 136c.347 6.364 5.609 11.346 11.982 11.346h48.546c6.373 0 11.635-4.982 11.982-11.346l7.418-136c.375-6.874-5.098-12.654-11.982-12.654h-63.383c-6.884 0-12.356 5.78-11.981 12.654z">
                             </path>
-                        </svg><span>Alerts</span>
+                        </svg><span>AI Alerts</span>
                     </a>
                 </li>
                 <li>

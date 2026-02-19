@@ -208,18 +208,34 @@
                     @foreach (array_slice($themeCards, 0, 3) as $index => $theme)
                         @php
                             $rank = $index + 1;
-
                             $styles = [
-                                1 => ['bg' => 'bg-soft-green', 'badge' => 'badge-green', 'text' => 'text-success'],
-                                2 => ['bg' => 'bg-soft-blue', 'badge' => 'badge-blue', 'text' => 'text-primary'],
-                                3 => ['bg' => 'bg-soft-yellow', 'badge' => 'badge-yellow', 'text' => 'text-warning'],
+                                1 => [
+                                    'bg' => 'bg-soft-green',
+                                    'badge' => 'badge-green',
+                                    'text' => 'text-success',
+                                    'tag' => 'tag-green',
+                                ],
+                                2 => [
+                                    'bg' => 'bg-soft-blue',
+                                    'badge' => 'badge-blue',
+                                    'text' => 'text-primary',
+                                    'tag' => 'tag-blue',
+                                ],
+                                3 => [
+                                    'bg' => 'bg-soft-yellow',
+                                    'badge' => 'badge-yellow',
+                                    'text' => 'text-warning',
+                                    'tag' => 'tag-yellow',
+                                ],
                             ];
 
                             $style = $styles[$rank] ?? [
                                 'bg' => 'bg-light',
                                 'badge' => 'badge-secondary',
                                 'text' => 'text-dark',
+                                'tag' => 'tag-secondary',
                             ];
+
                         @endphp
 
                         <div class="theme-card {{ $style['bg'] }}">
@@ -227,8 +243,21 @@
                                 <div class="d-flex">
                                     <div class="rank-badge {{ $style['badge'] }}">{{ $rank }}</div>
                                     <div>
-                                        <h6 class="fw-semibold mb-2 fs-7">{{ $theme['category'] }}</h6>
-                                        <p class="text-muted mb-3 fs-8">{{ $theme['main_observation'] }}</p>
+                                        <h6 class="fw-semibold mb-2 fs-7">{{ $theme['category'] }}
+                                            ({{ $theme['sentiment'] }})</h6>
+                                        <p class="text-muted mb-3 fs-8">
+                                            {{ $theme['main_observation'] }}
+                                        </p>
+                                        @if (!empty($theme['keywords']))
+                                            <div class="mt-2 d-flex flex-wrap gap-1">
+                                                @foreach (explode(',', $theme['keywords']) as $keyword)
+                                                    <span class="tag {{ $style['tag'] }}">
+                                                        {{ trim($keyword) }}
+                                                    </span>
+                                                @endforeach
+                                            </div>
+                                        @endif
+
                                     </div>
                                 </div>
                                 <div class="fw-semibold {{ $style['text'] }} text-nowrap">
@@ -239,9 +268,9 @@
                     @endforeach
 
                     <div class="text-center mt-4">
-                        <<<<<<< HEAD <button wire:click="feedBackThemes" class="text-orange">
+                        <button wire:click="feedBackThemes" class="text-orange">
                             View All {{ count($themeCards) }} Themes →
-                            </button>
+                        </button>
                     </div>
                     @if ($showThemesModal)
                         <div class="custom-modal-overlay">
@@ -263,16 +292,19 @@
                                                     'bg' => 'bg-soft-green',
                                                     'badge' => 'badge-green',
                                                     'text' => 'text-success',
+                                                    'tag' => 'tag-green',
                                                 ],
                                                 [
                                                     'bg' => 'bg-soft-blue',
                                                     'badge' => 'badge-blue',
                                                     'text' => 'text-primary',
+                                                    'tag' => 'tag-blue',
                                                 ],
                                                 [
                                                     'bg' => 'bg-soft-yellow',
                                                     'badge' => 'badge-yellow',
                                                     'text' => 'text-warning',
+                                                    'tag' => 'tag-yellow',
                                                 ],
                                             ];
 
@@ -287,9 +319,19 @@
                                                     </div>
                                                     <div>
                                                         <h6 class="fw-semibold mb-2 fs-7">{{ $theme['category'] }}
+                                                            ({{ $theme['sentiment'] }})
                                                         </h6>
                                                         <p class="text-muted mb-3 fs-8">
                                                             {{ $theme['main_observation'] }}</p>
+                                                        @if (!empty($theme['keywords']))
+                                                            <div class="mt-2 d-flex flex-wrap gap-1">
+                                                                @foreach (explode(',', $theme['keywords']) as $keyword)
+                                                                    <span class="tag {{ $style['tag'] }}">
+                                                                        {{ trim($keyword) }}
+                                                                    </span>
+                                                                @endforeach
+                                                            </div>
+                                                        @endif
                                                     </div>
                                                 </div>
                                                 <div class="fw-semibold {{ $style['text'] }} text-nowrap">
@@ -303,162 +345,184 @@
                             </div>
                         </div>
                     @endif
-                    =======
-                    <a href="#" class="text-orange">
-                        View All 12 Themes →
-                    </a>
-                </div>
-                >>>>>>> 1c5d3d89d9db65d0b2b933d5b9430e1d4625291f
 
-            </div>
-
-            {{-- ================= PAIN POINTS ================= --}}
-            <div class="cardBox mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Critical Pain Points</h5>
-                    <div class="badge-urgent">High Priority</div>
                 </div>
 
-                @foreach (array_slice($painPointCards, 0, 3) as $index => $pain)
-                    @php
-                        $styles = ['bg-soft-red', 'bg-soft-orange', 'bg-soft-yellow'];
-
-                        $bg = $styles[$index % count($styles)];
-                    @endphp
-
-                    <div class="pain-card {{ $bg }}">
-                        <h6 class="fw-semibold">{{ $pain['category'] }}</h6>
-                        <p class="text-muted mb-2 fs-8">
-                            {{ $pain['observation'] }}
-                        </p>
+                {{-- ================= PAIN POINTS ================= --}}
+                <div class="cardBox mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Critical Pain Points</h5>
+                        <div class="badge-urgent">High Priority</div>
                     </div>
-                @endforeach
 
-                <div class="text-center mt-3">
-                    <<<<<<< HEAD <button wire:click="openPainPointsModal" class="text-orange">
-                        View All {{ count($painPointCards) }} Pain Points →
-                        </button>
-                </div>
-                @if ($showPainPointsModal)
-                    <div class="custom-modal-overlay">
-                        <div class="custom-modal-box shadow-lg rounded p-4">
+                    @foreach (array_slice($painPointCards, 0, 3) as $index => $pain)
+                        @php
+                            $styles = ['bg-soft-red', 'bg-soft-orange', 'bg-soft-yellow'];
+                            $tagStyles = ['tag-red', 'tag-orange', 'tag-yellow'];
 
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="fw-semibold mb-0">All Critical Pain Points</h5>
-                                <button wire:click="closePainPointsModal" class="btn btn-sm btn-light">✕</button>
-                            </div>
-
-                            <div style="max-height:70vh; overflow-y:auto;">
-
-                                @foreach ($painPointCards as $index => $pain)
-                                    @php
-                                        $styles = ['bg-soft-red', 'bg-soft-orange', 'bg-soft-yellow'];
-
-                                        $bg = $styles[$index % count($styles)];
-                                    @endphp
-
-                                    <div class="pain-card {{ $bg }} mb-3">
-                                        <h6 class="fw-semibold">{{ $pain['category'] }}</h6>
-                                        <p class="text-muted mb-2 fs-8">
-                                            {{ $pain['observation'] }}
-                                        </p>
-                                    </div>
-                                @endforeach
-
-                            </div>
-                        </div>
-                    </div>
-                @endif
-
-                =======
-                <a href="#" class="text-orange">
-                    View All Pain Points →
-                </a>
-            </div>
-            >>>>>>> 1c5d3d89d9db65d0b2b933d5b9430e1d4625291f
-        </div>
-    </div>
-
-    {{-- ================= RIGHT SIDEBAR ================= --}}
-    <div class="col-lg-4">
-
-        {{-- POSITIVE HIGHLIGHTS --}}
-        <div class="cardBox mb-3">
-            <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Positive Highlights</h5>
-
-            <div class="highlight-card">
-                <div class="quote">"{{ $highlightCards[0]['remark'] ?? '' }}"</div>
-                <div class="mention">Mentioned {{ $highlightCards[0]['nps'] ?? 0 }} times</div>
-            </div>
-
-            <div class="highlight-card">
-                <div class="quote">"{{ $highlightCards[1]['remark'] ?? '' }}"</div>
-                <div class="mention">Mentioned {{ $highlightCards[1]['nps'] ?? 0 }} times</div>
-            </div>
-
-            <div class="highlight-card">
-                <div class="quote">"{{ $highlightCards[2]['remark'] ?? '' }}"</div>
-                <div class="mention">Mentioned {{ $highlightCards[2]['nps'] ?? 0 }} times</div>
-            </div>
-
-            <div class="highlight-card">
-                <div class="quote">"{{ $highlightCards[3]['remark'] ?? '' }}"</div>
-                <div class="mention">Mentioned {{ $highlightCards[3]['nps'] ?? 0 }} times</div>
-            </div>
-        </div>
-
-        {{-- AI RECOMMENDATIONS --}}
-        <div class="cardBox mb-3">
-            <h5 class="fs-6 mb-3 fw-semibold text-capitalize">⚡ AI Recommendations</h5>
-
-            @foreach (array_slice($recommendationCards, 0, 3) as $index => $rec)
-                <div class="rec-card d-flex align-items-start gap-1">
-                    <div class=" d-flex align-items-start gap-1">
-                        <div class="num-badge">{{ $index + 1 }}</div>
-                        <div>
-                            <h6 class="fw-semibold">{{ $rec['category'] }}</h6>
-                            {{ \Illuminate\Support\Str::limit($rec['main_recommendation'], 83) }}
-                        </div>
-                    </div>
-                </div>
-            @endforeach
+                            $bg = $styles[$index % count($styles)];
+                            $tagClass = $tagStyles[$index % count($tagStyles)];
+                        @endphp
 
 
-            <button wire:click="openRecommendationsModal" class="btn orangeBtn w-100 justify-content-center">
-                View All {{ count($recommendationCards) }}
-            </button>
-            @if ($showRecommendationsModal)
-                <div class="custom-modal-overlay">
-                    <div class="custom-modal-box shadow-lg rounded p-4">
+                        <div class="pain-card {{ $bg }}">
+                            <h6 class="fw-semibold">{{ $pain['category'] }}</h6>
 
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="fw-semibold mb-0">All AI Recommendations</h5>
-                            <button wire:click="closeRecommendationsModal" class="btn btn-sm btn-light">✕</button>
-                        </div>
+                            <p class="text-muted mb-2 fs-8">
+                                {{ $pain['observation'] }}
+                            </p>
 
-                        <div style="max-height:70vh; overflow-y:auto;">
+                            @if (!empty($pain['keywords']))
+                                @php
+                                    $keywords = array_filter(array_map('trim', explode(',', $pain['keywords'])));
+                                @endphp
 
-                            @foreach ($recommendationCards as $index => $rec)
-                                <div class="rec-card d-flex align-items-start gap-1">
-                                    <div class=" d-flex align-items-start gap-1">
-                                        <div class="num-badge">{{ $index + 1 }}</div>
-                                        <div>
-                                            <h6 class="fw-semibold">{{ $rec['category'] }}</h6>
-                                            <p class="fs-8 mb-0">{{ $rec['main_recommendation'] }}</p>
-                                        </div>
-                                    </div>
+                                <div class="d-flex flex-wrap gap-1">
+                                    @foreach ($keywords as $keyword)
+                                        <span class="tag {{ $tagClass }}">
+                                            {{ $keyword }}
+                                        </span>
+                                    @endforeach
                                 </div>
-                            @endforeach
-
+                            @endif
                         </div>
+                    @endforeach
+
+                    <div class="text-center mt-3">
+                        <button wire:click="openPainPointsModal" class="text-orange">
+                            View All {{ count($painPointCards) }} Pain Points →
+                        </button>
+                    </div>
+                    @if ($showPainPointsModal)
+                        <div class="custom-modal-overlay">
+                            <div class="custom-modal-box shadow-lg rounded p-4">
+
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="fw-semibold mb-0">All Critical Pain Points</h5>
+                                    <button wire:click="closePainPointsModal" class="btn btn-sm btn-light">✕</button>
+                                </div>
+
+                                <div style="max-height:70vh; overflow-y:auto;">
+
+                                    @foreach ($painPointCards as $index => $pain)
+                                        @php
+                                            $styles = ['bg-soft-red', 'bg-soft-orange', 'bg-soft-yellow'];
+
+                                            $bg = $styles[$index % count($styles)];
+                                        @endphp
+
+                                        <div class="pain-card {{ $bg }} mb-3">
+                                            <h6 class="fw-semibold">{{ $pain['category'] }}</h6>
+                                            <p class="text-muted mb-2 fs-8">
+                                                {{ $pain['observation'] }}
+                                            </p>
+                                            @if (!empty($pain['keywords']))
+                                                @php
+                                                    $keywords = array_filter(
+                                                        array_map('trim', explode(',', $pain['keywords'])),
+                                                    );
+                                                @endphp
+
+                                                <div class="d-flex flex-wrap gap-1">
+                                                    @foreach ($keywords as $keyword)
+                                                        <span class="tag {{ $tagClass }}">
+                                                            {{ $keyword }}
+                                                        </span>
+                                                    @endforeach
+                                                </div>
+                                            @endif
+                                        </div>
+                                    @endforeach
+
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
+                </div>
+            </div>
+
+            {{-- ================= RIGHT SIDEBAR ================= --}}
+            <div class="col-lg-4">
+
+                {{-- POSITIVE HIGHLIGHTS --}}
+                <div class="cardBox mb-3">
+                    <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Positive Highlights</h5>
+
+                    <div class="highlight-card">
+                        <div class="quote">"{{ $highlightCards[0]['remark'] ?? '' }}"</div>
+                        {{-- <div class="mention">Mentioned {{ $highlightCards[0]['nps'] ?? 0 }} times</div> --}}
+                    </div>
+
+                    <div class="highlight-card">
+                        <div class="quote">"{{ $highlightCards[1]['remark'] ?? '' }}"</div>
+                        {{-- <div class="mention">Mentioned {{ $highlightCards[1]['nps'] ?? 0 }} times</div> --}}
+                    </div>
+
+                    <div class="highlight-card">
+                        <div class="quote">"{{ $highlightCards[2]['remark'] ?? '' }}"</div>
+                        {{-- <div class="mention">Mentioned {{ $highlightCards[2]['nps'] ?? 0 }} times</div> --}}
+                    </div>
+
+                    <div class="highlight-card">
+                        <div class="quote">"{{ $highlightCards[3]['remark'] ?? '' }}"</div>
+                        {{-- <div class="mention">Mentioned {{ $highlightCards[3]['nps'] ?? 0 }} times</div> --}}
                     </div>
                 </div>
-            @endif
+
+                {{-- AI RECOMMENDATIONS --}}
+                <div class="cardBox mb-3">
+                    <h5 class="fs-6 mb-3 fw-semibold text-capitalize">⚡ AI Recommendations</h5>
+
+                    @foreach (array_slice($recommendationCards, 0, 3) as $index => $rec)
+                        <div class="rec-card d-flex align-items-start gap-1">
+                            <div class=" d-flex align-items-start gap-1">
+                                <div class="num-badge">{{ $index + 1 }}</div>
+                                <div>
+                                    <h6 class="fw-semibold">{{ $rec['category'] }}</h6>
+                                    {{ \Illuminate\Support\Str::limit($rec['main_recommendation'], 83) }}
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
 
 
+                    <button wire:click="openRecommendationsModal" class="btn orangeBtn w-100 justify-content-center">
+                        View All {{ count($recommendationCards) }}
+                    </button>
+                    @if ($showRecommendationsModal)
+                        <div class="custom-modal-overlay">
+                            <div class="custom-modal-box shadow-lg rounded p-4">
+
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="fw-semibold mb-0">All AI Recommendations</h5>
+                                    <button wire:click="closeRecommendationsModal"
+                                        class="btn btn-sm btn-light">✕</button>
+                                </div>
+
+                                <div style="max-height:70vh; overflow-y:auto;">
+
+                                    @foreach ($recommendationCards as $index => $rec)
+                                        <div class="rec-card d-flex align-items-start gap-1">
+                                            <div class=" d-flex align-items-start gap-1">
+                                                <div class="num-badge">{{ $index + 1 }}</div>
+                                                <div>
+                                                    <h6 class="fw-semibold">{{ $rec['category'] }}</h6>
+                                                    <p class="fs-8 mb-0">{{ $rec['main_recommendation'] }}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endforeach
+
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
+
+                </div>
+            </div>
         </div>
-    </div>
-</div>
 
-</div>
+    </div>
 </div>

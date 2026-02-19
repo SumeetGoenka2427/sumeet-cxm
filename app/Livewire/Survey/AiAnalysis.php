@@ -94,19 +94,21 @@ class AiAnalysis extends Component
             ->first();
 
         $this->totalThemes = CustomerVocSummary::distinct('category')->count('category');
-        $this->totalPainPoints = NpsFeedback::where('sentiment', 'Negative')->count();
+        $this->totalPainPoints = NpsFeedback::where('sentiment', 'Negative')->where('priority', 'High')->count();
         $this->totalRecommendations = CustomerVocSummary::count();
-
         $this->themeCards = CustomerVocSummary::select(
             'category',
             'main_observation',
+            DB::raw('GROUP_CONCAT(keywords SEPARATOR ",") as keywords'),
+            DB::raw('MAX(sentiment) as sentiment'),
             DB::raw('SUM(total_vocs) as mentions')
         )
             ->groupBy('category', 'main_observation')
             ->orderByDesc('mentions')
-            // ->limit(3)
             ->get()
             ->toArray();
+
+
 
         /* ---------------- EMOTION DISTRIBUTION ---------------- */
 
@@ -143,7 +145,6 @@ class AiAnalysis extends Component
             // ->limit(3)
             ->get()
             ->toArray();
-
         $this->highlightCards = NpsFeedback::where('sentiment', 'Positive')
             ->orderByDesc('nps')
             ->limit(4)
