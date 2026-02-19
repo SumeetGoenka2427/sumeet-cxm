@@ -72,7 +72,6 @@
 
                     </div> --}}
                 </div>
-
             </div>
         </div>
 
@@ -104,10 +103,10 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @forelse ($vocData as $index => $voc)
+                                @forelse ($vocDataAuto as $index => $voc)
                                     <tr>
                                         <td class="text-center fw-semibold">
-                                            {{ $vocData->firstItem() + $index }}
+                                            {{ $vocDataAuto->firstItem() + $index }}
                                         </td>
 
                                         <td class="text-start">
@@ -163,9 +162,6 @@
                                                 {{ optional($voc->vocAlerts->employees)->emp_name ?? '-' }}
                                             </div>
                                         </td>
-                                        {{-- <td>
-                                    {{ optional($voc->vocAlerts->customer)->cust_acc_no ?? '-' }}
-                                </td> --}}
 
                                         <td class="text-center">
                                             {{ $voc->vocAlerts->nps_score }}
@@ -213,7 +209,7 @@
                             </tbody>
                         </table>
                         <div class="mt-3">
-                            {{ $vocData->links() }}
+                            {{ $vocDataAuto->links() }}
                         </div>
                     </div>
                 </div>
@@ -234,10 +230,10 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @forelse ($vocData as $index => $voc)
+                                @forelse ($vocDataManual as $index => $voc)
                                     <tr>
                                         <td class="text-center fw-semibold">
-                                            {{ $vocData->firstItem() + $index }}
+                                            {{ $vocDataManual->firstItem() + $index }}
                                         </td>
 
                                         <td class="text-start">
@@ -343,7 +339,7 @@
                             </tbody>
                         </table>
                         <div class="mt-3">
-                            {{ $vocData->links() }}
+                            {{ $vocDataManual->links() }}
                         </div>
                     </div>
                 </div>

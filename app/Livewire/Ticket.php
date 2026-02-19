@@ -15,8 +15,19 @@ class Ticket extends Component
 
     public function render()
     {
-        $vocData = VocTracker::with(['vocAlerts.customer', 'employees'])
+        $vocDataAuto = VocTracker::with(['vocAlerts.customer', 'employees'])
             ->whereIn('instance_count', [2, 5, 10])
+            ->whereHas('vocAlerts', function ($query) {
+                $query->where('priority_level', 'Low');
+            })
+            ->latest()
+            ->paginate(10);
+
+        $vocDataManual = VocTracker::with(['vocAlerts.customer', 'employees'])
+            ->whereIn('instance_count', [2, 5, 10])
+            ->whereHas('vocAlerts', function ($query) {
+                $query->whereIn('priority_level', ['Medium', 'High', 'Critical']);
+            })
             ->latest()
             ->paginate(10);
 
@@ -25,7 +36,8 @@ class Ticket extends Component
         $closedCount = VocTracker::where('action_status', 'CLOSED')->where('instance_count', '>', 1)->count();
 
         return view('livewire.ticket', compact(
-            'vocData',
+            'vocDataAuto',
+            'vocDataManual',
             'openCount',
             'inProgressCount',
             'closedCount'

@@ -27,7 +27,7 @@
                             <div class="text-success small">↗ +4.1%</div>
                         </div>
                         <div class="icon-box">
-                           <img src="{{ asset('dashboard-img/responce-rate.svg') }}" alt="" width="20">
+                            <img src="{{ asset('dashboard-img/responce-rate.svg') }}" alt="" width="20">
                         </div>
                     </div>
                 </div>
@@ -40,7 +40,7 @@
                             <span class="badge bg-light text-dark fw-normal">Stable</span>
                         </div>
                         <div class="icon-box bg-soft-purple">
-                           <img src="{{ asset('dashboard-img/nps.svg') }}" alt="" width="25">
+                            <img src="{{ asset('dashboard-img/nps.svg') }}" alt="" width="25">
                         </div>
                     </div>
                 </div>
@@ -154,7 +154,8 @@
                             <div class="d-flex justify-content-between align-items-start">
                                 <div class="d-flex align-items-center gap-2">
 
-                                    <span class="fw-medium {{ $data->is_published ? 'badge-resolved' : 'badge-secondary' }}">
+                                    <span
+                                        class="fw-medium {{ $data->is_published ? 'badge-resolved' : 'badge-secondary' }}">
                                         {{ $data->is_published ? 'Active' : 'Draft' }}
                                     </span>
 
@@ -178,12 +179,14 @@
                                                 Survey Edit
                                             </a>
                                         </li>
-                                        <li>
-                                            <a class=""
-                                                href="{{ route('survey-qr-code', ['surveyId' => base64_encode($data->id)]) }}">
-                                                QR Code
-                                            </a>
-                                        </li>
+                                        @if ($data->is_published == 1)
+                                            <li>
+                                                <a class=""
+                                                    href="{{ route('survey-qr-code', ['surveyId' => base64_encode($data->id)]) }}">
+                                                    QR Code
+                                                </a>
+                                            </li>
+                                        @endif
                                     </ul>
                                 </div>
                             </div>

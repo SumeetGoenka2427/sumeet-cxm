@@ -122,7 +122,7 @@ class AgentBehaviourVocController extends Controller
 
         $employees = DB::table('voc_alerts')
             ->select('emp_id')
-            ->where('category', 'Agent Behaviour')
+            ->where('category', 'Agent Behaviour')w
             ->where('created_at', '>=', $fromDate)
             ->groupBy('emp_id')
             ->get();

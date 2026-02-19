@@ -148,7 +148,7 @@ class LandingPage extends Component
         $query = Survey::query()
             ->where('client_id', $userId)
             ->latest();
-        $surveys = $query->get();
+        $surveys = $query->limit(9)->get();
 
         return view('livewire.survey.landing-page', compact('surveys'));
     }
