@@ -266,7 +266,7 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="text-center text-black">JAN</td>
+                                        <td class="text-center text-black">DEC 2025</td>
                                         <td class="text-center">220</td>
                                         <td class="text-center">14</td>
                                         <td class="text-center">6%</td>
@@ -276,7 +276,7 @@
                                         <td class="text-center text-danger">15%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center text-black">FEB</td>
+                                        <td class="text-center text-black">JAN 2026</td>
                                         <td class="text-center">180</td>
                                         <td class="text-center">12</td>
                                         <td class="text-center">7%</td>
@@ -286,7 +286,7 @@
                                         <td class="text-center text-danger">12%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center text-black">MAR</td>
+                                        <td class="text-center text-black">FEB 2026</td>
                                         <td class="text-center">210</td>
                                         <td class="text-center">15</td>
                                         <td class="text-center">7%</td>
@@ -316,7 +316,7 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="text-center text-black">JAN</td>
+                                        <td class="text-center text-black">DEC 2025</td>
                                         <td class="text-center">150</td>
                                         <td class="text-center">10</td>
                                         <td class="text-center">7%</td>
@@ -326,7 +326,7 @@
                                         <td class="text-center text-danger">22%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center text-black">FEB</td>
+                                        <td class="text-center text-black">JAN 2026</td>
                                         <td class="text-center">130</td>
                                         <td class="text-center">9</td>
                                         <td class="text-center">7%</td>
@@ -336,7 +336,7 @@
                                         <td class="text-center text-danger">19%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center text-black">MAR</td>
+                                        <td class="text-center text-black">FEB 2026</td>
                                         <td class="text-center">140</td>
                                         <td class="text-center">10</td>
                                         <td class="text-center">7%</td>

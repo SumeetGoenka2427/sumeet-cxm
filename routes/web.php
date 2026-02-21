@@ -73,6 +73,7 @@ Route::middleware(['auth'])->group(function () {
     //Survey Creation routess
     Route::get('landing-page', [CreateSurveyController::class, 'landingPage'])->name('landing-page');
     Route::get('ai-analysis', [CreateSurveyController::class, 'aiAnalysis'])->name('ai-analysis');
+
     Route::get('survey-qr-code/{surveyId}', [CreateSurveyController::class, 'surveyQrCode'])->name('survey-qr-code');
 
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
@@ -86,6 +87,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('geographical-drilldown', [DemoController::class, 'index']);
     Route::get('state-wise-analysis', [DemoController::class, 'index'])->name('demo.dashboard');
     Route::get('getZones', [DemoController::class, 'getZones']);
+    Route::get('ai-popup', [DemoController::class, 'aiPopup']);
     Route::get('/nps/states', [DemoController::class, 'getStates']);
     Route::get('/nps/journeys', [DemoController::class, 'getJourneys']);
     Route::get('/nps/touchpoints', [DemoController::class, 'getTouchpoints']);

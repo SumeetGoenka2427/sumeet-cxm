@@ -53,7 +53,7 @@ class DemoController extends Controller
         return view('demo.response-analysis');
     }
 
-    public function aiAnalysis()
+    public function aiPopup()
     {
         return view('demo.ai-analysis');
     }
