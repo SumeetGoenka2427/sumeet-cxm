@@ -26,8 +26,8 @@
                 <marquee behavior="scroll" direction="left" scrollamount="5">
                     @foreach ($feedbacks as $feedback)
                         <span style="cursor:pointer;" wire:click='showFeedback(@json([$feedback['text'], $feedback['score']]))'
-                            class="mx-3 fw-medium fs-8 
-                @if ($feedback['score'] <= 6) text-danger
+                            class="mx-3 fw-medium fs-8
+                @if ($feedback['score'] <= 6) text-success
                 @elseif($feedback['score'] >= 9) text-success
                 @else text-secondary @endif">
                             "{{ $feedback['text'] }}"
@@ -73,9 +73,10 @@
                     <div class="cardBox countResponase h-100 position-relative">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <p>Response Received</p>
-                           <div class="icon-box bg-soft-green">
-                            <img src="{{ asset('dashboard-img/total-responce.svg') }}" alt="" width="20">
-                        </div>
+                            <div class="icon-box bg-soft-green">
+                                <img src="{{ asset('dashboard-img/total-responce.svg') }}" alt=""
+                                    width="20">
+                            </div>
                         </div>
 
                         <div class="row">
@@ -90,9 +91,9 @@
                     <div class="cardBox countResponase h-100 position-relative">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <p>Response %</p>
-                           <div class="icon-box">
-                           <img src="{{ asset('dashboard-img/responce-rate.svg') }}" alt="" width="20">
-                        </div>
+                            <div class="icon-box">
+                                <img src="{{ asset('dashboard-img/responce-rate.svg') }}" alt="" width="20">
+                            </div>
                         </div>
 
                         <div class="row">
@@ -108,8 +109,8 @@
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <p>NPS Score</p>
                             <div class="icon-box bg-soft-purple">
-                           <img src="{{ asset('dashboard-img/nps.svg') }}" alt="" width="25">
-                        </div>
+                                <img src="{{ asset('dashboard-img/nps.svg') }}" alt="" width="25">
+                            </div>
                         </div>
 
                         <div class="row">
@@ -219,9 +220,9 @@
                                         <td class="text-center">29</td>
                                         <td class="text-center">6%</td>
                                         <td class="text-center">55</td>
-                                        <td class="text-center text-danger">76%</td>
-                                        <td class="text-center text-success">3%</td>
-                                        <td class="text-center text-warning">21%</td>
+                                        <td class="text-center text-success">76%</td>
+                                        <td class="text-center text-warning">3%</td>
+                                        <td class="text-center text-danger">21%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-center text-black">FEB</td>
@@ -229,9 +230,9 @@
                                         <td class="text-center">18</td>
                                         <td class="text-center">6%</td>
                                         <td class="text-center">56</td>
-                                        <td class="text-center text-danger">72%</td>
-                                        <td class="text-center text-success">11%</td>
-                                        <td class="text-center text-warning">17%</td>
+                                        <td class="text-center text-success">72%</td>
+                                        <td class="text-center text-warning">11%</td>
+                                        <td class="text-center text-danger">17%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-center text-black">MAR</td>
@@ -239,9 +240,9 @@
                                         <td class="text-center">26</td>
                                         <td class="text-center">6%</td>
                                         <td class="text-center">77</td>
-                                        <td class="text-center text-danger">88%</td>
-                                        <td class="text-center text-success">0%</td>
-                                        <td class="text-center text-warning">12%</td>
+                                        <td class="text-center text-success">88%</td>
+                                        <td class="text-center text-warning">0%</td>
+                                        <td class="text-center text-danger">12%</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -269,9 +270,9 @@
                                         <td class="text-center">14</td>
                                         <td class="text-center">6%</td>
                                         <td class="text-center">68</td>
-                                        <td class="text-center text-danger">80%</td>
-                                        <td class="text-center text-success">5%</td>
-                                        <td class="text-center text-warning">15%</td>
+                                        <td class="text-center text-success">80%</td>
+                                        <td class="text-center text-warning">5%</td>
+                                        <td class="text-center text-danger">15%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-center text-black">FEB</td>
@@ -279,9 +280,9 @@
                                         <td class="text-center">12</td>
                                         <td class="text-center">7%</td>
                                         <td class="text-center">70</td>
-                                        <td class="text-center text-danger">82%</td>
-                                        <td class="text-center text-success">6%</td>
-                                        <td class="text-center text-warning">12%</td>
+                                        <td class="text-center text-success">82%</td>
+                                        <td class="text-center text-warning">6%</td>
+                                        <td class="text-center text-danger">12%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-center text-black">MAR</td>
@@ -289,9 +290,9 @@
                                         <td class="text-center">15</td>
                                         <td class="text-center">7%</td>
                                         <td class="text-center">74</td>
-                                        <td class="text-center text-danger">85%</td>
-                                        <td class="text-center text-success">4%</td>
-                                        <td class="text-center text-warning">11%</td>
+                                        <td class="text-center text-success">85%</td>
+                                        <td class="text-center text-warning">4%</td>
+                                        <td class="text-center text-danger">11%</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -319,9 +320,9 @@
                                         <td class="text-center">10</td>
                                         <td class="text-center">7%</td>
                                         <td class="text-center">60</td>
-                                        <td class="text-center text-danger">70%</td>
-                                        <td class="text-center text-success">8%</td>
-                                        <td class="text-center text-warning">22%</td>
+                                        <td class="text-center text-success">70%</td>
+                                        <td class="text-center text-warning">8%</td>
+                                        <td class="text-center text-danger">22%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-center text-black">FEB</td>
@@ -329,9 +330,9 @@
                                         <td class="text-center">9</td>
                                         <td class="text-center">7%</td>
                                         <td class="text-center">62</td>
-                                        <td class="text-center text-danger">75%</td>
-                                        <td class="text-center text-success">6%</td>
-                                        <td class="text-center text-warning">19%</td>
+                                        <td class="text-center text-success">75%</td>
+                                        <td class="text-center text-warning">6%</td>
+                                        <td class="text-center text-danger">19%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-center text-black">MAR</td>
@@ -339,9 +340,9 @@
                                         <td class="text-center">10</td>
                                         <td class="text-center">7%</td>
                                         <td class="text-center">65</td>
-                                        <td class="text-center text-danger">78%</td>
-                                        <td class="text-center text-success">5%</td>
-                                        <td class="text-center text-warning">17%</td>
+                                        <td class="text-center text-success">78%</td>
+                                        <td class="text-center text-warning">5%</td>
+                                        <td class="text-center text-danger">17%</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -387,9 +388,9 @@
                                         <td class="text-center">35</td>
                                         <td class="text-center">7%</td>
                                         <td class="text-center">64</td>
-                                        <td class="text-center text-danger">78%</td>
-                                        <td class="text-center text-success">5%</td>
-                                        <td class="text-center text-warning">17%</td>
+                                        <td class="text-center text-success">78%</td>
+                                        <td class="text-center text-warning">5%</td>
+                                        <td class="text-center text-danger">17%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-start text-black">Loan Services</td>
@@ -397,9 +398,9 @@
                                         <td class="text-center">29</td>
                                         <td class="text-center">7%</td>
                                         <td class="text-center">70</td>
-                                        <td class="text-center text-danger">82%</td>
-                                        <td class="text-center text-success">6%</td>
-                                        <td class="text-center text-warning">12%</td>
+                                        <td class="text-center text-success">82%</td>
+                                        <td class="text-center text-warning">6%</td>
+                                        <td class="text-center text-danger">12%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-start text-black">Net Banking Usability</td>
@@ -407,9 +408,9 @@
                                         <td class="text-center">21</td>
                                         <td class="text-center">6%</td>
                                         <td class="text-center">61</td>
-                                        <td class="text-center text-danger">74%</td>
-                                        <td class="text-center text-success">9%</td>
-                                        <td class="text-center text-warning">17%</td>
+                                        <td class="text-center text-success">74%</td>
+                                        <td class="text-center text-warning">9%</td>
+                                        <td class="text-center text-danger">17%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-start text-black">Mobile App Experience</td>
@@ -417,9 +418,9 @@
                                         <td class="text-center">27</td>
                                         <td class="text-center">7%</td>
                                         <td class="text-center">69</td>
-                                        <td class="text-center  text-danger">79%</td>
-                                        <td class="text-center text-success">6%</td>
-                                        <td class="text-center text-warning">15%</td>
+                                        <td class="text-center  text-success">79%</td>
+                                        <td class="text-center text-warning">6%</td>
+                                        <td class="text-center text-danger">15%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-start text-black">Customer Support</td>
@@ -427,9 +428,9 @@
                                         <td class="text-center">20</td>
                                         <td class="text-center">7%</td>
                                         <td class="text-center">58</td>
-                                        <td class="text-center  text-danger">70%</td>
-                                        <td class="text-center text-success">10%</td>
-                                        <td class="text-center text-warning">20%</td>
+                                        <td class="text-center  text-success">70%</td>
+                                        <td class="text-center text-warning">10%</td>
+                                        <td class="text-center text-danger">20%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-start text-black">ATM Experience</td>
@@ -437,9 +438,9 @@
                                         <td class="text-center">13</td>
                                         <td class="text-center">7%</td>
                                         <td class="text-center">72</td>
-                                        <td class="text-center text-danger">83%</td>
-                                        <td class="text-center text-success">4%</td>
-                                        <td class="text-center text-warning">13%</td>
+                                        <td class="text-center text-success">83%</td>
+                                        <td class="text-center text-warning">4%</td>
+                                        <td class="text-center text-danger">13%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-start text-black">General Feedback</td>
@@ -447,9 +448,9 @@
                                         <td class="text-center">16</td>
                                         <td class="text-center">6%</td>
                                         <td class="text-center">65</td>
-                                        <td class="text-center text-danger">76%</td>
-                                        <td class="text-center text-success">7%</td>
-                                        <td class="text-center text-warning">17%</td>
+                                        <td class="text-center text-success">76%</td>
+                                        <td class="text-center text-warning">7%</td>
+                                        <td class="text-center text-danger">17%</td>
                                     </tr>
                                 </tbody>
 
@@ -497,81 +498,81 @@
                                         <td class="text-start text-black">Maharashtra</td>
                                         <td class="text-center">17</td>
                                         <td class="text-center">76</td>
-                                        <td class="text-center text-danger">82%</td>
-                                        <td class="text-center text-success">12%</td>
-                                        <td class="text-center text-warning">6%</td>
+                                        <td class="text-center text-success">82%</td>
+                                        <td class="text-center text-warning">12%</td>
+                                        <td class="text-center text-danger">6%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-start text-black">Karnataka</td>
                                         <td class="text-center">14</td>
                                         <td class="text-center">79</td>
-                                        <td class="text-center text-danger">86%</td>
-                                        <td class="text-center text-success">7%</td>
+                                        <td class="text-center text-success">86%</td>
                                         <td class="text-center text-warning">7%</td>
+                                        <td class="text-center text-danger">7%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-start text-black">Delhi</td>
                                         <td class="text-center">13</td>
                                         <td class="text-center">54</td>
-                                        <td class="text-center text-danger">77%</td>
-                                        <td class="text-center text-success">0%</td>
-                                        <td class="text-center text-warning">23%</td>
+                                        <td class="text-center text-success">77%</td>
+                                        <td class="text-center text-warning">0%</td>
+                                        <td class="text-center text-danger">23%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-start text-black">Telangana</td>
                                         <td class="text-center">8</td>
                                         <td class="text-center">25</td>
-                                        <td class="text-center  text-danger">62%</td>
-                                        <td class="text-center text-success">0%</td>
-                                        <td class="text-center text-warning">37%</td>
+                                        <td class="text-center  text-success">62%</td>
+                                        <td class="text-center text-warning">0%</td>
+                                        <td class="text-center text-danger">37%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-start text-black">Gujarat</td>
                                         <td class="text-center">8</td>
                                         <td class="text-center">50</td>
-                                        <td class="text-center text-danger">75%</td>
-                                        <td class="text-center text-success">0%</td>
-                                        <td class="text-center text-warning">25%</td>
+                                        <td class="text-center text-success">75%</td>
+                                        <td class="text-center text-warning">0%</td>
+                                        <td class="text-center text-danger">25%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-start text-black">Tamil Nadu</td>
                                         <td class="text-center">5</td>
                                         <td class="text-center">100</td>
-                                        <td class="text-center text-danger">100%</td>
-                                        <td class="text-center text-success">0%</td>
+                                        <td class="text-center text-success">100%</td>
                                         <td class="text-center text-warning">0%</td>
+                                        <td class="text-center text-danger">0%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-start text-black">Uttar Pradesh</td>
                                         <td class="text-center">5</td>
                                         <td class="text-center">60</td>
-                                        <td class="text-center text-danger">80%</td>
-                                        <td class="text-center text-success">0%</td>
-                                        <td class="text-center text-warning">20%</td>
+                                        <td class="text-center text-success">80%</td>
+                                        <td class="text-center text-warning">0%</td>
+                                        <td class="text-center text-danger">20%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-start text-black">Rajasthan</td>
                                         <td class="text-center">2</td>
                                         <td class="text-center">100</td>
-                                        <td class="text-center  text-danger">100%</td>
-                                        <td class="text-center text-success">0%</td>
+                                        <td class="text-center  text-success">100%</td>
                                         <td class="text-center text-warning">0%</td>
+                                        <td class="text-center text-danger">0%</td>
                                     </tr>
                                     <tr>
                                         <td class="text-start text-black">West Bengal</td>
                                         <td class="text-center">1</td>
                                         <td class="text-center">-100</td>
-                                        <td class="text-center text-danger">0%</td>
                                         <td class="text-center text-success">0%</td>
-                                        <td class="text-center text-warning">100%</td>
+                                        <td class="text-center text-warning">0%</td>
+                                        <td class="text-center text-danger">100%</td>
                                     </tr>
                                     <tr class="fw-bold">
                                         <td class="text-start text-black">Grand Total</td>
                                         <td class="text-center">73</td>
                                         <td class="text-center">63</td>
-                                        <td class="text-center text-danger">{{ round((58 / 73) * 100, 0) }}%</td>
-                                        <td class="text-center text-success">{{ round((3 / 73) * 100, 0) }}%</td>
-                                        <td class="text-center text-warning">{{ round((12 / 73) * 100, 0) }}%</td>
+                                        <td class="text-center text-success">{{ round((58 / 73) * 100, 0) }}%</td>
+                                        <td class="text-center text-warning">{{ round((3 / 73) * 100, 0) }}%</td>
+                                        <td class="text-center text-danger">{{ round((12 / 73) * 100, 0) }}%</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -978,7 +979,7 @@
             },
 
             xAxis: {
-               categories: states,
+                categories: states,
                 crosshair: true,
                 lineColor: '#E5E7EB',
                 tickColor: '#E5E7EB',
@@ -1125,9 +1126,9 @@
                 <td class="text-start">${row[0]}</td>
                 <td class="text-center">${row[1]}</td>
                 <td class="text-center">${row[2]}</td>
-                <td class="text-center text-danger">${row[3]}%</td>
-                <td class="text-center text-success">${row[4]}%</td>
-                <td class="text-center text-warning">${row[5]}%</td>
+                <td class="text-center text-success">${row[3]}%</td>
+                <td class="text-center text-warning">${row[4]}%</td>
+                <td class="text-center text-danger">${row[5]}%</td>
             `;
             tbody.appendChild(tr);
         });
