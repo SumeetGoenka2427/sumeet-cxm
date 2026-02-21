@@ -150,13 +150,13 @@
                             <a class="{{ request()->routeIs('story.loyalty') ? 'active' : '' }}"
                                 href="{{ route('story.loyalty') }}"><span>Customer Loyalty</span></a>
                         </li>
-                        <li>
+                        {{-- <li>
                             <a class="{{ request()->routeIs('story.tree') ? 'active' : '' }}"
                                 href="{{ route('story.tree') }}"><span>Journey 1</span></a>
-                        </li>
+                        </li> --}}
                         <li>
                             <a class="{{ request()->routeIs('story.house') ? 'active' : '' }}"
-                                href="{{ route('story.house') }}"><span>Journey 2</span></a>
+                                href="{{ route('story.house') }}"><span>Journey</span></a>
                         </li>
                         {{-- <li>
                             <a class="{{ request()->routeIs('story.360') ? 'active' : '' }}"

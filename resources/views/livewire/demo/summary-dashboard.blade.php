@@ -20,7 +20,8 @@
                 <div class="d-flex align-items-center gap-2">
                     <span id="greeting"></span>
                 </div>
-                <livewire:date-filter :filters="['survey', 'month', 'year', 'dateRange']" />
+                {{-- <livewire:date-filter :filters="['survey', 'month', 'year', 'dateRange']" /> --}}
+                <livewire:date-filter :filters="['survey','monthNew', 'dateRange']" />
             </div>
             <div class="py-2">
                 <marquee behavior="scroll" direction="left" scrollamount="5">
@@ -215,7 +216,7 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="text-center text-black">JAN</td>
+                                        <td class="text-center text-black">DEC 2025</td>
                                         <td class="text-center">451</td>
                                         <td class="text-center">29</td>
                                         <td class="text-center">6%</td>
@@ -225,7 +226,7 @@
                                         <td class="text-center text-danger">21%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center text-black">FEB</td>
+                                        <td class="text-center text-black">JAN 2026</td>
                                         <td class="text-center">281</td>
                                         <td class="text-center">18</td>
                                         <td class="text-center">6%</td>
@@ -235,7 +236,7 @@
                                         <td class="text-center text-danger">17%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center text-black">MAR</td>
+                                        <td class="text-center text-black">FEB 2026</td>
                                         <td class="text-center">424</td>
                                         <td class="text-center">26</td>
                                         <td class="text-center">6%</td>

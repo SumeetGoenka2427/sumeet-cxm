@@ -75,8 +75,13 @@
                         <span class="card-title-small">Key Themes</span>
                         <div class="icon-box bg-soft-blue">🏷️</div>
                     </div>
-                    <div class="fs-5 text-black fw-bold">{{ $totalThemes }}</div>
-                    <div class="small text-muted">Identified topics</div>
+                    {{-- <div class="fs-5 text-black fw-bold">8</div> --}}
+                    @foreach ($totalThemes as $sentiment => $count)
+                        <span class="{{ $sentiment === 'Positive' ? 'text-success' : 'text-danger' }}">
+                            {{ $count }} {{ $sentiment }}
+                        </span>
+                        <br>
+                    @endforeach
                 </div>
             </div>
 
@@ -446,31 +451,6 @@
             {{-- ================= RIGHT SIDEBAR ================= --}}
             <div class="col-lg-4">
 
-                {{-- POSITIVE HIGHLIGHTS --}}
-                <div class="cardBox mb-3">
-                    <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Positive Highlights</h5>
-
-                    <div class="highlight-card">
-                        <div class="quote">"{{ $highlightCards[0]['remark'] ?? '' }}"</div>
-                        {{-- <div class="mention">Mentioned {{ $highlightCards[0]['nps'] ?? 0 }} times</div> --}}
-                    </div>
-
-                    <div class="highlight-card">
-                        <div class="quote">"{{ $highlightCards[1]['remark'] ?? '' }}"</div>
-                        {{-- <div class="mention">Mentioned {{ $highlightCards[1]['nps'] ?? 0 }} times</div> --}}
-                    </div>
-
-                    <div class="highlight-card">
-                        <div class="quote">"{{ $highlightCards[2]['remark'] ?? '' }}"</div>
-                        {{-- <div class="mention">Mentioned {{ $highlightCards[2]['nps'] ?? 0 }} times</div> --}}
-                    </div>
-
-                    <div class="highlight-card">
-                        <div class="quote">"{{ $highlightCards[3]['remark'] ?? '' }}"</div>
-                        {{-- <div class="mention">Mentioned {{ $highlightCards[3]['nps'] ?? 0 }} times</div> --}}
-                    </div>
-                </div>
-
                 {{-- AI RECOMMENDATIONS --}}
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 mb-3 fw-semibold text-capitalize">⚡ AI Recommendations</h5>
@@ -522,6 +502,33 @@
 
 
                 </div>
+
+                {{-- POSITIVE HIGHLIGHTS --}}
+                <div class="cardBox mb-3">
+                    <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Positive Highlights</h5>
+
+                    <div class="highlight-card">
+                        <div class="quote">"{{ $highlightCards[0]['remark'] ?? '' }}"</div>
+                        {{-- <div class="mention">Mentioned {{ $highlightCards[0]['nps'] ?? 0 }} times</div> --}}
+                    </div>
+
+                    <div class="highlight-card">
+                        <div class="quote">"{{ $highlightCards[1]['remark'] ?? '' }}"</div>
+                        {{-- <div class="mention">Mentioned {{ $highlightCards[1]['nps'] ?? 0 }} times</div> --}}
+                    </div>
+
+                    <div class="highlight-card">
+                        <div class="quote">"{{ $highlightCards[2]['remark'] ?? '' }}"</div>
+                        {{-- <div class="mention">Mentioned {{ $highlightCards[2]['nps'] ?? 0 }} times</div> --}}
+                    </div>
+
+                    <div class="highlight-card">
+                        <div class="quote">"{{ $highlightCards[3]['remark'] ?? '' }}"</div>
+                        {{-- <div class="mention">Mentioned {{ $highlightCards[3]['nps'] ?? 0 }} times</div> --}}
+                    </div>
+                </div>
+
+
             </div>
         </div>
 
