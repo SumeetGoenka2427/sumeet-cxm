@@ -89,26 +89,126 @@ class DemoController extends Controller
 
     public function getNpsAnalysisData()
     {
-        $url = "https://demopopup.qdegrees.com/IDFCAI/run_sequence";
+        return [
+            "question_1" => [
+                "question" => "Your NPS performance has slightly dropped compared to last month. Would you like to explore what contributed to this drop?",
+                "answer" => [
+                    "change" => -5.04,
+                    "message" => "NPS has dropped by 5.04 points from Jan'26 to Feb'26.",
+                    "mode" => "lowest",
+                    "trend" => "drop"
+                ]
+            ],
+            "question_2" => [
+                "question" => "Would you like to see which zone had the most impact on your NPS score?",
+                "answer" => [
+                    "zone" => "KOZHIKODE",
+                    "message" => "Zone with the lowest NPS: KOZHIKODE (NPS: 62.34)"
+                ]
+            ],
+            "question_3" => [
+                "question" => "Would you like to dive deeper and see which region within this zone had the greatest impact?",
+                "answer" => [
+                    "zone" => "KOZHIKODE",
+                    "messages" => [
+                        "Region: Kozhikode — NPS dropped by 76.92 points from Jan'26 to Feb'26.",
+                        "Region: Palakkad — NPS dropped by 46.21 points from Jan'26 to Feb'26.",
+                        "Region: Malappuram — NPS dropped by 160.0 points from Jan'26 to Feb'26.",
+                        "Region: Wayanad — NPS dropped by 88.89 points from Jan'26 to Feb'26."
+                    ]
+                ]
+            ],
+            "question_4" => [
+                "question" => "Would you like to know which feedback categories are most influential in the KOZHIKODE zone?",
+                "answer" => [
+                    "zone" => "KOZHIKODE",
+                    "title" => "Top Categories Driving Low NPS",
+                    "categories" => [
+                        [
+                            "name" => "Happy with services",
+                            "mentions" => 9
+                        ],
+                        [
+                            "name" => "Unprofessional staff behaviour",
+                            "mentions" => 6
+                        ],
+                        [
+                            "name" => "Poor service",
+                            "mentions" => 5
+                        ],
+                        [
+                            "name" => "Suggestion by customers",
+                            "mentions" => 5
+                        ],
+                        [
+                            "name" => "Service support issues",
+                            "mentions" => 4
+                        ]
+                    ]
+                ]
+            ],
+            "question_5" => [
+                "question" => "Do you want to analyze the sentiment distribution for the above categories?",
+                "answer" => [
+                    "zone" => "KOZHIKODE",
+                    "title" => "Sentiment Analysis for Low-NPS Categories",
+                    "sentiments" => [
+                        [
+                            "category" => "Happy with services",
+                            "positive" => ["count" => 9, "percentage" => 100.0],
+                            "neutral"  => ["count" => 0, "percentage" => 0.0],
+                            "negative" => ["count" => 0, "percentage" => 0.0]
+                        ],
+                        [
+                            "category" => "Unprofessional staff behaviour",
+                            "positive" => ["count" => 3, "percentage" => 50.0],
+                            "neutral"  => ["count" => 0, "percentage" => 0.0],
+                            "negative" => ["count" => 3, "percentage" => 50.0]
+                        ],
+                        [
+                            "category" => "Poor service",
+                            "positive" => ["count" => 0, "percentage" => 0.0],
+                            "neutral"  => ["count" => 0, "percentage" => 0.0],
+                            "negative" => ["count" => 5, "percentage" => 100.0]
+                        ],
+                        [
+                            "category" => "Suggestion by customers",
+                            "positive" => ["count" => 0, "percentage" => 0.0],
+                            "neutral"  => ["count" => 0, "percentage" => 0.0],
+                            "negative" => ["count" => 5, "percentage" => 100.0]
+                        ],
+                        [
+                            "category" => "Service support issues",
+                            "positive" => ["count" => 0, "percentage" => 0.0],
+                            "neutral"  => ["count" => 0, "percentage" => 0.0],
+                            "negative" => ["count" => 4, "percentage" => 100.0]
+                        ]
+                    ]
+                ]
+            ],
+            "status" => "complete"
+        ];
 
-        try {
-            $response = Http::timeout(10)->post($url);
+        // $url = "https://demopopup.qdegrees.com/IDFCAI/run_sequence";
 
-            if ($response->successful()) {
-                return $response->json();
-            } else {
-                Log::error('API call failed', [
-                    'status' => $response->status(),
-                    'body' => $response->body()
-                ]);
-                return null;
-            }
-        } catch (\Exception $e) {
-            Log::error('API call exception', [
-                'message' => $e->getMessage()
-            ]);
-            return null;
-        }
+        // try {
+        //     $response = Http::timeout(10)->post($url);
+
+        //     if ($response->successful()) {
+        //         return $response->json();
+        //     } else {
+        //         Log::error('API call failed', [
+        //             'status' => $response->status(),
+        //             'body' => $response->body()
+        //         ]);
+        //         return null;
+        //     }
+        // } catch (\Exception $e) {
+        //     Log::error('API call exception', [
+        //         'message' => $e->getMessage()
+        //     ]);
+        //     return null;
+        // }
     }
 
     public function store(Request $request)

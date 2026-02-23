@@ -1,5 +1,14 @@
 @php
     $questions = getNpsAnalysisData();
+    // Filter only question keys
+    $filteredQuestions = array_filter(
+        $questions,
+        function ($key) {
+            return str_starts_with($key, 'question_');
+        },
+        ARRAY_FILTER_USE_KEY,
+    );
+    $totalSteps = count($filteredQuestions);
 @endphp
 
 {{-- Intro Modal --}}
@@ -47,6 +56,8 @@
                 @continue
             @endif
 
+            @php $isLastStep = ($step + 1) === $totalSteps; @endphp
+
             <div class="chat-step {{ $step === 0 ? 'show' : '' }}" data-step="{{ $step }}"
                 style="{{ $step !== 0 ? 'display: none;' : '' }}">
                 <div class="msgIn">
@@ -57,19 +68,78 @@
                         <div class="msginBody">
                             <p>{{ $q['question'] }}</p>
 
-                            @if (is_array($q['answer']))
-                                @if (isset($q['answer'][0]))
-                                    @foreach ($q['answer'] as $item)
-                                        <p>{{ $item['message'] ?? '' }}</p>
-                                    @endforeach
-                                @else
-                                    <p>{{ $q['answer']['message'] ?? '' }}</p>
-                                @endif
-                            @else
-                                <p>{{ $q['answer'] }}</p>
+                            {{-- Answer Rendering --}}
+                            @if (isset($q['answer']['message']) && is_string($q['answer']['message']))
+                                <p class="mt-2 fw-bold">{{ $q['answer']['message'] }}</p>
                             @endif
 
-                            @if ($loop->last)
+                            {{-- Messages list (Question 3) --}}
+                            @if (isset($q['answer']['messages']) && is_array($q['answer']['messages']))
+                                <table class="table table-sm mt-2">
+                                    <thead>
+                                        <tr>
+                                            <th>Region Impact Summary</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($q['answer']['messages'] as $msg)
+                                            <tr>
+                                                <td>{{ $msg }}</td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            @endif
+
+                            {{-- Categories table (Question 4) --}}
+                            @if (isset($q['answer']['categories']))
+                                <table class="table table-sm mt-2">
+                                    <thead>
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>Mentions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($q['answer']['categories'] as $cat)
+                                            <tr>
+                                                <td>{{ $cat['name'] }}</td>
+                                                <td>{{ $cat['mentions'] }}</td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            @endif
+
+                            {{-- Sentiment table (Question 5) --}}
+                            @if (isset($q['answer']['sentiments']))
+                                <table class="table table-sm mt-2">
+                                    <thead>
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>Positive</th>
+                                            <th>Neutral</th>
+                                            <th>Negative</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($q['answer']['sentiments'] as $sent)
+                                            <tr>
+                                                <td>{{ $sent['category'] }}</td>
+                                                <td>{{ $sent['positive']['count'] }}
+                                                    ({{ $sent['positive']['percentage'] }}%)
+                                                </td>
+                                                <td>{{ $sent['neutral']['count'] }}
+                                                    ({{ $sent['neutral']['percentage'] }}%)</td>
+                                                <td>{{ $sent['negative']['count'] }}
+                                                    ({{ $sent['negative']['percentage'] }}%)</td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            @endif
+
+                            @if ($isLastStep)
                                 <strong class="mt-4 d-block fw-semibold">All relevant details for this topic have been
                                     covered.</strong>
                                 <div class="d-flex align-items-center gap-2 mt-3">
@@ -82,14 +152,15 @@
                                     $nextQuestion = $questions[$nextKey]['question'] ?? null;
                                 @endphp
 
-                                @if ($nextQuestion)
+                                @if ($nextQuestion && $step < 1)
+                                    {{-- Show next question preview only for first step --}}
                                     <strong class="mt-4 d-block fw-semibold">
                                         {{ $nextQuestion }}
                                     </strong>
                                 @endif
                                 <div class="d-flex align-items-center gap-2 mt-3">
-                                    <a href="#" class="btn btn-primary btn-next-step">Yes, Continue</a>
-                                    <a href="#" class="btn btn-secondary btn-skip-step">No, Thanks</a>
+                                    <a href="#" class="btn btn-primary btn-next-step">Yes</a>
+                                    <a href="#" class="btn btn-secondary btn-skip-step">No</a>
                                 </div>
                             @endif
                         </div>
@@ -139,6 +210,30 @@
         opacity: 1;
         display: block !important;
     }
+
+    .msginBody p {
+        margin-bottom: 8px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 8px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+        border: 1px solid #007bff;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+        border: 1px solid #6c757d;
+    }
 </style>
 
 <script>
@@ -146,29 +241,60 @@
         button.addEventListener('click', function(e) {
             e.preventDefault();
 
+            // Hide buttons after click
+            const btnGroup = this.closest('.d-flex');
+            if (btnGroup) btnGroup.style.display = 'none';
+
             const currentStepEl = this.closest('.chat-step');
             const currentStep = parseInt(currentStepEl.getAttribute('data-step'));
             const nextStepEl = document.querySelector(`.chat-step[data-step="${currentStep + 1}"]`);
 
+            // Add user response indicator
             const userResponse = document.createElement('div');
-            userResponse.className = 'msgOut d-flex justify-content-end';
-            userResponse.innerHTML = '<span class="badge text-bg-primary">Yes, Continue</span>';
+            userResponse.className = 'msgOut d-flex justify-content-end mb-3';
+            userResponse.innerHTML = '<span class="badge bg-primary">Yes</span>';
+            currentStepEl.querySelector('.msginBody').appendChild(userResponse);
 
             if (nextStepEl) {
-                currentStepEl.parentNode.insertBefore(userResponse, nextStepEl);
+                setTimeout(() => {
+                    nextStepEl.classList.add('show');
+                    nextStepEl.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 500);
+            }
+        });
+    });
 
-                nextStepEl.classList.add('show');
-                nextStepEl.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            } else {
-                currentStepEl.parentNode.appendChild(userResponse);
-                const modal = new bootstrap.Modal(document.getElementById('experienceModal'));
+    document.querySelectorAll('.btn-skip-step').forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // Hide buttons after click
+            const btnGroup = this.closest('.d-flex');
+            if (btnGroup) btnGroup.style.display = 'none';
+
+            const currentStepEl = this.closest('.chat-step');
+
+            // Add user response indicator
+            const userResponse = document.createElement('div');
+            userResponse.className = 'msgOut d-flex justify-content-end mb-3';
+            userResponse.innerHTML = '<span class="badge bg-secondary">No</span>';
+            currentStepEl.querySelector('.msginBody').appendChild(userResponse);
+
+            // If this is the first step and user clicks No, skip to experience modal
+            const currentStep = parseInt(currentStepEl.getAttribute('data-step'));
+            if (currentStep === 0) {
+                setTimeout(() => {
+                    $('#chatStart').fadeOut();
+                    $('#experienceModal').modal('show');
+                }, 500);
             }
         });
     });
 </script>
+
 <script>
     $(() => {
         if (!localStorage.getItem('modal_presented')) {
@@ -185,16 +311,6 @@
             $('#exampleModal').modal('hide');
             $('#chatStart').fadeIn();
             localStorage.setItem('modal_presented', 0);
-        });
-
-        $(document).on('click', ".feedback-submit", function() {
-            $('#experienceModal').modal('hide');
-        });
-
-        $(document).on('click', ".btn-skip-step", function() {
-            $('#chatStart').fadeOut();
-            $('#experienceModal').modal('show');
-            localStorage.setItem('modal_presented', 1);
         });
     });
 </script>
