@@ -89,7 +89,7 @@ class DemoController extends Controller
 
     public function getNpsAnalysisData()
     {
-        $url = "https://demopopup.qdegrees.com/IDFCAI/run_sequence";
+        $url = "https://surveycxm.qdegrees.com/run_sequence";
 
         try {
             $response = Http::timeout(10)->post($url);
