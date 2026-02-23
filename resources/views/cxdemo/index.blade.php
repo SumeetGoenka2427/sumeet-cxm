@@ -12,7 +12,8 @@
             </div>
 
             <div class="mb-3">
-                <input type="email" name="email" class="form-control" placeholder="Enter Your Email" required>
+                <input type="tel" name="phone" id="phone" class="form-control" placeholder="Enter Your Phone"
+                    maxlength="10" required>
             </div>
 
             <div class="mb-3">
@@ -35,4 +36,10 @@
             </div>
         </form>
     </div>
+
+    <script>
+        document.getElementById('phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    </script>
 @endsection

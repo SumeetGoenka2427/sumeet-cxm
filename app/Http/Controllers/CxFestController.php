@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Customer;
 use App\Models\VocAlert;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +18,7 @@ class CxFestController extends Controller
     {
         $id = DB::table('cx_responses')->insertGetId([
             'name'  => $r->name,
-            'email' => $r->email,
+            'phone' => $r->phone,
             'role'  => $r->role,
         ]);
 
@@ -28,7 +29,7 @@ class CxFestController extends Controller
     {
         $id = DB::table('cx_responses')->insertGetId([
             'name'  => null,
-            'email' => null,
+            'phone' => null,
             'role'  => null,
         ]);
 
@@ -98,7 +99,7 @@ class CxFestController extends Controller
         return redirect("/survey/thankyou/$id");
     }
 
-    public function thankyou($id)
+    public function thankyou($id = null)
     {
         return view('cxdemo.thankyou', compact('id'));
     }
@@ -115,22 +116,38 @@ class CxFestController extends Controller
             ->update([
                 'delivery_rating'  => $r->delivery_rating,
                 'delivery_improve' => $r->delivery_improve,
+                'delivery_text' => $r->delivery_text,
             ]);
 
-        // if ($r->delivery_rating < 4) {
-        //     $data = DB::table('cx_responses')->where('id', $id)->first();
-        //     VocAlert::create([
-        //         'cust_phone'        => $data->customer_phone,
-        //         'cust_id'            => $customer->id,
-        //         'emp_id'            => $emp_id,
-        //         'touchpoint'        => 'NPS Survey',
-        //         'response_date'     => now()->toDateString(),
-        //         'nps_score'         => $request->nps_score,
-        //         // 'category'         => 'Agent Behaviour',
-        //         'subject'           => 'Low NPS – Delivery Feedback',
-        //         'customer_verbatim' => $request->comments,
-        //     ]);
-        // }
-        return redirect("/survey/thankyou/$id");
+        if ($r->delivery_rating > 5) {
+
+            $data = DB::table('cx_responses')->where('id', $id)->first();
+            $customer = Customer::create([
+                'cust_acc_no' => $this->generateCustomerAccountNo(),
+                'cust_name'   => $data->name,
+                'phone'       => $data->phone,
+            ]);
+            VocAlert::create([
+                'cust_phone'        => $data->phone,
+                'emp_id'            => 1,
+                'cust_id'            => $customer->id,
+                'touchpoint'        => 'NPS Survey',
+                'response_date'     => now()->toDateString(),
+                'nps_score'         => $data->q1_nps,
+                // 'category'         => 'Agent Behaviour',
+                'subject'           => 'Low NPS – Delivery Feedback',
+                'customer_verbatim' => $r->delivery_text,
+            ]);
+        }
+        return redirect("/survey/thankyou");
+    }
+
+    private function generateCustomerAccountNo()
+    {
+        do {
+            $accNo = rand(100000, 999999);
+        } while (\App\Models\Customer::where('cust_acc_no', $accNo)->exists());
+
+        return $accNo;
     }
 }

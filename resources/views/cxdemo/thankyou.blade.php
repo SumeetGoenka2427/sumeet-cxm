@@ -29,12 +29,13 @@
                     </p>
                 </div>
             </div>
-
-            <div class="text-center mt-4">
-                <a href="{{ route('rate-delivery-survey', $id) }}" class="btn btn-primary px-4 py-2">
-                    Rate Delivery Survey
-                </a>
-            </div>
+            @if ($id)
+                <div class="text-center mt-4">
+                    <a href="{{ route('rate-delivery-survey', $id) }}" class="btn btn-primary px-4 py-2">
+                        Rate Delivery Survey
+                    </a>
+                </div>
+            @endif
             <p class="mt-auto text-center">Powered By <img src="{{ asset('cx-demo/images/logo.svg') }}" alt=""
                     width="90"></p>
         </div>
