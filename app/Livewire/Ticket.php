@@ -16,22 +16,22 @@ class Ticket extends Component
     public function render()
     {
         $vocDataAuto = VocTracker::with(['vocAlerts.customer', 'employees'])
-            ->whereIn('instance_count', [2, 5, 10])
-            ->whereHas('vocAlerts', function ($query) {
-                $query->where('priority_level', 'Low');
-            })
+            // ->whereIn('instance_count', [2, 5, 10])
+            // ->whereHas('vocAlerts', function ($query) {
+            //     $query->where('priority_level', 'Low');
+            // })
             ->latest()
             ->paginate(10);
 
         $vocDataManual = VocTracker::with(['vocAlerts.customer', 'employees'])
-            ->whereIn('instance_count', [2, 5, 10])
+            // ->whereIn('instance_count', [2, 5, 10])
             ->whereHas('vocAlerts', function ($query) {
-                $query->whereIn('priority_level', ['Medium', 'High', 'Critical']);
+                $query->where('category', '!=', 'Agent Behaviour');
             })
             ->latest()
             ->paginate(10);
 
-        $allTickets = VocTracker::whereIn('instance_count', [ 2, 5, 10])->count();
+        $allTickets = VocTracker::count();
         $openCount = VocTracker::where('action_status', 'OPEN')->where('instance_count', '>', 1)->count();
         $inProgressCount = VocTracker::where('action_status', 'IN_PROGRESS')->where('instance_count', '>', 1)->count();
         $closedCount = VocTracker::where('action_status', 'CLOSED')->where('instance_count', '>', 1)->count();

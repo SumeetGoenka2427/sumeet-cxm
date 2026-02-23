@@ -56,21 +56,21 @@ class ClientSettings extends Component
     public function render()
     {
         $vocData = VocAlert::with(['tracker', 'customer', 'employees'])
-            ->whereHas('tracker', function ($q) {
-                $q->where('instance_count', 1);
+            // ->whereHas('tracker', function ($q) {
+            //     $q->where('action_level', 'FEEDBACK');
 
-                if ($this->surveyType) {
-                    $q->where('touchpoint', $this->surveyType);
-                }
+            //     if ($this->surveyType) {
+            //         $q->where('touchpoint', $this->surveyType);
+            //     }
 
-                if ($this->category) {
-                    $q->where('category', $this->category);
-                }
+            //     if ($this->category) {
+            //         $q->where('category', $this->category);
+            //     }
 
-                // if ($this->channel) {
-                //     $q->where('channel', $this->channel);
-                // }
-            })
+            //     // if ($this->channel) {
+            //     //     $q->where('channel', $this->channel);
+            //     // }
+            // })
             ->when($this->customerId, function ($q) {
                 $q->whereHas('customer', function ($c) {
                     $c->where('cust_acc_no', 'like', '%' . $this->customerId . '%');
