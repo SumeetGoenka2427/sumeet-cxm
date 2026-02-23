@@ -4,6 +4,7 @@ use App\Http\Controllers\AiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ActionPlanningController;
 use App\Http\Controllers\AgentBehaviourVocController;
+use App\Http\Controllers\CxFestController;
 use App\Http\Controllers\dashboard\CrosstabController;
 use App\Http\Controllers\dashboard\DemoController;
 use App\Http\Controllers\dashboard\NewDashboardController;
@@ -178,7 +179,7 @@ Route::get('/warning-pdf/{employee}', function ($employee) {
         storage_path('app/' . $filePath),
         [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'inline; filename="warning_'.$employee.'.pdf"',
+            'Content-Disposition' => 'inline; filename="warning_' . $employee . '.pdf"',
         ]
     );
 });
@@ -188,3 +189,19 @@ Route::get('/import-nps', function () {
     Excel::import(new NpsFeedbackImport, storage_path('app/nps_data.xlsx'));
     return 'NPS Data Imported Successfully';
 });
+
+
+Route::get('/cx-survey', [CxFestController::class, 'cxSurvey']);
+Route::post('/survey/start', [CxFestController::class, 'storeUser'])->name('survey.start.store');
+Route::get('/survey/skip', [CxFestController::class, 'skip'])->name('survey.skip');
+Route::get('/survey/q1/{id}', [CxFestController::class, 'q1'])->name('survey.q1');
+Route::post('/survey/q1/{id}', [CxFestController::class, 'storeQ1'])->name('survey.q1.store');
+Route::post('/survey/q1-like/{id}', [CxFestController::class, 'storeQ1Like'])->name('survey.q1.like');
+Route::post('/survey/q1-improve/{id}', [CxFestController::class, 'storeQ1Improve'])->name('survey.q1.improve');
+Route::get('/survey/q3/{id}', [CxFestController::class, 'q3'])->name('survey.q3');
+Route::post('/survey/q3/{id}', [CxFestController::class, 'storeQ3'])->name('survey.q3.store');
+Route::get('/survey/q4/{id}', [CxFestController::class, 'q4'])->name('survey.q4');
+Route::post('/survey/q4/{id}', [CxFestController::class, 'storeQ4'])->name('survey.q4.store');
+Route::get('/survey/thankyou/{id}', [CxFestController::class, 'thankyou'])->name('survey.thankyou');
+Route::get('/rate-delivery-survey/{id}', [CxFestController::class, 'rateDeliverySurvey'])->name('rate-delivery-survey');
+Route::post('/survey/delivery/{id}', [CxFestController::class, 'storeDeliverySurvey'])->name('delivery.survey.store');

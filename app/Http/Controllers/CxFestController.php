@@ -1,0 +1,136 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\VocAlert;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class CxFestController extends Controller
+{
+    public function cxSurvey()
+    {
+        return view('cxdemo.index');
+    }
+
+    public function storeUser(Request $r)
+    {
+        $id = DB::table('cx_responses')->insertGetId([
+            'name'  => $r->name,
+            'email' => $r->email,
+            'role'  => $r->role,
+        ]);
+
+        return redirect()->route('survey.q1', $id);
+    }
+
+    public function skip(Request $request)
+    {
+        $id = DB::table('cx_responses')->insertGetId([
+            'name'  => null,
+            'email' => null,
+            'role'  => null,
+        ]);
+
+        return redirect()->route('survey.q1', $id);
+    }
+
+    public function q1($id)
+    {
+        return view('cxdemo.nps', compact('id'));
+    }
+
+    public function storeQ1(Request $r, $id)
+    {
+        DB::table('cx_responses')
+            ->where('id', $id)
+            ->update(['q1_nps' => $r->nps]);
+        if ($r->nps > 8) {
+            return view('cxdemo.radio-p', compact('id'));
+        } else {
+            return view('cxdemo.radio-d', compact('id'));
+        }
+    }
+
+    public function storeQ1Like(Request $r, $id)
+    {
+        DB::table('cx_responses')
+            ->where('id', $id)
+            ->update(['q1_like' => $r->q1_like]);
+
+        return redirect("/survey/q3/$id");
+    }
+
+    public function storeQ1Improve(Request $r, $id)
+    {
+        DB::table('cx_responses')
+            ->where('id', $id)
+            ->update(['q1_improve' => $r->q1_improve]);
+
+        return redirect("/survey/q3/$id");
+    }
+
+    public function q3($id)
+    {
+        return view('cxdemo.csat', compact('id'));
+    }
+
+    public function storeQ3(Request $r, $id)
+    {
+        DB::table('cx_responses')
+            ->where('id', $id)
+            ->update(['q3_ease' => $r->q3_ease]);
+
+        return redirect("/survey/q4/$id");
+    }
+
+    public function q4($id)
+    {
+        return view('cxdemo.freetext', compact('id'));
+    }
+
+    public function storeQ4(Request $r, $id)
+    {
+        DB::table('cx_responses')
+            ->where('id', $id)
+            ->update(['q4_text' => $r->q4_text]);
+
+        return redirect("/survey/thankyou/$id");
+    }
+
+    public function thankyou($id)
+    {
+        return view('cxdemo.thankyou', compact('id'));
+    }
+
+    public function rateDeliverySurvey($id)
+    {
+        return view('cxdemo.rate-delivery-survey', compact('id'));
+    }
+
+    public function storeDeliverySurvey(Request $r, $id)
+    {
+        DB::table('cx_responses')
+            ->where('id', $id)
+            ->update([
+                'delivery_rating'  => $r->delivery_rating,
+                'delivery_improve' => $r->delivery_improve,
+            ]);
+
+        // if ($r->delivery_rating < 4) {
+        //     $data = DB::table('cx_responses')->where('id', $id)->first();
+        //     VocAlert::create([
+        //         'cust_phone'        => $data->customer_phone,
+        //         'cust_id'            => $customer->id,
+        //         'emp_id'            => $emp_id,
+        //         'touchpoint'        => 'NPS Survey',
+        //         'response_date'     => now()->toDateString(),
+        //         'nps_score'         => $request->nps_score,
+        //         // 'category'         => 'Agent Behaviour',
+        //         'subject'           => 'Low NPS – Delivery Feedback',
+        //         'customer_verbatim' => $request->comments,
+        //     ]);
+        // }
+        return redirect("/survey/thankyou/$id");
+    }
+}
