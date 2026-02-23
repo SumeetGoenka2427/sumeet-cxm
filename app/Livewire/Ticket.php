@@ -17,9 +17,9 @@ class Ticket extends Component
     {
         $vocDataAuto = VocTracker::with(['vocAlerts.customer', 'employees'])
             // ->whereIn('instance_count', [2, 5, 10])
-            // ->whereHas('vocAlerts', function ($query) {
-            //     $query->where('priority_level', 'Low');
-            // })
+            ->whereHas('vocAlerts', function ($query) {
+                $query->where('category', 'Agent Behaviour');
+            })
             ->latest()
             ->paginate(10);
 

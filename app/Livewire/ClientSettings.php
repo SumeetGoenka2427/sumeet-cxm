@@ -55,9 +55,9 @@ class ClientSettings extends Component
 
     public function render()
     {
-        $vocData = VocAlert::with(['tracker', 'customer', 'employees'])
+        $vocData = VocAlert::with(['tracker', 'customer', 'employees'])->where('category', 'Agent Behaviour')
             // ->whereHas('tracker', function ($q) {
-            //     $q->where('action_level', 'FEEDBACK');
+            //     $q->where('category', 'Agent Behaviour');
 
             //     if ($this->surveyType) {
             //         $q->where('touchpoint', $this->surveyType);

@@ -154,45 +154,84 @@ class AgentBehaviourVocController extends Controller
                         ->where('action_level', $config['level'])
                         ->where('month_year', $monthYear)
                         ->exists();
+
                     if ($exists) {
                         continue;
                     }
+
                     $triggerVoc = $vocs[$count - 1];
+
+                    // Check if this VOC is categorized as Agent Behaviour
+                    $isAgentBehaviour = DB::table('voc_alerts')
+                        ->where('id', $triggerVoc->id)
+                        ->where('category', 'Agent Behaviour')
+                        ->exists();
+
+                    // Set action status based on category
+                    $actionStatus = $isAgentBehaviour ? 'CLOSED' : 'OPEN';
+
+                    // Only trigger SMS and email if it's Agent Behaviour
+                    if ($isAgentBehaviour) {
+                        Log::info('Agent Behaviour VOC detected - triggering notifications', [
+                            'voc_id' => $triggerVoc->id,
+                            'emp_id' => $emp->emp_id,
+                            'action_level' => $config['level']
+                        ]);
+
+                        $this->sendActionMail(
+                            $emp->emp_id,
+                            $triggerVoc,
+                            $vocs->take($count),
+                            $config,
+                            $count
+                        );
+
+                        $this->notifyCustomer($triggerVoc->cust_phone, $triggerVoc->id);
+                    } else {
+                        Log::info('Non-Agent Behaviour VOC - skipping notifications', [
+                            'voc_id' => $triggerVoc->id,
+                            'emp_id' => $emp->emp_id,
+                            'category' => $triggerVoc->category ?? 'NULL'
+                        ]);
+                    }
 
                     DB::table('emp_voc_behaviour_tracker')->insert([
                         'emp_id'         => $emp->emp_id,
                         'voc_id'         => $triggerVoc->id,
-                        'category'       => 'Agent Behaviour',
+                        'category'       => $triggerVoc->category ?? 'Agent Behaviour', // Store actual category
                         'instance_count' => $count,
                         'action_level'   => $config['level'],
-                        'action_status'  => 'CLOSED',
+                        'action_status'  => $actionStatus, // CLOSED for Agent Behaviour, OPEN for others
                         'month_year'     => $monthYear,
                         'created_at'     => now(),
                         'updated_at'     => now(),
                     ]);
 
-                    $this->sendActionMail(
-                        $emp->emp_id,
-                        $triggerVoc,
-                        $vocs->take($count),
-                        $config,
-                        $count
-                    );
-
-                    $this->notifyCustomer($triggerVoc->cust_phone, $triggerVoc->id);
+                    Log::info('Tracker record inserted', [
+                        'emp_id' => $emp->emp_id,
+                        'voc_id' => $triggerVoc->id,
+                        'action_status' => $actionStatus,
+                        'is_agent_behaviour' => $isAgentBehaviour
+                    ]);
                 }
 
                 DB::commit();
             } catch (\Exception $e) {
-                dd($e);
                 DB::rollBack();
-
                 Log::error('Agent Behaviour Flow Failed', [
                     'emp_id' => $emp->emp_id,
                     'error'  => $e->getMessage(),
+                    'trace'  => $e->getTraceAsString()
                 ]);
+
+                // Return error response
+                return response()->json([
+                    'status' => 'FAILED',
+                    'message' => 'Flow failed: ' . $e->getMessage()
+                ], 500);
             }
         }
+
         return response()->json([
             'status' => 'SUCCESS',
             'message' => 'Agent Behaviour VOC flow executed successfully',
