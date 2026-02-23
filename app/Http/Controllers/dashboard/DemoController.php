@@ -53,7 +53,7 @@ class DemoController extends Controller
         return view('demo.response-analysis');
     }
 
-    public function aiAnalysis()
+    public function aiPopup()
     {
         return view('demo.ai-analysis');
     }
@@ -89,7 +89,7 @@ class DemoController extends Controller
 
     public function getNpsAnalysisData()
     {
-        $url = "https://surveycxm.qdegrees.com/run_sequence";
+        $url = "https://demopopup.qdegrees.com/IDFCAI/run_sequence";
 
         try {
             $response = Http::timeout(10)->post($url);
@@ -127,154 +127,81 @@ class DemoController extends Controller
 
     public function googleReviews()
     {
-        $rating = 4.3;
-        $user_ratings_total = 250;
-        $relevantReviews = [
-            [
-                "author_name" => "aayushi chauhan",
-                "author_url" => "https://www.google.com/maps/contrib/113694364856464102330/reviews",
-                "language" => "en",
-                "original_language" => "en",
-                "profile_photo_url" => "https://lh3.googleusercontent.com/a-/ALV-UjVeL_Qjgm_TdsRf6tAECAJp5sL6gSV1fmWLEo2Qh0AleMEMcEM=s128-c0x00000000-cc-rp-mo",
-                "rating" => 5,
-                "relative_time_description" => "3 years ago",
-                "text" => "I have been in QDegrees since 6 months and found myself fortunate to get opportunities to grow my skills. HR department is all time ready to solve the problems. The environment of the team is very friendly. Best place to work in Jaipur",
-                "time" => 1643807051,
-                "translated" => false
-            ],
-            [
-                "author_name" => "Ankit Luhadiya",
-                "author_url" => "https://www.google.com/maps/contrib/115469386294933931433/reviews",
-                "language" => "en",
-                "original_language" => "en",
-                "profile_photo_url" => "https://lh3.googleusercontent.com/a/ACg8ocLMt3mNq7psyf2Me52kVPGvPScq3zcM81O2PdbIvdwiwVcklg=s128-c0x00000000-cc-rp-mo",
-                "rating" => 5,
-                "relative_time_description" => "4 months ago",
-                "text" => "Wonderful journey so far.. full of insightful learnings everyday along with great mentorship :-)",
-                "time" => 1737549220,
-                "translated" => false
-            ],
-            [
-                "author_name" => "Krishan",
-                "author_url" => "https://www.google.com/maps/contrib/100209359028073417692/reviews",
-                "language" => "en",
-                "original_language" => "en",
-                "profile_photo_url" => "https://lh3.googleusercontent.com/a-/ALV-UjUk4nxYR3qYztnUisKN10Mb7oGqqSq0wCpXTqFIVyOnxqN1_lpF=s128-c0x00000000-cc-rp-mo",
-                "rating" => 5,
-                "relative_time_description" => "2 years ago",
-                "text" => "A year ago, I was looking for a company like #QDegrees, where I could grow and level up my management skills. Fortunately, I found them!\n\nSince then, it's been a rewarding experience to be part of the #QDegrees team. Not only have I developed my professional abilities, but also forged great relationships with colleagues.\n\nIf you’re looking to join an amazing team and pursue your career goals, have a look at the #QDegrees opportunity! We’re all in this together; let's make the most of it!",
-                "time" => 1683872987,
-                "translated" => false
-            ],
-            [
-                "author_name" => "Satyam Kumar",
-                "author_url" => "https://www.google.com/maps/contrib/114321264338732425486/reviews",
-                "language" => "en",
-                "original_language" => "en",
-                "profile_photo_url" => "https://lh3.googleusercontent.com/a-/ALV-UjX-dK4ZicKFGhoX9dQ44ksDp39bLcQ4jQ-o4pHG5ku3tMYu1AV3=s128-c0x00000000-cc-rp-mo-ba4",
-                "rating" => 5,
-                "relative_time_description" => "3 weeks ago",
-                "text" => "Very decent and seating of employees is be in the queue.",
-                "time" => 1746143736,
-                "translated" => false
-            ],
-            [
-                "author_name" => "Vaibha V Sharma",
-                "author_url" => "https://www.google.com/maps/contrib/114512055188391772780/reviews",
-                "language" => "en",
-                "original_language" => "en",
-                "profile_photo_url" => "https://lh3.googleusercontent.com/a-/ALV-UjUuZgIJGzVPOVE8h40yTMeDy1LH3Z84coNoXGU7Iz_TzbTAIBJN=s128-c0x00000000-cc-rp-mo",
-                "rating" => 1,
-                "relative_time_description" => "9 months ago",
-                "text" => "I wish I could have the optionnog giving negative review bcz the manager gurdeep specifically he is very annoying and back stabber and accounts teams do not properly provide the salary and manager like gurdeep don't help . I received my fnf after 2 months .",
-                "time" => 1722609105,
-                "translated" => false
-            ]
-        ];
+        $googleData = $this->getPlaceDetails();
 
-        $newestReviews = [
-            [
-                "author_name" => "Mohanchandra Pant",
-                "author_url" => "https://www.google.com/maps/contrib/108896833896825731607/reviews",
-                "profile_photo_url" => "https://lh3.googleusercontent.com/a-/ALV-UjWNaZ4P4V3Hr2cN2F4QbGlSE0zn73xQ0u0LevucBUDfF70E6xE=s128-c0x00000000-cc-rp-mo-ba2",
-                "rating" => 5,
-                "relative_time_description" => "2 weeks ago",
-                "text" => "",
-                "time" => 1746785844,
-                "translated" => false
-            ],
-            [
-                "author_name" => "Satyam Kumar",
-                "author_url" => "https://www.google.com/maps/contrib/114321264338732425486/reviews",
-                "language" => "en",
-                "original_language" => "en",
-                "profile_photo_url" => "https://lh3.googleusercontent.com/a-/ALV-UjX-dK4ZicKFGhoX9dQ44ksDp39bLcQ4jQ-o4pHG5ku3tMYu1AV3=s128-c0x00000000-cc-rp-mo-ba4",
-                "rating" => 5,
-                "relative_time_description" => "3 weeks ago",
-                "text" => "Very decent and seating of employees is be in the queue.",
-                "time" => 1746143736,
-                "translated" => false
-            ],
-            [
-                "author_name" => "DEEPENDRA DIXIT",
-                "author_url" => "https://www.google.com/maps/contrib/110418710266295722495/reviews",
-                "language" => "en",
-                "original_language" => "en",
-                "profile_photo_url" => "https://lh3.googleusercontent.com/a/ACg8ocLjcKauyBKt92BVVWwAiAVvpAgWcZ_ab8WKDGQo5pNBFewBQg=s128-c0x00000000-cc-rp-mo",
-                "rating" => 5,
-                "relative_time_description" => "4 months ago",
-                "text" => "Wonderfull experience with qdegrees and management is also really good",
-                "time" => 1737550329,
-                "translated" => false
-            ],
-            [
-                "author_name" => "Sumit Thadani",
-                "author_url" => "https://www.google.com/maps/contrib/104153758247900816476/reviews",
-                "language" => "en",
-                "original_language" => "en",
-                "profile_photo_url" => "https://lh3.googleusercontent.com/a-/ALV-UjWzI_HPl068jd8QwzRQWC7ZKf_6pEFExo15XsT1hVfpI_b0COg0=s128-c0x00000000-cc-rp-mo",
-                "rating" => 5,
-                "relative_time_description" => "4 months ago",
-                "text" => "Wonderful experience with Qdegreees",
-                "time" => 1737550206,
-                "translated" => false
-            ],
-            [
-                "author_name" => "RIMA BARURI",
-                "author_url" => "https://www.google.com/maps/contrib/101652905709078728446/reviews",
-                "language" => "en",
-                "original_language" => "en",
-                "profile_photo_url" => "https://lh3.googleusercontent.com/a-/ALV-UjXi3gPKBNtXwaH_HqE0lDVOf6UdazP8gFx1MdqAHEKenxf2Ifo=s128-c0x00000000-cc-rp-mo",
-                "rating" => 5,
-                "relative_time_description" => "4 months ago",
-                "text" => "Good organisation to work with, happy environment",
-                "time" => 1737550017,
-                "translated" => false
-            ]
-        ];
+        if (! $googleData) {
+            abort(500, 'Unable to fetch Google reviews');
+        }
 
-        return view('demo.google-review', compact('rating', 'user_ratings_total', 'relevantReviews', 'newestReviews'));
+        $rating             = $googleData['rating'];
+        $user_ratings_total = $googleData['user_ratings_total'];
+        $relevantReviews    = $googleData['relevantReviews'];
+        $newestReviews      = $googleData['newestReviews'];
+
+        return view(
+            'demo.google-review',
+            compact(
+                'rating',
+                'user_ratings_total',
+                'relevantReviews',
+                'newestReviews'
+            )
+        );
     }
 
-    public function getPlaceDetails()
+    private function getPlaceDetails()
     {
         $placeId = 'ChIJmW_ssgy0bTkRJ1BAARUboWU';
-        $apiKey = env('GOOGLE_MAPS_API_KEY');
+        $apiKey  = env('GOOGLE_MAPS_API_KEY');
 
-        $response = Http::get('https://maps.googleapis.com/maps/api/place/details/json', [
-            'place_id' => $placeId,
-            'fields' => 'rating,reviews',
-            'reviews_sort' => 'newest',
-            'key' => $apiKey,
-        ]);
+        $relevantResponse = Http::get(
+            'https://maps.googleapis.com/maps/api/place/details/json',
+            [
+                'place_id'     => $placeId,
+                'fields'       => 'rating,user_ratings_total,reviews',
+                'reviews_sort' => 'most_relevant',
+                'key'          => $apiKey,
+            ]
+        );
 
-        if ($response->successful()) {
-            return $response->json();
-        } else {
-            return response()->json(['error' => 'API request failed'], $response->status());
+        $newestResponse = Http::get(
+            'https://maps.googleapis.com/maps/api/place/details/json',
+            [
+                'place_id'     => $placeId,
+                'fields'       => 'reviews',
+                'reviews_sort' => 'newest',
+                'key'          => $apiKey,
+            ]
+        );
+
+        if (! $relevantResponse->successful() || ! $newestResponse->successful()) {
+            return null;
         }
-    }
 
+        $mapReviews = function ($reviews) {
+            return array_map(function ($review) {
+                return [
+                    "author_name"               => $review['author_name'] ?? null,
+                    "author_url"                => $review['author_url'] ?? null,
+                    "language"                  => $review['language'] ?? null,
+                    "original_language"         => $review['original_language'] ?? null,
+                    "profile_photo_url"         => $review['profile_photo_url'] ?? null,
+                    "rating"                    => $review['rating'] ?? null,
+                    "relative_time_description" => $review['relative_time_description'] ?? null,
+                    "text"                      => $review['text'] ?? null,
+                    "time"                      => $review['time'] ?? null,
+                    "translated"                => $review['translated'] ?? false,
+                ];
+            }, $reviews ?? []);
+        };
+
+        return [
+            'rating'             => $relevantResponse['result']['rating'] ?? null,
+            'user_ratings_total' => $relevantResponse['result']['user_ratings_total'] ?? null,
+            'relevantReviews'    => $mapReviews($relevantResponse['result']['reviews'] ?? []),
+            'newestReviews'      => $mapReviews($newestResponse['result']['reviews'] ?? []),
+        ];
+    }
     public function topWordsPerMonth()
     {
         return view('demo.keyword-trends');

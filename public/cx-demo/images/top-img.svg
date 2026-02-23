@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="405.644" height="108.392" viewBox="0 0 405.644 108.392">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Path_18878" data-name="Path 18878" d="M1031.84,0,833.351,86.083l-.4.2c-.446.25-45.458,24.866-93.439,6.524C705.328,79.744,677.788,48.561,657.467,0h-9.416c21.43,52.819,51.134,86.741,88.459,100.962,50.655,19.3,96.591-4.849,100.495-6.991L1053.695,0Z" transform="translate(-648.051 -0.005)" fill="none"/>
+    </clipPath>
+    <linearGradient id="linear-gradient" x1="-1.523" y1="1.631" x2="-1.522" y2="1.631" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#f58520"/>
+      <stop offset="1" stop-color="#eb1d7f"/>
+    </linearGradient>
+  </defs>
+  <g id="Group_26165" data-name="Group 26165" transform="translate(-648.051 -0.005)">
+    <g id="Group_26164" data-name="Group 26164" transform="translate(648.051 0.005)" clip-path="url(#clip-path)">
+      <rect id="Rectangle_5332" data-name="Rectangle 5332" width="251.972" height="422.295" transform="translate(-38.712 106.142) rotate(-69.962)" fill="url(#linear-gradient)"/>
+    </g>
+  </g>
+</svg>

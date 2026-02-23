@@ -77,8 +77,16 @@
                                         experience</a>
                                 </div>
                             @else
-                                <strong class="mt-4 d-block fw-semibold">Would you like to break this down
-                                    further?</strong>
+                                @php
+                                    $nextKey = 'question_' . ($step + 2);
+                                    $nextQuestion = $questions[$nextKey]['question'] ?? null;
+                                @endphp
+
+                                @if ($nextQuestion)
+                                    <strong class="mt-4 d-block fw-semibold">
+                                        {{ $nextQuestion }}
+                                    </strong>
+                                @endif
                                 <div class="d-flex align-items-center gap-2 mt-3">
                                     <a href="#" class="btn btn-primary btn-next-step">Yes, Continue</a>
                                     <a href="#" class="btn btn-secondary btn-skip-step">No, Thanks</a>

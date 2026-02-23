@@ -4,6 +4,7 @@ use App\Http\Controllers\AiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ActionPlanningController;
 use App\Http\Controllers\AgentBehaviourVocController;
+use App\Http\Controllers\CxFestController;
 use App\Http\Controllers\dashboard\CrosstabController;
 use App\Http\Controllers\dashboard\DemoController;
 use App\Http\Controllers\dashboard\NewDashboardController;
@@ -26,6 +27,7 @@ Route::get('/react', function () {
     return view('survey.react');
 });
 Route::get('/testSMS', [AiController::class, 'testSMS']);
+Route::get('/getPlaceDetails', [DemoController::class, 'getPlaceDetails']);
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::get('/makeTable', [DemoController::class, 'makeTable']);
@@ -73,6 +75,7 @@ Route::middleware(['auth'])->group(function () {
     //Survey Creation routess
     Route::get('landing-page', [CreateSurveyController::class, 'landingPage'])->name('landing-page');
     Route::get('ai-analysis', [CreateSurveyController::class, 'aiAnalysis'])->name('ai-analysis');
+
     Route::get('survey-qr-code/{surveyId}', [CreateSurveyController::class, 'surveyQrCode'])->name('survey-qr-code');
 
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
@@ -86,6 +89,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('geographical-drilldown', [DemoController::class, 'index']);
     Route::get('state-wise-analysis', [DemoController::class, 'index'])->name('demo.dashboard');
     Route::get('getZones', [DemoController::class, 'getZones']);
+    Route::get('ai-popup', [DemoController::class, 'aiPopup']);
     Route::get('/nps/states', [DemoController::class, 'getStates']);
     Route::get('/nps/journeys', [DemoController::class, 'getJourneys']);
     Route::get('/nps/touchpoints', [DemoController::class, 'getTouchpoints']);
@@ -160,7 +164,7 @@ Route::get('/runDailyBehaviourFlow', [AgentBehaviourVocController::class, 'runDa
 Route::get('/notifyStakeholder', [AgentBehaviourVocController::class, 'notifyStakeholder']);
 Route::get('/delivery-survey', [DeliverySurveyController::class, 'create']);
 Route::get('/thankyou', [DeliverySurveyController::class, 'thankYou']);
-Route::post('/delivery-survey', [DeliverySurveyController::class, 'store'])->name('delivery.survey.store');
+// Route::post('/delivery-survey', [DeliverySurveyController::class, 'store'])->name('delivery.survey.store');
 Route::get('/voc/analyze-category', [AgentBehaviourVocController::class, 'apiForCategory']);
 
 
@@ -176,7 +180,7 @@ Route::get('/warning-pdf/{employee}', function ($employee) {
         storage_path('app/' . $filePath),
         [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'inline; filename="warning_'.$employee.'.pdf"',
+            'Content-Disposition' => 'inline; filename="warning_' . $employee . '.pdf"',
         ]
     );
 });
@@ -186,3 +190,19 @@ Route::get('/import-nps', function () {
     Excel::import(new NpsFeedbackImport, storage_path('app/nps_data.xlsx'));
     return 'NPS Data Imported Successfully';
 });
+
+
+Route::get('/cx-survey', [CxFestController::class, 'cxSurvey'])->name('cx-survey');
+Route::post('/survey/start', [CxFestController::class, 'storeUser'])->name('survey.start.store');
+Route::get('/survey/skip', [CxFestController::class, 'skip'])->name('survey.skip');
+Route::get('/survey/q1/{id}', [CxFestController::class, 'q1'])->name('survey.q1');
+Route::post('/survey/q1/{id}', [CxFestController::class, 'storeQ1'])->name('survey.q1.store');
+Route::post('/survey/q1-like/{id}', [CxFestController::class, 'storeQ1Like'])->name('survey.q1.like');
+Route::post('/survey/q1-improve/{id}', [CxFestController::class, 'storeQ1Improve'])->name('survey.q1.improve');
+Route::get('/survey/q3/{id}', [CxFestController::class, 'q3'])->name('survey.q3');
+Route::post('/survey/q3/{id}', [CxFestController::class, 'storeQ3'])->name('survey.q3.store');
+Route::get('/survey/q4/{id}', [CxFestController::class, 'q4'])->name('survey.q4');
+Route::post('/survey/q4/{id}', [CxFestController::class, 'storeQ4'])->name('survey.q4.store');
+Route::get('/survey/thankyou/{id?}', [CxFestController::class, 'thankyou'])->name('survey.thankyou');
+Route::get('/rate-delivery-survey/{id}', [CxFestController::class, 'rateDeliverySurvey'])->name('rate-delivery-survey');
+Route::post('/survey/delivery/{id}', [CxFestController::class, 'storeDeliverySurvey'])->name('delivery.survey.store');

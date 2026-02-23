@@ -95,7 +95,13 @@ class AiAnalysis extends Component
             ->keys()
             ->first();
 
-        $this->totalThemes = CustomerVocSummary::distinct('category')->count('category');
+        // $this->totalThemes = CustomerVocSummary::distinct('category')->count('category');
+        $this->totalThemes = CustomerVocSummary::select('sentiment')
+            ->selectRaw('COUNT(DISTINCT category) as total')
+            ->whereIn('sentiment', ['Positive', 'Negative'])
+            ->groupBy('sentiment')
+            ->pluck('total', 'sentiment');
+            // dd($this->totalThemes);
         $this->totalPainPoints = NpsFeedback::where('sentiment', 'Negative')->where('priority', 'High')->count();
         $this->totalRecommendations = CustomerVocSummary::count();
         $this->allTickets = VocTracker::whereIn('instance_count', [2, 5, 10])->count();
@@ -156,7 +162,9 @@ class AiAnalysis extends Component
             ->toArray();
 
         $this->recommendationCards = CustomerVocSummary::select('main_recommendation', 'category')
+            ->where('sentiment', 'Negative')
             // ->limit(3)
+            ->orderByDesc('total_vocs')
             ->get()
             ->toArray();
     }

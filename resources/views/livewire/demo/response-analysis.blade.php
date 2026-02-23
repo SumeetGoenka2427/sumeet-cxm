@@ -208,7 +208,7 @@
                                     <div>
                                         <div class="d-flex justify-content-between small mb-2">
                                             <span class="fw-semibold text-muted">{{ $step['step_name'] }}</span>
-                                            <span class="text-muted">{{ $step['retention_rate'] }}% Retained</span>
+                                            <span class="text-muted">{{ $step['retention_rate'] }}%</span>
                                         </div>
                                         <div class="progress mb-2" style="height: 10px;">
                                             <div class="progress-bar {{ $step['is_drop_off_point'] ? 'bg-danger' : 'bg-blue' }}"
@@ -258,7 +258,7 @@
                                                 </td>
 
                                                 <td
-                                                    class="text-center 
+                                                    class="text-center
                                 {{ $row['nps'] >= 55 ? 'text-success' : ($row['nps'] >= 40 ? 'text-warning' : 'text-danger') }}">
                                                     {{ $row['nps'] }}
                                                 </td>

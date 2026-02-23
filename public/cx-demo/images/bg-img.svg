@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="399.033" height="733.942" viewBox="0 0 399.033 733.942">
+  <g id="Group_38684" data-name="Group 38684" transform="translate(-110.704 1303.127) rotate(-90)">
+    <path id="Path_9694" data-name="Path 9694" d="M278.535,238.5H219.351a3.847,3.847,0,0,1-3.851-3.851v-59.2a3.847,3.847,0,0,1,3.851-3.851h59.2a3.847,3.847,0,0,1,3.851,3.851v59.2A3.873,3.873,0,0,1,278.535,238.5Z" transform="translate(876.959 251.432)" fill="blue" opacity="0.025"/>
+    <path id="Path_9692" data-name="Path 9692" d="M290.222,250.907H220.065a4.561,4.561,0,0,1-4.565-4.565V176.165a4.561,4.561,0,0,1,4.565-4.565h70.177a4.561,4.561,0,0,1,4.565,4.565v70.177A4.591,4.591,0,0,1,290.222,250.907Z" transform="translate(980.12 -60.896)" fill="blue" opacity="0.025"/>
+    <path id="Path_9693" data-name="Path 9693" d="M567.989,502.7H535.7a2.1,2.1,0,0,1-2.1-2.1V468.3a2.1,2.1,0,0,1,2.1-2.1h32.293a2.1,2.1,0,0,1,2.1,2.1v32.293A2.109,2.109,0,0,1,567.989,502.7Z" transform="translate(613.067 7.035)" fill="blue" opacity="0.025"/>
+    <path id="Path_9691" data-name="Path 9691" d="M574.365,509.47h-38.28a2.483,2.483,0,0,1-2.485-2.485v-38.3a2.483,2.483,0,0,1,2.485-2.485h38.28a2.483,2.483,0,0,1,2.485,2.485v38.28A2.5,2.5,0,0,1,574.365,509.47Z" transform="translate(726.278 -295.985)" fill="blue" opacity="0.025"/>
+    <path id="Path_9681" data-name="Path 9681" d="M1788.211,330.076h-39.947a4.359,4.359,0,0,1-4.365-4.364V285.764a4.359,4.359,0,0,1,4.365-4.364h39.947a4.359,4.359,0,0,1,4.364,4.364v39.947A4.347,4.347,0,0,1,1788.211,330.076Z" transform="translate(-925.611 92.955)" fill="blue" opacity="0.025"/>
+    <path id="Path_9682" data-name="Path 9682" d="M1983.96,480.6h-99.784a5.77,5.77,0,0,1-5.776-5.776V449.176a5.77,5.77,0,0,1,5.776-5.776h99.784a5.77,5.77,0,0,1,5.776,5.776v25.647A5.794,5.794,0,0,1,1983.96,480.6Z" transform="translate(-1035.132 -32.153)" fill="blue" opacity="0.025"/>
+    <g id="Group_1571" data-name="Group 1571" transform="translate(682.762 161.508)" opacity="0.025">
+      <path id="Path_9684" data-name="Path 9684" d="M225.416,1354.532a17.916,17.916,0,1,1,17.916-17.916A17.931,17.931,0,0,1,225.416,1354.532Zm0-27.125a9.208,9.208,0,1,0,9.208,9.209A9.226,9.226,0,0,0,225.416,1327.407Z" transform="translate(-207.5 -1318.7)" fill="blue"/>
+    </g>
+    <g id="Ellipse_62" data-name="Ellipse 62" transform="translate(569.185 418.655)" fill="none" stroke="blue" stroke-width="10" opacity="0.025">
+      <circle cx="11.877" cy="11.877" r="11.877" stroke="none"/>
+      <circle cx="11.877" cy="11.877" r="6.877" fill="none"/>
+    </g>
+    <g id="Ellipse_65" data-name="Ellipse 65" transform="translate(1068.706 226.908)" fill="none" stroke="blue" stroke-width="10" opacity="0.025">
+      <circle cx="11.877" cy="11.877" r="11.877" stroke="none"/>
+      <circle cx="11.877" cy="11.877" r="6.877" fill="none"/>
+    </g>
+    <g id="Ellipse_64" data-name="Ellipse 64" transform="translate(1237.774 388.332)" fill="none" stroke="blue" stroke-width="10" opacity="0.025">
+      <circle cx="11.877" cy="11.877" r="11.877" stroke="none"/>
+      <circle cx="11.877" cy="11.877" r="6.877" fill="none"/>
+    </g>
+  </g>
+</svg>

@@ -28,6 +28,17 @@
         </div>
     @endif
 
+    @if (in_array('monthNew', $filters))
+        <div>
+            <select class="form-select" style="font-size:14px">
+                <option value="">Select Month</option>
+                <option value="feb">Feb 2026</option>
+                <option value="jan">Jan 2026</option>
+                <option value="dec">Dec 2025</option>
+            </select>
+        </div>
+    @endif
+
     @if (in_array('year', $filters))
         <div>
             <select wire:change="updateSelectedYear($event.target.value)" class="form-select" style="font-size:14px">

@@ -196,27 +196,27 @@ class ResponseAnalysis extends Component
         // Funnel Data
         $this->abandonmentFunnel = collect([
             [
-                'step_name' => 'Survey Opened',
-                'retention_rate' => 100,
-                'drop_rate' => 0,
+                'step_name' => 'Surveys Delivered',
+                'retention_rate' => 95,
+                'drop_rate' => 5,
                 'is_drop_off_point' => false
             ],
             [
-                'step_name' => 'First Question Answered',
-                'retention_rate' => 85,
-                'drop_rate' => 15,
+                'step_name' => 'Survey Link Clicked',
+                'retention_rate' => 23,
+                'drop_rate' => 77,
                 'is_drop_off_point' => false
             ],
             [
-                'step_name' => 'Rating Selected',
-                'retention_rate' => 60,
-                'drop_rate' => 25, // Biggest drop
-                'is_drop_off_point' => true // Flags Red in UI
+                'step_name' => 'NPS Rating Question answered',
+                'retention_rate' => 34,
+                'drop_rate' => 66,
+                'is_drop_off_point' => false
             ],
             [
-                'step_name' => 'Comment Submitted',
-                'retention_rate' => 45,
-                'drop_rate' => 15,
+                'step_name' => 'Survey Completed',
+                'retention_rate' => 58,
+                'drop_rate' => 42,
                 'is_drop_off_point' => false
             ]
         ]);
@@ -227,7 +227,7 @@ class ResponseAnalysis extends Component
         // Placeholder for CSV export logic
         $this->dispatch('notify', 'Export started...');
     }
-    
+
     public function render()
     {
         return view('livewire.demo.response-analysis');

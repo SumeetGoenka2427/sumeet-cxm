@@ -42,7 +42,7 @@ class AgentBehaviourVocController extends Controller
 
         try {
             $response = Http::timeout(30)
-                ->post('http://188.241.187.49:3006/analyze', $payload);
+                ->post('http://cxmaiapis.qdegrees.com:8000/analyze', $payload);
 
             if (!$response->successful()) {
                 Log::error('VOC Analyze API Failed', [
@@ -122,7 +122,7 @@ class AgentBehaviourVocController extends Controller
 
         $employees = DB::table('voc_alerts')
             ->select('emp_id')
-            ->where('category', 'Agent Behaviour')w
+            // ->where('category', 'Agent Behaviour')
             ->where('created_at', '>=', $fromDate)
             ->groupBy('emp_id')
             ->get();
