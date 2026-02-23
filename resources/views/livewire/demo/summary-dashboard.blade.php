@@ -884,27 +884,45 @@
             },
 
             tooltip: {
+                shared: false,
                 useHTML: true,
                 backgroundColor: '#ffffff',
                 borderRadius: 12,
                 shadow: true,
+                headerFormat: '', // removes 0,1,2
                 formatter: function() {
                     return `
-                    <div style="padding:8px">
-                        <strong>${this.x}</strong><br/>
-                        NPS Score: <b>${this.y}</b>
-                    </div>`;
+                <div style="padding:8px">
+                    <strong>${this.point.category}</strong><br/>
+                    NPS Score: <b>${this.point.y}</b>
+                </div>
+            `;
                 }
-            },
+            }, // ✅ REQUIRED COMMA
 
             plotOptions: {
                 column: {
                     borderRadius: 8,
                     pointPadding: 0.2,
                     groupPadding: 0.1,
-                    borderWidth: 0
+                    borderWidth: 0,
+                    dataLabels: {
+                        enabled: true,
+                        formatter: function() {
+                            return this.y;
+                        },
+                        style: {
+                            fontWeight: '600',
+                            color: '#111827'
+                        }
+                    }
                 },
                 series: {
+                    states: {
+                        hover: {
+                            enabled: true
+                        }
+                    },
                     animation: {
                         duration: 1200
                     }
