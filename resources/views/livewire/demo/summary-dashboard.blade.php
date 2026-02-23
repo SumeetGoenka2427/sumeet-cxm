@@ -21,7 +21,7 @@
                     <span id="greeting"></span>
                 </div>
                 {{-- <livewire:date-filter :filters="['survey', 'month', 'year', 'dateRange']" /> --}}
-                <livewire:date-filter :filters="['survey','monthNew', 'dateRange']" />
+                <livewire:date-filter :filters="['survey', 'monthNew', 'dateRange']" />
             </div>
             <div class="py-2">
                 <marquee behavior="scroll" direction="left" scrollamount="5">
@@ -711,135 +711,127 @@
 
         series: [{
             data: [{
-                    name: 'Blockchain',
+                    name: 'Overall Satisfaction',
                     value: 160,
                     color: '#2F80ED'
                 },
                 {
-                    name: 'Photoshop',
+                    name: 'Product Quality',
                     value: 140,
                     color: '#2D6CDF'
                 },
                 {
-                    name: 'AWS',
-                    value: 120,
-                    color: '#1F4FA3'
-                },
-                {
-                    name: 'HTML',
-                    value: 110,
-                    color: '#163E7A'
-                },
-                {
-                    name: 'Writing',
+                    name: 'Customer Support',
                     value: 130,
                     color: '#2F80ED'
                 },
                 {
-                    name: 'Marketing',
+                    name: 'Ease of Use',
                     value: 125,
                     color: '#1B4F9C'
                 },
                 {
-                    name: 'Blender',
+                    name: 'Value for Money',
+                    value: 120,
+                    color: '#1F4FA3'
+                },
+                {
+                    name: 'Onboarding Experience',
                     value: 115,
                     color: '#174C9E'
                 },
                 {
-                    name: 'Bitcoin',
+                    name: 'Website/App Performance',
+                    value: 110,
+                    color: '#163E7A'
+                },
+                {
+                    name: 'Brand Trust',
                     value: 100,
                     color: '#4C78B8'
                 },
                 {
-                    name: 'Python',
+                    name: 'Customer Loyalty',
                     value: 95,
                     color: '#2F80ED'
                 },
                 {
-                    name: 'Branding',
+                    name: 'Communication Clarity',
                     value: 90,
                     color: '#7FAAE6'
                 },
-
                 {
-                    name: 'Crypto',
-                    value: 80,
-                    color: '#3A7BD5'
-                },
-                {
-                    name: 'Vector',
-                    value: 70,
-                    color: '#9DC1F2'
-                },
-                {
-                    name: 'FOREX',
+                    name: 'Personalization',
                     value: 85,
                     color: '#86A9D9'
                 },
                 {
-                    name: 'Adobe',
-                    value: 90,
-                    color: '#6FA8F6'
+                    name: 'Issue Resolution Speed',
+                    value: 80,
+                    color: '#3A7BD5'
                 },
                 {
-                    name: '3D',
+                    name: 'User Interface Design',
+                    value: 70,
+                    color: '#9DC1F2'
+                },
+                {
+                    name: 'User Experience',
                     value: 60,
                     color: '#A9C8F5'
                 },
-
                 {
-                    name: 'UI/UX',
+                    name: 'Checkout Experience',
                     value: 55,
                     color: '#BBD4F6'
                 },
                 {
-                    name: 'UI',
+                    name: 'Navigation',
                     value: 50,
                     color: '#C7DBF7'
                 },
                 {
-                    name: 'UX',
+                    name: 'Response Time',
+                    value: 48,
+                    color: '#A0BCE4'
+                },
+                {
+                    name: 'Problem Resolution',
                     value: 45,
                     color: '#4C78B8'
                 },
                 {
-                    name: 'Meta',
-                    value: 48,
-                    color: '#A0BCE4'
-                },
-
-                {
-                    name: 'CSS',
-                    value: 40,
-                    color: '#1F5FAE'
-                },
-                {
-                    name: 'JS',
-                    value: 35,
-                    color: '#2F80ED'
-                },
-                {
-                    name: 'SQL',
-                    value: 38,
-                    color: '#245AA5'
-                },
-                {
-                    name: 'NFT',
+                    name: 'Mobile Experience',
                     value: 42,
                     color: '#174C9E'
                 },
                 {
-                    name: 'CAD',
+                    name: 'Accessibility',
+                    value: 40,
+                    color: '#1F5FAE'
+                },
+                {
+                    name: 'Feedback Handling',
+                    value: 38,
+                    color: '#245AA5'
+                },
+                {
+                    name: 'Customer Effort Score',
+                    value: 35,
+                    color: '#2F80ED'
+                },
+                {
+                    name: 'Support Availability',
                     value: 32,
                     color: '#6B8EC1'
                 },
                 {
-                    name: 'C#',
+                    name: 'Knowledge Base Helpfulness',
                     value: 30,
                     color: '#385780'
                 },
                 {
-                    name: 'AI',
+                    name: 'Innovation Perception',
                     value: 50,
                     color: '#8CB7FF'
                 }
