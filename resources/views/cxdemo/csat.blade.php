@@ -11,6 +11,15 @@
         ];
     @endphp
 
+    @php
+        $emojiClasses = [
+            'Very Difficult' => 'sademoji',
+            'Difficult' => 'sademoji',
+            'Neutral' => 'nuturalemoji',
+            'Easy' => 'happyemoji',
+            'Very Easy' => 'happyemoji',
+        ];
+    @endphp
     <form method="POST" action="{{ route('survey.q3.store', $id) }}">
         @csrf
 
@@ -19,7 +28,7 @@
 
             <ul class="ratingList rating5">
                 @foreach ($options as $label => $img)
-                    <li class="countNumber">
+                    <li class="countNumber {{ $emojiClasses[$label] ?? '' }}">
                         <input type="radio" name="q3_ease" value="{{ $label }}" id="ease{{ $loop->index }}" required>
 
                         <label for="ease{{ $loop->index }}">
@@ -29,6 +38,7 @@
                     </li>
                 @endforeach
             </ul>
+
         </div>
 
         <div class="text-center mt-5 py-3 px-2 nextButton">

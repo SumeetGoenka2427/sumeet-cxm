@@ -14,14 +14,14 @@
 
 <body>
     <section class="cxFestSurvey">
-        <div class="cxFestSurveyContent {{ Route::currentRouteName() === 'cx-survey' ? 'loginBG' : '' }}">
-            <div class="cxFestLogo {{ Route::currentRouteName() === 'cx-survey' ? '' : 'mb-2' }}">
+        <div class="cxFestSurveyContent {{ Route::is('cx-survey') ? 'loginBG' : '' }}">
+            <div class="cxFestLogo {{ Route::is('cx-survey') ? '' : 'mb-2' }}">
                 <img src="{{ asset('cx-demo/images/logo24.png') }}" class="m-auto" alt="">
             </div>
+
             @yield('content')
         </div>
     </section>
-
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" `></script>

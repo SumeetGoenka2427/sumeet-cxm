@@ -18,6 +18,15 @@
             'Difficulty in coordination or rescheduling',
         ];
     @endphp
+    @php
+        $emojiClasses = [
+            'Very Bad' => 'sademoji',
+            'Bad' => 'sademoji',
+            'Neutral' => 'nuturalemoji',
+            'Good' => 'happyemoji',
+            'Very Good' => 'happyemoji',
+        ];
+    @endphp
 
     <form method="POST" action="{{ route('delivery.survey.store', $id) }}">
         @csrf
@@ -31,7 +40,7 @@
 
                 <ul class="ratingList rating5">
                     @foreach ($ratingOptions as $label => $img)
-                        <li class="countNumber">
+                        <li class="countNumber {{ $emojiClasses[$label] ?? '' }}">
                             <input type="radio" name="delivery_rating" id="rate{{ $loop->index }}"
                                 value="{{ $label }}">
                             <label for="rate{{ $loop->index }}">

@@ -191,7 +191,7 @@ Route::get('/import-nps', function () {
 });
 
 
-Route::get('/cx-survey', [CxFestController::class, 'cxSurvey']);
+Route::get('/cx-survey', [CxFestController::class, 'cxSurvey'])->name('cx-survey');
 Route::post('/survey/start', [CxFestController::class, 'storeUser'])->name('survey.start.store');
 Route::get('/survey/skip', [CxFestController::class, 'skip'])->name('survey.skip');
 Route::get('/survey/q1/{id}', [CxFestController::class, 'q1'])->name('survey.q1');

@@ -42,7 +42,7 @@ class AgentBehaviourVocController extends Controller
 
         try {
             $response = Http::timeout(30)
-                ->post('http://cxmaiapis.qdegrees.com:3006/analyze', $payload);
+                ->post('http://cxmaiapis.qdegrees.com:8000/analyze', $payload);
 
             if (!$response->successful()) {
                 Log::error('VOC Analyze API Failed', [

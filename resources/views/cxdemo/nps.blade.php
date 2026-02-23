@@ -27,14 +27,34 @@
             </h3>
 
             <ul class="ratingList justify-content-center pt-3 flex-wrap">
+                {{-- 0 – 6 --}}
                 @foreach ($ratings as $score => $data)
-                    <li class="countNumber {{ $data['class'] }}">
-                        <input type="radio" name="nps" value="{{ $score }}" id="rate{{ $score }}" required>
-                        <label for="rate{{ $score }}">
-                            <img src="{{ asset('cx-demo/images/' . $data['img']) }}" width="36">
-                            <b>{{ $score }}</b>
-                        </label>
-                    </li>
+                    @if ($score <= 6)
+                        <li class="countNumber {{ $data['class'] }}">
+                            <input type="radio" name="nps" value="{{ $score }}" id="rate{{ $score }}"
+                                required>
+                            <label for="rate{{ $score }}">
+                                <img src="{{ asset('cx-demo/images/' . $data['img']) }}" width="36">
+                                <b>{{ $score }}</b>
+                            </label>
+                        </li>
+                    @endif
+                @endforeach
+            </ul>
+
+            <ul class="ratingList justify-content-center pt-2 flex-wrap">
+                {{-- 7 – 10 --}}
+                @foreach ($ratings as $score => $data)
+                    @if ($score >= 7)
+                        <li class="countNumber {{ $data['class'] }}">
+                            <input type="radio" name="nps" value="{{ $score }}" id="rate{{ $score }}"
+                                required>
+                            <label for="rate{{ $score }}">
+                                <img src="{{ asset('cx-demo/images/' . $data['img']) }}" width="36">
+                                <b>{{ $score }}</b>
+                            </label>
+                        </li>
+                    @endif
                 @endforeach
             </ul>
         </div>
