@@ -202,6 +202,6 @@ Route::get('/survey/q3/{id}', [CxFestController::class, 'q3'])->name('survey.q3'
 Route::post('/survey/q3/{id}', [CxFestController::class, 'storeQ3'])->name('survey.q3.store');
 Route::get('/survey/q4/{id}', [CxFestController::class, 'q4'])->name('survey.q4');
 Route::post('/survey/q4/{id}', [CxFestController::class, 'storeQ4'])->name('survey.q4.store');
-Route::get('/survey/thankyou/{id}', [CxFestController::class, 'thankyou'])->name('survey.thankyou');
+Route::get('/survey/thankyou/{id?}', [CxFestController::class, 'thankyou'])->name('survey.thankyou');
 Route::get('/rate-delivery-survey/{id}', [CxFestController::class, 'rateDeliverySurvey'])->name('rate-delivery-survey');
 Route::post('/survey/delivery/{id}', [CxFestController::class, 'storeDeliverySurvey'])->name('delivery.survey.store');
