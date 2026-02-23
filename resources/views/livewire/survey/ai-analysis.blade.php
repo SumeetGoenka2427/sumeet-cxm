@@ -200,6 +200,152 @@
             </div>
         </div>
 
+        <div class="cardBox mb-3">
+
+            <h6 class="fs-6 mb-0 fw-semibold text-capitalize">Theme</h6>
+            <p class="text-muted small">List of all themes and related metrics of this project</p>
+            <div class="table-responsive tableDiv2">
+                <table class="table theme-table">
+                    <thead>
+                        <tr>
+                            <th class=" w-50">Themes</th>
+                            <th>Sentiment</th>
+                            <th class="w-25 text-center">Volume</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td class="text-black w-50"><button class="btn btn-link fs-7 p-0 text-black text-start" type="button">▶ Pricing &
+                                    Offers</button></td>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="sentiment-bar">
+                                        <div class="bar orange"></div>
+                                        <div class="bar red"></div>
+                                        <div class="bar green"></div>
+                                    </div>
+                                    <span>0.6</span>
+                                </div>
+                            </td>
+                            <td class=" text-center">5</td>
+                        </tr>
+
+                        <tr>
+                            <td class="text-black w-50"><button class="btn btn-link fs-7 p-0 text-black text-start" type="button">▶ Staff
+                                    Behavior</button></td>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="sentiment-bar">
+                                        <div class="bar orange"></div>
+                                        <div class="bar red"></div>
+                                        <div class="bar green"></div>
+                                    </div>
+                                    <span>0.8</span>
+                                </div>
+                            </td>
+                            <td class=" text-center">9</td>
+                        </tr>
+
+                        <tr>
+                            <td class="text-black w-50"><button class="btn btn-link fs-7 p-0 text-black text-start" type="button">▶ Store
+                                    Layout & Navigation</button></td>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="sentiment-bar">
+                                        <div class="bar orange"></div>
+                                        <div class="bar red"></div>
+                                        <div class="bar green"></div>
+                                    </div>
+                                    <span>0.5</span>
+                                </div>
+                            </td>
+                            <td class=" text-center">7</td>
+                        </tr>
+
+                        <tr>
+                            <td class="text-black w-50"><button class="btn btn-link fs-7 p-0 text-black text-start" type="button">▼ Product
+                                    Availability & Variety</button></td>
+                            <td>0.9</td>
+                            <td class=" text-center">9</td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" class="p-0">
+
+                                <table class="table theme-table mb-0 bg-light">
+
+                                    <tbody>
+
+                                        <tr>
+                                            <td class="text-black w-50">Limited Stock</td>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <div class="sentiment-bar">
+                                                        <div class="bar orange"></div>
+                                                        <div class="bar red"></div>
+                                                        <div class="bar green"></div>
+                                                    </div>
+                                                    <span>0.8</span>
+                                                </div>
+                                            </td>
+                                            <td class="w-25 text-center">9</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td class="text-black w-50">Unavailable Essentials</td>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <div class="sentiment-bar">
+                                                        <div class="bar orange"></div>
+                                                        <div class="bar red"></div>
+                                                        <div class="bar green"></div>
+                                                    </div>
+                                                    <span>0.6</span>
+                                                </div>
+                                            </td>
+                                            <td class="w-25 text-center">7</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td class="text-black w-50">Wide Product Range</td>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <div class="sentiment-bar">
+                                                        <div class="bar orange"></div>
+                                                        <div class="bar red"></div>
+                                                        <div class="bar green"></div>
+                                                    </div>
+                                                    <span>0.3</span>
+                                                </div>
+                                            </td>
+                                            <td class="w-25 text-center">4</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td class="text-black w-50">Restocking Delays</td>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <div class="sentiment-bar">
+                                                        <div class="bar orange"></div>
+                                                        <div class="bar red"></div>
+                                                        <div class="bar green"></div>
+                                                    </div>
+                                                    <span>0.7</span>
+                                                </div>
+                                            </td>
+                                            <td class="w-25 text-center">1</td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </td>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
         {{-- ================= KEY FEEDBACK THEMES ================= --}}
         <div class="row g-3">
             <div class="col-lg-8">

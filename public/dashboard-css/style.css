@@ -5258,3 +5258,26 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     font-weight: 500;
     color: #000;
 }
+
+
+
+
+
+/* sentiment bar */
+.theme-table .sentiment-bar{
+    display:flex;
+    align-items:center;
+    gap:4px;
+}
+
+.theme-table .bar{
+    height:14px;
+}
+
+.theme-table .orange{ background:#f5a623; width:10px;}
+.theme-table .red{ background:#ff4d4d; width:10px;}
+.theme-table .green{ background:#14c33c; width:80px; border-radius:2px;}
+.theme-table.bg-light tr td{
+    border-bottom: 1px solid #f4eded !important;
+}
+

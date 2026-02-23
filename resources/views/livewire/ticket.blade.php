@@ -184,6 +184,10 @@
                                                 <span class="badge-purple">
                                                     <i class="fas fa-exclamation-circle"></i> TRAINING
                                                 </span>
+                                            @elseif ($action_level == 'FEEDBACK')
+                                                <span class="badge-purple">
+                                                    <i class="fas fa-exclamation-circle"></i> FEEDBACK
+                                                </span>
                                             @else
                                                 <span class="badge-secondary">
                                                     <i class="fas fa-exclamation-circle"></i> Unknown
