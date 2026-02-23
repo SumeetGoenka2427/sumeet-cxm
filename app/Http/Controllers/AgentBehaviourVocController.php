@@ -177,7 +177,17 @@ class AgentBehaviourVocController extends Controller
                             'emp_id' => $emp->emp_id,
                             'action_level' => $config['level']
                         ]);
-
+                        DB::table('emp_voc_behaviour_tracker')->insert([
+                            'emp_id'         => $emp->emp_id,
+                            'voc_id'         => $triggerVoc->id,
+                            'category'       => $triggerVoc->category ?? 'Agent Behaviour', // Store actual category
+                            'instance_count' => $count,
+                            'action_level'   => $config['level'],
+                            'action_status'  => $actionStatus, // CLOSED for Agent Behaviour, OPEN for others
+                            'month_year'     => $monthYear,
+                            'created_at'     => now(),
+                            'updated_at'     => now(),
+                        ]);
                         $this->sendActionMail(
                             $emp->emp_id,
                             $triggerVoc,
