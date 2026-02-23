@@ -111,34 +111,43 @@ class CxFestController extends Controller
 
     public function storeDeliverySurvey(Request $r, $id)
     {
+        static $called = false;
+
         DB::table('cx_responses')
             ->where('id', $id)
             ->update([
                 'delivery_rating'  => $r->delivery_rating,
                 'delivery_improve' => $r->delivery_improve,
-                'delivery_text' => $r->delivery_text,
+                'delivery_text'    => $r->delivery_text,
             ]);
 
         if ($r->delivery_rating > 5) {
 
             $data = DB::table('cx_responses')->where('id', $id)->first();
+
             $customer = Customer::create([
                 'cust_acc_no' => $this->generateCustomerAccountNo(),
                 'cust_name'   => $data->name,
                 'phone'       => $data->phone,
             ]);
+
             VocAlert::create([
                 'cust_phone'        => $data->phone,
                 'emp_id'            => 1,
-                'cust_id'            => $customer->id,
+                'cust_id'           => $customer->id,
                 'touchpoint'        => 'NPS Survey',
                 'response_date'     => now()->toDateString(),
                 'nps_score'         => $data->q1_nps,
-                // 'category'         => 'Agent Behaviour',
                 'subject'           => 'Low NPS – Delivery Feedback',
                 'customer_verbatim' => $r->delivery_text,
             ]);
+
+            if (!$called) {
+                $called = true;
+                app(AgentBehaviourVocController::class)->apiForCategory();
+            }
         }
+
         return redirect("/survey/thankyou");
     }
 
