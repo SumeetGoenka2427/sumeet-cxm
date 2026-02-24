@@ -19,7 +19,7 @@
 
             <div class="p-3 text-center thankyoutext">
                 <div class="cxFestLogo mb-2 mt-5">
-                    <img src="{{ asset('cx-demo/images/logo24.png') }}" class="m-auto" alt="">
+                    <img src="{{ asset('cx-demo/images/qd-logo.png') }}" class="m-auto" alt="">
                 </div>
                 <div>
                     <lottie-player src="{{ asset('cx-demo/images/thank-you.json') }}" autoplay="" loop=""
@@ -28,14 +28,16 @@
                         We are so grateful for your answers! This will guide us in creating a better experience for you.
                     </p>
                 </div>
-            </div>
+
             @if ($id)
-                <div class="text-center mt-4">
-                    <a href="{{ route('rate-delivery-survey', $id) }}" class="btn btn-primary px-4 py-2">
-                        Rate Delivery Survey
-                    </a>
+                <div class="text-center mt-2 px-2 nextButton">
+                    <button type="button" class="btn btn-primary px-4 py-2 text-nowrap"
+                        onclick="window.location.href='{{ route('rate-delivery-survey', $id) }}'">
+                        Rate Delivery Survey <i class="bi bi-arrow-right"></i>
+                    </button>
                 </div>
             @endif
+              </div>
             <p class="mt-auto text-center">Powered By <img src="{{ asset('cx-demo/images/logo.svg') }}" alt=""
                     width="90"></p>
         </div>

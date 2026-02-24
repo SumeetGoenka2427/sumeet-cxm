@@ -195,14 +195,14 @@
                             <div class="messageBox">
                                 @php
                                     // $tracker = $selectedVoc->tracker ?? null;
-                                    $smsId = 'ccc';
+                                    $smsId = 'cc3';
                                     $smsTemplates = config('constants.SMS_TEMPLATES');
                                 @endphp
 
                                 {{ $smsTemplates[$smsId] ?? '-' }}
                             </div>
                         </div>
-                  
+
 
                     <div class="row g-2">
 
@@ -212,7 +212,7 @@
                                 <strong class="mb-0">
                                     {{ $selectedVoc->touchpoint ?? '-' }}
                                 </strong>
-                            </div>  
+                            </div>
                         </div>
 
                         <div class="col-md-4">

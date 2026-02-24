@@ -56,7 +56,7 @@
                                             <th style="width: 25%;">Response Vol</th>
                                             <th style="width: 15%;">NPS</th>
                                             <th style="width: 25%;">Best Time Window</th>
-                                            <th style="width: 15%;">Avg Velocity</th> {{-- New Metric --}}
+                                            <th style="width: 15%;"> Avg Reaction Time</th> {{-- New Metric --}}
                                         </tr>
                                     </thead>
                                     <tbody>

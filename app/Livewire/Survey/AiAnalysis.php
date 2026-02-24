@@ -27,11 +27,14 @@ class AiAnalysis extends Component
     public $totalThemes = 0;
     public $totalPainPoints = 0;
     public $totalRecommendations = 0;
-
+    public $openTheme = null;
     public $themeCards = [];
+    public $themeCardCategory = [];
     public $painPointCards = [];
     public $highlightCards = [];
     public $recommendationCards = [];
+    public $negativeThemes = [];
+    public $positiveThemes = [];
     public $showThemesModal = false;
     public $showPainPointsModal = false;
     public $showRecommendationsModal = false;
@@ -101,7 +104,7 @@ class AiAnalysis extends Component
             ->whereIn('sentiment', ['Positive', 'Negative'])
             ->groupBy('sentiment')
             ->pluck('total', 'sentiment');
-            // dd($this->totalThemes);
+        // dd($this->totalThemes);
         $this->totalPainPoints = NpsFeedback::where('sentiment', 'Negative')->where('priority', 'High')->count();
         $this->totalRecommendations = CustomerVocSummary::count();
         $this->allTickets = VocTracker::whereIn('instance_count', [2, 5, 10])->count();
@@ -167,8 +170,50 @@ class AiAnalysis extends Component
             ->orderByDesc('total_vocs')
             ->get()
             ->toArray();
+
+        $themes = CustomerVocSummary::select('category', 'sentiment', 'main_observation', 'total_vocs')
+            ->get()
+            ->groupBy('category');
+
+        $formattedThemes = $themes->map(function ($rows, $category) {
+            $totalVal = $rows->sum('total_vocs');
+
+            $posCount = $rows->where('sentiment', 'Positive')->sum('total_vocs');
+            $negCount = $rows->where('sentiment', 'Negative')->sum('total_vocs');
+
+            $posPercent = $totalVal > 0 ? ($posCount / $totalVal) * 100 : 0;
+            $negPercent = $totalVal > 0 ? ($negCount / $totalVal) * 100 : 0;
+
+            $sentimentScore = round(($posPercent - $negPercent) * 5 / 100, 1);
+
+            return [
+                'category'        => $category,
+                'sentiment_score' => $sentimentScore,
+                'mentions'        => $totalVal,
+                'children'        => $rows->map(fn($r) => [
+                    'label'     => $r->main_observation,
+                    'sentiment' => $r->sentiment,
+                    'mentions'  => $r->total_vocs,
+                ])->values(),
+            ];
+        });
+
+        $this->positiveThemes = $formattedThemes->filter(fn($t) => $t['sentiment_score'] > 0)
+            ->sortByDesc('mentions')
+            ->take(5)
+            ->values();
+
+        $this->negativeThemes = $formattedThemes->filter(fn($t) => $t['sentiment_score'] < 0)
+            ->sortByDesc('mentions')
+            ->take(5)
+            ->values();
     }
 
+    public function toggleTheme($index)
+    {
+        $this->openTheme = $this->openTheme === $index ? null : $index;
+    }
+    
     public function render()
     {
         return view('livewire.survey.ai-analysis');

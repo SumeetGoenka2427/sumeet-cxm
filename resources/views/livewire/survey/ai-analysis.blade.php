@@ -201,148 +201,105 @@
         </div>
 
         <div class="cardBox mb-3">
-
             <h6 class="fs-6 mb-0 fw-semibold text-capitalize">Theme</h6>
-            <p class="text-muted small">List of all themes and related metrics of this project</p>
-            <div class="table-responsive tableDiv2">
-                <table class="table theme-table">
-                    <thead>
-                        <tr>
-                            <th class=" w-50">Themes</th>
-                            <th>Sentiment</th>
-                            <th class="w-25 text-center">Volume</th>
-                        </tr>
-                    </thead>
+            <p class="text-muted small">
+                List of top positive and negative themes and related metrics of this project
+            </p>
+            <p class="text-muted extra-small" style="font-size: 0.75rem;">
+        <i class="bi bi-info-circle me-1"></i>
+        <strong>Rating Scale:</strong> Scores range from <strong>-5 (Entirely Negative)</strong> to <strong>+5 (Entirely Positive)</strong>, where <strong>0</strong> represents a neutral balance.
+    </p>
 
-                    <tbody>
+            {{-- Tabs --}}
+            <ul class="nav nav-tabs mb-3">
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#positiveThemes">
+                        Positive
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#negativeThemes">
+                        Negative
+                    </button>
+                </li>
+            </ul>
 
-                        <tr>
-                            <td class="text-black w-50"><button class="btn btn-link fs-7 p-0 text-black text-start" type="button">▶ Pricing &
-                                    Offers</button></td>
-                            <td>
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="sentiment-bar">
-                                        <div class="bar orange"></div>
-                                        <div class="bar red"></div>
-                                        <div class="bar green"></div>
-                                    </div>
-                                    <span>0.6</span>
-                                </div>
-                            </td>
-                            <td class=" text-center">5</td>
-                        </tr>
-
-                        <tr>
-                            <td class="text-black w-50"><button class="btn btn-link fs-7 p-0 text-black text-start" type="button">▶ Staff
-                                    Behavior</button></td>
-                            <td>
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="sentiment-bar">
-                                        <div class="bar orange"></div>
-                                        <div class="bar red"></div>
-                                        <div class="bar green"></div>
-                                    </div>
-                                    <span>0.8</span>
-                                </div>
-                            </td>
-                            <td class=" text-center">9</td>
-                        </tr>
-
-                        <tr>
-                            <td class="text-black w-50"><button class="btn btn-link fs-7 p-0 text-black text-start" type="button">▶ Store
-                                    Layout & Navigation</button></td>
-                            <td>
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="sentiment-bar">
-                                        <div class="bar orange"></div>
-                                        <div class="bar red"></div>
-                                        <div class="bar green"></div>
-                                    </div>
-                                    <span>0.5</span>
-                                </div>
-                            </td>
-                            <td class=" text-center">7</td>
-                        </tr>
-
-                        <tr>
-                            <td class="text-black w-50"><button class="btn btn-link fs-7 p-0 text-black text-start" type="button">▼ Product
-                                    Availability & Variety</button></td>
-                            <td>0.9</td>
-                            <td class=" text-center">9</td>
-                        </tr>
-                        <tr>
-                            <td colspan="3" class="p-0">
-
-                                <table class="table theme-table mb-0 bg-light">
-
-                                    <tbody>
-
+            <div class="tab-content">
+                @foreach (['positiveThemes' => $positiveThemes, 'negativeThemes' => $negativeThemes] as $id => $themes)
+                    <div class="tab-pane fade {{ $id === 'positiveThemes' ? 'show active' : '' }}"
+                        id="{{ $id }}">
+                        <div class="table-responsive tableDiv2">
+                            <table class="table theme-table">
+                                <thead>
+                                    <tr>
+                                        <th class="w-50">Themes</th>
+                                        <th>Sentiment Score</th>
+                                        <th class="w-25 text-center">Volume</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($themes as $theme)
                                         <tr>
-                                            <td class="text-black w-50">Limited Stock</td>
+                                            <td class="text-black w-50">
+                                                <button class="btn fs-7 p-0 text-black text-start" type="button">
+                                                    {{ $theme['category'] }}
+                                                </button>
+                                            </td>
                                             <td>
-                                                <div class="d-flex align-items-center gap-3">
-                                                    <div class="sentiment-bar">
-                                                        <div class="bar orange"></div>
-                                                        <div class="bar red"></div>
-                                                        <div class="bar green"></div>
+                                                @php
+                                                    $score = (float) $theme['sentiment_score']; // Range: -5 to 5
+
+                                                    // Calculate the width as a percentage of the half-bar (50%)
+                                                    // A score of 5 should fill 50% of the total container width.
+                                                    $barWidth = abs($score) * 10;
+                                                @endphp
+
+                                                <div class="d-flex align-items-center gap-2">
+                                                    {{-- Progress Container --}}
+                                                    <div class="position-relative bg-light"
+                                                        style="width: 100px; height: 8px; border-radius: 4px; background-color: #f0f2f5 !important;">
+
+                                                        {{-- The "Zero" Center Line (Optional, for visual guidance) --}}
+                                                        <div class="position-absolute start-50 translate-middle-x"
+                                                            style="width: 1px; height: 100%; background: #dee2e6; z-index: 1;">
+                                                        </div>
+
+                                                        @if ($score > 0)
+                                                            {{-- Positive Bar: Starts at 50%, grows right --}}
+                                                            <div class="bg-success position-absolute"
+                                                                style="height: 100%; left: 50%; width: {{ $barWidth }}%; border-radius: 0 4px 4px 0;">
+                                                            </div>
+                                                        @elseif($score < 0)
+                                                            {{-- Negative Bar: Ends at 50%, grows left --}}
+                                                            <div class="bg-danger position-absolute"
+                                                                style="height: 100%; right: 50%; width: {{ $barWidth }}%; border-radius: 4px 0 0 4px;">
+                                                            </div>
+                                                        @endif
                                                     </div>
-                                                    <span>0.8</span>
+
+                                                    {{-- Numeric Label --}}
+                                                    <span
+                                                        class="small fw-bold {{ $score > 0 ? 'text-success' : ($score < 0 ? 'text-danger' : 'text-muted') }}"
+                                                        style="min-width: 35px;">
+                                                        {{ $score > 0 ? '+' : '' }}{{ number_format($score, 1) }}
+                                                    </span>
                                                 </div>
                                             </td>
-                                            <td class="w-25 text-center">9</td>
+                                            <td class="text-center">{{ $theme['mentions'] }}</td>
                                         </tr>
-
+                                    @empty
                                         <tr>
-                                            <td class="text-black w-50">Unavailable Essentials</td>
-                                            <td>
-                                                <div class="d-flex align-items-center gap-3">
-                                                    <div class="sentiment-bar">
-                                                        <div class="bar orange"></div>
-                                                        <div class="bar red"></div>
-                                                        <div class="bar green"></div>
-                                                    </div>
-                                                    <span>0.6</span>
-                                                </div>
+                                            <td colspan="3" class="text-center text-muted">
+                                                No {{ $id === 'positiveThemes' ? 'positive' : 'negative' }} themes
+                                                found
                                             </td>
-                                            <td class="w-25 text-center">7</td>
                                         </tr>
-
-                                        <tr>
-                                            <td class="text-black w-50">Wide Product Range</td>
-                                            <td>
-                                                <div class="d-flex align-items-center gap-3">
-                                                    <div class="sentiment-bar">
-                                                        <div class="bar orange"></div>
-                                                        <div class="bar red"></div>
-                                                        <div class="bar green"></div>
-                                                    </div>
-                                                    <span>0.3</span>
-                                                </div>
-                                            </td>
-                                            <td class="w-25 text-center">4</td>
-                                        </tr>
-
-                                        <tr>
-                                            <td class="text-black w-50">Restocking Delays</td>
-                                            <td>
-                                                <div class="d-flex align-items-center gap-3">
-                                                    <div class="sentiment-bar">
-                                                        <div class="bar orange"></div>
-                                                        <div class="bar red"></div>
-                                                        <div class="bar green"></div>
-                                                    </div>
-                                                    <span>0.7</span>
-                                                </div>
-                                            </td>
-                                            <td class="w-25 text-center">1</td>
-                                        </tr>
-
-                                    </tbody>
-                                </table>
-                            </td>
-
-                    </tbody>
-                </table>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                @endforeach
             </div>
         </div>
 
