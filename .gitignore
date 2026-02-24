@@ -2,7 +2,7 @@
 # DEPENDENCIES
 # ===========================================
 /node_modules
-/vendor
+#/vendor
 
 # ===========================================
 # LARAVEL SPECIFIC DIRECTORIES
@@ -59,6 +59,6 @@ auth.json
 # ===========================================
 # PACKAGE MANAGER LOCK FILES (OPTIONAL)
 # ===========================================
-composer.lock
-package-lock.json
+#composer.lock
+#package-lock.json
 yarn.lock
