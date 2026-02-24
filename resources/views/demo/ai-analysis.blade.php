@@ -23,7 +23,7 @@
                     speed="1" style="width: 220px; height:220px;margin: -90px auto 20px;" loop
                     autoplay></lottie-player>
                 <h2 class="m-0 mt-4">Hey! </h2>
-                <h2 class="m-0">Genie has as update for you.</h2>
+                <h2 class="m-0">Genie has an update for you.</h2>
                 <p class="mt-2 text-center">
                     {{ $questions['question_1']['question'] ?? 'Your performance summary is ready.' }}</p>
                 <div class="d-flex flex-column justify-content-center align-items-center">

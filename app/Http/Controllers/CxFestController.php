@@ -125,26 +125,28 @@ class CxFestController extends Controller
 
             $data = DB::table('cx_responses')->where('id', $id)->first();
 
-            $customer = Customer::create([
-                'cust_acc_no' => $this->generateCustomerAccountNo(),
-                'cust_name'   => $data->name,
-                'phone'       => $data->phone,
-            ]);
+            if ($data->phone) {
+                $customer = Customer::create([
+                    'cust_acc_no' => $this->generateCustomerAccountNo(),
+                    'cust_name'   => $data->name ?? "",
+                    'phone'       => $data->phone,
+                ]);
 
-            VocAlert::create([
-                'cust_phone'        => $data->phone,
-                'emp_id'            => 1,
-                'cust_id'           => $customer->id,
-                'touchpoint'        => 'NPS Survey',
-                'response_date'     => now()->toDateString(),
-                'nps_score'         => $data->q1_nps,
-                'subject'           => 'Low NPS – Delivery Feedback',
-                'customer_verbatim' => $r->delivery_text,
-            ]);
+                VocAlert::create([
+                    'cust_phone'        => $data->phone,
+                    'emp_id'            => 1,
+                    'cust_id'           => $customer->id,
+                    'touchpoint'        => 'NPS Survey',
+                    'response_date'     => now()->toDateString(),
+                    'nps_score'         => $data->q1_nps,
+                    'subject'           => 'Low NPS – Delivery Feedback',
+                    'customer_verbatim' => $r->delivery_text,
+                ]);
 
-            if (!$called) {
-                $called = true;
-                app(AgentBehaviourVocController::class)->apiForCategory();
+                if (!$called) {
+                    $called = true;
+                    app(AgentBehaviourVocController::class)->apiForCategory();
+                }
             }
         }
 

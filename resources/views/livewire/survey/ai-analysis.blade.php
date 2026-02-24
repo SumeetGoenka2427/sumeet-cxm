@@ -201,96 +201,105 @@
         </div>
 
         <div class="cardBox mb-3">
-
             <h6 class="fs-6 mb-0 fw-semibold text-capitalize">Theme</h6>
             <p class="text-muted small">
-                List of all themes and related metrics of this project
+                List of top positive and negative themes and related metrics of this project
             </p>
+            <p class="text-muted extra-small" style="font-size: 0.75rem;">
+        <i class="bi bi-info-circle me-1"></i>
+        <strong>Rating Scale:</strong> Scores range from <strong>-5 (Entirely Negative)</strong> to <strong>+5 (Entirely Positive)</strong>, where <strong>0</strong> represents a neutral balance.
+    </p>
 
-            <div class="table-responsive tableDiv2">
-                <table class="table theme-table">
-                    <thead>
-                        <tr>
-                            <th class="w-50">Themes</th>
-                            <th>Sentiment</th>
-                            <th class="w-25 text-center">Volume</th>
-                        </tr>
-                    </thead>
+            {{-- Tabs --}}
+            <ul class="nav nav-tabs mb-3">
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#positiveThemes">
+                        Positive
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#negativeThemes">
+                        Negative
+                    </button>
+                </li>
+            </ul>
 
-                    <tbody>
-                        @foreach ($themeCardCategory as $index => $theme)
-                            {{-- ================= PARENT ROW ================= --}}
-                            <tr>
-                                <td class="text-black w-50">
-                                    <button class="btn fs-7 p-0 text-black text-start" type="button"
-                                        {{-- wire:click="toggleTheme({{ $index }})" --}}
-                                        >
-                                        {{-- {{ $openTheme === $index ? '▼' : '▶' }} --}}
-                                        {{ $theme['category'] }}
-                                    </button>
-                                </td>
-                                <td>
-                                    @php
-                                        $score = $theme['sentiment_score']; // 0–1
+            <div class="tab-content">
+                @foreach (['positiveThemes' => $positiveThemes, 'negativeThemes' => $negativeThemes] as $id => $themes)
+                    <div class="tab-pane fade {{ $id === 'positiveThemes' ? 'show active' : '' }}"
+                        id="{{ $id }}">
+                        <div class="table-responsive tableDiv2">
+                            <table class="table theme-table">
+                                <thead>
+                                    <tr>
+                                        <th class="w-50">Themes</th>
+                                        <th>Sentiment Score</th>
+                                        <th class="w-25 text-center">Volume</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($themes as $theme)
+                                        <tr>
+                                            <td class="text-black w-50">
+                                                <button class="btn fs-7 p-0 text-black text-start" type="button">
+                                                    {{ $theme['category'] }}
+                                                </button>
+                                            </td>
+                                            <td>
+                                                @php
+                                                    $score = (float) $theme['sentiment_score']; // Range: -5 to 5
 
-                                        $green = max(0, ($score - 0.5) * 200); // 0–100
-                                        $orange = 100 - abs($score - 0.5) * 200; // peak at 0.5
-                                        $red = max(0, (0.5 - $score) * 200); // 0–100
-                                    @endphp
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="sentiment-bar d-flex" style="width:120px;height:6px;">
-                                            <div class="bar red" style="width: {{ $red }}%"></div>
-                                            <div class="bar orange" style="width: {{ $orange }}%"></div>
-                                            <div class="bar green" style="width: {{ $green }}%"></div>
-                                        </div>
+                                                    // Calculate the width as a percentage of the half-bar (50%)
+                                                    // A score of 5 should fill 50% of the total container width.
+                                                    $barWidth = abs($score) * 10;
+                                                @endphp
 
-                                        <span>{{ $theme['sentiment_score'] }}</span>
-                                    </div>
-                                </td>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    {{-- Progress Container --}}
+                                                    <div class="position-relative bg-light"
+                                                        style="width: 100px; height: 8px; border-radius: 4px; background-color: #f0f2f5 !important;">
 
-                                <td class="text-center">
-                                    {{ $theme['mentions'] }}
-                                </td>
-                            </tr>
+                                                        {{-- The "Zero" Center Line (Optional, for visual guidance) --}}
+                                                        <div class="position-absolute start-50 translate-middle-x"
+                                                            style="width: 1px; height: 100%; background: #dee2e6; z-index: 1;">
+                                                        </div>
 
-                            {{-- ================= CHILD TABLE ================= --}}
-                            @if ($openTheme === $index)
-                                <tr>
-                                    <td colspan="3" class="p-0">
-                                        <table class="table theme-table mb-0 bg-light">
-                                            <tbody>
-
-                                                @foreach ($theme['children'] as $child)
-                                                    <tr>
-                                                        <td class="text-black w-50">
-                                                            {{ $child['label'] }}
-                                                        </td>
-
-                                                        <td>
-                                                            <div class="d-flex align-items-center gap-3">
-                                                                <div class="sentiment-bar">
-                                                                    <div class="bar orange"></div>
-                                                                    <div class="bar red"></div>
-                                                                    <div class="bar green"></div>
-                                                                </div>
-                                                                <span>{{ $child['sentiment'] }}</span>
+                                                        @if ($score > 0)
+                                                            {{-- Positive Bar: Starts at 50%, grows right --}}
+                                                            <div class="bg-success position-absolute"
+                                                                style="height: 100%; left: 50%; width: {{ $barWidth }}%; border-radius: 0 4px 4px 0;">
                                                             </div>
-                                                        </td>
+                                                        @elseif($score < 0)
+                                                            {{-- Negative Bar: Ends at 50%, grows left --}}
+                                                            <div class="bg-danger position-absolute"
+                                                                style="height: 100%; right: 50%; width: {{ $barWidth }}%; border-radius: 4px 0 0 4px;">
+                                                            </div>
+                                                        @endif
+                                                    </div>
 
-                                                        <td class="w-25 text-center">
-                                                            {{ $child['mentions'] }}
-                                                        </td>
-                                                    </tr>
-                                                @endforeach
-
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                            @endif
-                        @endforeach
-                    </tbody>
-                </table>
+                                                    {{-- Numeric Label --}}
+                                                    <span
+                                                        class="small fw-bold {{ $score > 0 ? 'text-success' : ($score < 0 ? 'text-danger' : 'text-muted') }}"
+                                                        style="min-width: 35px;">
+                                                        {{ $score > 0 ? '+' : '' }}{{ number_format($score, 1) }}
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td class="text-center">{{ $theme['mentions'] }}</td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="3" class="text-center text-muted">
+                                                No {{ $id === 'positiveThemes' ? 'positive' : 'negative' }} themes
+                                                found
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                @endforeach
             </div>
         </div>
 

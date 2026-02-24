@@ -16,7 +16,7 @@
     <section class="cxFestSurvey">
         <div class="cxFestSurveyContent {{ Route::is('cx-survey') ? 'loginBG' : '' }}">
             <div class="cxFestLogo {{ Route::is('cx-survey') ? '' : 'mb-2' }}">
-                <img src="{{ asset('cx-demo/images/logo24.png') }}" class="m-auto" alt="">
+                <img src="{{ asset('cx-demo/images/qd-logo.png') }}" class="m-auto" alt="">
             </div>
 
             @yield('content')
