@@ -437,7 +437,7 @@
                     text: null
                 },
                 labels: {
-                    enabled: false // 👈 X axis labels hide
+                    enabled: false // 
                 },
             },
 
@@ -451,10 +451,6 @@
             }]
 
         });
-
-
-        /* ===== IMPROVEMENTS ===== */
-
         Highcharts.chart('improveChart', {
 
             chart: {
