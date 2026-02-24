@@ -26,7 +26,7 @@
                 QDegrees Services to your friends & colleagues (0–10)?
             </h3>
 
-            <ul class="ratingList justify-content-center pt-3 flex-wrap">
+            <ul class="ratingList justify-content-center pt-3 ">
                 {{-- 0 – 6 --}}
                 @foreach ($ratings as $score => $data)
                     @if ($score <= 6)
@@ -42,7 +42,7 @@
                 @endforeach
             </ul>
 
-            <ul class="ratingList justify-content-center pt-2 flex-wrap">
+            <ul class="ratingList justify-content-center pt-2 ">
                 {{-- 7 – 10 --}}
                 @foreach ($ratings as $score => $data)
                     @if ($score >= 7)
