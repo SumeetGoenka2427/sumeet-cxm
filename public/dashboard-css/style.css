@@ -4948,11 +4948,11 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 }
 
 .text-green {
-    color: #1ea44b;
+    color: #1ea44b !important;
 }
 
 .text-purple {
-    color: #7b3fe4;
+    color: #7b3fe4 !important;
 }
 
 
@@ -5264,20 +5264,194 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 
 
 /* sentiment bar */
-.theme-table .sentiment-bar{
-    display:flex;
-    align-items:center;
-    gap:4px;
+.theme-table .sentiment-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
 }
 
-.theme-table .bar{
-    height:14px;
+.theme-table .bar {
+    height: 14px;
 }
 
-.theme-table .orange{ background:#f5a623; width:10px;}
-.theme-table .red{ background:#ff4d4d; width:10px;}
-.theme-table .green{ background:#14c33c; width:80px; border-radius:2px;}
-.theme-table.bg-light tr td{
+.theme-table .orange {
+    background: #f5a623;
+    width: 10px;
+}
+
+.theme-table .red {
+    background: #ff4d4d;
+    width: 10px;
+}
+
+.theme-table .green {
+    background: #14c33c;
+    width: 80px;
+    border-radius: 2px;
+}
+
+.theme-table.bg-light tr td {
     border-bottom: 1px solid #f4eded !important;
 }
 
+
+
+.nps-score {
+    font-size: 60px;
+    font-weight: 700;
+    color: #f47321;
+}
+
+
+
+.goal-badge {
+    font-size: 12px;
+    background: #eef0ff;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+
+
+
+.stackedBar {
+    height: 44px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+}
+
+.stackedBar .seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #fff;
+    font-weight: 500;
+}
+
+.stackedBar .seg1 {
+    background: #5A67F2;
+}
+
+.stackedBar .seg2 {
+    background: #E05780;
+}
+
+.stackedBar .seg3 {
+    background: #2EC4B6;
+}
+
+.stackedBar .seg4 {
+    background: #7B61FF;
+}
+
+.stackedBar .seg5 {
+    background: #E53935;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+
+.percentBox {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.percentBox h6 {
+    font-size: 13px;
+    margin-top: 5px;
+    margin-bottom: 0;
+    font-weight: 600;
+}
+
+.percentBox p {
+    font-size: 13px;
+    color: #777;
+}
+
+
+
+
+
+
+.tag {
+    background: #f1f3f7;
+    color: #6b7280;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin: 4px;
+    display: inline-block;
+}
+
+.comment-card {
+    border: 1px solid #eceff3;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #fff;
+}
+
+.comment-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #000;
+}
+
+.comment-text {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+.rec-card .orangeBtn{
+    padding: 4px 12px;
+}
+
+
+.rating-text{
+    font-size:12px;
+    color:#8b8b8b;
+}
+
+
+
+.insight-box{
+    border-left:4px solid #1f9254;
+    background:#f8f9fa;
+    padding:16px;
+    border-radius:8px;
+    font-size:12px;
+    color:#666;
+}
+.insight-box b{
+    color: #000;
+}
+.insight-box.orange{
+    border-left-color:#e67e22;
+}
+
+.stat-box{
+    border:1px solid #e9ecef;
+    border-radius:10px;
+    padding:14px;
+    background:#fff;
+}
+
+.stat-title{
+    font-size:11px;
+    color:#8b8b8b;
+}
+
+.stat-value{
+    font-size:20px;
+    font-weight:600;
+    color: #484848;
+}

@@ -110,4 +110,8 @@ class CreateSurveyController extends Controller
         $surveyId = base64_decode($surveyId);
         return view('survey.survey-qr-code', compact('surveyId'));
     }
+    public function cxDashboard()
+    {
+        return view('survey.cx-dashboard');
+    }
 }
