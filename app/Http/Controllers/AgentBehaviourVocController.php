@@ -124,7 +124,6 @@ class AgentBehaviourVocController extends Controller
 
         $employees = DB::table('voc_alerts')
             ->select('emp_id')
-            // ->where('category', 'Agent Behaviour')
             ->where('created_at', '>=', $fromDate)
             ->groupBy('emp_id')
             ->get();
@@ -136,7 +135,6 @@ class AgentBehaviourVocController extends Controller
             try {
                 $vocs = DB::table('voc_alerts')
                     ->where('emp_id', $emp->emp_id)
-                    // ->where('category', 'Agent Behaviour')
                     ->where('created_at', '>=', $fromDate)
                     ->orderBy('created_at')
                     ->get();
@@ -198,31 +196,25 @@ class AgentBehaviourVocController extends Controller
 
                         $this->notifyCustomer($triggerVoc->cust_phone, $triggerVoc->id);
                     } else {
-                        Log::info('Non-Agent Behaviour VOC - skipping notifications', [
-                            'voc_id' => $triggerVoc->id,
+                        DB::table('emp_voc_behaviour_tracker')->insert([
+                            'emp_id'         => $emp->emp_id,
+                            'voc_id'         => $triggerVoc->id,
+                            'category'       => $triggerVoc->category ?? 'Agent Behaviour', // Store actual category
+                            'instance_count' => $count,
+                            'action_level'   => $config['level'],
+                            'action_status'  => $actionStatus, // CLOSED for Agent Behaviour, OPEN for others
+                            'month_year'     => $monthYear,
+                            'created_at'     => now(),
+                            'updated_at'     => now(),
+                        ]);
+
+                        Log::info('Tracker record inserted', [
                             'emp_id' => $emp->emp_id,
-                            'category' => $triggerVoc->category ?? 'NULL'
+                            'voc_id' => $triggerVoc->id,
+                            'action_status' => $actionStatus,
+                            'is_agent_behaviour' => $isAgentBehaviour
                         ]);
                     }
-
-                    DB::table('emp_voc_behaviour_tracker')->insert([
-                        'emp_id'         => $emp->emp_id,
-                        'voc_id'         => $triggerVoc->id,
-                        'category'       => $triggerVoc->category ?? 'Agent Behaviour', // Store actual category
-                        'instance_count' => $count,
-                        'action_level'   => $config['level'],
-                        'action_status'  => $actionStatus, // CLOSED for Agent Behaviour, OPEN for others
-                        'month_year'     => $monthYear,
-                        'created_at'     => now(),
-                        'updated_at'     => now(),
-                    ]);
-
-                    Log::info('Tracker record inserted', [
-                        'emp_id' => $emp->emp_id,
-                        'voc_id' => $triggerVoc->id,
-                        'action_status' => $actionStatus,
-                        'is_agent_behaviour' => $isAgentBehaviour
-                    ]);
                 }
 
                 DB::commit();
