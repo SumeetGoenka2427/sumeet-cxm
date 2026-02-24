@@ -11,6 +11,43 @@
     $totalSteps = count($filteredQuestions);
 @endphp
 
+<style>
+    .helpful-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #f5f7fa;
+        padding: 10px 14px;
+        border-radius: 10px;
+        width: fit-content;
+    }
+
+    .helpful-text {
+        font-size: 14px;
+        font-weight: 500;
+        color: #555;
+    }
+
+    .helpful-btn {
+        border: 1px solid #ddd;
+        background: #fff;
+        border-radius: 50%;
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+    .helpful-btn:hover {
+        background: #eef2ff;
+        border-color: #c7d2fe;
+    }
+</style>
+
 {{-- Intro Modal --}}
 <div class="modal fade insightsModal" id="exampleModal">
     <div class="modal-dialog modal-dialog-centered">
@@ -140,11 +177,20 @@
                             @endif
 
                             @if ($isLastStep)
-                                <strong class="mt-4 d-block fw-semibold">All relevant details for this topic have been
-                                    covered.</strong>
-                                <div class="d-flex align-items-center gap-2 mt-3">
-                                    <a href="#experienceModal" data-bs-toggle="modal" class="btn btn-info">Rate your
-                                        experience</a>
+                                <strong class="mt-4 d-block fw-semibold">
+                                    All relevant details for this topic have been covered.
+                                </strong>
+
+                                <div class="helpful-box mt-3">
+                                    <span class="helpful-text">Was this helpful?</span>
+
+                                    <button class="helpful-btn" data-value="yes" aria-label="Helpful">
+                                        👍
+                                    </button>
+
+                                    <button class="helpful-btn" data-value="no" aria-label="Not helpful">
+                                        👎
+                                    </button>
                                 </div>
                             @else
                                 @php
@@ -173,7 +219,7 @@
 </div>
 
 {{-- Experience Modal --}}
-<div class="modal fade experienceModal" id="experienceModal">
+{{-- <div class="modal fade experienceModal" id="experienceModal">
     <div class="modal-dialog">
         <div class="modal-content border-0">
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -198,7 +244,7 @@
             </div>
         </div>
     </div>
-</div>
+</div> --}}
 
 <style>
     .chat-step {
@@ -288,14 +334,53 @@
             if (currentStep === 0) {
                 setTimeout(() => {
                     $('#chatStart').fadeOut();
-                    $('#experienceModal').modal('show');
+                    // $('#experienceModal').modal('show');
                 }, 500);
             }
         });
     });
 </script>
+<script>
+    $(() => {
+        setTimeout(() => {
+            $('#exampleModal').modal('show');
+        }, 300);
+
+        $('.notNow').on('click', function() {
+            $('#exampleModal').modal('hide');
+        });
+
+        $('#startReviewBtn').on('click', function(e) {
+            e.preventDefault();
+            $('#exampleModal').modal('hide');
+            $('#chatStart').fadeIn();
+        });
+    });
+</script>
 
 <script>
+    document.addEventListener('click', function(e) {
+        const btn = e.target.closest('.helpful-btn');
+        if (!btn) return;
+
+        const value = btn.dataset.value;
+        console.log('Helpful:', value);
+
+        // Close Genie chat
+        const chat = document.getElementById('chatStart');
+        if (chat) {
+            chat.style.display = 'none';
+        }
+
+        // Close Intro modal if still open
+        const introModalEl = document.getElementById('exampleModal');
+        if (introModalEl) {
+            const modalInstance = bootstrap.Modal.getInstance(introModalEl);
+            modalInstance?.hide();
+        }
+    });
+</script>
+{{-- <script>
     $(() => {
         if (!localStorage.getItem('modal_presented')) {
             $('#exampleModal').modal('show');
@@ -313,9 +398,9 @@
             localStorage.setItem('modal_presented', 0);
         });
     });
-</script>
+</script> --}}
 
-<script>
+{{-- <script>
     document.addEventListener('DOMContentLoaded', function() {
         const ratingInputs = document.querySelectorAll('.rating-input');
         const submitBtn = document.getElementById('submitFeedbackBtn');
@@ -352,4 +437,4 @@
                 });
         });
     });
-</script>
+</script> --}}

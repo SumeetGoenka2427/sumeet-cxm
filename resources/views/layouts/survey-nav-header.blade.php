@@ -51,7 +51,7 @@
                                 all as
                                 read</a></div>
                     </div>
-                    <div class="list-group list-group-flush fw-normal">
+                    {{-- <div class="list-group list-group-flush fw-normal">
                         <div class="list-group-title border-bottom fs-8 px-3 mt-2 pb-2">NEW</div>
                         <div class="list-group-item p-0">
                             <a class="notificationList" href="#!">
@@ -119,10 +119,29 @@
                             </a>
                         </div>
 
-                    </div>
-                    <div class="text-center px-3 pt-3 border-top">
+                    </div> --}}
+                    {{-- <div class="text-center px-3 pt-3 border-top">
                         <a class="text-orange fs-7 fw-normal" href="">View all</a>
-                    </div>
+                    </div> --}}
+                </div>
+            </li>
+            <li class="dropdown">
+                <!-- QR ICON ONLY -->
+                <button type="button" class="dropdown-toggle btn btn-light" data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    <i class="bi bi-qr-code"></i>
+                </button>
+
+                <!-- DROPDOWN -->
+                <div class="dropdown-menu p-4 text-center">
+                    <h6 class="mb-3">Scan QR</h6>
+
+                    <!-- BIG QR CODE -->
+                    {!! QrCode::size(300)->generate('https://demo.surveycxm.com/cx-survey') !!}
+
+                    <p class="mt-3 small text-muted">
+                        Scan to open survey
+                    </p>
                 </div>
             </li>
             {{-- <li class="dropdown">
