@@ -52,11 +52,11 @@
                 </ul>
             </div>
 
-            <div class="mt-5 px-2">
+            {{-- <div class="mt-5 px-2">
                 <button type="button" class="btn btn-primary w-100" onclick="goToStep(1)">
                     Next <i class="bi bi-arrow-right"></i>
                 </button>
-            </div>
+            </div> --}}
         </div>
 
         {{-- STEP 2 : Improvement --}}
@@ -77,11 +77,11 @@
                 </div>
             </div>
 
-            <div class="mt-4 px-2">
+            {{-- <div class="mt-4 px-2">
                 <button type="button" class="btn btn-primary w-100" onclick="goToStep(2)">
                     Next <i class="bi bi-arrow-right"></i>
                 </button>
-            </div>
+            </div> --}}
         </div>
 
         {{-- STEP 3 : Free Text --}}
@@ -124,5 +124,26 @@
                 document.getElementById('step3').style.display = 'block';
             }
         }
+    </script>
+
+    <script>
+        // STEP 1 → STEP 2
+        document.querySelectorAll('input[name="delivery_rating"]').forEach((radio) => {
+            radio.addEventListener('change', function() {
+                document.getElementById('step1').style.display = 'none';
+                document.getElementById('step2').style.display = 'block';
+            });
+        });
+
+        // STEP 2 → STEP 3 (TEXT BOX ONLY)
+        document.querySelectorAll('input[name="delivery_improve"]').forEach((radio) => {
+            radio.addEventListener('change', function() {
+                document.getElementById('step2').style.display = 'none';
+                document.getElementById('step3').style.display = 'block';
+
+                // focus cursor inside textarea
+                document.querySelector('textarea[name="delivery_text"]').focus();
+            });
+        });
     </script>
 @endsection

@@ -198,12 +198,12 @@
                                     $nextQuestion = $questions[$nextKey]['question'] ?? null;
                                 @endphp
 
-                                @if ($nextQuestion && $step < 1)
+                                {{-- @if ($nextQuestion && $step < 1) --}}
                                     {{-- Show next question preview only for first step --}}
                                     <strong class="mt-4 d-block fw-semibold">
                                         {{ $nextQuestion }}
                                     </strong>
-                                @endif
+                                {{-- @endif --}}
                                 <div class="d-flex align-items-center gap-2 mt-3">
                                     <a href="#" class="btn btn-primary btn-next-step">Yes</a>
                                     <a href="#" class="btn btn-secondary btn-skip-step">No</a>
