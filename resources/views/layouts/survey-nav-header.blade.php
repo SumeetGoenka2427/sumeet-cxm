@@ -1,8 +1,10 @@
     <div class="mainHeader surveyHeader d-flex align-items-center">
-        <button id="sidebarToggle" class="sidebarToggle  d-md-none" type="button"><i class="bi bi-list"></i></button>
-        <figure class="mb-0 d-md-none">
-            <img src="{{ asset('dashboard-img/logo-old.svg') }}" alt="">
-        </figure>
+        <div class="d-flex gap-3 align-items-center">
+            <button id="sidebarToggle" class="sidebarToggle d-md-none" type="button"><i class="bi bi-list"></i></button>
+            <figure class="mb-0 d-md-none">
+                <img src="{{ asset('dashboard-img/logo-old.svg') }}" alt="">
+            </figure>
+        </div>
         {{-- <div class="headSearch d-none d-md-block">
             <input type="text" class="form-control" placeholder="Search...">
         </div> --}}

@@ -55,8 +55,8 @@
             </div> --}}
 
         {{-- ================= TOP SUMMARY CARDS ================= --}}
-        <div class="row g-3">
-            <div class="col-lg-3 col-md-6 mb-3">
+        <div class="row  px-md-1">
+            <div class="col-lg-3 col-md-6 px-md-2 mb-3">
                 <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="card-title-small">Overall Sentiment</span>
@@ -69,7 +69,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-3 col-md-6 mb-3">
+            <div class="col-lg-3 col-md-6 px-md-2 mb-3">
                 <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="card-title-small">Key Themes</span>
@@ -85,7 +85,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-3 col-md-6 mb-3">
+            <div class="col-lg-3 col-md-6 px-md-2 mb-3">
                 <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="card-title-small">Pain Points</span>
@@ -96,7 +96,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-3 col-md-6 mb-3">
+            <div class="col-lg-3 col-md-6 px-md-2 mb-3">
                 <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="card-title-small">Action Items</span>
@@ -110,8 +110,8 @@
 
         {{-- ================= SENTIMENT DISTRIBUTION ================= --}}
         <div class="cardBox mb-3 sentimentDiv">
-            <div class="row g-3">
-                <div class="col-lg-5 mb-3">
+            <div class="row px-lg-1">
+                <div class="col-lg-5 px-lg-2 mb-3">
 
                     <div class="mb-4">
                         <div class="d-flex justify-content-between mb-2">
@@ -148,7 +148,7 @@
 
                 </div>
 
-                <div class="col-lg-7 mb-3">
+                <div class="col-lg-7 px-lg-2 mb-3">
                     <div class="trend-box">
                         <h6 class="mb-4 fw-semibold fs-7">Emotion Distribution</h6>
 
@@ -304,8 +304,8 @@
         </div>
 
         {{-- ================= KEY FEEDBACK THEMES ================= --}}
-        <div class="row g-3">
-            <div class="col-lg-8">
+        <div class="row px-lg-1">
+            <div class="col-lg-8 px-lg-2 mb-3">
                 <div class="cardBox mb-3">
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -458,7 +458,7 @@
                 </div>
 
                 {{-- ================= PAIN POINTS ================= --}}
-                <div class="cardBox mb-3">
+                <div class="cardBox">
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Critical Pain Points</h5>
                         <div class="badge-urgent">High Priority</div>
@@ -552,7 +552,7 @@
             </div>
 
             {{-- ================= RIGHT SIDEBAR ================= --}}
-            <div class="col-lg-4">
+            <div class="col-lg-4 px-lg-2 mb-3">
 
                 {{-- AI RECOMMENDATIONS --}}
                 <div class="cardBox mb-3">
@@ -607,7 +607,7 @@
                 </div>
 
                 {{-- POSITIVE HIGHLIGHTS --}}
-                <div class="cardBox mb-3">
+                <div class="cardBox">
                     <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Positive Highlights</h5>
 
                     <div class="highlight-card">
