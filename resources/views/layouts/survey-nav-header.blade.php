@@ -127,21 +127,64 @@
             </li>
             <li class="dropdown">
                 <!-- QR ICON ONLY -->
-                <button type="button" class="dropdown-toggle btn btn-light" data-bs-toggle="dropdown"
-                    aria-expanded="false">
-                    <i class="bi bi-qr-code"></i>
+                <button type="button" class="dropdown-toggle btn btn-link p-0" data-bs-toggle="dropdown"
+                    data-bs-auto-close="outside">
+                    <i class="bi bi-share-fill"></i>
                 </button>
 
                 <!-- DROPDOWN -->
-                <div class="dropdown-menu p-4 text-center">
-                    <h6 class="mb-3">Scan QR</h6>
+                <div class="dropdown-menu p-3 ">
+                    <div class="shareDropdown">
+                        <ul class="nav nav-tabs cstmTabPane mb-3">
+                            <li class="nav-item">
+                                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#qrTabs"
+                                    type="button">Scan QR</button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#emailTabs"
+                                    type="button">Email</button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#messageTabs"
+                                    type="button">Message</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active  text-center" id="qrTabs">
+                                <h6 class="mb-3">Scan QR</h6>
 
-                    <!-- BIG QR CODE -->
-                    {!! QrCode::size(300)->generate('https://demo.surveycxm.com/cx-survey') !!}
+                                <!-- BIG QR CODE -->
+                                {!! QrCode::size(220)->generate('https://demo.surveycxm.com/cx-survey') !!}
 
-                    <p class="mt-3 small text-muted">
-                        Scan to open survey
-                    </p>
+                                <p class="mt-3 small text-muted">
+                                    Scan to open survey
+                                </p>
+                            </div>
+                            <div class="tab-pane fade" id="emailTabs">
+                                <div class="surveyForm">
+                                    <div class="form-group mb-3">
+                                        <label for="" class="form-label">Email</label>
+                                        <input type="email" class="form-control" placeholder="Enter Email">
+                                    </div>
+                                    <div class="form-group text-center">
+                                        <button type="button" class="btn orangeBtn">Send</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="messageTabs">
+                                <div class="surveyForm">
+                                    <div class="form-group mb-3">
+                                        <label for="" class="form-label">Phone Number</label>
+                                        <input type="text" class="form-control" placeholder="Enter phone number">
+                                    </div>
+                                    <div class="form-group text-center">
+                                        <button type="button" class="btn orangeBtn">Send</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </li>
             {{-- <li class="dropdown">

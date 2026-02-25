@@ -5455,3 +5455,8 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     font-weight:600;
     color: #484848;
 }
+
+
+.shareDropdown{
+    width: 280px;
+}

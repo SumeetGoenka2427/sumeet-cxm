@@ -99,7 +99,7 @@
                                     {{-- <th class="text-start">Customer Id</th> --}}
                                     <th class="text-start">NPS Score</th>
                                     <th class="text-start">Instance Type</th>
-                                    <th class="text-start">Action</th>
+                                    <th class="text-start">Loop</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -199,7 +199,7 @@
                                         <td>
                                             <a class="mt-0 btn btn-sm bg-light text-black"
                                                 href="{{ route('ticket-overview', base64_encode($voc->id)) }}">
-                                                <i class="far fa-eye"></i>
+                                               <i class="fa-solid fa-check"></i>
                                             </a>
                                         </td>
                                     </tr>

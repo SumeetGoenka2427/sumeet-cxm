@@ -57,7 +57,7 @@
         {{-- ================= TOP SUMMARY CARDS ================= --}}
         <div class="row g-3">
             <div class="col-lg-3 col-md-6 mb-3">
-                <div class="cardBox">
+                <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="card-title-small">Overall Sentiment</span>
                         <div class="icon-box bg-soft-green">😊</div>
@@ -70,7 +70,7 @@
             </div>
 
             <div class="col-lg-3 col-md-6 mb-3">
-                <div class="cardBox">
+                <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="card-title-small">Key Themes</span>
                         <div class="icon-box bg-soft-blue">🏷️</div>
@@ -86,7 +86,7 @@
             </div>
 
             <div class="col-lg-3 col-md-6 mb-3">
-                <div class="cardBox">
+                <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="card-title-small">Pain Points</span>
                         <div class="icon-box bg-soft-red">❗</div>
@@ -97,7 +97,7 @@
             </div>
 
             <div class="col-lg-3 col-md-6 mb-3">
-                <div class="cardBox">
+                <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="card-title-small">Action Items</span>
                         <div class="icon-box bg-soft-purple">✔️</div>
@@ -211,7 +211,7 @@
     </p>
 
             {{-- Tabs --}}
-            <ul class="nav nav-tabs mb-3">
+            <ul class="nav nav-tabs cstmTabPane  mb-3">
                 <li class="nav-item">
                     <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#positiveThemes">
                         Positive
@@ -563,8 +563,8 @@
                             <div class=" d-flex align-items-start gap-1">
                                 <div class="num-badge">{{ $index + 1 }}</div>
                                 <div>
-                                    <h6 class="fw-semibold">{{ $rec['category'] }}</h6>
-                                    {{ \Illuminate\Support\Str::limit($rec['main_recommendation'], 83) }}
+                                    <h6 class="fw-semibold fs-7">{{ $rec['category'] }}</h6>
+                                    <p class="mb-0  fs-8">{{ \Illuminate\Support\Str::limit($rec['main_recommendation'], 83) }}</p>
                                 </div>
                             </div>
                         </div>
