@@ -103,36 +103,38 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
+       $(document).ready(function() {
 
-            const sidebarToggle = document.getElementById("sidebarToggle");
-            const bodyEl = document.body;
-
+            const $bodyEl = $("body");
             const themes = ["invertedsidebar", "transparentside", "cardsidebar", "vibrantsidebar"];
 
             // 🔹 Set default theme
-            themes.forEach(t => bodyEl.classList.remove(t));
-            bodyEl.classList.add("invertedsidebar");
+            $.each(themes, function(i, t) {
+                $bodyEl.removeClass(t);
+            });
+            $bodyEl.addClass("invertedsidebar");
 
+            // Sidebar toggle
+            $(".sidebarToggle").on("click", function() {
+                $bodyEl.toggleClass("siderbar-open");
+            });
 
-            if (sidebarToggle) {
-                sidebarToggle.addEventListener("click", function() {
-                    bodyEl.classList.toggle("siderbar-open");
-                });
-            }
+            // Theme buttons
+            $.each(themes, function(i, themeId) {
 
-            themes.forEach(themeId => {
-                const btn = document.getElementById(themeId);
+                $("#" + themeId).on("click", function() {
 
-                if (btn) {
-                    btn.addEventListener("click", function() {
-                        themes.forEach(t => bodyEl.classList.remove(t));
-                        bodyEl.classList.add(themeId);
+                    $.each(themes, function(i, t) {
+                        $bodyEl.removeClass(t);
                     });
-                }
+
+                    $bodyEl.addClass(themeId);
+                });
+
             });
 
         });
+
     </script>
 
     <script>

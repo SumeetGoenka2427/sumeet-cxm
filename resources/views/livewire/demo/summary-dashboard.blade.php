@@ -216,7 +216,7 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="text-center text-black">DEC 2025</td>
+                                        <td class="text-center text-black text-nowrap">DEC 2025</td>
                                         <td class="text-center">451</td>
                                         <td class="text-center">29</td>
                                         <td class="text-center">6%</td>
@@ -226,7 +226,7 @@
                                         <td class="text-center text-danger">21%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center text-black">JAN 2026</td>
+                                        <td class="text-center text-black text-nowrap">JAN 2026</td>
                                         <td class="text-center">281</td>
                                         <td class="text-center">18</td>
                                         <td class="text-center">6%</td>
@@ -236,7 +236,7 @@
                                         <td class="text-center text-danger">17%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center text-black">FEB 2026</td>
+                                        <td class="text-center text-black text-nowrap">FEB 2026</td>
                                         <td class="text-center">424</td>
                                         <td class="text-center">26</td>
                                         <td class="text-center">6%</td>
@@ -266,7 +266,7 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="text-center text-black">DEC 2025</td>
+                                        <td class="text-center text-black text-nowrap">DEC 2025</td>
                                         <td class="text-center">220</td>
                                         <td class="text-center">14</td>
                                         <td class="text-center">6%</td>
@@ -276,7 +276,7 @@
                                         <td class="text-center text-danger">15%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center text-black">JAN 2026</td>
+                                        <td class="text-center text-black text-nowrap">JAN 2026</td>
                                         <td class="text-center">180</td>
                                         <td class="text-center">12</td>
                                         <td class="text-center">7%</td>
@@ -286,7 +286,7 @@
                                         <td class="text-center text-danger">12%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center text-black">FEB 2026</td>
+                                        <td class="text-center text-black text-nowrap">FEB 2026</td>
                                         <td class="text-center">210</td>
                                         <td class="text-center">15</td>
                                         <td class="text-center">7%</td>
@@ -316,7 +316,7 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="text-center text-black">DEC 2025</td>
+                                        <td class="text-center text-black text-nowrap">DEC 2025</td>
                                         <td class="text-center">150</td>
                                         <td class="text-center">10</td>
                                         <td class="text-center">7%</td>
@@ -326,7 +326,7 @@
                                         <td class="text-center text-danger">22%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center text-black">JAN 2026</td>
+                                        <td class="text-center text-black text-nowrap">JAN 2026</td>
                                         <td class="text-center">130</td>
                                         <td class="text-center">9</td>
                                         <td class="text-center">7%</td>
@@ -336,7 +336,7 @@
                                         <td class="text-center text-danger">19%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-center text-black">FEB 2026</td>
+                                        <td class="text-center text-black text-nowrap">FEB 2026</td>
                                         <td class="text-center">140</td>
                                         <td class="text-center">10</td>
                                         <td class="text-center">7%</td>
@@ -384,7 +384,7 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="text-start text-black">Account Opening Experience</td>
+                                        <td class="text-start text-black text-nowrap">Account Opening Experience</td>
                                         <td class="text-center">520</td>
                                         <td class="text-center">35</td>
                                         <td class="text-center">7%</td>
@@ -394,7 +394,7 @@
                                         <td class="text-center text-danger">17%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-start text-black">Loan Services</td>
+                                        <td class="text-start text-black text-nowrap">Loan Services</td>
                                         <td class="text-center">410</td>
                                         <td class="text-center">29</td>
                                         <td class="text-center">7%</td>
@@ -404,7 +404,7 @@
                                         <td class="text-center text-danger">12%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-start text-black">Net Banking Usability</td>
+                                        <td class="text-start text-black text-nowrap">Net Banking Usability</td>
                                         <td class="text-center">370</td>
                                         <td class="text-center">21</td>
                                         <td class="text-center">6%</td>
@@ -414,7 +414,7 @@
                                         <td class="text-center text-danger">17%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-start text-black">Mobile App Experience</td>
+                                        <td class="text-start text-black text-nowrap">Mobile App Experience</td>
                                         <td class="text-center">390</td>
                                         <td class="text-center">27</td>
                                         <td class="text-center">7%</td>
@@ -424,7 +424,7 @@
                                         <td class="text-center text-danger">15%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-start text-black">Customer Support</td>
+                                        <td class="text-start text-black text-nowrap">Customer Support</td>
                                         <td class="text-center">305</td>
                                         <td class="text-center">20</td>
                                         <td class="text-center">7%</td>
@@ -434,7 +434,7 @@
                                         <td class="text-center text-danger">20%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-start text-black">ATM Experience</td>
+                                        <td class="text-start text-black text-nowrap">ATM Experience</td>
                                         <td class="text-center">180</td>
                                         <td class="text-center">13</td>
                                         <td class="text-center">7%</td>
@@ -444,7 +444,7 @@
                                         <td class="text-center text-danger">13%</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-start text-black">General Feedback</td>
+                                        <td class="text-start text-black text-nowrap">General Feedback</td>
                                         <td class="text-center">250</td>
                                         <td class="text-center">16</td>
                                         <td class="text-center">6%</td>

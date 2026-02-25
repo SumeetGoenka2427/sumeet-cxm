@@ -171,9 +171,7 @@ fieldset.btn-primary:disabled {
     padding-left: 30px;
 }
 
-.siderbar-open .surveyHeader {
-    padding-left: 195px;
-}
+
 
 .sideBar {
     position: fixed;
@@ -185,9 +183,6 @@ fieldset.btn-primary:disabled {
     transition: width 0.2s ease;
 }
 
-.siderbar-open .sideBar {
-    width: 50px;
-}
 
 .sideBarMenu {
     background: rgba(237, 242, 249, 0.96);
@@ -197,32 +192,6 @@ fieldset.btn-primary:disabled {
     height: calc(100% - 74px);
     overflow: hidden;
 }
-
-.siderbar-open .sideBar .accordion-collapse.show,
-.siderbar-open .sideBarMenu ul li a.collapseBtn:after,
-.siderbar-open .sideBar .navbar-vertical-divider span:first-child,
-.siderbar-open .sideBar .sideBarMenu>ul li button span,
-.siderbar-open .sideBar .sideBarMenu>ul li a span {
-    display: none;
-}
-
-.siderbar-open .sideBarMenu:hover {
-    width: 230px;
-}
-
-.siderbar-open .sideBar .sideBarMenu:hover .accordion-collapse.show,
-.siderbar-open .sideBar .sideBarMenu:hover ul li a.collapseBtn:after,
-.siderbar-open .sideBar .sideBarMenu:hover .navbar-vertical-divider span:first-child,
-.siderbar-open .sideBar .sideBarMenu:hover>ul li button span,
-.siderbar-open .sideBar .sideBarMenu:hover>ul li a span {
-    display: inline-block;
-}
-
-
-.siderbar-open .mainSection {
-    padding-left: 66px;
-}
-
 
 .dedupe-checkbox {
     width: 1rem !important;
@@ -5411,52 +5380,140 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     margin-top: 4px;
 }
 
-.rec-card .orangeBtn{
+.rec-card .orangeBtn {
     padding: 4px 12px;
 }
 
 
-.rating-text{
-    font-size:12px;
-    color:#8b8b8b;
+.rating-text {
+    font-size: 12px;
+    color: #8b8b8b;
 }
 
 
 
-.insight-box{
-    border-left:4px solid #1f9254;
-    background:#f8f9fa;
-    padding:16px;
-    border-radius:8px;
-    font-size:12px;
-    color:#666;
+.insight-box {
+    border-left: 4px solid #1f9254;
+    background: #f8f9fa;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #666;
 }
-.insight-box b{
+
+.insight-box b {
     color: #000;
 }
-.insight-box.orange{
-    border-left-color:#e67e22;
+
+.insight-box.orange {
+    border-left-color: #e67e22;
 }
 
-.stat-box{
-    border:1px solid #e9ecef;
-    border-radius:10px;
-    padding:14px;
-    background:#fff;
+.stat-box {
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    padding: 14px;
+    background: #fff;
 }
 
-.stat-title{
-    font-size:11px;
-    color:#8b8b8b;
+.stat-title {
+    font-size: 11px;
+    color: #8b8b8b;
 }
 
-.stat-value{
-    font-size:20px;
-    font-weight:600;
+.stat-value {
+    font-size: 20px;
+    font-weight: 600;
     color: #484848;
 }
 
 
-.shareDropdown{
+.shareDropdown {
     width: 280px;
+}
+
+
+@media (min-width: 1200px) {
+    .siderbar-open .surveyHeader {
+        padding-left: 195px;
+    }
+
+    .siderbar-open .sideBar {
+        width: 50px;
+    }
+
+    .siderbar-open .sideBar .accordion-collapse.show,
+    .siderbar-open .sideBarMenu ul li a.collapseBtn:after,
+    .siderbar-open .sideBar .navbar-vertical-divider span:first-child,
+    .siderbar-open .sideBar .sideBarMenu>ul li button span,
+    .siderbar-open .sideBar .sideBarMenu>ul li a span {
+        display: none;
+    }
+
+    .siderbar-open .sideBarMenu:hover {
+        width: 230px;
+    }
+
+    .siderbar-open .sideBar .sideBarMenu:hover .accordion-collapse.show,
+    .siderbar-open .sideBar .sideBarMenu:hover ul li a.collapseBtn:after,
+    .siderbar-open .sideBar .sideBarMenu:hover .navbar-vertical-divider span:first-child,
+    .siderbar-open .sideBar .sideBarMenu:hover>ul li button span,
+    .siderbar-open .sideBar .sideBarMenu:hover>ul li a span {
+        display: inline-block;
+    }
+
+
+    .siderbar-open .mainSection {
+        padding-left: 66px;
+    }
+
+
+}
+
+@media (max-width: 1199px) {
+    .headerleftDiv {
+        display: none !important;
+    }
+
+    .sidebarToggle {
+        display: block !important;
+    }
+
+    .surveyHeader figure {
+        display: block !important;
+    }
+
+    .mainSection {
+        padding-left: 0 !important;
+    }
+
+    .sideBar {
+        width: 100% !important;
+        top: 62px;
+        left: -100%;
+        transition: .2s all;
+    }
+
+    .sideBarMenu {
+        border-radius: 0;
+        height: calc(100% - 62px);
+    }
+
+    .siderbar-open .sideBar {
+        left: 0;
+    }
+
+    .cstmTabPane {
+        white-space: nowrap;
+        overflow: hidden;
+        overflow-x: auto;
+    }
+
+    .cstmTabPane .nav-link.active:after,
+    .cstmTabPane .nav-link.active:before {
+        display: none;
+    }
+    .tableDivBox thead tr th{
+        white-space: nowrap;
+    }
 }
