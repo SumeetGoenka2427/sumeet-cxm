@@ -172,16 +172,16 @@ Route::get('/voc/analyze-category', [AgentBehaviourVocController::class, 'apiFor
 
 Route::get('/warning-pdf/{employee}', function ($employee) {
 
-    $filePath = "attachment/warning_{$employee}.pdf";
+    $filePath = public_path("attachment/warning_{$employee}.pdf");
 
-    if (!Storage::disk('local')->exists($filePath)) {
+    if (!file_exists($filePath)) {
         abort(404);
     }
 
     return response()->file(
-        storage_path('app/' . $filePath),
+        $filePath,
         [
-            'Content-Type' => 'application/pdf',
+            'Content-Type'        => 'application/pdf',
             'Content-Disposition' => 'inline; filename="warning_' . $employee . '.pdf"',
         ]
     );
