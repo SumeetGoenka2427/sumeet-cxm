@@ -134,7 +134,7 @@ class CxFestController extends Controller
 
                 VocAlert::create([
                     'cust_phone'        => $data->phone,
-                    'emp_id' => random_int(1, 4),
+                    'emp_id'            => random_int(1, 4),
                     'cust_id'           => $customer->id,
                     'touchpoint'        => 'NPS Survey',
                     'response_date'     => now()->toDateString(),
