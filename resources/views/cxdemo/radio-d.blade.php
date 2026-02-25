@@ -25,10 +25,24 @@
         </div>
 
         {{-- <button class="btn btn-primary mt-4 w-100">Next</button> --}}
-        <div class="text-center mt-5 py-3 px-2 nextButton">
+        {{-- <div class="text-center mt-5 py-3 px-2 nextButton">
             <button class="btn btn-primary w-100">
                 Next <i class="bi bi-arrow-right"></i>
             </button>
-        </div>
+        </div> --}}
     </form>
+
+    <script>
+        document.querySelectorAll('input[name="q1_improve"]').forEach((radio) => {
+            radio.addEventListener('change', function() {
+                // submit first
+                this.form.submit();
+
+                // then disable (after submit is triggered)
+                document
+                    .querySelectorAll('input[name="q1_improve"]')
+                    .forEach(r => r.disabled = true);
+            });
+        });
+    </script>
 @endsection
