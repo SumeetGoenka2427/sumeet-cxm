@@ -32,9 +32,9 @@ class Ticket extends Component
             ->paginate(10);
 
         $allTickets = VocTracker::count();
-        $openCount = VocTracker::where('action_status', 'OPEN')->where('instance_count', '>', 1)->count();
-        $inProgressCount = VocTracker::where('action_status', 'IN_PROGRESS')->where('instance_count', '>', 1)->count();
-        $closedCount = VocTracker::where('action_status', 'CLOSED')->where('instance_count', '>', 1)->count();
+        $openCount = VocTracker::where('action_status', 'OPEN')->count();
+        $inProgressCount = VocTracker::where('action_status', 'IN_PROGRESS')->count();
+        $closedCount = VocTracker::where('action_status', 'CLOSED')->count();
 
         return view('livewire.ticket', compact(
             'vocDataAuto',
