@@ -164,22 +164,31 @@
                                 <div class="surveyForm">
                                     <div class="form-group mb-3">
                                         <label for="" class="form-label">Email</label>
-                                        <input type="email" class="form-control" placeholder="Enter Email">
+                                        <input type="email" id="emailInput" class="form-control"
+                                            placeholder="Enter Email">
                                     </div>
                                     <div class="form-group text-center">
-                                        <button type="button" class="btn orangeBtn">Send</button>
+                                        <button type="button" onclick="sendEmail()" class="btn orangeBtn">
+                                            Send
+                                        </button>
                                     </div>
                                 </div>
                             </div>
                             <div class="tab-pane fade" id="messageTabs">
                                 <div class="surveyForm">
+
                                     <div class="form-group mb-3">
-                                        <label for="" class="form-label">Phone Number</label>
-                                        <input type="text" class="form-control" placeholder="Enter phone number">
+                                        <label class="form-label">Phone Number</label>
+                                        <input type="text" id="phoneInput" class="form-control"
+                                            placeholder="Enter phone number">
                                     </div>
+
                                     <div class="form-group text-center">
-                                        <button type="button" class="btn orangeBtn">Send</button>
+                                        <button type="button" onclick="sendSms()" class="btn orangeBtn">
+                                            Send
+                                        </button>
                                     </div>
+
                                 </div>
                             </div>
                         </div>
@@ -261,4 +270,44 @@
                 </ul>
             </li>
         </ul>
+        <script>
+            function sendEmail() {
+
+                const email = document.getElementById('emailInput').value;
+
+                fetch('/send-email', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({
+                            email: email
+                        })
+                    })
+                    .then(res => res.json())
+                    .then(data => alert(data.message))
+                    .catch(() => alert('Something went wrong'));
+            }
+        </script>
+        <script>
+            function sendSms() {
+
+                const phone = document.getElementById('phoneInput').value;
+
+                fetch('/send-sms-cx', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({
+                            phone: phone
+                        })
+                    })
+                    .then(res => res.json())
+                    .then(data => alert(data.message))
+                    .catch(() => alert('Something went wrong'));
+            }
+        </script>
     </div>

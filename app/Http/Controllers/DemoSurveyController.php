@@ -20,7 +20,7 @@ class DemoSurveyController extends Controller
             $clientName = 'QDegrees';
             $template   = 'survey';
 
-            $surveyLink = url('/csat-demo-survey');
+            $surveyLink = route('cx-survey');
 
             $sms = new SendSurvey();
             $shortUrlConverter = new ShortUrlConverter();

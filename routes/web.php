@@ -76,7 +76,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('landing-page', [CreateSurveyController::class, 'landingPage'])->name('landing-page');
     Route::get('ai-analysis', [CreateSurveyController::class, 'aiAnalysis'])->name('ai-analysis');
     Route::get('cx-dashboard', [CreateSurveyController::class, 'cxDashboard'])->name('cx-dashboard');
-
+    Route::post('/send-email', [CreateSurveyController::class, 'sendEmail'])->name('cx-send-mail');
+    Route::post('/send-sms-cx', [CreateSurveyController::class, 'sendSms']);
     Route::get('survey-qr-code/{surveyId}', [CreateSurveyController::class, 'surveyQrCode'])->name('survey-qr-code');
 
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
@@ -194,6 +195,7 @@ Route::get('/import-nps', function () {
 
 
 Route::get('/cx-survey', [CxFestController::class, 'cxSurvey'])->name('cx-survey');
+Route::post('/send-sms', [SurveyController::class, 'sendSms']);
 Route::post('/survey/start', [CxFestController::class, 'storeUser'])->name('survey.start.store');
 Route::get('/survey/skip', [CxFestController::class, 'skip'])->name('survey.skip');
 Route::get('/survey/q1/{id}', [CxFestController::class, 'q1'])->name('survey.q1');

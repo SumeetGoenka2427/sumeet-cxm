@@ -3,8 +3,13 @@
 namespace App\Http\Controllers\Survey;
 
 use App\Http\Controllers\Controller;
+use App\Mail\SurveyLinkMail;
 use App\Models\Survey;
+use App\SMS\SendSurvey;
+use App\SMS\ShortUrlConverter;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class CreateSurveyController extends Controller
 {
@@ -113,5 +118,71 @@ class CreateSurveyController extends Controller
     public function cxDashboard()
     {
         return view('survey.cx-dashboard');
+    }
+    public function sendEmail(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email'
+        ]);
+
+        Mail::to($request->email)->send(
+            new SurveyLinkMail(route('cx-survey'))
+        );
+
+        return response()->json(['message' => 'Email sent']);
+    }
+
+    public function sendSms(Request $request)
+    {
+        try {
+
+            $request->validate([
+                'phone' => 'required|digits:10'
+            ]);
+
+            $number = $request->phone;
+
+            $clientName = 'QDegrees';
+            $template   = 'survey';
+
+            $surveyLink = route('cx-survey');
+
+            $sms = new SendSurvey();
+            $shortUrlConverter = new ShortUrlConverter();
+
+            $shortLink = $shortUrlConverter->convertUrl($surveyLink);
+
+            if (!$shortLink) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Short URL generation failed'
+                ], 500);
+            }
+
+            $response = $sms
+                ->clientName($clientName)
+                ->link($shortLink)
+                ->template($template)
+                ->to([$number])
+                ->send();
+
+            if ($response) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'SMS sent successfully'
+                ]);
+            }
+
+            return response()->json([
+                'success' => false,
+                'message' => 'SMS failed'
+            ], 500);
+        } catch (\Exception $e) {
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Exception occurred'
+            ], 500);
+        }
     }
 }
