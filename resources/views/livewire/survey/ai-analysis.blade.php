@@ -27,7 +27,6 @@
         <div class="profileHeader position-relative top-0 d-flex justify-content-between align-items-center mb-4">
             <div>
                 <h1 class="mb-1 fs-5">AI Insights Deep Dive</h1>
-                <div class="fs-8">Comprehensive analysis of Q3 Customer Satisfaction Survey</div>
             </div>
             <div class="d-flex align-items-center gap-2">
                 <div>
@@ -206,9 +205,10 @@
                 List of top positive and negative themes and related metrics of this project
             </p>
             <p class="text-muted extra-small" style="font-size: 0.75rem;">
-        <i class="bi bi-info-circle me-1"></i>
-        <strong>Rating Scale:</strong> Scores range from <strong>-5 (Entirely Negative)</strong> to <strong>+5 (Entirely Positive)</strong>, where <strong>0</strong> represents a neutral balance.
-    </p>
+                <i class="bi bi-info-circle me-1"></i>
+                <strong>Rating Scale:</strong> Scores range from <strong>-5 (Entirely Negative)</strong> to <strong>+5
+                    (Entirely Positive)</strong>, where <strong>0</strong> represents a neutral balance.
+            </p>
 
             {{-- Tabs --}}
             <ul class="nav nav-tabs cstmTabPane  mb-3">
@@ -564,7 +564,8 @@
                                 <div class="num-badge">{{ $index + 1 }}</div>
                                 <div>
                                     <h6 class="fw-semibold fs-7">{{ $rec['category'] }}</h6>
-                                    <p class="mb-0  fs-8">{{ \Illuminate\Support\Str::limit($rec['main_recommendation'], 83) }}</p>
+                                    <p class="mb-0  fs-8">
+                                        {{ \Illuminate\Support\Str::limit($rec['main_recommendation'], 83) }}</p>
                                 </div>
                             </div>
                         </div>

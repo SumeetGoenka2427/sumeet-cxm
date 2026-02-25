@@ -73,11 +73,15 @@
     {{-- @include('demo.navbar') --}}
     <main>
         @yield('content')
-        @php
-            $questions = getNpsAnalysisData();
-        @endphp
-        @if (is_array($questions) || is_object($questions))
-            @include('demo.ai-analysis')
+
+        @if (Route::currentRouteName() === 'summary.dashboard')
+            @php
+                $questions = getNpsAnalysisData();
+            @endphp
+
+            @if (is_array($questions) || is_object($questions))
+                @include('demo.ai-analysis')
+            @endif
         @endif
     </main>
 
