@@ -275,12 +275,14 @@
         <script>
             function sendEmail() {
 
-                const email = document.getElementById('emailInput').value;
+                const input = document.getElementById('emailInput');
+                const email = input.value;
 
                 fetch('/send-email', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
+                            'Accept': 'application/json',
                             'X-CSRF-TOKEN': '{{ csrf_token() }}'
                         },
                         body: JSON.stringify({
@@ -288,19 +290,29 @@
                         })
                     })
                     .then(res => res.json())
-                    .then(data => alert(data.message))
+                    .then(data => {
+
+                        alert(data.message);
+
+                        if (data.success) {
+                            input.value = ''; // reset field
+                        }
+
+                    })
                     .catch(() => alert('Something went wrong'));
             }
         </script>
         <script>
             function sendSms() {
 
-                const phone = document.getElementById('phoneInput').value;
+                const input = document.getElementById('phoneInput');
+                const phone = input.value;
 
                 fetch('/send-sms-cx', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
+                            'Accept': 'application/json',
                             'X-CSRF-TOKEN': '{{ csrf_token() }}'
                         },
                         body: JSON.stringify({
@@ -308,7 +320,15 @@
                         })
                     })
                     .then(res => res.json())
-                    .then(data => alert(data.message))
+                    .then(data => {
+
+                        alert(data.message);
+
+                        if (data.success) {
+                            input.value = ''; // ← reset field
+                        }
+
+                    })
                     .catch(() => alert('Something went wrong'));
             }
         </script>
