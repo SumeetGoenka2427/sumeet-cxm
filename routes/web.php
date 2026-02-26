@@ -16,9 +16,11 @@ use App\Http\Controllers\TicketController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\UserController;
 use App\Imports\NpsFeedbackImport;
+use App\Models\Employee;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\DB;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -76,7 +78,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('landing-page', [CreateSurveyController::class, 'landingPage'])->name('landing-page');
     Route::get('ai-analysis', [CreateSurveyController::class, 'aiAnalysis'])->name('ai-analysis');
     Route::get('cx-dashboard', [CreateSurveyController::class, 'cxDashboard'])->name('cx-dashboard');
-
+    Route::post('/send-email', [CreateSurveyController::class, 'sendEmail'])->name('cx-send-mail');
+    Route::post('/send-sms-cx', [CreateSurveyController::class, 'sendSms']);
     Route::get('survey-qr-code/{surveyId}', [CreateSurveyController::class, 'surveyQrCode'])->name('survey-qr-code');
 
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
@@ -171,21 +174,61 @@ Route::get('/voc/analyze-category', [AgentBehaviourVocController::class, 'apiFor
 
 Route::get('/warning-pdf/{employee}', function ($employee) {
 
-    $filePath = "attachment/warning_{$employee}.pdf";
+    $filePath = public_path("attachment/warning_{$employee}.pdf");
 
-    if (!Storage::disk('local')->exists($filePath)) {
+    if (!file_exists($filePath)) {
         abort(404);
     }
 
     return response()->file(
-        storage_path('app/' . $filePath),
+        $filePath,
         [
-            'Content-Type' => 'application/pdf',
+            'Content-Type'        => 'application/pdf',
             'Content-Disposition' => 'inline; filename="warning_' . $employee . '.pdf"',
         ]
     );
 });
 
+Route::get('/warning/{employee}', function ($employee) {
+
+    // Internal employee id
+    $emp_id = Employee::where('emp_id', $employee)->value('id');
+
+    if (!$emp_id) {
+        abort(404, 'Employee not found');
+    }
+
+    // WARNING record
+    $record = DB::table('emp_voc_behaviour_tracker')
+        ->where('emp_id', $emp_id)
+        ->where('action_level', 'WARNING')
+        ->latest('updated_at')
+        ->first();
+
+    if (!$record) {
+        abort(404, 'No WARNING record found');
+    }
+
+    // VOCs from voc_alerts
+    $vocs = DB::table('voc_alerts')
+        ->where('emp_id', $emp_id) // voc_alerts.emp_id is VARCHAR
+        ->whereMonth('created_at', now()->month)
+        ->whereYear('created_at', now()->year)
+        ->select(
+            'touchpoint',
+            'response_date',
+            'nps_score',
+            'customer_verbatim',
+            'category',
+            'sentiment',
+            'priority_level',
+            'is_critical'
+        )
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+    return view('warning.show', compact('employee', 'record', 'vocs'));
+});
 
 Route::get('/import-nps', function () {
     Excel::import(new NpsFeedbackImport, storage_path('app/nps_data.xlsx'));
@@ -194,6 +237,7 @@ Route::get('/import-nps', function () {
 
 
 Route::get('/cx-survey', [CxFestController::class, 'cxSurvey'])->name('cx-survey');
+Route::post('/send-sms', [SurveyController::class, 'sendSms']);
 Route::post('/survey/start', [CxFestController::class, 'storeUser'])->name('survey.start.store');
 Route::get('/survey/skip', [CxFestController::class, 'skip'])->name('survey.skip');
 Route::get('/survey/q1/{id}', [CxFestController::class, 'q1'])->name('survey.q1');

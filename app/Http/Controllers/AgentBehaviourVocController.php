@@ -287,13 +287,14 @@ class AgentBehaviourVocController extends Controller
                         'level' => $config['level'],
                     ]);
 
-                    $pdfPath = "attachment/{$config['level']}_{$employeeCode}.pdf";
+                    $pdfPath = "attachment/{$config['level']}_{$employeeCode}_" . now()->format('Ymd_His') . ".pdf";
 
                     Log::info('sendActionMail: PDF generated, saving to storage', [
                         'pdfPath' => $pdfPath
                     ]);
 
-                    Storage::disk('local')->put($pdfPath, $pdf->output());
+                    // Storage::disk('local')->put($pdfPath, $pdf->output());
+                    Storage::disk('public')->put($pdfPath, $pdf->output());
 
                     Log::info('sendActionMail: PDF saved successfully', [
                         'pdfPath' => $pdfPath,
