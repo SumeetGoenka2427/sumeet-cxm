@@ -120,12 +120,18 @@
                                                         wire:change="updateColorMode" class="d-none">
                                                     <label for="gradientMode" class="ms-1">Gradient</label>
                                                 </div>
+                                                <div>
+                                                    <input type="radio" id="imageBgMode" name="color_mode"
+                                                        value="bgImage" wire:model="color_mode"
+                                                        wire:change="updateColorMode" class="d-none">
+                                                    <label for="imageBgMode" class="ms-1">Background Image</label>
+                                                </div>
                                             </div>
                                         </div>
 
                                         {{-- 🧱 SOLID MODE --}}
                                         @if ($color_mode === 'solid')
-                                            <div class="row g-3 colorOption">
+                                            <div class="row g-3 colorOption mb-3">
                                                 @foreach ([
         'header_color' => 'Header Background',
         'footer_color' => 'Footer Background',
@@ -146,7 +152,7 @@
                                         @endif
 
                                         {{-- ✍️ TEXT COLORS (always visible) --}}
-                                        <div class="row g-3 colorOption mt-3 mb-3">
+                                        <div class="row g-3 colorOption  mb-3">
                                             @foreach ([
         'header_text_color' => 'Header Text',
         'footer_text_color' => 'Footer Text',
@@ -166,7 +172,7 @@
 
                                         {{-- 🌈 GRADIENT MODE --}}
                                         @if ($color_mode === 'gradient')
-                                            <div class="gradient-picker colorOption">
+                                            <div class="gradient-picker colorOption mb-3">
                                                 <div class="row g-3">
                                                     <div class="col-md-4">
                                                         <label class="form-label small">Start Color</label>
@@ -239,6 +245,8 @@
                                                 </div>
                                             </div>
                                         @endif
+                                            <label class="form-label d-block mb-1">Background Image</label>
+                                        <input type="file"  class="form-control mb-3">
                                     </div>
 
                                 </div>
@@ -306,7 +314,7 @@
 
                             {{-- RIGHT COLUMN: PREVIEW --}}
                             <div class="col-lg-5 mb-3 px-md-2">
-                                <div class="surveyPreview position-sticky" style="top: 69px;">
+                                <div class="surveyPreview position-sticky surveyPreviewRight" style="top: 69px;">
                                     <livewire:survey.survey-preview :surveyId="$surveyId" :onlyMobile="true" />
                                 </div>
                             </div>

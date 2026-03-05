@@ -1601,7 +1601,7 @@ input:checked+label.toggleSwitch:after {
     padding-left: 25px;
     font-weight: 600;
     cursor: pointer;
-    padding-top: 3px;
+    /* padding-top: 3px; */
 }
 
 .customRadioGroup label:before {
@@ -3052,7 +3052,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     background: #0e0e0e;
 }
 
-
+/* 
 .iframe-mobile:before {
     content: "";
     position: absolute;
@@ -3077,7 +3077,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     margin: auto;
     background: #3d3d3d;
     border-radius: 100px;
-}
+} */
 
 .iframeInnerMain {
     border-radius: 34px;
@@ -3110,7 +3110,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 }
 
 .iframeInnerMain {
-    padding: 30px 15px 10px;
+    padding: 30px 12px 10px;
 }
 
 .iframe-mobile .pt-md-5 {
@@ -3174,7 +3174,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .iframe-mobile .button-rating button {
     padding: 5px 6px !important;
     font-size: 10px !important;
-    min-width: 24px;
+    min-width: 23px;
     text-align: center;
 }
 
@@ -5516,4 +5516,12 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     .tableDivBox thead tr th{
         white-space: nowrap;
     }
+}
+
+.surveyPreviewRight .iframe-simulator{
+    transform: scale(0.7);
+    transform-origin: top center;
+}
+.surveyPreviewRight .dimensions-info{
+    display: none !important;
 }
