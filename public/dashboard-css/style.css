@@ -2544,7 +2544,7 @@ img.topImg {
     position: relative;
     cursor: pointer;
     padding-left: 25px;
-    color: #000 !important;
+    /* color: #000 !important; */
     margin: 0;
     line-height: 22px;
     font-weight: 400;
@@ -2984,7 +2984,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .mcqQuestionPreview .cstmCheckbox label {
     font-size: 13px;
     font-weight: 500;
-    color: #555 !important;
+    /* color: #555 !important; */
 }
 
 .radioPreview .customRadioGroup {
@@ -2997,7 +2997,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .radioPreview .customRadioGroup label {
     font-size: 13px;
     font-weight: 500;
-    color: #555 !important;
+    /* color: #555 !important; */
 }
 
 .freeTextPreview {
@@ -3082,6 +3082,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .iframeInnerMain {
     border-radius: 34px;
     background: #fff;
+    overflow: hidden;
 }
 
 /* .iframe-mobile:after{
@@ -3109,9 +3110,9 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     background-color: darkgrey;
 }
 
-.iframeInnerMain {
+/* .iframeInnerMain {
     padding: 30px 12px 10px;
-}
+} */
 
 .iframe-mobile .pt-md-5 {
     padding-top: 20px !important;
@@ -3162,7 +3163,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 }
 
 .iframe-mobile .topRating {
-    gap: 2px !important;
+    gap: 1px !important;
 }
 
 .iframe-mobile .button-rating {

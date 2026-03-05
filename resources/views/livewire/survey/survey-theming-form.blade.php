@@ -279,7 +279,7 @@
                                 </div>
 
                                 {{-- BRANDING --}}
-                                <div class="cardBox">
+                                <div class="cardBox mb-3">
                                     <h5 class="fs-6 mb-3">Branding</h5>
 
                                     <div class="mb-3">
@@ -315,6 +315,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
                                     <div class="cardBox mb-3">
                                         <h5 class="fs-6 mb-3">Background Image</h5>
@@ -350,7 +351,6 @@
                                             </div>
                                         @endif
                                     </div>
-                                </div>
                             </div>
 
                             {{-- RIGHT COLUMN: PREVIEW --}}
