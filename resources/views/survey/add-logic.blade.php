@@ -2,4 +2,4 @@
 
 @section('content')
     <livewire:survey.add-logic :surveyId="$surveyId" />
-@endsectiona
+@endsection

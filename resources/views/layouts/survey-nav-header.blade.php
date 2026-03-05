@@ -148,7 +148,7 @@
                             </li>
                             <li class="nav-item">
                                 <button class="nav-link" data-bs-toggle="tab" data-bs-target="#messageTabs"
-                                    type="button">Message</button>
+                                    type="button">SMS</button>
                             </li>
                         </ul>
                         <div class="tab-content">
