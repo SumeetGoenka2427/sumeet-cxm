@@ -12,6 +12,7 @@ use App\Http\Controllers\DeliverySurveyController;
 use App\Http\Controllers\DemoSurveyController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Survey\CreateSurveyController;
+use App\Http\Controllers\Survey\TriggerSurveyController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\UserController;
@@ -82,6 +83,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/send-email', [CreateSurveyController::class, 'sendEmail'])->name('cx-send-mail');
     Route::post('/send-sms-cx', [CreateSurveyController::class, 'sendSms']);
     Route::get('survey-qr-code/{surveyId}', [CreateSurveyController::class, 'surveyQrCode'])->name('survey-qr-code');
+
+    Route::get('trigger-survey', [TriggerSurveyController::class, 'triggerSurvey'])->name('trigger-survey');
 
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
     Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');

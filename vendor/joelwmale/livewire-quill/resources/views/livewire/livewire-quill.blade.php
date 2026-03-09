@@ -6,14 +6,17 @@
         wire:key="quill-{{ $quillId }}"
     ></div>
 
+    @assets
     <link
         href="/vendor/livewire-quill/quill.snow.min.css"
         rel="stylesheet"
     >
     <script src="/vendor/livewire-quill/quill.js"></script>
+    @endassets
 
+    @script
     <script>
-        var quillContainer = null;
+        let quillContainer = null;
 
         function initQuill(id, data, placeholder, toolbar) {
             var content = null;
@@ -116,7 +119,7 @@
                 // set a timeout to see if the user is still typing
                 quillContainer = setTimeout(function() {
                     // set the content to the model
-                    @this.dispatch('contentChanged', {
+                    Livewire.dispatch('contentChanged', {
                         editorId: content.container.id,
                         content: content.root.innerHTML
                     })
@@ -137,4 +140,5 @@
             }
         });
     </script>
+    @endscript
 </div>
