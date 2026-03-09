@@ -329,8 +329,8 @@ class ComposerStaticInitbb486845fc4db6adbc7c2f80de1adb13
         'phpDocumentor\\Reflection\\' => 
         array (
             0 => __DIR__ . '/..' . '/phpdocumentor/reflection-common/src',
-            1 => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src',
-            2 => __DIR__ . '/..' . '/phpdocumentor/reflection-docblock/src',
+            1 => __DIR__ . '/..' . '/phpdocumentor/reflection-docblock/src',
+            2 => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src',
         ),
         'ZipStream\\' => 
         array (
@@ -920,6 +920,7 @@ class ComposerStaticInitbb486845fc4db6adbc7c2f80de1adb13
         'App\\Livewire\\Survey\\SurveyThemingForm' => __DIR__ . '/../..' . '/app/Livewire/Survey/SurveyThemingForm.php',
         'App\\Livewire\\Survey\\SurveyType' => __DIR__ . '/../..' . '/app/Livewire/Survey/SurveyType.php',
         'App\\Livewire\\Survey\\TemplateBrowser' => __DIR__ . '/../..' . '/app/Livewire/Survey/TemplateBrowser.php',
+        'App\\Livewire\\Survey\\TriggerSurvey' => __DIR__ . '/../..' . '/app/Livewire/Survey/TriggerSurvey.php',
         'App\\Livewire\\TeamDetails' => __DIR__ . '/../..' . '/app/Livewire/TeamDetails.php',
         'App\\Livewire\\TeamSupport' => __DIR__ . '/../..' . '/app/Livewire/TeamSupport.php',
         'App\\Livewire\\TestLivewire' => __DIR__ . '/../..' . '/app/Livewire/TestLivewire.php',

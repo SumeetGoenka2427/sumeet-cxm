@@ -866,12 +866,12 @@ fieldset.btn-primary:disabled {
     justify-content: center;
     box-shadow: 0px 0px 6px #00000029;
     border: 0;
-    color: #0092df;
+    color: #004182;
     font-size: 14px;
 }
 
 .pagination .active .page-link {
-    background: #0092df;
+    background: #004182;
     color: #fff;
 }
 
@@ -5514,15 +5514,81 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     .cstmTabPane .nav-link.active:before {
         display: none;
     }
-    .tableDivBox thead tr th{
+
+    .tableDivBox thead tr th {
         white-space: nowrap;
     }
 }
 
-.surveyPreviewRight .iframe-simulator{
+.surveyPreviewRight .iframe-simulator {
     transform: scale(0.7);
     transform-origin: top center;
 }
-.surveyPreviewRight .dimensions-info{
+
+.surveyPreviewRight .dimensions-info {
     display: none !important;
+}
+
+
+.channelIcon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+.cardIcon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.icon-purple {
+    background: #eef0ff;
+    color: #5b6bff;
+}
+
+.icon-green {
+    background: #e9f9ef;
+    color: #22a06b;
+}
+
+.cardIcon.icon-orange {
+    background: #fff4e5;
+    color: #f59e0b;
+}
+
+.icon-gray {
+    background: #f1f3f6;
+    color: #7b8794;
+}
+
+.growth-badge {
+    font-size: 12px;
+    padding: 3px 10px;
+    background: #eaf8f1;
+    color: #22a06b;
+    border-radius: 20px;
+}
+
+
+.sparkline {
+    margin-top: 5px;
+}
+
+.small-badge {
+    font-size: 12px;
+    background: #eef1f5;
+    padding: 3px 10px;
+    border-radius: 20px;
+    color: #6b7280;
 }

@@ -11,6 +11,6 @@ class TriggerSurveyController extends Controller
     public function triggerSurvey()
     {
 
-        return view();
+        return view('survey.trigger-survey');
     }
 }

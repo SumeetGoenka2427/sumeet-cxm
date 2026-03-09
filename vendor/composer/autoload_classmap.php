@@ -85,6 +85,7 @@ return array(
     'App\\Livewire\\Survey\\SurveyThemingForm' => $baseDir . '/app/Livewire/Survey/SurveyThemingForm.php',
     'App\\Livewire\\Survey\\SurveyType' => $baseDir . '/app/Livewire/Survey/SurveyType.php',
     'App\\Livewire\\Survey\\TemplateBrowser' => $baseDir . '/app/Livewire/Survey/TemplateBrowser.php',
+    'App\\Livewire\\Survey\\TriggerSurvey' => $baseDir . '/app/Livewire/Survey/TriggerSurvey.php',
     'App\\Livewire\\TeamDetails' => $baseDir . '/app/Livewire/TeamDetails.php',
     'App\\Livewire\\TeamSupport' => $baseDir . '/app/Livewire/TeamSupport.php',
     'App\\Livewire\\TestLivewire' => $baseDir . '/app/Livewire/TestLivewire.php',
