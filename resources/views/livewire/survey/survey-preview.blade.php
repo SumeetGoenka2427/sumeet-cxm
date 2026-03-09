@@ -91,7 +91,7 @@
                                 ? 'transparent'
                                 : $theme['body_color'] ?? '#ffffff' }};
                                         color: {{ $theme['body_text_color'] ?? '#000000' }};
-                                        background:url('{{ Storage::url($theme['bg_image']) }}');
+                                        background:url('{{ Storage::url($theme['bg_image'] ?? null) }}');
                                         background-size:cover;
                                         background-position:center center;
                                         background-repeat:no-repeat;

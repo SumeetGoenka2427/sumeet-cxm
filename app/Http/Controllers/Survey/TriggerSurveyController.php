@@ -12,5 +12,13 @@ class TriggerSurveyController extends Controller
     {
 
         return view('survey.trigger-survey');
+<<<<<<< HEAD
+=======
+    }
+    public function smsChannel()
+    {
+
+        return view('survey.sms-channel');
+>>>>>>> 61f00d9ae09381482c925f2e8d9ee44d06f8ccda
     }
 }
