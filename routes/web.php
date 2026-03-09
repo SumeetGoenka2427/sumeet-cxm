@@ -85,6 +85,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('survey-qr-code/{surveyId}', [CreateSurveyController::class, 'surveyQrCode'])->name('survey-qr-code');
 
     Route::get('trigger-survey', [TriggerSurveyController::class, 'triggerSurvey'])->name('trigger-survey');
+    Route::get('sms-channel', [TriggerSurveyController::class, 'smsChannel'])->name('sms-channel');
 
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
     Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');
