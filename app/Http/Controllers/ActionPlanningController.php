@@ -31,4 +31,20 @@ class ActionPlanningController extends Controller
     {
         return view('client.team-support');
     }
+    public function teamDetails($id = null)
+    {
+        $decodedId = base64_decode($id);
+        return view('client.team-details', [
+            'teamId' => $decodedId
+        ]);
+    }
+    public function escalationMatrix($teamId = null, $id = null)
+    {
+        $decodedTeamId = base64_decode($teamId);
+        $decodedId = base64_decode($id);
+        return view('client.escalation-matrix', [
+            'teamId' => $decodedTeamId,
+            'escId' => $decodedId,
+        ]);
+    }
 }

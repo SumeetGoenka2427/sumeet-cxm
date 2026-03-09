@@ -16,6 +16,7 @@ use App\Http\Controllers\TicketController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\UserController;
 use App\Imports\NpsFeedbackImport;
+use App\Livewire\EscalationMatrixForm;
 use App\Models\Employee;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -87,7 +88,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('ticket-overview/{id}', [ActionPlanningController::class, 'ticketOverview'])->name('ticket-overview');
     Route::get('alert-template', [ActionPlanningController::class, 'alertTemplate'])->name('alert-template');
     Route::get('action-planning', [ActionPlanningController::class, 'actionPlanning'])->name('action-planning');
-    Route::get('team-support', [ActionPlanningController::class, 'teamSupport'])->name('team-support');
+    Route::get('support-team', [ActionPlanningController::class, 'teamSupport'])->name('team-support');
+    Route::get('/team-details/{id?}', [ActionPlanningController::class, 'teamDetails'])->name('team-details');
+    Route::get('/escalation-matrix/{teamId?}/{id?}', [ActionPlanningController::class, 'escalationMatrix'])
+        ->name('escalation-matrix');
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
     Route::get('geographical-drilldown', [DemoController::class, 'index']);

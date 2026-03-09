@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [2026-03-05 08:44:51] local.ERROR: Uncaught ReferenceError: Highcharts is not defined http://127.0.0.1:8000/dashboard-summary 1441 5 ReferenceError Highcharts is not defined ReferenceError: Highcharts is not defined
     at http://127.0.0.1:8000/dashboard-summary:1441:5 {"url":"http://127.0.0.1:8000/dashboard-summary","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","timestamp":"2026-03-05T08:44:51.455Z"} 
 [2026-03-05 08:44:51] local.ERROR: Uncaught ReferenceError: Highcharts is not defined http://127.0.0.1:8000/dashboard-summary 1441 5 ReferenceError Highcharts is not defined ReferenceError: Highcharts is not defined
@@ -174,3 +175,5 @@
     at HTMLDocument.<anonymous> (http://127.0.0.1:8000/dashboard-summary:1745:9) {"url":"http://127.0.0.1:8000/dashboard-summary","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","timestamp":"2026-03-09T07:57:43.577Z"} 
 [2026-03-09 07:57:46] local.ERROR: Uncaught ReferenceError: Highcharts is not defined http://127.0.0.1:8000/dashboard-summary 1745 9 ReferenceError Highcharts is not defined ReferenceError: Highcharts is not defined
     at HTMLDocument.<anonymous> (http://127.0.0.1:8000/dashboard-summary:1745:9) {"url":"http://127.0.0.1:8000/dashboard-summary","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","timestamp":"2026-03-09T07:57:43.578Z"} 
+=======
+>>>>>>> 4c77ebdac35dd6b8347571dc279879960c4bf9de
