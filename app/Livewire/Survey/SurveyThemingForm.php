@@ -26,13 +26,17 @@ class SurveyThemingForm extends Component
     public $expired_screen;
     public $header_color = '#000000';
     public $footer_color = '#000000';
+    public $body_color = '#ffffff';
     public $header_text_color = '#000000';
+    public $body_text_color = '#000000';
     public $footer_text_color = '#000000';
     public $color_mode = 'solid';
     public $logo;
     public $existing_logo;
     public $survey_page = 'multi';
     public $gradient_opacity;
+    public $bg_image;
+    public $existing_bg_image;
 
     // Gradient
     public $gradient_start = '#2a7b9b';
@@ -42,7 +46,152 @@ class SurveyThemingForm extends Component
 
     public $livePreview = false;
 
-    public $themes = ['Classic' => ['font_family' => 'Times New Roman', 'font_size' => 16, 'header_color' => '#003366', 'footer_color' => '#003366', 'header_text_color' => '#FFFFFF', 'footer_text_color' => '#FFFFFF',], 'Modern' => ['font_family' => 'Montserrat', 'font_size' => 18, 'header_color' => '#1A1A1A', 'footer_color' => '#333333', 'header_text_color' => '#FFFFFF', 'footer_text_color' => '#CCCCCC',], 'Elegant' => ['font_family' => 'Georgia', 'font_size' => 18, 'header_color' => '#4B0082', 'footer_color' => '#2E0854', 'header_text_color' => '#FFFFFF', 'footer_text_color' => '#FFFFFF',], 'Minimal' => ['font_family' => 'Arial', 'font_size' => 14, 'header_color' => '#F8F9FA', 'footer_color' => '#F8F9FA', 'header_text_color' => '#212529', 'footer_text_color' => '#212529',], 'Vibrant' => ['font_family' => 'Verdana', 'font_size' => 16, 'header_color' => '#FF5733', 'footer_color' => '#FFC300', 'header_text_color' => '#FFFFFF', 'footer_text_color' => '#000000',], 'Dark' => ['font_family' => 'Roboto Mono', 'font_size' => 16, 'header_color' => '#121212', 'footer_color' => '#1F1F1F', 'header_text_color' => '#E0E0E0', 'footer_text_color' => '#B3B3B3',], 'Light' => ['font_family' => 'Open Sans', 'font_size' => 15, 'header_color' => '#FFFFFF', 'footer_color' => '#F1F1F1', 'header_text_color' => '#333333', 'footer_text_color' => '#555555',], 'Corporate' => ['font_family' => 'Helvetica Neue', 'font_size' => 16, 'header_color' => '#005B96', 'footer_color' => '#03396C', 'header_text_color' => '#FFFFFF', 'footer_text_color' => '#DDEEFF',], 'Playful' => ['font_family' => 'Comic Sans MS', 'font_size' => 17, 'header_color' => '#FFB6C1', 'footer_color' => '#87CEFA', 'header_text_color' => '#000000', 'footer_text_color' => '#333333',], 'Romantic' => ['font_family' => 'Dancing Script', 'font_size' => 18, 'header_color' => '#E75480', 'footer_color' => '#FFC0CB', 'header_text_color' => '#FFFFFF', 'footer_text_color' => '#7A003C',],];
+    public $themes = [
+
+        'Banking Midnight' => [
+            'font_family' => 'Inter, system-ui',
+            'font_size' => 16,
+            'header_color' => '#0B132B',
+            'body_color' => '#E6EEF8',
+            'footer_color' => '#1C2541',
+            'header_text_color' => '#FFFFFF',
+            'body_text_color' => '#1C2541',
+            'footer_text_color' => '#A9BCD0',
+            'bg_image' => 'survey-backgrounds/banking-dark.jpg',
+        ],
+
+        'Fintech Neo' => [
+            'font_family' => 'Plus Jakarta Sans, sans-serif',
+            'font_size' => 16,
+            'header_color' => '#b5acdb',
+            'body_color' => '#ECFEFF',
+            'footer_color' => '#134E4A',
+            'header_text_color' => '#FFFFFF',
+            'body_text_color' => '#ffffff',
+            'footer_text_color' => '#99F6E4',
+            'bg_image' => 'survey-backgrounds/fintech.jpg',
+        ],
+
+        'Hospital Serene' => [
+            'font_family' => 'Outfit, sans-serif',
+            'font_size' => 16,
+            'header_color' => '#8fd6e8',
+            'body_color' => '#F8FAFC',
+            'footer_color' => '#0369A1',
+            'header_text_color' => '#075985',
+            'body_text_color' => '#ffffff',
+            'footer_text_color' => '#BAE6FD',
+            'bg_image' => 'survey-backgrounds/medical.jpg',
+        ],
+
+        'Corporate Slate' => [
+            'font_family' => 'Manrope, sans-serif',
+            'font_size' => 16,
+            'header_color' => '#1F2937',
+            'body_color' => '#F9FAFB',
+            'footer_color' => '#111827',
+            'header_text_color' => '#F9FAFB',
+            'body_text_color' => '#374151',
+            'footer_text_color' => '#9CA3AF',
+            'bg_image' => 'survey-backgrounds/corporate.jpg',
+        ],
+
+        'Startup Electric' => [
+            'font_family' => 'Urbanist, sans-serif',
+            'font_size' => 17,
+            'header_color' => '#7C3AED',
+            'body_color' => '#F5F3FF',
+            'footer_color' => '#4C1D95',
+            'header_text_color' => '#FFFFFF',
+            'body_text_color' => '#312E81',
+            'footer_text_color' => '#DDD6FE',
+            'bg_image' => 'survey-backgrounds/abstract-dynamic.jpg',
+        ],
+
+        'Consulting Minimal' => [
+            'font_family' => 'Playfair Display, serif',
+            'font_size' => 18,
+            'header_color' => '#2C2C2C',
+            'body_color' => '#FFFFFF',
+            'footer_color' => '#1A1A1A',
+            'header_text_color' => '#FAFAFA',
+            'body_text_color' => '#333333',
+            'footer_text_color' => '#A3A3A3',
+            'bg_image' => 'survey-backgrounds/office-minimal.jpg',
+        ],
+
+        'Eco Growth' => [
+            'font_family' => 'Sora, sans-serif',
+            'font_size' => 16,
+            'header_color' => '#14532D',
+            'body_color' => '#F0FDF4',
+            'footer_color' => '#052E16',
+            'header_text_color' => '#DCFCE7',
+            'body_text_color' => '#064E3B',
+            'footer_text_color' => '#86EFAC',
+            'bg_image' => 'survey-backgrounds/nature-abstract.jpg',
+        ],
+
+        'Venture Dark' => [
+            'font_family' => 'Satoshi, sans-serif',
+            'font_size' => 16,
+            'header_color' => '#18181B',
+            'body_color' => '#27272A',
+            'footer_color' => '#09090B',
+            'header_text_color' => '#F4F4F5',
+            'body_text_color' => '#E4E4E7',
+            'footer_text_color' => '#A1A1AA',
+            'bg_image' => 'survey-backgrounds/dark-gradient.jpg',
+        ],
+
+        'Health Tech Soft' => [
+            'font_family' => 'DM Sans, sans-serif',
+            'font_size' => 16,
+            'header_color' => '#E0F2FE',
+            'body_color' => '#FFFFFF',
+            'footer_color' => '#0284C7',
+            'header_text_color' => '#075985',
+            'body_text_color' => '#334155',
+            'footer_text_color' => '#BAE6FD',
+            'bg_image' => 'survey-backgrounds/soft-medical.jpg',
+        ],
+
+        'Luxury Estate' => [
+            'font_family' => 'Cormorant Garamond, serif',
+            'font_size' => 18,
+            'header_color' => '#3F3F46',
+            'body_color' => '#FAF9F7',
+            'footer_color' => '#27272A',
+            'header_text_color' => '#F5F5F4',
+            'body_text_color' => '#292524',
+            'footer_text_color' => '#D6D3D1',
+            'bg_image' => 'survey-backgrounds/luxury-interior.jpg',
+        ],
+
+        'Cyber Security' => [
+            'font_family' => 'JetBrains Mono, monospace',
+            'font_size' => 15,
+            'header_color' => '#020617',
+            'body_color' => '#020617',
+            'footer_color' => '#020617',
+            'header_text_color' => '#22C55E',
+            'body_text_color' => '#4ADE80',
+            'footer_text_color' => '#16A34A',
+            'bg_image' => 'survey-backgrounds/matrix-grid.jpg',
+        ],
+
+        'Creative Studio' => [
+            'font_family' => 'Clash Display, sans-serif',
+            'font_size' => 17,
+            'header_color' => '#F97316',
+            'body_color' => '#FFF7ED',
+            'footer_color' => '#7C2D12',
+            'header_text_color' => '#FFFFFF',
+            'body_text_color' => '#7C2D12',
+            'footer_text_color' => '#FED7AA',
+            'bg_image' => 'survey-backgrounds/abstract-art.jpg',
+        ],
+    ];
 
     public function mount($surveyId)
     {
@@ -54,6 +203,7 @@ class SurveyThemingForm extends Component
         if ($settings = SurveyThemingSetting::where('survey_id',  $this->surveyId)->first()) {
             $this->fill(collect($settings->toArray())->except('logo')->toArray());
             $this->existing_logo = $settings->logo;
+            // $this->existing_bg_image = $setting->bg_image ?? null;
         }
     }
 
@@ -83,11 +233,13 @@ class SurveyThemingForm extends Component
         }
         if (!$theme || !isset($this->themes[$theme])) return;
 
+        if (isset($this->themes[$theme])) {
+            $this->existing_bg_image = $this->themes[$theme]['bg_image'];
+        }
         $this->fill($this->themes[$theme]);
         $this->livePreview = true;
         $this->save();
         $this->themeData();
-        // dd($this->font_family, $this->font_size);
     }
 
     public function contentChanged($editorId, $content)
@@ -128,8 +280,10 @@ class SurveyThemingForm extends Component
             'header_text' => 'nullable|string',
             'footer_text' => 'nullable|string',
             'header_color' => 'nullable|string|max:20',
+            'body_color' => 'nullable|string|max:20',
             'footer_color' => 'nullable|string|max:20',
             'header_text_color' => 'nullable|string|max:20',
+            'body_text_color' => 'nullable|string|max:20',
             'footer_text_color' => 'nullable|string|max:20',
             'branding_text' => 'nullable|string',
             'already_attempted_screen' => 'nullable|string',
@@ -145,10 +299,20 @@ class SurveyThemingForm extends Component
             'gradient_angle' => 'nullable|integer|min:0|max:360',
             'gradient_opacity' => 'nullable',
             'survey_page' => 'nullable',
+            // 'bg_image' => 'nullable|image|max:2048',
         ]);
         // 🖼️ Handle file upload
         if ($this->logo instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile) {
             $validated['logo'] = $this->logo->store('logos', 'public');
+        }
+
+        // Background image upload
+        if ($this->bg_image instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile) {
+            $validated['bg_image'] = $this->bg_image->store('survey-backgrounds', 'public');
+        }
+
+        if ($this->existing_bg_image) {
+            $validated['bg_image'] = $this->bg_image;
         }
 
         // 🧾 Render Quill editor fields

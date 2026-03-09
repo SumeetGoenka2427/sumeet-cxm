@@ -12,7 +12,7 @@
 
                                 {{-- BASIC THEMING --}}
                                 <div class="cardBox mb-3">
-                                 <h5 class="fs-6 mb-3">Basic Theming</h5>
+                                    <h5 class="fs-6 mb-3">Basic Theming</h5>
 
                                     {{-- Theme Selector --}}
                                     <div class="mb-4">
@@ -120,25 +120,36 @@
                                                         wire:change="updateColorMode" class="d-none">
                                                     <label for="gradientMode" class="ms-1">Gradient</label>
                                                 </div>
+                                                <div>
+                                                    <input type="radio" id="imageBgMode" name="color_mode"
+                                                        value="bgImage" wire:model="color_mode"
+                                                        wire:change="updateColorMode" class="d-none">
+                                                    <label for="imageBgMode" class="ms-1">Background Image</label>
+                                                </div>
                                             </div>
                                         </div>
 
                                         {{-- 🧱 SOLID MODE --}}
                                         @if ($color_mode === 'solid')
-                                            <div class="row g-3 colorOption">
+                                            <div class="row g-3 colorOption mb-3">
                                                 @foreach ([
-        'header_color' => 'Header Background',
-        'footer_color' => 'Footer Background',
-    ] as $field => $label)
+                                                        'header_color' => 'Header Background',
+                                                        'body_color' => 'Body Background',
+                                                        'footer_color' => 'Footer Background',
+                                                    ] as $field => $label)
                                                     <div class="col-md-6">
-                                                        <label class="form-label d-block mb-1">{{ $label }}
-                                                            Color</label>
+                                                        <label class="form-label d-block mb-1">
+                                                            {{ $label }} Color
+                                                        </label>
+
                                                         <div class="input-group align-items-center">
                                                             <input type="color" wire:model.lazy="{{ $field }}"
                                                                 class="form-control form-control-color"
                                                                 title="Select {{ $label }} Color">
-                                                            <span
-                                                                class="input-group-text small px-2">{{ $$field }}</span>
+
+                                                            <span class="input-group-text small px-2">
+                                                                {{ $$field }}
+                                                            </span>
                                                         </div>
                                                     </div>
                                                 @endforeach
@@ -146,11 +157,12 @@
                                         @endif
 
                                         {{-- ✍️ TEXT COLORS (always visible) --}}
-                                        <div class="row g-3 colorOption mt-3 mb-3">
+                                        <div class="row g-3 colorOption  mb-3">
                                             @foreach ([
-        'header_text_color' => 'Header Text',
-        'footer_text_color' => 'Footer Text',
-    ] as $field => $label)
+                                                    'header_text_color' => 'Header Text',
+                                                    'body_text_color' => 'Body Text',
+                                                    'footer_text_color' => 'Footer Text',
+                                                ] as $field => $label)
                                                 <div class="col-md-6">
                                                     <label class="form-label d-block mb-1">{{ $label }}
                                                         Color</label>
@@ -166,7 +178,7 @@
 
                                         {{-- 🌈 GRADIENT MODE --}}
                                         @if ($color_mode === 'gradient')
-                                            <div class="gradient-picker colorOption">
+                                            <div class="gradient-picker colorOption mb-3">
                                                 <div class="row g-3">
                                                     <div class="col-md-4">
                                                         <label class="form-label small">Start Color</label>
@@ -239,6 +251,8 @@
                                                 </div>
                                             </div>
                                         @endif
+                                            <label class="form-label d-block mb-1">Background Image</label>
+                                        <input type="file"  class="form-control mb-3">
                                     </div>
 
                                 </div>
@@ -265,7 +279,7 @@
                                 </div>
 
                                 {{-- BRANDING --}}
-                                <div class="cardBox">
+                                <div class="cardBox mb-3">
                                     <h5 class="fs-6 mb-3">Branding</h5>
 
                                     <div class="mb-3">
@@ -302,11 +316,46 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                    <div class="cardBox mb-3">
+                                        <h5 class="fs-6 mb-3">Background Image</h5>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Upload Background Image</label>
+                                            <input type="file" wire:model="bg_image" class="form-control">
+
+                                            @error('bg_image')
+                                                <div class="text-danger small">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+
+                                        @if ($existing_bg_image)
+                                            <div class="mt-2">
+                                                <label class="form-label">Current Background</label>
+                                                <div>
+                                                    <img src="{{ Storage::url($existing_bg_image) }}"
+                                                        class="img-thumbnail" width="200">
+                                                </div>
+                                            </div>
+                                        @endif
+
+                                        {{-- Preview new upload --}}
+                                        @if ($bg_image)
+                                            <div class="mt-2">
+                                                <label class="form-label">Preview</label>
+                                                <div class="col-md-6">
+                                                    <div>Bg Image:</div>
+                                                    <img src="{{ Storage::url($bg_image) }}" width="100"
+                                                        class="img-thumbnail mt-2" alt="Logo">
+                                                </div>
+                                            </div>
+                                        @endif
+                                    </div>
                             </div>
 
                             {{-- RIGHT COLUMN: PREVIEW --}}
                             <div class="col-lg-5 mb-3 px-md-2">
-                                <div class="surveyPreview position-sticky" style="top: 69px;">
+                                <div class="surveyPreview position-sticky surveyPreviewRight" style="top: 69px;">
                                     <livewire:survey.survey-preview :surveyId="$surveyId" :onlyMobile="true" />
                                 </div>
                             </div>

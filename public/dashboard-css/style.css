@@ -1601,7 +1601,7 @@ input:checked+label.toggleSwitch:after {
     padding-left: 25px;
     font-weight: 600;
     cursor: pointer;
-    padding-top: 3px;
+    /* padding-top: 3px; */
 }
 
 .customRadioGroup label:before {
@@ -2544,7 +2544,7 @@ img.topImg {
     position: relative;
     cursor: pointer;
     padding-left: 25px;
-    color: #000 !important;
+    /* color: #000 !important; */
     margin: 0;
     line-height: 22px;
     font-weight: 400;
@@ -2984,7 +2984,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .mcqQuestionPreview .cstmCheckbox label {
     font-size: 13px;
     font-weight: 500;
-    color: #555 !important;
+    /* color: #555 !important; */
 }
 
 .radioPreview .customRadioGroup {
@@ -2997,7 +2997,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .radioPreview .customRadioGroup label {
     font-size: 13px;
     font-weight: 500;
-    color: #555 !important;
+    /* color: #555 !important; */
 }
 
 .freeTextPreview {
@@ -3052,7 +3052,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     background: #0e0e0e;
 }
 
-
+/* 
 .iframe-mobile:before {
     content: "";
     position: absolute;
@@ -3077,11 +3077,12 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     margin: auto;
     background: #3d3d3d;
     border-radius: 100px;
-}
+} */
 
 .iframeInnerMain {
     border-radius: 34px;
     background: #fff;
+    overflow: hidden;
 }
 
 /* .iframe-mobile:after{
@@ -3109,9 +3110,9 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     background-color: darkgrey;
 }
 
-.iframeInnerMain {
-    padding: 30px 15px 10px;
-}
+/* .iframeInnerMain {
+    padding: 30px 12px 10px;
+} */
 
 .iframe-mobile .pt-md-5 {
     padding-top: 20px !important;
@@ -3162,7 +3163,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 }
 
 .iframe-mobile .topRating {
-    gap: 2px !important;
+    gap: 1px !important;
 }
 
 .iframe-mobile .button-rating {
@@ -3174,7 +3175,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .iframe-mobile .button-rating button {
     padding: 5px 6px !important;
     font-size: 10px !important;
-    min-width: 24px;
+    min-width: 23px;
     text-align: center;
 }
 
@@ -5516,4 +5517,12 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     .tableDivBox thead tr th{
         white-space: nowrap;
     }
+}
+
+.surveyPreviewRight .iframe-simulator{
+    transform: scale(0.7);
+    transform-origin: top center;
+}
+.surveyPreviewRight .dimensions-info{
+    display: none !important;
 }

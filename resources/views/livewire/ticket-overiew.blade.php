@@ -33,7 +33,7 @@
                             @endif
                             @if ($vocTracker->action_level == 'WARNING')
                                 <a class="btn btn-outline-primary"
-                                    href="{{ url('/warning-pdf/' . $vocTracker->employees->emp_id) }}" target="_blank">
+                                    href="{{ url('/warning/' . $vocTracker->employees->emp_id) }}" target="_blank">
                                     View Warning PDF
                                 </a>
                             @endif

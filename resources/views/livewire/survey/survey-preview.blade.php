@@ -30,7 +30,7 @@
             </div>
         @endif
 
-        <div class="preview-container "
+        <div class="preview-container themeClass themeSelelcted-{{ $selectedThemeId }}"
             style="display: flex; justify-content: center; margin: 0 auto;font-family: '{{ $theme['font_family'] ?? 'Arial, sans-serif' }}';
            font-size: {{ $theme['font_size'] ?? 16 }}px;
            color: {{ $theme['header_text_color'] ?? '#000000' }};">
@@ -57,7 +57,7 @@
                                 opacity: {{ $theme['gradient_opacity'] ?? 1 }}; @endif">
                     {{-- Header --}}
                     @if (!empty($theme['header_text']) || !empty($theme['logo']))
-                        <div class="survey-header text-{{ $theme['logo_alignment'] ?? 'start' }}"
+                        <div class="survey-header text-{{ $theme['logo_alignment'] ?? 'start' }} "
                             style="
                             background-color: {{ !empty($theme['color_mode']) && $theme['color_mode'] === 'gradient'
                                 ? 'transparent'
@@ -68,7 +68,7 @@
                             @if (!empty($theme['logo']))
                                 <div class="">
                                     <img src="{{ Storage::url($theme['logo']) }}" alt="Logo"
-                                        style="max-height: 25px; margin-bottom: 4px;">
+                                        style="max-height: 25px;">
                                 </div>
                             @endif
                             @if (!empty($theme['header_text']))
@@ -80,13 +80,23 @@
                     @endif
 
                     {{-- Survey Content Area --}}
-                    <div class="survey-content-area"
+                    <div class="survey-content-area "
                         style="
                         width: 100%;
-                        height:100%;
-                        overflow-y: auto;
-                        box-sizing: border-box;
-                    ">
+                            height:100%;
+                            padding: 15px;
+                            overflow-y: auto;
+                            box-sizing: border-box;
+                            background-color: {{ !empty($theme['color_mode']) && $theme['color_mode'] === 'gradient'
+                                ? 'transparent'
+                                : $theme['body_color'] ?? '#ffffff' }};
+                                        color: {{ $theme['body_text_color'] ?? '#000000' }};
+                                        background:url('{{ Storage::url($theme['bg_image']) }}');
+                                        background-size:cover;
+                                        background-position:center center;
+                                        background-repeat:no-repeat;
+
+                        ">
 
                         @if (!$completed)
                             @php
@@ -110,7 +120,20 @@
                                 </p>
                             </div>
                         @endif
+
+                        {{-- BG Image at bottom --}}
+                        {{-- @if (!empty($theme['bg_image']))
+                            <div
+                                style="
+                                    width:100%;
+                                    height:120px;
+                                    margin-top:20px;
+                                    background:url('{{ Storage::url($theme['bg_image']) }}') center / cover no-repeat;
+                                ">
+                            </div>
+                        @endif --}}
                     </div>
+
                     {{-- Footer --}}
                     @if (!empty($theme['footer_text']) || !empty($theme['branding_text']))
                         <div class="survey-footer text-center justify-content-between w-100"

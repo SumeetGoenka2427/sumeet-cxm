@@ -19,6 +19,7 @@ class SurveyPreview extends Component
     public $selectedScore;
     public $currentQuestions;
     public $currentQuestionIndex = 0;
+    public $selectedThemeId = 1;
     public $completed = false;
     public $selectedTemplate = 'default';
     public string $selectedLanguage = 'en';

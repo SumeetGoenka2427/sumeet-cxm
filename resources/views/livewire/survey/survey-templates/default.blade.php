@@ -7,7 +7,7 @@
         <div wire:key="radio-question-{{ $currentQuestionIndex }}" class="radioPreview">
             <p class="mb-4 text-secondary text-center border-bottom pb-3" style="color: inherit !important;">
                 {{ $question['question_text'] }}</p>
-            <div class="bg-light p-3">
+            <div class="p-3">
                 <div class="d-flex flex-column gap-2 radio-toolbar customRadioGroup">
                     @foreach ($question['options'] as $option)
                         <div class="flex flex-column align-items-center cursor-pointer">
@@ -40,7 +40,7 @@
         <div wire:key="mcq-question-{{ $currentQuestionIndex }}" class="mcqQuestionPreview">
             <p class="mb-4 text-secondary text-center border-bottom pb-3" style="color: inherit !important;">
                 {{ $question['question_text'] }}</p>
-            <div class="bg-light p-3">
+            <div class="p-3">
                 <div class="flex flex-wrap gap-2 radio-toolbar text-center cstmCheckbox">
                     @foreach ($question['options'] as $optionIndex => $option)
                         <div class=" space-x-2 cursor-pointer">
@@ -78,7 +78,7 @@
         <div wire:key="rating-question-{{ $currentQuestionIndex }}">
             <p class="mb-4 text-secondary text-center border-bottom pb-3" style="color: inherit !important;">
                 {{ $question['question_text'] }}</p>
-            <div class="bg-light p-3 mt-4 text-center">
+            <div class="p-3 mt-4 text-center">
 
                 @php
                     $scale = (int) ($question['scale'] ?? 5);
@@ -220,7 +220,7 @@
     @elseif ($question['type'] === 'rating')
         <p class="mb-4 text-secondary text-center border-bottom pb-3" style="color: inherit !important;">
             {{ $question['question_text'] }}</p>
-        <div class="bg-light p-3 mt-4 text-center">
+        <div class="p-3 mt-4 text-center">
 
             {{-- 🔘 Buttons --}}
             @if ($question['design'] === 'buttons')
@@ -269,7 +269,7 @@
     @elseif ($question['type'] === 'nps')
         <p class="mb-4 text-secondary text-center border-bottom pb-3" style="color: inherit !important;">
             {{ $question['question_text'] }}</p>
-        <div class="bg-light p-3 mt-4 text-center">
+        <div class="p-3 mt-4 text-center">
 
             @php
                 $scores = $question['design'] == 1 ? range(10, 0) : range(0, 10);
@@ -413,7 +413,7 @@
     @elseif ($question['type'] === 'datetime')
         <p class="mb-4 text-secondary text-center border-bottom pb-3" style="color: inherit !important;">
             {{ $question['question_text'] }}</p>
-        <div class="bg-light p-3 dateTimePreview">
+        <div class="p-3 dateTimePreview">
             <div class=" mx-auto text-center" style="max-width: 300px;">
                 <input type="datetime-local" class="form-control mt-2 mx-auto"
                     wire:model="currentQuestions.{{ $currentQuestionIndex }}.datetime">
@@ -429,7 +429,7 @@
     @elseif ($question['type'] === 'text')
         <p class="mb-4 text-secondary text-center border-bottom pb-3" style="color: inherit !important;">
             {{ $question['question_text'] }}</p>
-        <div class="bg-light p-3 ">
+        <div class="p-3 ">
             <div class="freeTextPreview">
                 <textarea class="textMain form-control" wire:model.defer="currentQuestions.{{ $currentQuestionIndex }}.answer"
                     placeholder="{{ __('Enter Text Here ..........') }}" style="height: 80px"></textarea>
@@ -448,7 +448,7 @@
     @elseif ($question['type'] === 'file')
         <p class="mb-4 text-secondary text-center border-bottom pb-3" style="color: inherit !important;">
             {{ $question['question_text'] }}</p>
-        <div class="bg-light p-3 filePreview">
+        <div class="p-3 filePreview">
             <div class="mx-auto text-center optionImageUpload">
                 <input type="file" class="form-control mt-2 mx-auto d-none"
                     id="uploadFile{{ $currentQuestionIndex }}" style="max-width: 250px;"
@@ -473,8 +473,8 @@
     @elseif ($question['type'] === 'matrix')
         <p class="mb-4 text-secondary text-center border-bottom pb-3" style="color: inherit !important;">
             {{ $question['question_text'] }}</p>
-        <div class="bg-light p-3">
-            <div class="mx-auto text-center bg-light" style="max-width:700px;">
+        <div class="p-3">
+            <div class="mx-auto text-center  style="max-width:700px;">
                 <div class="bg-white rounded-lg shadow-md p-6 mb-6">
                     <div class="table-responsive matrixTable">
                         <table class="table table-auto mx-auto border border-gray-200">
@@ -493,8 +493,7 @@
                             <tbody>
                                 @foreach ($question['matrixRow'] as $rowIndex => $row)
                                     <tr class="border-b border-gray-200 hover:bg-gray-50">
-                                        <td class="px-3 py-3 fs-8 fw-medium text-start border-end bg-light
-">
+                                        <td class="px-3 py-3 fs-8 fw-medium text-start border-end ">
                                             {{ $row }}
                                             @error("currentQuestions.$currentQuestionIndex.selected.$rowIndex")
                                                 <div class="text-danger small mt-1">{{ $message }}</div>

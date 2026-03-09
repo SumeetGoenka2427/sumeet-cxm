@@ -17,9 +17,11 @@ use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\UserController;
 use App\Imports\NpsFeedbackImport;
 use App\Livewire\EscalationMatrixForm;
+use App\Models\Employee;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\DB;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -191,6 +193,46 @@ Route::get('/warning-pdf/{employee}', function ($employee) {
     );
 });
 
+Route::get('/warning/{employee}', function ($employee) {
+
+    // Internal employee id
+    $emp_id = Employee::where('emp_id', $employee)->value('id');
+
+    if (!$emp_id) {
+        abort(404, 'Employee not found');
+    }
+
+    // WARNING record
+    $record = DB::table('emp_voc_behaviour_tracker')
+        ->where('emp_id', $emp_id)
+        ->where('action_level', 'WARNING')
+        ->latest('updated_at')
+        ->first();
+
+    if (!$record) {
+        abort(404, 'No WARNING record found');
+    }
+
+    // VOCs from voc_alerts
+    $vocs = DB::table('voc_alerts')
+        ->where('emp_id', $emp_id) // voc_alerts.emp_id is VARCHAR
+        ->whereMonth('created_at', now()->month)
+        ->whereYear('created_at', now()->year)
+        ->select(
+            'touchpoint',
+            'response_date',
+            'nps_score',
+            'customer_verbatim',
+            'category',
+            'sentiment',
+            'priority_level',
+            'is_critical'
+        )
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+    return view('warning.show', compact('employee', 'record', 'vocs'));
+});
 
 Route::get('/import-nps', function () {
     Excel::import(new NpsFeedbackImport, storage_path('app/nps_data.xlsx'));
