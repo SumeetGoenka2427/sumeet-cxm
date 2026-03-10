@@ -54,6 +54,9 @@ img {
 .bg-danger {
     background: #f51818 !important;
 }
+.bg-orange {
+    background: #f47321 !important;
+}
 
 .text-danger {
     color: #ff0505 !important;
@@ -5591,4 +5594,147 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     padding: 3px 10px;
     border-radius: 20px;
     color: #6b7280;
+}
+
+
+
+
+.checkIcon {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2ff;
+    color: #6366f1;
+    font-size: 14px;
+}
+
+.warningIcon {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff4e8;
+    color: #f97316;
+    font-size: 14px;
+}
+
+.tipItem {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 13px;
+}
+
+.providerStatus span {
+    font-size: 12px;
+}
+
+.providerStatus .progress {
+    height: 6px;
+    border-radius: 10px;
+}
+
+.providerStatus .bg-primary {
+    background-color: #f47321 !important;
+}
+
+.providerStatus .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16a34a;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+.charCount {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    font-size: 12px;
+}
+
+.alert-dlt {
+    background: #fff4e8;
+    border: 1px solid #ffe1c4;
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    color: #7c4a1e;
+    font-size: 12px;
+}
+
+
+.icon-box{
+width:40px;
+height:40px;
+border-radius:10px;
+background:#e9f9ef;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#16a34a;
+font-size:18px;
+}
+
+.tagBtn{
+background:#fff9f6;
+color:#f47321;
+border-radius:20px;
+padding:6px 12px;
+font-size:13px;
+border:1px solid #f6bf9c;
+margin-right:6px;
+}
+
+.tagBtn i{
+margin-right:4px;
+}
+
+.editorBox{
+border-radius:10px;
+resize:none;
+height:120px;
+font-size: 13px;
+}
+
+.char-info{
+font-size:13px;
+color:#6b7280;
+}
+
+.progress{
+height:6px;
+border-radius:10px;
+}
+
+.preview-box{
+background:#f8fafc;
+border:1px solid #e9edf3;
+border-radius:8px;
+padding:10px;
+}
+
+.sms-bubble{
+background:linear-gradient(135deg,#5b6bff,#4f46e5);
+color:#fff;
+padding:16px;
+border-radius:16px;
+max-width:280px;
+margin-left:auto;
+font-size:13px;
+}
+
+.sms-time{
+font-size:12px;
+color:#94a3b8;
+text-align:right;
+margin-top:8px;
 }
