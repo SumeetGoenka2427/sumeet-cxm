@@ -7,7 +7,7 @@
                 <h2 class="fs-5 mb-0">Survey triggering</h2>
                 <p class="mb-0 fs-8">Manage and monitor multi-channel survey deployments.</p>
             </div>
-            <a href="" class="btn orangeBtn p-2 min-w-fit">+ Start New Trigger</a>
+            <a href="#newTriggerModal" data-bs-toggle="modal" class="btn orangeBtn p-2 min-w-fit">+ Start New Trigger</a>
         </div>
 
         <div class="row px-lg-1">
@@ -277,7 +277,8 @@
                     <li class="page-item active"><a class="page-link">1</a></li>
                     <li class="page-item"><a href="" class="page-link">2</a></li>
                     <li class="page-item"><a href="" class="page-link">3</a></li>
-                    <li class="page-item"><a href="" class="page-link"><i class="bi bi-three-dots"></i></a></li>
+                    <li class="page-item"><a href="" class="page-link"><i class="bi bi-three-dots"></i></a>
+                    </li>
                     <li class="page-item"><a href="" class="page-link">8</a></li>
                     <li class="page-item"><a href="" class="page-link">9</a></li>
                     <li class="page-item"><a href="" class="page-link"><i
@@ -286,4 +287,81 @@
             </div>
         </div>
     </div>
+
+
+    <div class="modal fade newTriggerModal" id="newTriggerModal">
+        <div class="modal-dialog">
+            <div class="modal-content border-0">
+                <div class="modal-header bg-white">
+                    <div>
+                        <h5 class="modal-title mb-0">Start New Trigger</h5>
+                        <p class="mb-0 fs-8">Configure and deploy your survey campaign.</p>
+                    </div>
+                    <div class="step-badge text-nowrap">
+                        STEP 1 / 3
+                    </div>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="stepsDiv">
+                        <div class="stepBox active">
+                            <div class="stepCircle">1</div>
+                            <div class="stepLabel">Select Channel</div>
+                        </div>
+                        <div class="stepBox">
+                            <div class="stepCircle">2</div>
+                            <div class="stepLabel">Metadata</div>
+                        </div>
+                        <div class="stepBox">
+                            <div class="stepCircle">3</div>
+                            <div class="stepLabel">Review</div>
+                        </div>
+                        <div class="stepBox">
+                            <div class="stepCircle">4</div>
+                            <div class="stepLabel">Confirm</div>
+                        </div>
+                    </div>
+                    <div class="row px-md-1">
+                        <div class="col-md-6 col-lg-4 px-md-2">
+                            <div class="channelCard">
+                                <div class="channIcon">
+                                    <i class="bi bi-phone"></i>
+                                </div>
+                                <div class="channelTitle">SMS Gateway</div>
+                                <div class="channelDesc">
+                                    Direct text messaging for high open rates. Best for quick alerts.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4 px-md-2">
+                            <div class="channelCard">
+                                <div class="channIcon">
+                                    <i class="bi bi-chat"></i>
+                                </div>
+                                <div class="channelTitle">WhatsApp Business</div>
+                                <div class="channelDesc">
+                                    Rich media support and interactive buttons. Modern messaging.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4 px-md-2">
+                            <div class="channelCard">
+                                <div class="channIcon">
+                                    <i class="bi bi-envelope"></i>
+                                </div>
+                                <div class="channelTitle">Email Blast</div>
+                                <div class="channelDesc">
+                                    Detailed content delivery with HTML support. Perfect for newsletters.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-link text-muted text-decoration-none" data-bs-dismiss="modal"><i class="bi bi-arrow-left me-1"></i> Back</button>
+                    <button type="button" class="btn orangeBtn">Select a channel to continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
