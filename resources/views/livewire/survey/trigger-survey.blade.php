@@ -2,9 +2,16 @@
     @livewire('survey.survey-sidebar')
     <div class="dashboardMain mainSection ">
         @include('layouts.survey-nav-header')
-
-        <div class="row g-3">
-            <div class="col-lg-3 mb-3">
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+            <div>
+                <h2 class="fs-5 mb-0">Survey triggering</h2>
+                <p class="mb-0 fs-8">Manage and monitor multi-channel survey deployments.</p>
+            </div>
+           
+            <a href="" class="btn orangeBtn p-2 text-nowrap">+ Start New Trigger</a>
+        </div>
+        <div class="row px-lg-1">
+            <div class="col-lg-3 mb-3 px-lg-2">
                 <div class="cardBox">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-purple">
@@ -17,7 +24,7 @@
                     
                 </div>
             </div>
-            <div class="col-lg-3 mb-3">
+            <div class="col-lg-3 mb-3 px-lg-2">
                 <div class="cardBox">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-green">
@@ -31,7 +38,7 @@
                     
                 </div>
             </div>
-            <div class="col-lg-3 mb-3">
+            <div class="col-lg-3 mb-3 px-lg-2">
                 <div class="cardBox">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-orange">
@@ -44,7 +51,7 @@
                     
                 </div>
             </div>
-            <div class="col-lg-3 mb-3">
+            <div class="col-lg-3 mb-3 px-lg-2">
                 <div class="cardBox">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-gray">
