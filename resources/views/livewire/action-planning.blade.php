@@ -123,57 +123,69 @@
         {{-- ===================== INCIDENT GROUPING ===================== --}}
         <div class="cardBox mb-3">
             <h5 class="fs-6 mb-3">Incident Grouping</h5>
-            <ul class="cstmCheckbox">
-                <li class="mb-2">
-                    <input type="checkbox" id="grouping1" wire:model="grouping" value="grouping_id">
-                    <label for="grouping1">
-                        Group by Grouping ID
-                        <span class="d-block fs-8 text-muted">Incidents handled by the same agent will be grouped
-                            together</span>
-                    </label>
-                </li>
-                <li class="mb-2">
-                    <input type="checkbox" id="grouping2" wire:model="grouping" value="customer_id">
-                    <label for="grouping2">
-                        Group by Customer ID
-                        <span class="d-block fs-8 text-muted">Multiple incidents from the same customer will be
-                            consolidated</span>
-                    </label>
-                </li>
-                <li class="mb-2">
-                    <input type="checkbox" id="grouping3" wire:model="grouping" value="time_window">
-                    <label for="grouping3">
-                        Group by Time Window
-                        <span class="d-block fs-8 text-muted">Incidents occurring within 24 hours will be
-                            grouped</span>
-                    </label>
-                </li>
-            </ul>
+
+            <div class="cstmCheckbox">
+                <input type="checkbox" id="group_agent" wire:model="group_by_agent">
+                <label for="group_agent">
+                    Agent ID
+                    <span class="d-block fs-8 text-muted">
+                        Used to group incidents for ticket creation. If unchecked, each incident creates a unique
+                        ticket.
+                    </span>
+                </label>
+            </div>
+
         </div>
 
         {{-- ===================== ACTION DECISION ===================== --}}
         <div class="cardBox mb-3">
             <h5 class="fs-6 mb-3">Action Decision</h5>
-            <ul class="customRadioGroup actionRadioGroup">
-                <li class="mb-3 rounded-3 p-3 border {{ $action === 'reply' ? 'border-primary' : '' }}">
-                    <input type="radio" id="actionRadio1" name="actionRadio" class="d-none"
-                        wire:model.live="action" value="reply">
-                    <label class="pt-0 fw-normal text-black" for="actionRadio1">
-                        Send a Reply Only
-                        <span class="d-block fs-8 text-muted">Automatically respond to customer without creating a
-                            support ticket</span>
-                    </label>
-                </li>
-                <li class="mb-3 rounded-3 p-3 border {{ $action === 'ticket' ? 'border-primary' : '' }}">
-                    <input type="radio" id="actionRadio2" name="actionRadio" class="d-none"
-                        wire:model.live="action" value="ticket">
-                    <label class="pt-0 fw-normal text-black" for="actionRadio2">
-                        Create Ticket &amp; Notify
-                        <span class="d-block fs-8 text-muted">Create a support ticket and send notifications to team
-                            and customer</span>
-                    </label>
-                </li>
-            </ul>
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    <label class="form-label">Send a Reply Only?</label>
+
+                    <div class="d-flex gap-3">
+
+                        <label>
+                            <input type="radio" wire:model="reply_only" value="1">
+                            Yes
+                        </label>
+
+                        <label>
+                            <input type="radio" wire:model="reply_only" value="0">
+                            No
+                        </label>
+
+                    </div>
+
+                    <div class="fs-8 text-muted mt-1">
+                        "Yes" skips full ticket creation and only triggers automated response.
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <label class="form-label">Auto Close</label>
+
+                        <div class="form-check form-switch">
+                            <input type="checkbox" wire:model="auto_close" class="form-check-input">
+                        </div>
+
+                    </div>
+
+                    <div class="fs-8 text-muted">
+                        Automatically resolve ticket after successful action.
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
         {{-- ===================== NOTIFICATIONS CONFIGURATION ===================== --}}
@@ -181,118 +193,57 @@
             <h5 class="fs-6 mb-3">Notifications Configuration</h5>
 
             {{-- ---- REPLY ONLY MODE ---- --}}
-            @if ($action === 'reply')
-                <div id="replyOnly">
-                    <div class="info-box p-3 d-flex align-items-start gap-2 mb-4">
-                        <i class="bi bi-info-circle-fill fs-6"></i>
-                        <div>
-                            <strong class="fw-semibold">Reply Only Mode:</strong>
-                            Customer will receive an automated response using the mapped reply template.
-                            No support team notifications will be sent.
-                        </div>
-                    </div>
+            @if ($reply_only)
+                <div class="notify-card p-3">
+                    <h6 class="fw-semibold fs-7 mb-3">Notification to Customer</h6>
 
-                    <div class="notify-card p-3">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div class="d-flex align-items-center gap-2">
-                                <i class="bi bi-envelope fs-6"></i>
-                                <h6 class="mb-0 fw-semibold fs-7">Notification to Customer</h6>
-                            </div>
-                            <div class="form-check form-switch">
-                                <input class="form-check-input d-none" type="checkbox" id="flipCheck0"
-                                    wire:model.live="customerAutoReplyEnabled">
-                                <label for="flipCheck0" class="toggleSwitch"></label>
-                            </div>
-                        </div>
+                    <ul class="cstmCheckbox">
+                        <li class="mb-3">
+                            <input type="checkbox" id="auto_reply" wire:model="notifications.customer_auto_reply">
+                            <label for="auto_reply" class="form-check-label fw-medium">
+                                Send Auto Reply
+                            </label>
+                        </li>
+                    </ul>
 
-                        @if ($customerAutoReplyEnabled)
-                            <div class="cstmCheckbox mb-3">
-                                <input class="d-none" id="sendauto" type="checkbox"
-                                    wire:model="notifications.customer_auto_reply">
-                                <label for="sendauto" class="form-check-label fw-medium">
-                                    Send Auto Reply
-                                </label>
-                            </div>
-                            <div class="template-box d-flex align-items-center gap-2 fs-8">
-                                <i class="bi bi-link-45deg"></i>
-                                Uses mapped reply template from <strong>Template Library</strong>
-                            </div>
-                        @endif
+                    <div class="template-box d-flex align-items-center gap-2 fs-8">
+                        <i class="bi bi-link-45deg"></i>
+                        Uses mapped reply template from <strong>Template Library</strong>
                     </div>
                 </div>
             @endif
-
             {{-- ---- TICKET & NOTIFY MODE ---- --}}
-            @if ($action === 'ticket')
-                <div id="ticketNotify">
+            @if (!$reply_only)
+                <div class="notify-card p-3 mb-3">
+                    <h6 class="fw-semibold fs-7 mb-3">Notification to Support Team</h6>
 
-                    {{-- Support Team --}}
-                    <div class="notify-card p-3 mb-3">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div class="d-flex align-items-center gap-2 text-black">
-                                <i class="fas fa-users"></i>
-                                <h6 class="mb-0 fw-semibold fs-7 text-black">Notification to Support Team</h6>
-                            </div>
-                            <div class="form-check form-switch">
-                                <input class="form-check-input d-none" type="checkbox" id="supportteamcheck1"
-                                    wire:model.live="supportTeamEnabled">
-                                <label for="supportteamcheck1" class="toggleSwitch"></label>
-                            </div>
-                        </div>
+                    <ul class="cstmCheckbox">
+                        <li class="mb-3">
+                            <input type="checkbox" wire:model="notifications.support_initiation" id="support_init">
+                            <label for="support_init">On Initiation</label>
+                        </li>
 
-                        @if ($supportTeamEnabled)
-                            <ul class="cstmCheckbox">
-                                <li class="mb-3">
-                                    <input class="d-none" id="supportteam1" type="checkbox"
-                                        wire:model="notifications.support_initiation">
-                                    <label for="supportteam1" class="form-check-label fw-medium">
-                                        On Ticket Initiation
-                                    </label>
-                                </li>
-                                <li class="mb-3">
-                                    <input class="d-none" id="supportteam2" type="checkbox"
-                                        wire:model="notifications.support_closure">
-                                    <label for="supportteam2" class="form-check-label fw-medium">
-                                        On Ticket Closure
-                                    </label>
-                                </li>
-                            </ul>
-                        @endif
-                    </div>
+                        <li class="mb-3">
+                            <input type="checkbox" wire:model="notifications.support_closure" id="support_close">
+                            <label for="support_close">On Closure</label>
+                        </li>
+                    </ul>
+                </div>
 
-                    {{-- Customer --}}
-                    <div class="notify-card p-3 mb-3">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div class="d-flex align-items-center gap-2 text-black">
-                                <i class="fas fa-user"></i>
-                                <h6 class="mb-0 fw-semibold fs-7 text-black">Notification to Customer</h6>
-                            </div>
-                            <div class="form-check form-switch">
-                                <input class="form-check-input d-none" type="checkbox" id="notificationCheck"
-                                    wire:model.live="customerNotifyEnabled">
-                                <label for="notificationCheck" class="toggleSwitch"></label>
-                            </div>
-                        </div>
+                <div class="notify-card p-3">
+                    <h6 class="fw-semibold fs-7 mb-3">Notification to Customer</h6>
 
-                        @if ($customerNotifyEnabled)
-                            <ul class="cstmCheckbox">
-                                <li class="mb-3">
-                                    <input class="d-none" id="notificationCus1" type="checkbox"
-                                        wire:model="notifications.customer_initiation">
-                                    <label for="notificationCus1" class="form-check-label fw-medium">
-                                        On Ticket Initiation
-                                    </label>
-                                </li>
-                                <li class="mb-3">
-                                    <input class="d-none" id="notificationCus2" type="checkbox"
-                                        wire:model="notifications.customer_closure">
-                                    <label for="notificationCus2" class="form-check-label fw-medium">
-                                        On Ticket Closure
-                                    </label>
-                                </li>
-                            </ul>
-                        @endif
-                    </div>
+                    <ul class="cstmCheckbox">
+                        <li class="mb-3">
+                            <input type="checkbox" wire:model="notifications.customer_initiation" id="customer_init">
+                            <label for="customer_init">On Initiation</label>
+                        </li>
+
+                        <li class="mb-3">
+                            <input type="checkbox" wire:model="notifications.customer_closure" id="customer_close">
+                            <label for="customer_close">On Closure</label>
+                        </li>
+                    </ul>
                 </div>
             @endif
         </div>

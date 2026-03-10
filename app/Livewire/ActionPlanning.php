@@ -18,16 +18,17 @@ class ActionPlanning extends Component
 
     public $incident_count = 3;
 
-    public $grouping = [];
+    public $group_by_agent = false;
 
-    public $action = 'reply';
+    public $reply_only = false;
+    public $auto_close = false;
 
     public $notifications = [
-        'customer_auto_reply'  => false,
-        'support_initiation'   => false,
-        'support_closure'      => false,
-        'customer_initiation'  => false,
-        'customer_closure'     => false,
+        'support_initiation' => false,
+        'support_closure' => false,
+        'customer_initiation' => false,
+        'customer_closure' => false,
+        'customer_auto_reply' => false,
     ];
 
     // Survey types from config constant & categories for dropdown
@@ -64,29 +65,31 @@ class ActionPlanning extends Component
             return;
         }
 
-        $rule = ActionPlanningRule::latest()->first($this->actionPlanningId);
+        $rule = ActionPlanningRule::latest()->find($this->actionPlanningId);
 
         if (!$rule) {
             return;
         }
 
         $this->rule_type = $rule->rule_type;
-        $config          = $rule->config ?? [];
 
-        $this->priority       = $config['priority']       ?? null;
+        $config = $rule->config ?? [];
+
+        $this->priority       = $config['priority'] ?? null;
         $this->incident_count = $config['incident_count'] ?? 3;
-        $this->grouping       = $config['grouping']       ?? [];
-        $this->action         = $config['action']         ?? 'reply';
 
-        $savedNotifications   = $config['notifications']  ?? [];
-        foreach ($this->notifications as $key => $_) {
-            $this->notifications[$key] = $savedNotifications[$key] ?? false;
-        }
+        // NEW fields from the UI design
+        $this->group_by_agent = $config['group_by_agent'] ?? false;
 
-        // Restore toggle states
-        $this->customerAutoReplyEnabled  = $this->notifications['customer_auto_reply'];
-        $this->supportTeamEnabled        = $this->notifications['support_initiation'] || $this->notifications['support_closure'];
-        $this->customerNotifyEnabled     = $this->notifications['customer_initiation'] || $this->notifications['customer_closure'];
+        $this->reply_only = $config['reply_only'] ?? false;
+        $this->auto_close = $config['auto_close'] ?? false;
+
+        $this->notifications = $config['notifications'] ?? [
+            'support_initiation' => null,
+            'support_closure' => null,
+            'customer_initiation' => null,
+            'customer_closure' => null,
+        ];
     }
 
     /**
@@ -163,7 +166,6 @@ class ActionPlanning extends Component
             'survey_type' => 'required|in:' . $validKeys,
             'category_id' => 'required|integer',
             'rule_type'   => 'required|in:priority,incident_count',
-            'action'      => 'required|in:reply,ticket',
         ];
 
         if ($this->rule_type === 'priority') {
@@ -193,13 +195,13 @@ class ActionPlanning extends Component
         $this->errorMessage   = '';
 
         $this->validate();
-
         $config = [
-            'priority'       => $this->rule_type === 'priority'       ? $this->priority       : null,
+            'priority' => $this->rule_type === 'priority' ? $this->priority : null,
             'incident_count' => $this->rule_type === 'incident_count' ? $this->incident_count : null,
-            'grouping'       => $this->grouping,
-            'action'         => $this->action,
-            'notifications'  => $this->notifications,
+            'group_by_agent' => $this->group_by_agent,
+            'reply_only' => $this->reply_only,
+            'auto_close' => $this->auto_close,
+            'notifications' => $this->notifications,
         ];
 
         ActionPlanningRule::updateOrCreate(
