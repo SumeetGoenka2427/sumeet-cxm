@@ -23,4 +23,9 @@ class TriggerSurveyController extends Controller
 
         return view('survey.whatsapp-channel');
     }
+    public function emailChannel()
+    {
+
+        return view('survey.whatsapp-channel');
+    }
 }

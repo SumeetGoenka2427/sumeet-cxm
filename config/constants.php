@@ -78,4 +78,27 @@ return [
         2 => 'Inactive',
     ],
 
+    'SURVEY_TYPE' => [
+        'CSAT' => 'CSAT - Customer Satisfaction',
+        'NPS' => 'NPS - Net Promoter Score',
+        'CES' => 'CES - Customer Effort Score',
+        'POST_PURCHASE' => 'Post-Purchase Survey',
+    ],
+    'PRIORITY_TYPE' => [
+        'High' => [
+            'label' => 'High Priority',
+            'class' => 'badge-urgent',
+            'desc' => 'Critical issues requiring immediate attention'
+        ],
+        'Medium' => [
+            'label' => 'Medium Priority',
+            'class' => 'badge-progress',
+            'desc' => 'Important issues needing timely resolution'
+        ],
+        'Low' => [
+            'label' => 'Low Priority',
+            'class' => 'badge-resolved',
+            'desc' => 'General feedback and minor issues'
+        ],
+    ],
 ];
