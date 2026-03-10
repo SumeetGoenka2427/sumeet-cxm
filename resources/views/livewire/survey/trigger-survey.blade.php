@@ -7,9 +7,9 @@
                 <h2 class="fs-5 mb-0">Survey triggering</h2>
                 <p class="mb-0 fs-8">Manage and monitor multi-channel survey deployments.</p>
             </div>
-           
-            <a href="" class="btn orangeBtn p-2 text-nowrap">+ Start New Trigger</a>
+            <a href="" class="btn orangeBtn p-2 min-w-fit">+ Start New Trigger</a>
         </div>
+
         <div class="row px-lg-1">
             <div class="col-lg-3 mb-3 px-lg-2">
                 <div class="cardBox">
@@ -21,7 +21,6 @@
                     </div>
                     <p>Total Recipients</p>
                     <b class="border-end-0  fs-5 text-black fw-bold">124,592</b>
-                    
                 </div>
             </div>
             <div class="col-lg-3 mb-3 px-lg-2">
@@ -35,7 +34,6 @@
                     <p>Avg. Success Rate</p>
                     <div class="value"></div>
                     <b class="border-end-0  fs-5 text-black fw-bold">97.8%</b>
-                    
                 </div>
             </div>
             <div class="col-lg-3 mb-3 px-lg-2">
@@ -48,7 +46,6 @@
                     </div>
                     <p>Active Triggers</p>
                     <b class="border-end-0  fs-5 text-black fw-bold">4</b>
-                    
                 </div>
             </div>
             <div class="col-lg-3 mb-3 px-lg-2">
@@ -60,8 +57,8 @@
                         <span class="small-badge">Global</span>
                     </div>
                     <p>Global Reach</p>
-                    <b class="border-end-0  fs-5 text-black fw-bold">42 <span style="font-size:14px;color:#7b8794;font-weight:400;">Countries</span></b>
-                    
+                    <b class="border-end-0  fs-5 text-black fw-bold">42 <span
+                            style="font-size:14px;color:#7b8794;font-weight:400;">Countries</span></b>
                 </div>
             </div>
         </div>
@@ -79,39 +76,23 @@
                     <a class="nav-link" href="#">API Logs</a>
                 </li>
             </ul>
-
-
-            <!-- SEARCH BAR -->
-
-
-
             <div class="row g-2 align-items-center tableFilter mb-3">
-
                 <div class="col-md-5">
                     <input type="text" class="form-control fs-7"
                         placeholder="Search triggers, IDs, or recipients...">
                 </div>
-
                 <div class="col-md-auto ms-auto d-flex gap-2 align-items-center">
-
                     <button class="btn btn-outline-secondary btn-sm px-3">
                         <i class="bi bi-funnel"></i> Filter
                     </button>
-
                     <button class="btn btn-outline-secondary btn-sm px-3">
                         <i class="bi bi-calendar"></i> Date Range
                     </button>
-
                     <button class="btn btn-outline-secondary btn-sm px-3">
                         <i class="bi bi-download"></i> Export
                     </button>
-
                 </div>
-
             </div>
-
-
-
             <div class="table-responsive tableDiv2">
                 <table class="table align-middle mb-0">
                     <thead>
@@ -282,35 +263,27 @@
                                 </div>
                             </td>
                         </tr>
-
                     </tbody>
-
                 </table>
-
             </div>
-
-            <!-- PAGINATION -->
 
             <div class="p-3 border-top d-flex justify-content-between align-items-center">
                 <small class="text-muted">
                     Showing 1 to 5 of 128 results
                 </small>
-                <nav>
-                    <ul class="pagination pagination-sm mb-0">
-                        <li class="page-item"><a class="page-link" href=""><i class="bi bi-chevron-left"></i></a></li>
-                        <li class="page-item active"><a class="page-link">1</a></li>
-                        <li class="page-item"><a href="" class="page-link">2</a></li>
-                        <li class="page-item"><a href="" class="page-link">3</a></li>
-                        <li class="page-item"><a href="" class="page-link">...</a></li>
-                        <li class="page-item"><a href="" class="page-link">8</a></li>
-                        <li class="page-item"><a href="" class="page-link">9</a></li>
-                        <li class="page-item"><a href="" class="page-link"><i class="bi bi-chevron-right"></i></a></li>
-                    </ul>
-                </nav>
-
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item"><a class="page-link" href=""><i class="bi bi-chevron-left"></i></a>
+                    </li>
+                    <li class="page-item active"><a class="page-link">1</a></li>
+                    <li class="page-item"><a href="" class="page-link">2</a></li>
+                    <li class="page-item"><a href="" class="page-link">3</a></li>
+                    <li class="page-item"><a href="" class="page-link"><i class="bi bi-three-dots"></i></a></li>
+                    <li class="page-item"><a href="" class="page-link">8</a></li>
+                    <li class="page-item"><a href="" class="page-link">9</a></li>
+                    <li class="page-item"><a href="" class="page-link"><i
+                                class="bi bi-chevron-right"></i></a></li>
+                </ul>
             </div>
-
         </div>
-
     </div>
 </div>
