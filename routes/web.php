@@ -88,6 +88,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('sms-channel', [TriggerSurveyController::class, 'smsChannel'])->name('sms-channel');
     Route::get('whatsapp-channel', [TriggerSurveyController::class, 'whatsappChannel'])->name('whatsapp-channel');
     Route::get('email-channel', [TriggerSurveyController::class, 'emailChannel'])->name('email-channel');
+    Route::get('transaction', [TriggerSurveyController::class, 'transaction'])->name('transaction');
 
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
     Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');
