@@ -27,9 +27,10 @@ class ActionPlanningController extends Controller
     {
         return view('client.action-planning-listing');
     }
-    public function actionPlanning()
+    public function actionPlanning($id = null)
     {
-        return view('client.action-planning');
+        $decodeId = base64_decode($id);
+        return view('client.action-planning', compact('decodeId'));
     }
     public function teamSupport()
     {

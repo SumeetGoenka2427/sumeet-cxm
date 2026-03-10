@@ -3,7 +3,13 @@
     <div class="dashboardMain mainSection">
         @include('layouts.survey-nav-header')
         <div class="cardBox mb-3">
-            <h5 class="fs-6 mb-3">Existing Workflow Rules</h5>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fs-6 mb-0">Existing Workflow Rules</h5>
+
+                <a href="{{ route('action-planning') }}" class="btn orangeBtn">
+                    Add New
+                </a>
+            </div>
             <div class="table-responsive align-middle tableDivBox">
                 <table class="table align-middle">
                     <thead class="table-light">
@@ -17,102 +23,79 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>CSAT</td>
-                            <td>Billing & Payments</td>
-                            <td>Priority Based</td>
-                            <td><span class="badge-resolved">Yes</span></td>
-                            <td><span class="badge-progress">Medium</span></td>
-                            <td class="text-center">
-                                <div class="dropdown actionDropdown">
-                                    <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown">
-                                        <i class="fa-solid fa-ellipsis"></i>
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                        <li><a href="" class="">
-                                                <i class="far fa-edit me-1"></i> Edit
-                                            </a>
-                                        </li>
-                                        <li><a href="" class="">
-                                                <i class="fas fa-trash-alt me-1"></i> Delete
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>NPS</td>
-                            <td>Technical Support</td>
-                            <td>Incident Count</td>
-                            <td><span class="badge-urgent">No</span></td>
-                            <td><span class="badge-urgent">High</span></td>
-                            <td class="text-center">
-                                <div class="dropdown actionDropdown">
-                                    <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown">
-                                        <i class="fa-solid fa-ellipsis"></i>
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                        <li><a href="" class="">
-                                                <i class="far fa-edit me-1"></i> Edit
-                                            </a>
-                                        </li>
-                                        <li><a href="" class="">
-                                                <i class="fas fa-trash-alt me-1"></i> Delete
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>CES</td>
-                            <td>Product Features</td>
-                            <td>Priority Based</td>
-                            <td><span class="badge-urgent">No</span></td>
-                            <td><span class="badge-resolved">Low</span></td>
-                            <td class="text-center">
-                                <div class="dropdown actionDropdown">
-                                    <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown">
-                                        <i class="fa-solid fa-ellipsis"></i>
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                        <li><a href="" class="">
-                                                <i class="far fa-edit me-1"></i> Edit
-                                            </a>
-                                        </li>
-                                        <li><a href="" class="">
-                                                <i class="fas fa-trash-alt me-1"></i> Delete
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>CSAT</td>
-                            <td>Account Management</td>
-                            <td>Priority Based</td>
-                            <td><span class="badge-resolved">Yes</span></td>
-                            <td><span class="badge-resolved">Low</span></td>
-                            <td class="text-center">
-                                <div class="dropdown actionDropdown">
-                                    <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown">
-                                        <i class="fa-solid fa-ellipsis"></i>
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                        <li><a href="" class="">
-                                                <i class="far fa-edit me-1"></i> Edit
-                                            </a>
-                                        </li>
-                                        <li><a href="" class="">
-                                                <i class="fas fa-trash-alt me-1"></i> Delete
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </td>
-                        </tr>
+
+                        @forelse($actionPlanningData as $rule)
+                            @php
+                                $config = json_decode($rule->config, true);
+
+                                $replyOnly = ($config['action'] ?? '') == 'reply';
+
+                                $priority = $config['priority'] ?? null;
+
+                                $priorityBadge = [
+                                    'high' => 'badge-urgent',
+                                    'medium' => 'badge-progress',
+                                    'low' => 'badge-resolved',
+                                ];
+                            @endphp
+
+                            <tr>
+                                <td>{{ $rule->survey->name ?? '-' }}</td>
+
+                                <td>{{ $rule->category->name ?? '-' }}</td>
+
+                                <td>
+                                    {{ $rule->rule_type == 'priority' ? 'Priority Based' : 'Incident Count' }}
+                                </td>
+
+                                <td>
+                                    @if ($replyOnly)
+                                        <span class="badge-resolved">Yes</span>
+                                    @else
+                                        <span class="badge-urgent">No</span>
+                                    @endif
+                                </td>
+
+                                <td>
+                                    @if ($priority)
+                                        <span class="{{ $priorityBadge[$priority] ?? 'badge-progress' }}">
+                                            {{ ucfirst($priority) }}
+                                        </span>
+                                    @else
+                                        -
+                                    @endif
+                                </td>yy
+
+                                <td class="text-center">
+                                    <div class="dropdown actionDropdown">
+                                        <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown">
+                                            <i class="fa-solid fa-ellipsis"></i>
+                                        </button>
+
+                                        <ul class="dropdown-menu">
+                                            <li>
+                                                <a href="#" wire:click="edit({{ base64_encode($rule->id) }})">
+                                                    <i class="far fa-edit me-1"></i> Edit
+                                                </a>
+                                            </li>
+
+                                            <li>
+                                                <a href="#" wire:click="delete({{ base64_encode($rule->id) }})">
+                                                    <i class="fas fa-trash-alt me-1"></i> Delete
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        @empty
+
+                            <tr>
+                                <td colspan="6" class="text-center">No Workflow Rules Found</td>
+                            </tr>
+                        @endforelse
+
                     </tbody>
                 </table>
             </div>
