@@ -31,6 +31,6 @@ class TriggerSurveyController extends Controller
     public function transaction()
     {
 
-        return view('survey.whatsapp-channel');
+        return view('survey.transaction');
     }
 }

@@ -3,19 +3,81 @@
         <div class="dashboardMain mainSection pb-4">
             @include('layouts.survey-nav-header')
             <div class="row g-3">
-
-                <!-- LEFT SIDE -->
                 <div class="col-lg-8">
-
                     <div class="cardBox mb-3">
-
                         @livewire('survey.survey-preview', ['surveyId' => $surveyId])
                     </div>
-
+                    <div class="cardBox mb-3 surveyForm">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <h5 class="fs-6 fw-semibold text-capitalize mb-3">Link Details</h5>
+                            <button class="btn btn-secondary btn-sm py-2 fs-8 mb-3">
+                                <i class="bi bi-arrow-repeat"></i> Generate Link
+                            </button>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Access Link</label>
+                            <div class="position-relative mb-1">
+                                <input class="form-control mb-0" value="https://surveyflow.app/s/v3/9281-kj92-l0q">
+                                <button class="copyBtn">
+                                    <i class="bi bi-clipboard"></i>
+                                </button>
+                            </div>
+                            <small class="section-desc">
+                                This custom slug will be the unique identifier for this survey instance.
+                            </small>
+                        </div>
+                        <div class="linkStatusBox">
+                            <div>
+                                <h4 class="fw-semibold mb-1 fs-6">Link Status</h4>
+                                <p class="mb-0 fs-8">
+                                    Disable link access instantly without deleting configuration.
+                                </p>
+                            </div>
+                            <div>
+                                <input class="form-check-input d-none" type="checkbox" id="flipCheck0">
+                                <label for="flipCheck0" class="toggleSwitch"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cardBox mb-3 surveyForm">
+                        <div class="mb-3">
+                            <h5 class="fs-6 fw-semibold text-capitalize mb-0">Validity & Constraints</h5>
+                            <small class="text-muted">
+                                Set time-based expiration and participation caps to control survey traffic.
+                            </small>
+                        </div>
+                        <div class="row px-md-1">
+                            <div class="col-md-6 px-md-2 mb-3">
+                                <label class="form-label">Expiration Date</label>
+                                <input type="date" class="form-control mb-1" value="2024-12-31">
+                                <small class="d-block">
+                                    Access will be denied after 11:59 PM on this date.
+                                </small>
+                            </div>
+                            <div class="col-md-6 px-md-2 mb-3">
+                                <label class="form-label">Reference Timezone</label>
+                                <select class="form-select">
+                                    <option>(GMT+00:00) UTC</option>
+                                    <option>(GMT+05:30) IST</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <div class="settingTitle">Total Response Limit</div>
+                                <div class="sliderValue">
+                                    500 submissions
+                                </div>
+                            </div>
+                            <input type="range" class="form-range border-0 p-0 shadow-none mb-0 h-auto" min="1"
+                                max="100" value="50">
+                            <div class="settingDesc d-flex justify-content-between align-items-center">
+                                <span>UNLIMITED</span>
+                                <span>5,000 LIMIT</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-
-
-                <!-- RIGHT SIDE -->
                 @php
                     $surveyUrl = route('start-survey', [
                         'surveyId' => base64_encode($surveyId),

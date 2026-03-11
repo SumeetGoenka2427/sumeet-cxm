@@ -153,7 +153,7 @@
                         50 messages / sec
                     </div>
                 </div>
-                <input type="range" class="form-range border-0 p-0 shadow-none mb-0" min="1" max="100"
+                <input type="range" class="form-range border-0 p-0 shadow-none mb-0 h-auto" min="1" max="100"
                     value="50">
                 <div class="settingDesc d-flex justify-content-between align-items-center">
                     <span>1 msg/sec</span>
