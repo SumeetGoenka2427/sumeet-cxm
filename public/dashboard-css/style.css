@@ -5917,3 +5917,22 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     align-items: center;
     margin-top: 12px;
 }
+
+.iframe-preview-section .preview-container{
+    height: 500px;
+}
+
+.iframe-preview-section .iframe-tablet{
+ 
+    transform-origin: top center;
+    transform: scale(0.6);
+}
+.iframe-preview-section .iframe-desktop{
+ transform-origin: top center;
+    transform: scale(0.85);
+}
+
+.qrcodeFixed{
+    position: sticky;
+    top: 65px;
+}
