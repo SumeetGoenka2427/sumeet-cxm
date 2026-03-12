@@ -27,7 +27,6 @@
     <link href="{{ asset('dashboard-css/style.css') }}" rel="stylesheet">
 
     <!-- In your head section -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
     <!-- Flatpickr (Date Picker) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css">
@@ -35,12 +34,82 @@
 
     @livewireStyles
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        #toastContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
 
+        .custom-toast {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 260px;
+            max-width: 340px;
+            padding: 12px 16px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #374151;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            transform: translateX(30px);
+            opacity: 0;
+            transition: all .25s ease;
+        }
+
+        .custom-toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            font-size: 16px;
+        }
+
+        .success {
+            border-left: 4px solid #16a34a;
+        }
+
+        .error {
+            border-left: 4px solid #dc2626;
+        }
+
+        .info {
+            border-left: 4px solid #2563eb;
+        }
+
+        .warning {
+            border-left: 4px solid #d97706;
+        }
+
+        .success .toast-icon {
+            color: #16a34a;
+        }
+
+        .error .toast-icon {
+            color: #dc2626;
+        }
+
+        .info .toast-icon {
+            color: #2563eb;
+        }
+
+        .warning .toast-icon {
+            color: #d97706;
+        }
+    </style>
 </head>
+
 
 <body>
 
-
+    <div id="toastContainer"></div>
     @include('layouts.toasts')
 
 
@@ -71,23 +140,47 @@
             theme: 'default'
         });
     </script>
+    <script>
+        function showToast(message, type = "info") {
 
+            const icons = {
+                success: "✔",
+                error: "✖",
+                info: "ℹ",
+                warning: "⚠"
+            };
+
+            let toast = document.createElement("div");
+            toast.className = "custom-toast " + type;
+
+            toast.innerHTML =
+                '<span class="toast-icon">' + icons[type] + '</span>' +
+                '<span>' + message + '</span>';
+
+            toast.onclick = () => toast.remove();
+
+            let container = document.getElementById("toastContainer");
+            container.appendChild(toast);
+
+            setTimeout(() => toast.classList.add("show"), 100);
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+    <script>
+        window.toastr = {
+            success: (msg) => showToast(msg, "success"),
+            error: (msg) => showToast(msg, "error"),
+            info: (msg) => showToast(msg, "info"),
+            warning: (msg) => showToast(msg, "warning")
+        };
+    </script>
 
     <!-- Before closing body tag -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <script>
-        toastr.options = {
-            "closeButton": true,
-            "progressBar": true,
-            "positionClass": "toast-top-right",
-            "preventDuplicates": true,
-            "showDuration": "300",
-            "hideDuration": "1000",
-            "timeOut": "5000",
-            "extendedTimeOut": "1000"
-        };
-
-
         $(function() {
             var header = $(".mainHeader");
 
@@ -103,7 +196,7 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
     <script>
-       $(document).ready(function() {
+        $(document).ready(function() {
 
             const $bodyEl = $("body");
             const themes = ["invertedsidebar", "transparentside", "cardsidebar", "vibrantsidebar"];
@@ -134,7 +227,6 @@
             });
 
         });
-
     </script>
 
     <script>

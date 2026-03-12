@@ -220,9 +220,17 @@ class TeamDetails extends Component
 
     public function render()
     {
-        $escalationList = EscalationLevel::with('team', 'user')
+        $escalationList = EscalationLevel::query()
+            ->when($this->team_id, function ($query) {
+                $query->where('team_id', $this->team_id);
+            })
+            ->when(!$this->team_id, function ($query) {
+                $query->whereRaw('1 = 0');
+            })
+            ->with('team', 'user')
             ->orderBy('created_at', 'desc')
             ->paginate(10);
+
         return view('livewire.team-details', [
             'escalationList' => $escalationList
         ]);

@@ -12,8 +12,6 @@
                             <a href="{{ route('ticket-index') }}" class="btn btn-secondary py-2">
                                 <i class="fas fa-arrow-left"></i> Back
                             </a>
-
-
                         </div>
 
                         <div class="d-flex align-items-center gap-2 ticketBtn">
@@ -95,7 +93,7 @@
                         <h5 class="fs-6 mb-0">Conversations</h5>
                         <button type="button" class="btn orangeBtn mt-3" data-bs-toggle="modal"
                             data-bs-target="#replyModalBox" wire:click="prepareReply">
-                            <i class="fas fa-paper-plane"></i> Add Note
+                            <i class="fas fa-paper-plane"></i> Reply
                         </button>
                     </div>
 
@@ -348,7 +346,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
@@ -433,7 +430,7 @@
                             </label>
 
                             <button type="button" class="btn orangeBtn" wire:click="sendReply">
-                                <i class="fas fa-paper-plane me-1"></i> Add Note
+                                <i class="fas fa-paper-plane me-1"></i> Reply
                             </button>
 
                         </div>

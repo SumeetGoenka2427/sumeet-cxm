@@ -214,21 +214,22 @@
                         </div>
                         <div class="mb-3">
                             <label for="" class="form-label">Template Content</label>
-                            {{-- @livewire(
+                            @livewire(
                                 'livewire-quill',
                                 [
                                     'quillId' => 'alertTemplateQuill',
                                     'data' => $content,
                                     'placeholder' => 'Enter Template Content...',
                                     'classes' => 'bg-white text-primary',
+                                    'id' => 'templateContent',
                                 ],
                                 key('quill-' . $mode . '-' . $templateId)
                             )
                             @error('content')
                                 <div class="text-danger small">{{ $message }}</div>
-                            @enderror --}}
-                            <textarea type="text" id="templateContent" class="form-control" placeholder="Template Content"
-                                @if ($mode === 'view') disabled @endif></textarea>
+                            @enderror
+                            {{-- <textarea type="text" id="templateContent" class="form-control" placeholder="Template Content"
+                                @if ($mode === 'view') disabled @endif></textarea> --}}
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Channel</label>
@@ -323,7 +324,7 @@
                 const mode = payload[0];
 
                 if (mode == 'create') {
-                    resetTemplateModal();
+                    resetTemplateModal();a
                 }
 
                 modal.show();
@@ -344,12 +345,15 @@
             Livewire.on('fill-template-modal', (payload) => {
                 const data = payload[0];
 
-                console.log('Filling modal with data:', data.name);
-
                 document.getElementById('templateName').value = data.name ?? '';
                 document.getElementById('templatePriority').value = data.priority ?? '';
-                document.getElementById('templateContent').value = data.content ?? '';
                 document.getElementById('templateStatus').value = data.status ?? '';
+
+                const quill = window.quillInstances?.alertTemplateQuill;
+                cons
+                if (quill) {
+                    quill.root.innerHTML = data.content ?? '';
+                }
 
                 document.querySelectorAll('.channel-btn').forEach(btn => {
                     btn.classList.remove('btn-secondary');
@@ -357,9 +361,7 @@
                 });
 
                 (data.channels || []).forEach(channel => {
-                    const btn = document.querySelector(
-                        `.channel-btn[data-channel="${channel}"]`
-                    );
+                    const btn = document.querySelector(`.channel-btn[data-channel="${channel}"]`);
                     if (btn) {
                         btn.classList.remove('btn-outline-secondary');
                         btn.classList.add('btn-secondary');

@@ -5,11 +5,13 @@ namespace App\Livewire;
 use Livewire\Component;
 use App\Models\ActionPlanningRule;
 use App\Models\Category;
+use App\Models\Survey;
 use Illuminate\Support\Facades\Auth;
 
 class ActionPlanning extends Component
 {
-    public $survey_type;
+    public $survey_id;
+    public $status = true;
     public $category_id;
     public $actionPlanningId;
 
@@ -17,10 +19,11 @@ class ActionPlanning extends Component
     public $priority = null;
 
     public $incident_count = 3;
-
+    public $grouping;
+    public $period;
     public $group_by_agent = false;
 
-    public $reply_only = false;
+    public $reply_only = 0;
     public $auto_close = false;
 
     public $notifications = [
@@ -32,7 +35,7 @@ class ActionPlanning extends Component
     ];
 
     // Survey types from config constant & categories for dropdown
-    public $surveyTypes = [];
+    public $surveys = [];
     public $categories  = [];
 
     // Success / error feedback
@@ -46,19 +49,18 @@ class ActionPlanning extends Component
 
     public function mount($id = null)
     {
-        $this->surveyTypes = config('constants.SURVEY_TYPE', []);
         $this->categories  = Category::select('id', 'name')->get();
 
         if ($id) {
-            // $id here is a survey_type key e.g. 'CSAT'
+            // $id here is a survey_id key e.g. 'CSAT'
             $this->actionPlanningId = $id;
             $this->loadExistingRule();
         }
     }
-
-    /**
-     * Load existing rule for the given survey_type + category_id (if any).
-     */
+    public function loadSurvey()
+    {
+        $this->surveys = Survey::where('category_id', $this->category_id)->where('is_published', '1')->pluck('name', 'id')->toArray();
+    }
     protected function loadExistingRule(): void
     {
         if (!$this->actionPlanningId) {
@@ -72,6 +74,8 @@ class ActionPlanning extends Component
         }
 
         $this->rule_type = $rule->rule_type;
+        $this->survey_id = $rule->survey_id;
+        $this->category_id = $rule->category_id;
 
         $config = $rule->config ?? [];
 
@@ -104,7 +108,18 @@ class ActionPlanning extends Component
     {
         $this->loadExistingRule();
     }
-
+    public function updatedReplyOnly(): void
+    {
+        // Clear all notification flags when mode switches
+        $this->notifications = [
+            'support_initiation'   => false,
+            'support_closure'      => false,
+            'customer_initiation'  => false,
+            'customer_closure'     => false,
+            'customer_auto_reply'  => false,
+        ];
+        $this->auto_close = false;
+    }
     /**
      * When rule_type changes, reset sub-fields.
      */
@@ -160,16 +175,15 @@ class ActionPlanning extends Component
      */
     protected function rules(): array
     {
-        $validKeys = implode(',', array_keys(config('constants.SURVEY_TYPE', [])));
 
         $rules = [
-            'survey_type' => 'required|in:' . $validKeys,
+            'survey_id' => 'required|exists:surveys,id',
             'category_id' => 'required|integer',
             'rule_type'   => 'required|in:priority,incident_count',
         ];
 
         if ($this->rule_type === 'priority') {
-            $rules['priority'] = 'required|in:high,medium,low';
+            $rules['priority'] = 'required|in:High,Medium,Low';
         }
 
         if ($this->rule_type === 'incident_count') {
@@ -182,8 +196,8 @@ class ActionPlanning extends Component
     protected function messages(): array
     {
         return [
-            'survey_type.required' => 'Please select a survey type.',
-            'survey_type.in'       => 'The selected survey type is invalid.',
+            'survey_id.required' => 'Please select a survey.',
+            'survey_id.in'       => 'The selected survey type is invalid.',
             'category_id.required' => 'Please select a category.',
             'priority.required'    => 'Please select a priority level.',
         ];
@@ -193,7 +207,6 @@ class ActionPlanning extends Component
     {
         $this->successMessage = '';
         $this->errorMessage   = '';
-
         $this->validate();
         $config = [
             'priority' => $this->rule_type === 'priority' ? $this->priority : null,
@@ -206,7 +219,7 @@ class ActionPlanning extends Component
 
         ActionPlanningRule::updateOrCreate(
             [
-                'survey_type' => $this->survey_type,
+                'survey_id' => $this->survey_id,
                 'category_id' => $this->category_id,
             ],
             [
@@ -217,7 +230,7 @@ class ActionPlanning extends Component
             ]
         );
 
-        $this->successMessage = 'Action planning rule saved successfully.';
+        $this->js("toastr.success( 'Action planning rule saved successfully.')");
     }
 
     public function render()

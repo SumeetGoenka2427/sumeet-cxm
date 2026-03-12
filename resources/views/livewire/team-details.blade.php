@@ -3,20 +3,6 @@
         @livewire('survey.survey-sidebar')
         <div class="dashboardMain mainSection">
             @include('layouts.survey-nav-header')
-
-            @if (session()->has('success'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{ session('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
-
-            @if ($isEditing)
-                <div class="alert alert-info mb-3">
-                    Editing Team: <strong>{{ $team_name }}</strong>
-                    <button wire:click="cancelEdit" class="btn btn-sm btn-outline-secondary ms-3">Cancel</button>
-                </div>
-            @endif
             <div class="d-flex justify-content-between align-items-center mb-3">
 
                 <h5 class="fs-6 mb-0">Team Configuration</h5>
