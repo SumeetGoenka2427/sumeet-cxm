@@ -65,7 +65,8 @@
 
         <!-- TABS -->
         <div class="cardBox mb-3">
-            <ul class="nav cstmTabPane  mb-3">
+            <h5 class="fs-6 fw-semibold text-capitalize mb-3">Trigger History</h5>
+            {{-- <ul class="nav cstmTabPane  mb-3">
                 <li class="nav-item">
                     <a class="nav-link active" href="#">Trigger History</a>
                 </li>
@@ -75,7 +76,7 @@
                 <li class="nav-item">
                     <a class="nav-link" href="#">API Logs</a>
                 </li>
-            </ul>
+            </ul> --}}
             <div class="row g-2 align-items-center tableFilter mb-3">
                 <div class="col-md-5">
                     <input type="text" class="form-control fs-7"

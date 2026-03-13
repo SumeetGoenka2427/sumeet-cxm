@@ -2,6 +2,22 @@
     @livewire('survey.survey-sidebar')
     <div class="dashboardMain mainSection surveyForm">
         @include('layouts.survey-nav-header')
+        <div class="d-flex">
+            <ul class="navtabs">
+                <li class="tabitem">
+                    <a class="{{ request()->routeIs('whatsapp-channel') ? 'active' : '' }}"
+                        href="{{ route('whatsapp-channel') }}">Whatsapp</a>
+                </li>
+                <li class="tabitem">
+                    <a class="{{ request()->routeIs('email-channel') ? 'active' : '' }}"
+                        href="{{ route('email-channel') }}">Email Channel</a>
+                </li>
+                <li class="tabitem">
+                    <a class="{{ request()->routeIs('transaction') ? 'active' : '' }}"
+                        href="{{ route('transaction') }}">Transaction</a>
+                </li>
+            </ul>
+        </div>
         <div class="d-sm-flex align-items-center justify-content-between gap-2">
             <div class=" mb-3">
                 <h2 class="fs-5 mb-0">Email Channel Settings</h2>
@@ -153,8 +169,8 @@
                         50 messages / sec
                     </div>
                 </div>
-                <input type="range" class="form-range border-0 p-0 shadow-none mb-0 h-auto" min="1" max="100"
-                    value="50">
+                <input type="range" class="form-range border-0 p-0 shadow-none mb-0 h-auto" min="1"
+                    max="100" value="50">
                 <div class="settingDesc d-flex justify-content-between align-items-center">
                     <span>1 msg/sec</span>
                     <span>100 msg/sec</span>
