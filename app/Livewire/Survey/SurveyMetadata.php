@@ -9,6 +9,8 @@ use App\Models\SurveyAccessToken;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
 
 class SurveyMetadata extends Component
 {
@@ -114,6 +116,7 @@ class SurveyMetadata extends Component
         }
 
         $metaData = [
+            // 'client-id'  => $this->surveyId,
             'survey_id'  => $this->surveyId,
             'key_field_1' => $this->keyFields[0]['key_field_1'] ?? '',
             'key_field_2' => $this->keyFields[0]['key_field_2'] ?? '',
@@ -135,9 +138,87 @@ class SurveyMetadata extends Component
 
         $this->hasMetadata = true;
         $this->viewMode = true;
+
+        $this->createSurveyTables();
         $this->js("toastr.success('Survey metadata saved successfully!')");
     }
 
+    protected function createSurveyTables()
+    {
+        $this->ensureNrTableExists();
+        $this->ensureFilterHierarchyTableExists();
+        $this->ensureCustomFieldsTableExists();
+    }
+
+    protected function ensureNrTableExists()
+    {
+        $tableName = "survey_responses_nr_{$this->surveyId}";
+
+        if (!Schema::hasTable($tableName)) {
+
+            Schema::create($tableName, function (Blueprint $table) {
+
+                $table->id();
+
+                if (!empty($this->keyFields[0]['key_field_1']))
+                    $table->string('key_1')->nullable();
+
+                if (!empty($this->keyFields[0]['key_field_2']))
+                    $table->string('key_2')->nullable();
+
+                for ($i = 1; $i <= 5; $i++) {
+                    if (!empty($this->filterFields[0]["filter_$i"])) {
+                        $table->integer("f$i")->nullable();
+                    }
+                }
+
+                $table->timestamps();
+            });
+        }
+    }
+
+    protected function ensureFilterHierarchyTableExists()
+    {
+        $tableName = "filter_hierarchy_{$this->surveyId}";
+
+        if (!Schema::hasTable($tableName)) {
+
+            Schema::create($tableName, function (Blueprint $table) {
+
+                $table->id();
+
+                $table->integer('level');
+                $table->string('value');
+                $table->unsignedBigInteger('parent_id')->nullable();
+
+                $table->timestamps();
+            });
+        }
+    }
+    protected function ensureCustomFieldsTableExists()
+    {
+        $tableName = "custom_fields_{$this->surveyId}";
+
+        if (!Schema::hasTable($tableName)) {
+
+            Schema::create($tableName, function (Blueprint $table) {
+
+                $table->id();
+
+                $table->unsignedBigInteger('main_record_id');
+
+                foreach ($this->customFields as $index => $field) {
+
+                    if (!empty($field['name'])) {
+                        $col = $index + 1;
+                        $table->string("cf$col")->nullable();
+                    }
+                }
+
+                $table->timestamps();
+            });
+        }
+    }
     public function downloadSample()
     {
         return Excel::download(
