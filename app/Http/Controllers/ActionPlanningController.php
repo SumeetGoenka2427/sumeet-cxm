@@ -23,12 +23,33 @@ class ActionPlanningController extends Controller
     {
         return view('client.alert-template');
     }
-    public function actionPlanning()
+    public function actionPlanningListing()
     {
-        return view('client.action-planning');
+        return view('client.action-planning-listing');
+    }
+    public function actionPlanning($id = null)
+    {
+        $decodeId = base64_decode($id);
+        return view('client.action-planning', compact('decodeId'));
     }
     public function teamSupport()
     {
         return view('client.team-support');
+    }
+    public function teamDetails($id = null)
+    {
+        $decodedId = base64_decode($id);
+        return view('client.team-details', [
+            'teamId' => $decodedId
+        ]);
+    }
+    public function escalationMatrix($teamId = null, $id = null)
+    {
+        $decodedTeamId = base64_decode($teamId);
+        $decodedId = base64_decode($id);
+        return view('client.escalation-matrix', [
+            'teamId' => $decodedTeamId,
+            'escId' => $decodedId,
+        ]);
     }
 }

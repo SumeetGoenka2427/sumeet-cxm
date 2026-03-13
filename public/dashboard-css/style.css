@@ -55,6 +55,10 @@ img {
     background: #f51818 !important;
 }
 
+.bg-orange {
+    background: #f47321 !important;
+}
+
 .text-danger {
     color: #ff0505 !important;
 }
@@ -78,6 +82,10 @@ h3,
 h2,
 h1 {
     color: #344050
+}
+
+.min-w-fit {
+    min-width: fit-content !important;
 }
 
 .btn-primary {
@@ -866,12 +874,12 @@ fieldset.btn-primary:disabled {
     justify-content: center;
     box-shadow: 0px 0px 6px #00000029;
     border: 0;
-    color: #0092df;
+    color: #004182;
     font-size: 14px;
 }
 
 .pagination .active .page-link {
-    background: #0092df;
+    background: #004182;
     color: #fff;
 }
 
@@ -5514,15 +5522,417 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     .cstmTabPane .nav-link.active:before {
         display: none;
     }
-    .tableDivBox thead tr th{
+
+    .tableDivBox thead tr th {
         white-space: nowrap;
     }
 }
 
-.surveyPreviewRight .iframe-simulator{
+.iframe-mobile {
     transform: scale(0.7);
     transform-origin: top center;
 }
-.surveyPreviewRight .dimensions-info{
+
+.surveyPreviewRight .dimensions-info {
     display: none !important;
+}
+
+
+.channelIcon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+.cardIcon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.icon-purple {
+    background: #eef0ff;
+    color: #5b6bff;
+}
+
+.icon-green {
+    background: #e9f9ef;
+    color: #22a06b;
+}
+
+.cardIcon.icon-orange {
+    background: #fff4e5;
+    color: #f59e0b;
+}
+
+.icon-gray {
+    background: #f1f3f6;
+    color: #7b8794;
+}
+
+.growth-badge {
+    font-size: 12px;
+    padding: 3px 10px;
+    background: #eaf8f1;
+    color: #22a06b;
+    border-radius: 20px;
+}
+
+
+.sparkline {
+    margin-top: 5px;
+}
+
+.small-badge {
+    font-size: 12px;
+    background: #eef1f5;
+    padding: 3px 10px;
+    border-radius: 20px;
+    color: #6b7280;
+}
+
+
+
+
+.checkIcon {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2ff;
+    color: #6366f1;
+    font-size: 14px;
+}
+
+.warningIcon {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff4e8;
+    color: #f97316;
+    font-size: 14px;
+}
+
+.tipItem {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 13px;
+}
+
+.providerStatus span {
+    font-size: 12px;
+}
+
+.providerStatus .progress {
+    height: 6px;
+    border-radius: 10px;
+}
+
+.providerStatus .bg-primary {
+    background-color: #f47321 !important;
+}
+
+.providerStatus .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16a34a;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+.charCount {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    font-size: 12px;
+}
+
+.alert-dlt {
+    background: #fff4e8;
+    border: 1px solid #ffe1c4;
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    color: #7c4a1e;
+    font-size: 12px;
+}
+
+
+.tagBtn {
+    background: #fff9f6;
+    color: #f47321;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 13px;
+    border: 1px solid #f6bf9c;
+    margin-right: 6px;
+}
+
+.tagBtn i {
+    margin-right: 4px;
+}
+
+.editorBox {
+    border-radius: 10px;
+    resize: none;
+    height: 120px;
+    font-size: 13px;
+}
+
+.char-info {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.chractersProgress {
+    height: 6px;
+    border-radius: 10px;
+}
+
+.previewBox {
+    background: #f8fafc;
+    border: 1px solid #e9edf3;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.sms-bubble {
+    background: linear-gradient(135deg, #5b6bff, #4f46e5);
+    color: #fff;
+    padding: 16px;
+    border-radius: 16px;
+    max-width: 280px;
+    margin-left: auto;
+    font-size: 13px;
+}
+
+.sms-time {
+    font-size: 12px;
+    color: #94a3b8;
+    text-align: right;
+    margin-top: 8px;
+}
+
+.copyBtn {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+}
+
+
+.settingRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 10px;
+}
+
+.settingTitle {
+    font-weight: 500;
+    color: #000;
+}
+
+.settingDesc {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.sliderValue {
+    color: #4f46e5;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+.form-range.shadow-none {
+    box-shadow: none !important;
+}
+
+
+
+
+
+
+.newTriggerModal .modal-dialog {
+    max-width: 800px;
+}
+
+.step-badge {
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+}
+
+.stepsDiv {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.stepBox {
+    text-align: center;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.stepBox::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #e5e7eb;
+    z-index: -1;
+}
+
+.stepBox:first-child::before {
+    width: 50%;
+    left: auto;
+    right: 0;
+}
+
+.stepBox:last-child::before {
+    width: 50%;
+}
+
+.stepCircle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    font-weight: 500;
+    background: #fff;
+    color: #6b7280;
+
+}
+
+.stepBox.active,
+.stepBox.active .stepCircle {
+    border-color: #004182;
+    color: #004182;
+}
+
+.stepLabel {
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.channelCard {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.2s;
+    cursor: pointer;
+    height: 100%;
+}
+
+.channelCard:hover {
+    border-color: #004182;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.channIcon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin: auto;
+    margin-bottom: 14px;
+}
+
+.channelTitle {
+    font-weight: 600;
+    font-size: 16px;
+    color: #000;
+}
+
+.channelDesc {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+
+
+.metaLabel {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 2px;
+}
+
+.metaValue {
+    font-size: 13px;
+    font-weight: 500;
+    color: #111827;
+}
+
+
+.metaRow {
+    margin-bottom: 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+
+.linkStatusBox {
+    background: #fffcf9;
+    border: 1px solid #ffd2b5;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.iframe-preview-section .preview-container{
+    height: 500px;
+}
+
+.iframe-preview-section .iframe-tablet{
+ 
+    transform-origin: top center;
+    transform: scale(0.6);
+}
+.iframe-preview-section .iframe-desktop{
+ transform-origin: top center;
+    transform: scale(0.85);
+}
+
+.qrcodeFixed{
+    position: sticky;
+    top: 65px;
 }

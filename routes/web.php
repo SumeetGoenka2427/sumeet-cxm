@@ -12,10 +12,12 @@ use App\Http\Controllers\DeliverySurveyController;
 use App\Http\Controllers\DemoSurveyController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Survey\CreateSurveyController;
+use App\Http\Controllers\Survey\TriggerSurveyController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\UserController;
 use App\Imports\NpsFeedbackImport;
+use App\Livewire\EscalationMatrixForm;
 use App\Models\Employee;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -82,12 +84,22 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/send-sms-cx', [CreateSurveyController::class, 'sendSms']);
     Route::get('survey-qr-code/{surveyId}', [CreateSurveyController::class, 'surveyQrCode'])->name('survey-qr-code');
 
+    Route::get('trigger-survey', [TriggerSurveyController::class, 'triggerSurvey'])->name('trigger-survey');
+    Route::get('sms-channel', [TriggerSurveyController::class, 'smsChannel'])->name('sms-channel');
+    Route::get('whatsapp-channel', [TriggerSurveyController::class, 'whatsappChannel'])->name('whatsapp-channel');
+    Route::get('email-channel', [TriggerSurveyController::class, 'emailChannel'])->name('email-channel');
+    Route::get('transaction', [TriggerSurveyController::class, 'transaction'])->name('transaction');
+
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
     Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');
     Route::get('ticket-overview/{id}', [ActionPlanningController::class, 'ticketOverview'])->name('ticket-overview');
     Route::get('alert-template', [ActionPlanningController::class, 'alertTemplate'])->name('alert-template');
-    Route::get('action-planning', [ActionPlanningController::class, 'actionPlanning'])->name('action-planning');
-    Route::get('team-support', [ActionPlanningController::class, 'teamSupport'])->name('team-support');
+    Route::get('action-planning/{id?}', [ActionPlanningController::class, 'actionPlanning'])->name('action-planning');
+    Route::get('action-planning-listing', [ActionPlanningController::class, 'actionPlanningListing'])->name('action-planning-listing');
+    Route::get('support-team', [ActionPlanningController::class, 'teamSupport'])->name('team-support');
+    Route::get('/team-details/{id?}', [ActionPlanningController::class, 'teamDetails'])->name('team-details');
+    Route::get('/escalation-matrix/{teamId?}/{id?}', [ActionPlanningController::class, 'escalationMatrix'])
+        ->name('escalation-matrix');
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
     Route::get('geographical-drilldown', [DemoController::class, 'index']);
