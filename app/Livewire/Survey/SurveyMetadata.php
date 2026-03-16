@@ -195,6 +195,7 @@ class SurveyMetadata extends Component
             });
         }
     }
+    
     protected function ensureCustomFieldsTableExists()
     {
         $tableName = "custom_fields_{$this->surveyId}";
