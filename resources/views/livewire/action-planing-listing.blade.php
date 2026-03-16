@@ -19,7 +19,7 @@
                             <th>Category</th>
                             <th>Rule Type</th>
                             <th>Reply Only</th>
-                            <th>Priority</th>
+                            {{-- <th>Priority</th> --}}
                             <th class="text-center">Actions</th>
                         </tr>
                     </thead>
@@ -58,7 +58,7 @@
                                     @endif
                                 </td>
 
-                                <td>
+                                {{-- <td>
                                     @if ($priority)
                                         <span class="{{ $priorityBadge[$priority] ?? 'badge-progress' }}">
                                             {{ ucfirst($priority) }}
@@ -66,7 +66,7 @@
                                     @else
                                         -
                                     @endif
-                                </td>
+                                </td> --}}
 
                                 <td class="text-center">
                                     <div class="dropdown actionDropdown">

@@ -156,8 +156,6 @@
 
 
         <div class="cardBox mb-3">
-            <h5 class="fs-6 mb-3">Incident Grouping</h5>
-
             <div class="d-flex align-items-center justify-content-between border rounded-3 p-3">
 
                 <div>

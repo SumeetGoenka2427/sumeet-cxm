@@ -11,7 +11,8 @@ class TeamMember extends Model
 
     protected $fillable = [
         'team_id',
-        'user_id'
+        'user_id',
+        'is_moderator'
     ];
 
     public function team()
