@@ -2,7 +2,22 @@
     @livewire('survey.survey-sidebar')
     <div class="dashboardMain mainSection ">
         @include('layouts.survey-nav-header')
-
+        <div class="d-flex">
+            <ul class="navtabs">
+                <li class="tabitem">
+                    <a class="{{ request()->routeIs('whatsapp-channel') ? 'active' : '' }}"
+                        href="{{ route('whatsapp-channel') }}">Whatsapp</a>
+                </li>
+                <li class="tabitem">
+                    <a class="{{ request()->routeIs('email-channel') ? 'active' : '' }}"
+                        href="{{ route('email-channel') }}">Email Channel</a>
+                </li>
+                <li class="tabitem">
+                    <a class="{{ request()->routeIs('transaction') ? 'active' : '' }}"
+                        href="{{ route('transaction') }}">Transaction</a>
+                </li>
+            </ul>
+        </div>
         <div class="d-md-flex align-items-center justify-content-between">
             <div class="mb-3">
                 <h2 class="fs-5 mb-0">
@@ -256,7 +271,8 @@
                     </li>
                     <li class="page-item"><a href="" class="page-link">8</a></li>
                     <li class="page-item"><a href="" class="page-link">9</a></li>
-                    <li class="page-item"><a href="" class="page-link"><i class="bi bi-chevron-right"></i></a>
+                    <li class="page-item"><a href="" class="page-link"><i
+                                class="bi bi-chevron-right"></i></a>
                     </li>
                 </ul>
             </div>

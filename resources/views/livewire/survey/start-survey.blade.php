@@ -11,15 +11,15 @@
     @php
         $theme = $this->survey->surveyTheme;
     @endphp
-    <div class="mainSurvey">
-        <div class="container-fluid">
+    <div class="">
+        <div class="">
             <div class="preview-container"
                 style="display: flex; justify-content: center; margin: 0 auto;font-family:'{{ $theme->font_family ?? 'Arial, sans-serif' }}';
                         font-size: {{ $theme->font_size ?? 16 }}px;
                         color: {{ $theme->header_text_color ?? '#000000' }};">
 
-                <div class="d-flex flex-column iframeInnerMain"
-                    style="height:100%;width:100%;
+                <div class="d-flex flex-column"
+                    style="height:100vh;width:100%;
                         @if (!empty($theme->color_mode) && $theme->color_mode === 'gradient') background: {{ $theme->background_style ??
                             'linear-gradient(' .
                                 ($theme->gradient_angle ?? 90) .
@@ -32,10 +32,8 @@
                                     opacity: {{ $theme->gradient_opacity ?? 1 }}; @endif">
                     @if (!empty($theme->header_text) || !empty($theme->logo))
                         <div class="survey-header text-{{ $theme->logo_alignment ?? 'start' }}"
-                            style="
-                                        background-color: {{ !empty($theme->color_mode) && $theme->color_mode === 'gradient'
-                                            ? 'transparent'
-                                            : $theme->header_color ?? '#004182' }};
+                            style="background-color: {{ !empty($theme->color_mode) && $theme->color_mode === 'gradient'
+                                            ? 'transparent' : $theme->header_color ?? '#004182' }};
                                         color: {{ $theme->header_text_color ?? '#ffffff' }};
                                         padding: 10px;
                                     ">
@@ -52,13 +50,23 @@
                             @endif
                         </div>
                     @endif
-                    <div class="survey-content-area"
+                    <div class="survey-content-area "
                         style="
-                                    width: 100%;
-                                    height:100%;
-                                    overflow-y: auto;
-                                    box-sizing: border-box;
-                                ">
+                        width: 100%;
+                            height:100%;
+                            padding: 15px;
+                            overflow-y: auto;
+                            box-sizing: border-box;
+                            background-color: {{ !empty($theme['color_mode']) && $theme['color_mode'] === 'gradient'
+                                ? 'transparent'
+                                : $theme['body_color'] ?? '#ffffff' }};
+                                        color: {{ $theme['body_text_color'] ?? '#000000' }};
+                                        background:url('{{ Storage::url($theme['bg_image']) }}');
+                                        background-size:cover;
+                                        background-position:center center;
+                                        background-repeat:no-repeat;
+
+                        ">
                         @if (!$showQuestions)
                             <h2 class="text-xl fw-medium mb-4 fs-5">Start Survey</h2>
                             <form wire:submit.prevent="startSurvey">
@@ -220,8 +228,8 @@
                                                 <img src="https://static.wixstatic.com/media/instagram-icon.png"
                                                     width="30" alt="Instagram">
                                             </a></li>
-                                        <li><a href="{{ $survey->surveyBehaviour->facebook ?? null }}"
-                                                target="_blank" rel="noreferrer noopener">
+                                        <li><a href="{{ $survey->surveyBehaviour->facebook ?? null }}" target="_blank"
+                                                rel="noreferrer noopener">
                                                 <img src="https://static.wixstatic.com/media/facebook-icon.png"
                                                     width="30" alt="Facebook">
                                             </a></li>

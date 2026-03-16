@@ -5924,21 +5924,49 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     margin-top: 12px;
 }
 
-.iframe-preview-section .preview-container{
+.iframe-preview-section .preview-container {
     height: 500px;
 }
 
-.iframe-preview-section .iframe-tablet{
- 
+.iframe-preview-section .iframe-tablet {
+
     transform-origin: top center;
     transform: scale(0.6);
 }
-.iframe-preview-section .iframe-desktop{
- transform-origin: top center;
+
+.iframe-preview-section .iframe-desktop {
+    transform-origin: top center;
     transform: scale(0.85);
 }
 
-.qrcodeFixed{
+.qrcodeFixed {
     position: sticky;
     top: 65px;
+}
+
+.navtabs {
+    display: flex;
+    align-items: center;
+
+}
+
+.navtabs {
+    margin-bottom: 30px;
+    background: #fff;
+    padding: 5px;
+    border-radius: 7px;
+    /* gap: 10px; */
+}
+
+.navtabs>.tabitem a {
+    font-size: 13px;
+    padding: 10px 20px;
+    color: #555;
+    display: block;
+    border-radius: 6px;
+    font-weight: 500;
+}
+.navtabs>.tabitem a.active{
+    background: #f47321 ;
+    color: #fff;
 }

@@ -83,7 +83,7 @@
                         'surveyId' => base64_encode($surveyId),
                     ]);
                 @endphp
-
+ 
                 <div class="col-lg-4">
                     <!-- QR -->
                     <div class="cardBox mb-3 qrcodeFixed">

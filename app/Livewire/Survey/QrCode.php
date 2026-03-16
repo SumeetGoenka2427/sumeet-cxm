@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Livewire\survey;
+namespace App\Livewire\Survey;
 
 use Livewire\Component;
 

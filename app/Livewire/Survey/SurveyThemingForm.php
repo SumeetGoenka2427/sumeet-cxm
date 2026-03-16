@@ -51,13 +51,13 @@ class SurveyThemingForm extends Component
         'Banking Midnight' => [
             'font_family' => 'Inter, system-ui',
             'font_size' => 16,
-            'header_color' => '#0B132B',
-            'body_color' => '#E6EEF8',
-            'footer_color' => '#1C2541',
+            'header_color' => '#FFFFFF',
+            'body_color' => '#FFFFFF',
+            'footer_color' => '#FFFFFF',
             'header_text_color' => '#FFFFFF',
-            'body_text_color' => '#1C2541',
-            'footer_text_color' => '#A9BCD0',
-            'bg_image' => 'survey-backgrounds/banking-dark.jpg',
+            'body_text_color' => '#FFFFFF',
+            'footer_text_color' => '#FFFFFF',
+            'bg_image' => 'survey-backgrounds/banking.jpg',
         ],
 
         'Fintech Neo' => [
@@ -93,19 +93,19 @@ class SurveyThemingForm extends Component
             'header_text_color' => '#F9FAFB',
             'body_text_color' => '#374151',
             'footer_text_color' => '#9CA3AF',
-            'bg_image' => 'survey-backgrounds/corporate.jpg',
+            'bg_image' => 'survey-backgrounds/car-loan.jpg',
         ],
 
-        'Startup Electric' => [
+        'Payment' => [
             'font_family' => 'Urbanist, sans-serif',
             'font_size' => 17,
-            'header_color' => '#7C3AED',
+            'header_color' => '#9fe697',
             'body_color' => '#F5F3FF',
             'footer_color' => '#4C1D95',
             'header_text_color' => '#FFFFFF',
-            'body_text_color' => '#312E81',
+            'body_text_color' => '#FFFFFF',
             'footer_text_color' => '#DDD6FE',
-            'bg_image' => 'survey-backgrounds/abstract-dynamic.jpg',
+            'bg_image' => 'survey-backgrounds/upi.jpg',
         ],
 
         'Consulting Minimal' => [
@@ -117,7 +117,7 @@ class SurveyThemingForm extends Component
             'header_text_color' => '#FAFAFA',
             'body_text_color' => '#333333',
             'footer_text_color' => '#A3A3A3',
-            'bg_image' => 'survey-backgrounds/office-minimal.jpg',
+            'bg_image' => 'survey-backgrounds/banking-one.jpg',
         ],
 
         'Eco Growth' => [

@@ -53,32 +53,40 @@
                             {{-- 🧭 Filter Fields --}}
                             <div class="card shadow-sm border-0 mb-4">
                                 <div class="card-body">
-                                    <h5 class="fw-semibold mb-3">Filter Fields</h5>
+
+                                    <h5 class="fw-semibold mb-2">Filter Fields</h5>
+
                                     <small class="text-muted d-block mb-4">
-                                        Use for <strong>hierarchical mapping</strong> — e.g. Country → State →
-                                        District.
+                                        Use for <strong>hierarchical mapping</strong> — e.g. Country → State → District.
                                     </small>
 
-                                    <div class="row g-3">
+                                    <div class="row gy-4 gx-3">
                                         @foreach ($filterFields as $index => $field)
                                             @for ($i = 1; $i <= 5; $i++)
-                                                <div class="col-md-4 col-lg-2 d-flex align-items-center gap-2">
-                                                    <input type="text" class="form-control"
-                                                        placeholder="Field {{ $i }}"
-                                                        wire:model.defer="filterFields.{{ $index }}.filter_{{ $i }}">
-                                                    <select class="form-select"
-                                                        wire:model.defer="filterFields.{{ $index }}.validation_{{ $i }}"
-                                                        style="max-width:130px;">
-                                                        <option value="">Validation</option>
-                                                        <option value="string">String</option>
-                                                        <option value="number">Number</option>
-                                                        <option value="email">Email</option>
-                                                        <option value="phone">Phone</option>
-                                                    </select>
+                                                <div class="col-md-6 col-lg-3">
+
+                                                    <div class="d-flex flex-column gap-2">
+
+                                                        <input type="text" class="form-control"
+                                                            placeholder="Field {{ $i }}"
+                                                            wire:model.defer="filterFields.{{ $index }}.filter_{{ $i }}">
+
+                                                        <select class="form-select"
+                                                            wire:model.defer="filterFields.{{ $index }}.validation_{{ $i }}">
+                                                            <option value="">Validation</option>
+                                                            <option value="string">String</option>
+                                                            <option value="number">Number</option>
+                                                            <option value="email">Email</option>
+                                                            <option value="phone">Phone</option>
+                                                        </select>
+
+                                                    </div>
+
                                                 </div>
                                             @endfor
                                         @endforeach
                                     </div>
+
                                 </div>
                             </div>
 

@@ -33,4 +33,9 @@ class TriggerSurveyController extends Controller
 
         return view('survey.transaction');
     }
+    public function triggerSurveyExcel()
+    {
+
+        return view('survey.trigger-survey-excel');
+    }
 }
