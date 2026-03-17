@@ -3,20 +3,6 @@
         @livewire('survey.survey-sidebar')
         <div class="dashboardMain mainSection">
             @include('layouts.survey-nav-header')
-
-            @if (session()->has('success'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{ session('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
-
-            @if ($isEditing)
-                <div class="alert alert-info mb-3">
-                    Editing Team: <strong>{{ $team_name }}</strong>
-                    <button wire:click="cancelEdit" class="btn btn-sm btn-outline-secondary ms-3">Cancel</button>
-                </div>
-            @endif
             <div class="d-flex justify-content-between align-items-center mb-3">
 
                 <h5 class="fs-6 mb-0">Team Configuration</h5>
@@ -54,26 +40,10 @@
                                     <span class="text-danger small">{{ $message }}</span>
                                 @enderror
                             </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label">Survey <span class="text-danger">*</span></label>
-                                <select class="form-select @error('survey') is-invalid @enderror" wire:model="survey">
-                                    <option value="">Select Survey</option>
-                                    @foreach ($surveys as $data)
-                                        <option value="{{ $data->id }}">
-                                            {{ $data->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                @error('survey')
-                                    <span class="text-danger small">{{ $message }}</span>
-                                @enderror
-                            </div>
-
                             <div class="col-md-6">
                                 <label class="form-label">Category <span class="text-danger">*</span></label>
                                 <select class="form-select @error('category') is-invalid @enderror"
-                                    wire:model="category">
+                                    wire:model="category_id" wire:change="loadSurvey">
                                     <option value="">Select Category</option>
                                     @foreach ($categories as $cat)
                                         <option value="{{ $cat->id }}">{{ $cat->name }}</option>
@@ -83,6 +53,22 @@
                                     <span class="text-danger small">{{ $message }}</span>
                                 @enderror
                             </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Survey <span class="text-danger">*</span></label>
+                                <select class="form-select @error('survey') is-invalid @enderror" wire:model="survey">
+                                    <option value="">Select Survey</option>
+                                    @foreach ($surveys as $id => $data)
+                                        <option value="{{ $id }}">
+                                            {{ $data }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('survey')
+                                    <span class="text-danger small">{{ $message }}</span>
+                                @enderror
+                            </div>
+
 
                             <div class="col-md-6 d-flex align-items-center gap-2 pt-3">
                                 <label class="form-label mb-0">Status</label>
@@ -119,9 +105,7 @@
 
                                     @foreach ($members as $index => $member)
                                         <li>
-
                                             <div class="memberBox d-flex gap-2">
-
                                                 <select class="form-select"
                                                     wire:model.live="members.{{ $index }}.role_id">
                                                     <option value="">Select Role</option>
@@ -130,7 +114,6 @@
                                                         </option>
                                                     @endforeach
                                                 </select>
-
 
                                                 <select class="form-select"
                                                     wire:model="members.{{ $index }}.user_id">
@@ -143,13 +126,18 @@
                                                     @endif
                                                 </select>
 
-
+                                                <!-- Moderator checkbox -->
+                                                <div class="d-flex align-items-center gap-1">
+                                                    <input type="checkbox" class="form-check-input"
+                                                        wire:model="members.{{ $index }}.moderator"
+                                                        id="moderator_{{ $index }}">
+                                                    <label class="form-check-label"
+                                                        for="moderator_{{ $index }}">Moderator</label>
+                                                </div>
 
                                                 <div class="remove" wire:click="removeMember({{ $index }})">×
                                                 </div>
-
                                             </div>
-
                                         </li>
                                     @endforeach
 
@@ -165,7 +153,15 @@
                                     </li>
 
                                 </ul>
+                                <div class="text-end mt-3">
 
+                                    <button type="button" wire:click="save" class="btn orangeBtn">
+
+                                        {{ $isEditing ? 'Update Team' : 'Save Team' }}
+
+                                    </button>
+
+                                </div>
                             </div>
 
                             {{-- <div class="tab-pane fade" id="hierarchyTab">
@@ -204,7 +200,7 @@
                         </div>
                     </div>
 
-                    <div class="cardBox mb-3">
+                    {{-- <div class="cardBox mb-3">
                         <h5 class="fs-6 mb-3">Moderator Configuration</h5>
                         <div class="row surveyForm">
                             <div class="col-md-6">
@@ -228,7 +224,7 @@
 
                         </div>
 
-                    </div>
+                    </div> --}}
                 </div>
 
 
@@ -274,8 +270,7 @@
                                             <td>{{ $esc->user->name ?? '-' }}</td>
 
                                             <td>
-                                                <span
-                                                    class="badge {{ $esc->status ? 'bg-success' : 'bg-secondary' }}">
+                                                <span class="badge {{ $esc->status ? 'bg-success' : 'bg-secondary' }}">
                                                     {{ $esc->status ? 'Active' : 'Inactive' }}
                                                 </span>
                                             </td>

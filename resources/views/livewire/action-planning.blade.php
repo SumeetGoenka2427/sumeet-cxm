@@ -3,30 +3,7 @@
     <div class="dashboardMain mainSection">
         @include('layouts.survey-nav-header')
 
-        {{-- Success / Error Alerts --}}
-        @if ($successMessage)
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                {{ $successMessage }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        @endif
-        @if ($errorMessage)
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                {{ $errorMessage }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        @endif
 
-        {{-- Validation Errors --}}
-        @if ($errors->any())
-            <div class="alert alert-danger">
-                <ul class="mb-0">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
 
         {{-- ===================== WORKFLOW CONTEXT ===================== --}}
         <div class="cardBox mb-3">
@@ -34,20 +11,8 @@
             <div class="surveyForm">
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Survey</label>
-                        <select class="form-select" wire:model.live="survey_type">
-                            <option value="">Select survey...</option>
-                            @foreach (config('constants.SURVEY_TYPE') as $key => $survey)
-                                <option value="{{ $key }}">{{ $survey }}</option>
-                            @endforeach
-                        </select>
-                        @error('survey_type')
-                            <span class="text-danger fs-8">{{ $message }}</span>
-                        @enderror
-                    </div>
-                    <div class="col-md-6 mb-3">
                         <label class="form-label">Category</label>
-                        <select class="form-select" wire:model.live="category_id">
+                        <select class="form-select" wire:model.live="category_id" wire:change="loadSurvey">
                             <option value="">Select category...</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -56,6 +21,28 @@
                         @error('category_id')
                             <span class="text-danger fs-8">{{ $message }}</span>
                         @enderror
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Survey</label>
+                        <select class="form-select" wire:model.live="survey_id">
+                            <option value="">Select survey...</option>
+                            @foreach ($surveys as $id => $survey)
+                                <option value="{{ $id }}">{{ $survey }}</option>
+                            @endforeach
+                        </select>
+                        @error('survey_id')
+                            <span class="text-danger fs-8">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="col-md-6 d-flex align-items-center gap-2 pt-3">
+                        <label class="form-label mb-0">Status</label>
+                        <div class="form-check form-switch d-flex align-items-center gap-2 ps-0 mb-0">
+                            <input class="form-check-input d-none" type="checkbox" id="flipCheck0" wire:model="status">
+                            <label for="flipCheck0" class="toggleSwitch"></label>
+                            <span class="fs-7 fw-semibold {{ $status ? 'text-success' : 'text-danger' }}">
+                                {{ $status ? 'Active' : 'Inactive' }}
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -108,91 +95,159 @@
                     @if ($rule_type === 'incident_count')
                         <div class="mt-4 d-flex align-items-center gap-2 incidentCount">
                             <strong class="fs-8 fw-medium text-black">Threshold Count:</strong>
+
                             <input type="number" class="form-control" wire:model="incident_count" min="1"
                                 style="width:100px">
-                            <span class="fs-8 text-muted">incidents within the same category</span>
+
+                            <span class="fs-8 text-muted">
+                                incidents within the selected grouping
+                            </span>
                         </div>
+
                         @error('incident_count')
                             <span class="text-danger fs-8">{{ $message }}</span>
                         @enderror
+
+
+                        <div class="row no-pseudo-label">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Period</label>
+
+                                <select class="form-select" wire:model="period">
+                                    <option value="">Select period</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                    <option value="quarterly">Quarterly</option>
+                                </select>
+
+                                <span class="d-block fs-8 text-muted mt-1">
+                                    Defines the time window used to evaluate incident thresholds.
+                                </span>
+                            </div>
+                            @error('period')
+                                <span class="text-danger fs-8">{{ $message }}</span>
+                            @enderror
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Grouping</label>
+
+                                <select class="form-select" wire:model="grouping">
+                                    <option value="">Select grouping</option>
+                                    <option value="agent">Agent</option>
+                                    <option value="category">Category</option>
+                                </select>
+
+                                <span class="d-block fs-8 text-muted mt-1">
+                                    Incidents will be grouped based on the selected option before ticket creation.
+                                </span>
+                            </div>
+
+                            @error('grouping')
+                                <span class="text-danger fs-8">{{ $message }}</span>
+                            @enderror
+
+
+                        </div>
                     @endif
                 </li>
             </ul>
         </div>
 
         {{-- ===================== INCIDENT GROUPING ===================== --}}
+
+
         <div class="cardBox mb-3">
-            <h5 class="fs-6 mb-3">Incident Grouping</h5>
+            <div class="d-flex align-items-center justify-content-between border rounded-3 p-3">
 
-            <div class="cstmCheckbox">
-                <input type="checkbox" id="group_agent" wire:model="group_by_agent">
-                <label for="group_agent">
-                    Agent ID
-                    <span class="d-block fs-8 text-muted">
-                        Used to group incidents for ticket creation. If unchecked, each incident creates a unique
-                        ticket.
-                    </span>
-                </label>
+                <div>
+                    <div class="fw-medium text-black">
+                        Auto Close Tickets
+                    </div>
+
+                    <div class="fs-8 text-muted">
+                        Automatically close tickets after resolution conditions are met.
+                    </div>
+                </div>
+
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="auto_close"
+                        wire:model="auto_close">
+                    <label class="form-check-label" for="auto_close"></label>
+                </div>
             </div>
-
         </div>
+
+
 
         {{-- ===================== ACTION DECISION ===================== --}}
         <div class="cardBox mb-3">
             <h5 class="fs-6 mb-3">Action Decision</h5>
 
             <div class="row">
-
                 <div class="col-md-6">
                     <label class="form-label">Send a Reply Only?</label>
 
                     <div class="d-flex gap-3">
-
                         <label>
-                            <input type="radio" wire:model="reply_only" value="1">
+                            <input type="radio" name="reply_only" wire:model.live="reply_only" value="1">
                             Yes
                         </label>
-
                         <label>
-                            <input type="radio" wire:model="reply_only" value="0">
+                            <input type="radio" name="reply_only" wire:model.live="reply_only" value="0">
                             No
                         </label>
-
                     </div>
 
                     <div class="fs-8 text-muted mt-1">
                         "Yes" skips full ticket creation and only triggers automated response.
                     </div>
-
                 </div>
-
-                <div class="col-md-6">
-
-                    <div class="d-flex justify-content-between align-items-center">
-
-                        <label class="form-label">Auto Close</label>
-
-                        <div class="form-check form-switch">
-                            <input type="checkbox" wire:model="auto_close" class="form-check-input">
-                        </div>
-
-                    </div>
-
-                    <div class="fs-8 text-muted">
-                        Automatically resolve ticket after successful action.
-                    </div>
-
-                </div>
-
             </div>
-
         </div>
 
         {{-- ===================== NOTIFICATIONS CONFIGURATION ===================== --}}
         <div class="cardBox mb-3">
             <h5 class="fs-6 mb-3">Notifications Configuration</h5>
 
-            {{-- ---- REPLY ONLY MODE ---- --}}
+            {{-- ---- Send Reply Only = NO → Show Support Team + Customer (Initiation/Closure) ---- --}}
+            @if (!$reply_only)
+                <div class="row  notify-card p-3">
+
+                    <div class="col-md-6 mb-3">
+                        <h6 class="fw-semibold fs-7 mb-3">Notification to Support Team</h6>
+
+                        <select class="form-select" wire:model="notifications.support_event">
+                            <option value="">Select notification timing</option>
+                            <option value="initiation">On Initiation</option>
+                            <option value="closure">On Closure</option>
+                            <option value="both">On Initiation & Closure</option>
+                        </select>
+
+                        <div class="fs-8 text-muted mt-2">
+                            Defines when the support team receives notification.
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-6 mb-3 ">
+                        <h6 class="fw-semibold fs-7 mb-3">Notification to Customer</h6>
+
+                        <select class="form-select" wire:model="notifications.customer_event">
+                            <option value="">Select notification timing</option>
+                            <option value="initiation">On Initiation</option>
+                            <option value="closure">On Closure</option>
+                            <option value="both">On Initiation & Closure</option>
+                        </select>
+
+                        <div class="fs-8 text-muted mt-2">
+                            Defines when the customer receives notification.
+                        </div>
+                    </div>
+
+                </div>
+            @endif
+
+
+            {{-- ---- Send Reply Only = YES → Show Customer Auto Reply only ---- --}}
             @if ($reply_only)
                 <div class="notify-card p-3">
                     <h6 class="fw-semibold fs-7 mb-3">Notification to Customer</h6>
@@ -210,40 +265,6 @@
                         <i class="bi bi-link-45deg"></i>
                         Uses mapped reply template from <strong>Template Library</strong>
                     </div>
-                </div>
-            @endif
-            {{-- ---- TICKET & NOTIFY MODE ---- --}}
-            @if (!$reply_only)
-                <div class="notify-card p-3 mb-3">
-                    <h6 class="fw-semibold fs-7 mb-3">Notification to Support Team</h6>
-
-                    <ul class="cstmCheckbox">
-                        <li class="mb-3">
-                            <input type="checkbox" wire:model="notifications.support_initiation" id="support_init">
-                            <label for="support_init">On Initiation</label>
-                        </li>
-
-                        <li class="mb-3">
-                            <input type="checkbox" wire:model="notifications.support_closure" id="support_close">
-                            <label for="support_close">On Closure</label>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="notify-card p-3">
-                    <h6 class="fw-semibold fs-7 mb-3">Notification to Customer</h6>
-
-                    <ul class="cstmCheckbox">
-                        <li class="mb-3">
-                            <input type="checkbox" wire:model="notifications.customer_initiation" id="customer_init">
-                            <label for="customer_init">On Initiation</label>
-                        </li>
-
-                        <li class="mb-3">
-                            <input type="checkbox" wire:model="notifications.customer_closure" id="customer_close">
-                            <label for="customer_close">On Closure</label>
-                        </li>
-                    </ul>
                 </div>
             @endif
         </div>

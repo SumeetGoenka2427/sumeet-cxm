@@ -95,7 +95,16 @@ Route::middleware(['auth'])->group(function () {
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
     Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');
     Route::get('ticket-overview/{id}', [ActionPlanningController::class, 'ticketOverview'])->name('ticket-overview');
+
     Route::get('alert-template', [ActionPlanningController::class, 'alertTemplate'])->name('alert-template');
+    Route::get('/alert-templates', [ActionPlanningController::class, 'index'])->name('alert.templates');
+    Route::post('/alert-templates/store', [ActionPlanningController::class, 'store'])->name('alert.templates.store');
+    Route::get('/alert-templates/{id}', [ActionPlanningController::class, 'show'])->name('alert.templates.show');
+    Route::post('/alert-templates/update/{id}', [ActionPlanningController::class, 'update'])->name('alert.templates.update');
+    Route::delete('/alert-templates/delete/{id}', [ActionPlanningController::class, 'delete'])->name('alert.templates.delete');
+    Route::get('/alert-templates', [ActionPlanningController::class, 'index'])->name('alert.templates');
+    Route::get('/alert-templates-filter', [ActionPlanningController::class, 'filter'])->name('alert.templates.filter');
+
     Route::get('action-planning/{id?}', [ActionPlanningController::class, 'actionPlanning'])->name('action-planning');
     Route::get('action-planning-listing', [ActionPlanningController::class, 'actionPlanningListing'])->name('action-planning-listing');
     Route::get('support-team', [ActionPlanningController::class, 'teamSupport'])->name('team-support');

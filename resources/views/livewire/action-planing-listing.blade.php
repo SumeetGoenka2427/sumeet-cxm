@@ -14,11 +14,12 @@
                 <table class="table align-middle">
                     <thead class="table-light">
                         <tr>
+                            <th>S no.</th>
                             <th>Survey</th>
                             <th>Category</th>
                             <th>Rule Type</th>
                             <th>Reply Only</th>
-                            <th>Priority</th>
+                            {{-- <th>Priority</th> --}}
                             <th class="text-center">Actions</th>
                         </tr>
                     </thead>
@@ -26,11 +27,11 @@
 
                         @forelse($actionPlanningData as $rule)
                             @php
-                                $config = json_decode($rule->config, true);
+                                $config = is_array($rule->config) ? $rule->config : json_decode($rule->config, true);
 
-                                $replyOnly = ($config['action'] ?? '') == 'reply';
+                                $replyOnly = ($config['reply_only'] ?? '0') == '1';
 
-                                $priority = $config['priority'] ?? null;
+                                $priority = strtolower($config['priority'] ?? '');
 
                                 $priorityBadge = [
                                     'high' => 'badge-urgent',
@@ -40,6 +41,7 @@
                             @endphp
 
                             <tr>
+                                <td>{{ $loop->iteration }}</td>
                                 <td>{{ $rule->survey->name ?? '-' }}</td>
 
                                 <td>{{ $rule->category->name ?? '-' }}</td>
@@ -56,7 +58,7 @@
                                     @endif
                                 </td>
 
-                                <td>
+                                {{-- <td>
                                     @if ($priority)
                                         <span class="{{ $priorityBadge[$priority] ?? 'badge-progress' }}">
                                             {{ ucfirst($priority) }}
@@ -64,7 +66,7 @@
                                     @else
                                         -
                                     @endif
-                                </td>yy
+                                </td> --}}
 
                                 <td class="text-center">
                                     <div class="dropdown actionDropdown">
@@ -74,16 +76,17 @@
 
                                         <ul class="dropdown-menu">
                                             <li>
-                                                <a href="#" wire:click="edit({{ base64_encode($rule->id) }})">
+                                                <a
+                                                    href="{{ route('action-planning', ['id' => base64_encode($rule->id)]) }}">
                                                     <i class="far fa-edit me-1"></i> Edit
                                                 </a>
                                             </li>
 
-                                            <li>
+                                            {{-- <li>
                                                 <a href="#" wire:click="delete({{ base64_encode($rule->id) }})">
                                                     <i class="fas fa-trash-alt me-1"></i> Delete
                                                 </a>
-                                            </li>
+                                            </li> --}}
                                         </ul>
                                     </div>
                                 </td>

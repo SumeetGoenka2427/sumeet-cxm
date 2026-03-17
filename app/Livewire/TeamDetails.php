@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\Category;
 use App\Models\EscalationLevel;
 use App\Models\Survey;
 use App\Models\Team;
@@ -32,6 +33,7 @@ class TeamDetails extends Component
     public $autoModerator = null;
 
     public $isEditing = false;
+    public $category_id;
     public $editingTeamId = null;
     public $roles = [];
 
@@ -43,16 +45,23 @@ class TeamDetails extends Component
 
     public function mount($teamId = null)
     {
+        $this->categories = Category::select('id', 'name')->get();
+
         $this->roles =  UserRole::pluck('role', 'id')->toArray();
         $this->users = [];
-        $this->surveys = Survey::where('client_id', Auth::id())->where('is_published', 1)->get();
         $this->team_id = $teamId;
         $this->addMember();
         if ($teamId) {
             $this->edit($teamId);
         }
     }
-
+    public function loadSurvey()
+    {
+        $this->surveys = Survey::where('category_id', $this->category_id)
+            ->where('client_id', Auth::id())->where('is_published', '1')
+            ->pluck('name', 'id')
+            ->toArray();
+    }
     public function updated($property, $value)
     {
         if (str_contains($property, 'members') && str_contains($property, 'role_id')) {
@@ -98,8 +107,9 @@ class TeamDetails extends Component
     public function addMember()
     {
         $this->members[] = [
-            'role_id' => '',
-            'user_id' => ''
+            'role_id'   => '',
+            'user_id'   => '',
+            'moderator' => false  // false for checkbox default
         ];
     }
 
@@ -141,16 +151,14 @@ class TeamDetails extends Component
             }
 
             foreach ($this->members as $member) {
-
                 if (!empty($member['user_id'])) {
-
                     TeamMember::create([
                         'team_id' => $team->id,
-                        'user_id' => $member['user_id']
+                        'user_id' => $member['user_id'],
+                        'is_moderator' => $member['moderator'] ?? false  // add this
                     ]);
                 }
             }
-
             if ($this->moderatorHierarchy) {
 
                 TeamModerator::create([
@@ -160,11 +168,11 @@ class TeamDetails extends Component
                 ]);
             }
         });
+        $message =  $this->isEditing
+            ? 'Team updated successfully'
+            : 'Team created successfully';
 
-        session()->flash(
-            'success',
-            $this->isEditing ? 'Team updated successfully' : 'Team created successfully'
-        );
+        $this->js("toastr.success('{$message}')");
     }
     public function edit($teamId)
     {
@@ -181,12 +189,11 @@ class TeamDetails extends Component
         $this->members = [];
 
         foreach ($team->members as $index => $member) {
-
             $roleId = $member->user->role ?? null;
-
             $this->members[] = [
-                'role_id' => $roleId,
-                'user_id' => $member->user_id
+                'role_id'  => $roleId,
+                'user_id'  => $member->user_id,
+                'moderator' => (bool) $member->is_moderator  // cast to bool
             ];
 
             if ($roleId) {
@@ -198,11 +205,11 @@ class TeamDetails extends Component
 
         if (empty($this->members)) {
             $this->members[] = [
-                'role_id' => '',
-                'user_id' => ''
+                'role_id'   => '',
+                'user_id'   => '',
+                'moderator' => false  // add this
             ];
         }
-
         if ($team->moderators->count()) {
 
             $moderator = $team->moderators->first();
@@ -220,9 +227,17 @@ class TeamDetails extends Component
 
     public function render()
     {
-        $escalationList = EscalationLevel::with('team', 'user')
+        $escalationList = EscalationLevel::query()
+            ->when($this->team_id, function ($query) {
+                $query->where('team_id', $this->team_id);
+            })
+            ->when(!$this->team_id, function ($query) {
+                $query->whereRaw('1 = 0');
+            })
+            ->with('team', 'user')
             ->orderBy('created_at', 'desc')
             ->paginate(10);
+
         return view('livewire.team-details', [
             'escalationList' => $escalationList
         ]);

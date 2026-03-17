@@ -212,23 +212,12 @@
                                 <div class="text-danger small">{{ $message }}</div>
                             @enderror
                         </div>
-                        <div class="mb-3">
-                            <label for="" class="form-label">Template Content</label>
-                            {{-- @livewire(
-                                'livewire-quill',
-                                [
-                                    'quillId' => 'alertTemplateQuill',
-                                    'data' => $content,
-                                    'placeholder' => 'Enter Template Content...',
-                                    'classes' => 'bg-white text-primary',
-                                ],
-                                key('quill-' . $mode . '-' . $templateId)
-                            )
-                            @error('content')
-                                <div class="text-danger small">{{ $message }}</div>
-                            @enderror --}}
-                            <textarea type="text" id="templateContent" class="form-control" placeholder="Template Content"
-                                @if ($mode === 'view') disabled @endif></textarea>
+                        <div class="mb-3" wire:ignore>
+                            <label class="form-label">Template Content</label>
+
+                            <div id="templateContentEditor" class="quill-editor-full" style="height:150px;"></div>
+
+                            <input type="hidden" id="templateContent">
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Channel</label>
@@ -280,8 +269,56 @@
         </div>
     </div>
     <script>
+        function initQuill() {
+
+            const editor = document.querySelector('#templateContentEditor');
+            if (!editor) return;
+
+            if (window.quill) return;
+
+            window.quill = new Quill(editor, {
+                theme: "snow",
+                modules: {
+                    toolbar: [
+                        [{
+                            font: []
+                        }, {
+                            size: []
+                        }],
+                        ["bold", "italic", "underline", "strike"],
+                        [{
+                            color: []
+                        }, {
+                            background: []
+                        }],
+                        [{
+                            list: "ordered"
+                        }, {
+                            list: "bullet"
+                        }],
+                        [{
+                            align: []
+                        }],
+                        ["link"],
+                        ["clean"]
+                    ]
+                }
+            });
+
+            window.quill.on('text-change', function() {
+                document.getElementById('templateContent').value = window.quill.root.innerHTML;
+            });
+        }
+
         function saveTemplate() {
+
+            if (!window.quill) {
+                console.error("Quill editor not initialized");
+                return;
+            }
+
             let selectedChannels = [];
+
             document.querySelectorAll('.channel-btn').forEach(btn => {
                 if (btn.classList.contains('btn-secondary')) {
                     selectedChannels.push(btn.dataset.channel);
@@ -293,7 +330,7 @@
                     name: document.getElementById('templateName').value,
                     priority: document.getElementById('templatePriority').value,
                     channels: selectedChannels,
-                    content: document.getElementById('templateContent').value,
+                    content: window.quill.root.innerHTML,
                     status: document.getElementById('templateStatus').value
                 }
             });
@@ -316,55 +353,54 @@
             }
         });
         document.addEventListener('livewire:init', () => {
+            Livewire.on('openTemplateModal', (mode, data = null) => {
 
-            Livewire.on('openTemplateModal', (payload) => {
                 const modalEl = document.getElementById('templateModal');
                 const modal = new bootstrap.Modal(modalEl);
-                const mode = payload[0];
-
-                if (mode == 'create') {
-                    resetTemplateModal();
-                }
 
                 modal.show();
+
+                modalEl.addEventListener('shown.bs.modal', function() {
+
+                    initQuill();
+
+                    if (window.quill) {
+                        window.quill.root.innerHTML = data.content ?? '';
+                    } else if (quill) {
+                        quill.setText('');
+                    }
+
+                }, {
+                    once: true
+                });
+
             });
 
             function resetTemplateModal() {
+
                 document.getElementById('templateName').value = '';
                 document.getElementById('templatePriority').value = '';
-                document.getElementById('templateContent').value = '';
+                document.getElementById('templateStatus').value = '';
 
-                document.querySelectorAll('.channel-btn').forEach(btn => {
-                    btn.classList.remove('btn-secondary');
-                    btn.classList.add('btn-outline-secondary');
-                });
+                if (quill) {
+                    quill.setText('');
+                }
+
             }
 
 
             Livewire.on('fill-template-modal', (payload) => {
-                const data = payload[0];
 
-                console.log('Filling modal with data:', data.name);
+                const data = payload[0];
 
                 document.getElementById('templateName').value = data.name ?? '';
                 document.getElementById('templatePriority').value = data.priority ?? '';
-                document.getElementById('templateContent').value = data.content ?? '';
                 document.getElementById('templateStatus').value = data.status ?? '';
 
-                document.querySelectorAll('.channel-btn').forEach(btn => {
-                    btn.classList.remove('btn-secondary');
-                    btn.classList.add('btn-outline-secondary');
-                });
+                if (quill) {
+                    quill.root.innerHTML = data.content ?? '';
+                }
 
-                (data.channels || []).forEach(channel => {
-                    const btn = document.querySelector(
-                        `.channel-btn[data-channel="${channel}"]`
-                    );
-                    if (btn) {
-                        btn.classList.remove('btn-outline-secondary');
-                        btn.classList.add('btn-secondary');
-                    }
-                });
             });
 
         });

@@ -2368,7 +2368,13 @@ img.topImg {
     background: rgba(250, 84, 14, .88);
     z-index: 1;
 }
-
+.no-pseudo-label label::before {
+    content: none !important;
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 0 !important;
+}
 .nps5Rating4 .bottomBar span:nth-child(2)::after {
     background: rgba(249, 137, 4, .88);
 }

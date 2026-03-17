@@ -11,7 +11,7 @@
         </div>
 
         <div class="row px-lg-1">
-            <div class="col-lg-3 mb-3 px-lg-2">
+            <div class="col-lg-4 mb-3 px-lg-2">
                 <div class="cardBox">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-purple">
@@ -19,11 +19,11 @@
                         </div>
                         <span class="growth-badge">↗ 12%</span>
                     </div>
-                    <p>Total Recipients</p>
+                    <p>Total Triggered</p>
                     <b class="border-end-0  fs-5 text-black fw-bold">124,592</b>
                 </div>
             </div>
-            <div class="col-lg-3 mb-3 px-lg-2">
+            <div class="col-lg-4 mb-3 px-lg-2">
                 <div class="cardBox">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-green">
@@ -31,12 +31,12 @@
                         </div>
                         <span class="growth-badge">↗ 0.4%</span>
                     </div>
-                    <p>Avg. Success Rate</p>
+                    <p>Delivered</p>
                     <div class="value"></div>
                     <b class="border-end-0  fs-5 text-black fw-bold">97.8%</b>
                 </div>
             </div>
-            <div class="col-lg-3 mb-3 px-lg-2">
+            <div class="col-lg-4 mb-3 px-lg-2">
                 <div class="cardBox">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-orange">
@@ -44,11 +44,11 @@
                         </div>
                         <span class="small-badge">Active</span>
                     </div>
-                    <p>Active Triggers</p>
-                    <b class="border-end-0  fs-5 text-black fw-bold">4</b>
+                    <p>Failed</p>
+                    <b class="border-end-0  fs-5 text-black fw-bold">4%</b>
                 </div>
             </div>
-            <div class="col-lg-3 mb-3 px-lg-2">
+            {{-- <div class="col-lg-3 mb-3 px-lg-2">
                 <div class="cardBox">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-gray">
@@ -60,7 +60,7 @@
                     <b class="border-end-0  fs-5 text-black fw-bold">42 <span
                             style="font-size:14px;color:#7b8794;font-weight:400;">Countries</span></b>
                 </div>
-            </div>
+            </div> --}}
         </div>
 
         <!-- TABS -->

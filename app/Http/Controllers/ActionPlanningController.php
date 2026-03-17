@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AlertTemplate;
 use Illuminate\Http\Request;
 
 class ActionPlanningController extends Controller
@@ -21,7 +22,72 @@ class ActionPlanningController extends Controller
     }
     public function alertTemplate()
     {
-        return view('client.alert-template');
+        $templates = AlertTemplate::latest()->paginate(10);
+        return view('client.alert-template', compact('templates'));
+    }
+    public function store(Request $request)
+    {
+        $template = AlertTemplate::create([
+            'name' => $request->name,
+            'content' => $request->content,
+            'priority' => $request->priority,
+            'status' => $request->status,
+            'channels' => $request->channels
+        ]);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Template created'
+        ]);
+    }
+
+    public function show($id)
+    {
+        $template = AlertTemplate::findOrFail($id);
+
+        return response()->json($template);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $template = AlertTemplate::findOrFail($id);
+
+        $template->update([
+            'name' => $request->name,
+            'content' => $request->content,
+            'priority' => $request->priority,
+            'status' => $request->status,
+            'channels' => $request->channels
+        ]);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Template updated'
+        ]);
+    }
+    public function filter(Request $request)
+    {
+        $query = AlertTemplate::query();
+
+        if ($request->search) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->channel) {
+            $query->whereJsonContains('channels', $request->channel);
+        }
+
+        $templates = $query->latest()->get();
+
+        return view('client.partials.table', compact('templates'))->render();
+    }
+    public function delete($id)
+    {
+        AlertTemplate::findOrFail($id)->delete();
+
+        return response()->json([
+            'status' => true
+        ]);
     }
     public function actionPlanningListing()
     {
