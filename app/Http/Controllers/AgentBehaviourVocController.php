@@ -66,8 +66,6 @@ class AgentBehaviourVocController extends Controller
                         'category'         => $result['category'],
                         'priority_level'   => $result['priority'],
                         'sentiment'        => $result['sentiment'],
-                        'recommendations'  => $result['recommendation'],
-                        'observations'     => $result['observation'],
                         'emotions'         => $result['emotion'],
                         'confidence_score' => $result['confidence_score'],
                         'updated_at'       => now(),
@@ -126,6 +124,7 @@ class AgentBehaviourVocController extends Controller
 
         $employees = DB::table('voc_alerts')
             ->select('emp_id')
+            ->where('category', 'Agent Behaviour')
             ->where('created_at', '>=', $fromDate)
             ->groupBy('emp_id')
             ->get();
@@ -137,6 +136,7 @@ class AgentBehaviourVocController extends Controller
             try {
                 $vocs = DB::table('voc_alerts')
                     ->where('emp_id', $emp->emp_id)
+                    ->where('category', 'Agent Behaviour')
                     ->where('created_at', '>=', $fromDate)
                     ->orderBy('created_at')
                     ->get();
@@ -169,70 +169,37 @@ class AgentBehaviourVocController extends Controller
 
                     // Set action status based on category
                     $actionStatus = $isAgentBehaviour ? 'CLOSED' : 'OPEN';
+                    DB::table('emp_voc_behaviour_tracker')->insert([
+                        'emp_id'         => $emp->emp_id,
+                        'voc_id'         => $triggerVoc->id,
+                        'category'       => 'Agent Behaviour',
+                        'instance_count' => $count,
+                        'action_level'   => $config['level'],
+                        'action_status'  => $actionStatus,
+                        'month_year'     => $monthYear,
+                        'created_at'     => now(),
+                        'updated_at'     => now(),
+                    ]);
 
-                    // Only trigger SMS and email if it's Agent Behaviour
-                    if ($isAgentBehaviour) {
-                        Log::info('Agent Behaviour VOC detected - triggering notifications', [
-                            'voc_id' => $triggerVoc->id,
-                            'emp_id' => $emp->emp_id,
-                            'action_level' => $config['level']
-                        ]);
-                        DB::table('emp_voc_behaviour_tracker')->insert([
-                            'emp_id'         => $emp->emp_id,
-                            'voc_id'         => $triggerVoc->id,
-                            'category'       => $triggerVoc->category ?? 'Agent Behaviour', // Store actual category
-                            'instance_count' => $count,
-                            'action_level'   => $config['level'],
-                            'action_status'  => $actionStatus, // CLOSED for Agent Behaviour, OPEN for others
-                            'month_year'     => $monthYear,
-                            'created_at'     => now(),
-                            'updated_at'     => now(),
-                        ]);
-                        $this->sendActionMail(
-                            $emp->emp_id,
-                            $triggerVoc,
-                            $vocs->take($count),
-                            $config,
-                            $count
-                        );
+                    $this->sendActionMail(
+                        $emp->emp_id,
+                        $triggerVoc,
+                        $vocs->take($count),
+                        $config,
+                        $count
+                    );
 
-                        $this->notifyCustomer($triggerVoc->cust_phone, $triggerVoc->id);
-                    } else {
-                        DB::table('emp_voc_behaviour_tracker')->insert([
-                            'emp_id'         => $emp->emp_id,
-                            'voc_id'         => $triggerVoc->id,
-                            'category'       => $triggerVoc->category ?? 'Agent Behaviour', // Store actual category
-                            'instance_count' => $count,
-                            'action_level'   => $config['level'],
-                            'action_status'  => $actionStatus, // CLOSED for Agent Behaviour, OPEN for others
-                            'month_year'     => $monthYear,
-                            'created_at'     => now(),
-                            'updated_at'     => now(),
-                        ]);
-
-                        Log::info('Tracker record inserted', [
-                            'emp_id' => $emp->emp_id,
-                            'voc_id' => $triggerVoc->id,
-                            'action_status' => $actionStatus,
-                            'is_agent_behaviour' => $isAgentBehaviour
-                        ]);
-                    }
+                    $this->notifyCustomer($triggerVoc->cust_phone, $triggerVoc->id);
                 }
 
                 DB::commit();
             } catch (\Exception $e) {
                 DB::rollBack();
+
                 Log::error('Agent Behaviour Flow Failed', [
                     'emp_id' => $emp->emp_id,
                     'error'  => $e->getMessage(),
-                    'trace'  => $e->getTraceAsString()
                 ]);
-
-                // Return error response
-                return response()->json([
-                    'status' => 'FAILED',
-                    'message' => 'Flow failed: ' . $e->getMessage()
-                ], 500);
             }
         }
 
@@ -241,6 +208,68 @@ class AgentBehaviourVocController extends Controller
             'message' => 'Agent Behaviour VOC flow executed successfully',
         ]);
     }
+
+    // private function sendActionMail(
+    //     int $empId,
+    //     $triggerVoc,
+    //     $vocs,
+    //     array $config,
+    //     int $count
+    // ) {
+    //     $employeeCode = Employee::where('id', $empId)->value('emp_id');
+
+    //     $pdfPath = null;
+
+    //     if ($config['pdf']) {
+    //         $pdf = Pdf::loadView('pdf.agent-letter', [
+    //             'empId' => $employeeCode,
+    //             'vocs'  => $vocs,
+    //             'level' => $config['level'],
+    //         ]);
+
+    //         $pdfPath = "attachment/{$config['level']}_{$employeeCode}.pdf";
+    //         Storage::disk('local')->put($pdfPath, $pdf->output());
+    //     }
+
+    //     $emails = $this->resolveRecipients($empId, $config['roles']);
+
+    //     Mail::to($emails)->send(
+    //         new StakeholderAlertMail(
+    //             $employeeCode,
+    //             $config['level'],
+    //             $pdfPath,
+    //             $count,
+    //             $config['view']
+    //         )
+    //     );
+    // }
+
+    // private function resolveRecipients(int $empId, array $roles): array
+    // {
+    //     $emails = [];
+
+    //     // If agent role included, send to that specific employee
+    //     if (in_array('agent', $roles)) {
+    //         $agentEmail = Employee::where('id', $empId)->value('email');
+    //         if ($agentEmail) {
+    //             $emails[] = $agentEmail;
+    //         }
+    //     }
+
+    //     // Other roles (l1, l2, hr)
+    //     $otherRoles = array_diff($roles, ['agent']);
+
+    //     if (!empty($otherRoles)) {
+    //         $roleEmails = Employee::whereIn('role', $otherRoles)
+    //             ->pluck('email')
+    //             ->toArray();
+
+    //         $emails = array_merge($emails, $roleEmails);
+    //     }
+
+    //     return array_unique(array_filter($emails));
+    // }
+
     // public function runDailyBehaviourFlow()
     // {w
     //     try {
