@@ -260,6 +260,7 @@ Route::get('/import-nps', function () {
 
 
 Route::get('/testConnection', [TenantVendorController::class, 'testConnection']);
+Route::get('/sendTestSms', [TenantVendorController::class, 'sendTestSms']);
 
 
 

@@ -31,7 +31,18 @@ class CommunicationManager
     {
         $map = [
             'sendgrid' => \App\Services\Providers\Email\SendGridProvider::class,
-            'twilio'   => \App\Services\Providers\Sms\TwilioProvider::class,
+            'twilio'    => \App\Services\Providers\Sms\TwilioProvider::class,
+            'smtp'   => \App\Services\Providers\Email\SmtpProvider::class,
+            'smsmenow'   => \App\Services\Providers\Sms\SmsMeNowProvider::class,
+            // Add more mappings here...
+        ];
+
+        return $map[strtolower($vendor)];
+    }
+    protected function resolveProviderClassSms($vendor)
+    {
+        $map = [
+            'twilio'    => \App\Services\Providers\Sms\TwilioProvider::class,
             'smtp'   => \App\Services\Providers\Email\SmtpProvider::class,
             'smsmenow'   => \App\Services\Providers\Sms\SmsMeNowProvider::class,
             // Add more mappings here...
