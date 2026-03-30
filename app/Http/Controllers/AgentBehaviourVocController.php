@@ -781,6 +781,7 @@ class AgentBehaviourVocController extends Controller
 
         DB::table('emp_voc_behaviour_tracker')
             ->where('voc_id', $vocId)
+            ->where('customer_notified', 0)
             ->update([
                 'customer_notified' => 1,
                 'updated_at' => now(),
