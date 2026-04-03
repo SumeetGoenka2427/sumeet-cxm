@@ -33,7 +33,8 @@
                     @if (!empty($theme->header_text) || !empty($theme->logo))
                         <div class="survey-header text-{{ $theme->logo_alignment ?? 'start' }}"
                             style="background-color: {{ !empty($theme->color_mode) && $theme->color_mode === 'gradient'
-                                            ? 'transparent' : $theme->header_color ?? '#004182' }};
+                                ? 'transparent'
+                                : $theme->header_color ?? '#004182' }};
                                         color: {{ $theme->header_text_color ?? '#ffffff' }};
                                         padding: 10px;
                                     ">
@@ -50,23 +51,20 @@
                             @endif
                         </div>
                     @endif
-                    <div class="survey-content-area "
+                    <div class="survey-content-area"
                         style="
-                        width: 100%;
-                            height:100%;
-                            padding: 15px;
-                            overflow-y: auto;
-                            box-sizing: border-box;
-                            background-color: {{ !empty($theme['color_mode']) && $theme['color_mode'] === 'gradient'
-                                ? 'transparent'
-                                : $theme['body_color'] ?? '#ffffff' }};
-                                        color: {{ $theme['body_text_color'] ?? '#000000' }};
-                                        background:url('{{ Storage::url($theme['bg_image']) }}');
-                                        background-size:cover;
-                                        background-position:center center;
-                                        background-repeat:no-repeat;
-
-                        ">
+                                width: 100%;
+                                height:100%;
+                                padding: 15px;
+                                overflow-y: auto;
+                                box-sizing: border-box;
+                                background-color: {{ ($theme['color_mode'] ?? null) === 'gradient' ? 'transparent' : $theme['body_color'] ?? '#ffffff' }};
+                                color: {{ $theme['body_text_color'] ?? '#000000' }};
+                                background: url('{{ !empty($theme['bg_image'] ?? null) ? Storage::url($theme['bg_image']) : '' }}');
+                                background-size:cover;
+                                background-position:center center;
+                                background-repeat:no-repeat;
+                            ">
                         @if (!$showQuestions)
                             <h2 class="text-xl fw-medium mb-4 fs-5">Start Survey</h2>
                             <form wire:submit.prevent="startSurvey">

@@ -40,19 +40,89 @@
                                     <span class="text-danger small">{{ $message }}</span>
                                 @enderror
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Category <span class="text-danger">*</span></label>
-                                <select class="form-select @error('category') is-invalid @enderror"
-                                    wire:model="category_id" wire:change="loadSurvey">
-                                    <option value="">Select Category</option>
-                                    @foreach ($categories as $cat)
-                                        <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                            <div class="col-md-6 mb-3">
+                                <label
+                                    class="form-label fw-semibold text-secondary small text-uppercase">Category</label>
+
+                                <div class="chip-container">
+                                    @foreach ($categories as $category)
+                                        <span wire:click="toggleCategory({{ $category->id }})"
+                                            class="chip {{ in_array($category->id, $category_id) ? 'chip-active' : '' }}">
+                                            {{ $category->name }}
+                                            @if (in_array($category->id, $category_id))
+                                                <span class="chip-x">✕</span>
+                                            @endif
+                                        </span>
                                     @endforeach
-                                </select>
-                                @error('category')
-                                    <span class="text-danger small">{{ $message }}</span>
+                                </div>
+
+                                @error('category_id')
+                                    <span class="text-danger" style="font-size:0.75rem">{{ $message }}</span>
                                 @enderror
                             </div>
+
+                            <style>
+                                .chip-container {
+                                    display: flex;
+                                    flex-wrap: wrap;
+                                    gap: 6px;
+                                    padding: 10px 12px;
+                                    border: 1.5px solid #e2e8f0;
+                                    border-radius: 10px;
+                                    background: #f8fafc;
+                                    max-height: 130px;
+                                    overflow-y: auto;
+                                }
+
+                                .chip-container::-webkit-scrollbar {
+                                    width: 4px;
+                                }
+
+                                .chip-container::-webkit-scrollbar-thumb {
+                                    background: #cbd5e1;
+                                    border-radius: 4px;
+                                }
+
+                                .chip {
+                                    display: inline-flex;
+                                    align-items: center;
+                                    gap: 5px;
+                                    padding: 4px 12px;
+                                    border-radius: 999px;
+                                    border: 1.5px solid #cbd5e1;
+                                    background: #ffffff;
+                                    color: #475569;
+                                    font-size: 0.78rem;
+                                    font-weight: 500;
+                                    cursor: pointer;
+                                    user-select: none;
+                                    transition: all 0.15s ease;
+                                    white-space: nowrap;
+                                }
+
+                                .chip:hover {
+                                    border-color: #3b82f6;
+                                    color: #3b82f6;
+                                    background: #eff6ff;
+                                }
+
+                                .chip-active {
+                                    background: #1e40af;
+                                    border-color: #1e40af;
+                                    color: #fff;
+                                }
+
+                                .chip-active:hover {
+                                    background: #1e3a8a;
+                                    border-color: #1e3a8a;
+                                    color: #fff;
+                                }
+
+                                .chip-x {
+                                    font-size: 0.65rem;
+                                    opacity: 0.8;
+                                }
+                            </style>
 
                             <div class="col-md-6">
                                 <label class="form-label">Survey <span class="text-danger">*</span></label>
@@ -104,7 +174,7 @@
                                 <ul class="memberList my-md-4">
 
                                     @foreach ($members as $index => $member)
-                                        <li>
+                                        <li wire:key="member-{{ $index }}">
                                             <div class="memberBox d-flex gap-2">
                                                 <select class="form-select"
                                                     wire:model.live="members.{{ $index }}.role_id">
@@ -277,13 +347,23 @@
 
                                             <td>{{ $esc->created_at->format('Y-m-d') }}</td>
 
+
                                             <td>
+                                                <div class="dropdown actionDropdown">
+                                                    <button class="dropdownToggleBtn" type="button"
+                                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa-solid fa-ellipsis"></i>
+                                                    </button>
 
-                                                <a href="{{ route('escalation-matrix', ['teamId' => base64_encode($team_id), 'id' => base64_encode($esc->id)]) }}"
-                                                    class="btn btn-sm btn-primary">
-                                                    Edit
-                                                </a>
+                                                    <ul class="dropdown-menu">
 
+                                                        <a href="{{ route('escalation-matrix', ['teamId' => base64_encode($team_id), 'id' => base64_encode($esc->id)]) }}"
+                                                            class="dropdown-item">
+                                                            Edit
+                                                        </a>
+
+                                                    </ul>
+                                                </div>
                                             </td>
 
                                         </tr>

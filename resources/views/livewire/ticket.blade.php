@@ -78,47 +78,64 @@
         <div class="cardBox">
             <ul class="nav nav-tabs cstmTabPane">
                 <li class="nav-item">
-                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#autoTabs">Auto</button>
+                    <button class="nav-link {{ $activeTab == 'autoTabs' ? 'active' : '' }}"
+                        wire:click="$set('activeTab','autoTabs')" data-bs-toggle="tab" data-bs-target="#autoTabs">
+                        Auto
+                    </button>
+
                 </li>
                 <li class="nav-item">
-                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#manualTabs"
-                        type="button">Manual</button>
+                    <button class="nav-link {{ $activeTab == 'manualTabs' ? 'active' : '' }}"
+                        wire:click="$set('activeTab','manualTabs')" data-bs-toggle="tab" data-bs-target="#manualTabs">
+                        Manual
+                    </button>
                 </li>
             </ul>
             <div class="tab-content mt-3">
-                <div class="tab-pane fade show active" id="autoTabs">
+                <div class="tab-pane fade {{ $activeTab == 'autoTabs' ? 'show active' : '' }}" id="autoTabs">
                     <div class="table-responsive">
                         <table class="table align-middle tableDivBox">
                             <thead class="table-light">
                                 <tr class="text-center">
                                     <th style="width: 5%;">#</th>
-                                    <th class="text-start">Survey Type</th>
+                                    <th class="text-start">Ticket Id</th>
+                                    <th class="text-start">Category</th>
                                     <th class="text-start">Priority</th>
                                     <th class="text-start">Status</th>
                                     <th class="text-start">Assigned To</th>
                                     {{-- <th class="text-start">Customer Id</th> --}}
-                                    <th class="text-start">NPS Score</th>
-                                    <th class="text-start">Instance Type</th>
+                                    {{-- <th class="text-start">NPS Score</th> --}}
+                                    {{-- <th class="text-start">Instance Type</th> --}}
                                     <th class="text-start">Loop</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse ($vocDataAuto as $index => $voc)
+                                    @php
+                                        $status = $voc->status;
+
+                                        $label = config("constants.ticket_status.$status");
+                                        $badge = config("constants.ticket_badges.$status");
+
+                                        $assignedUser = $voc->assignedUser;
+                                    @endphp
                                     <tr>
+
                                         <td class="text-center fw-semibold">
                                             {{ $vocDataAuto->firstItem() + $index }}
                                         </td>
-
+                                        <td class="text-center fw-semibold">
+                                            #{{ $voc->id }} </td>
                                         <td class="text-start">
                                             <div class="d-flex align-items-center gap-2">
                                                 {{-- <i class="fas fa-star text-primary"></i> --}}
-                                                {{ $voc->vocAlerts->touchpoint ?? 'NPS Survey' }}
+                                                {{ $voc->category ?? '-' }}
                                             </div>
                                         </td>
 
                                         <td class="text-start">
                                             @php
-                                                $priority = $voc->vocAlerts->priority_level ?? 'Unknown';
+                                                $priority = $voc->priority_level ?? 'Unknown';
                                             @endphp
 
                                             @if ($priority == 'High')
@@ -126,11 +143,11 @@
                                                     <i class="fas fa-exclamation-circle"></i> High
                                                 </span>
                                             @elseif ($priority == 'Medium')
-                                                <span class="badge-purple">
+                                                <span class="badge-progress">
                                                     <i class="fas fa-exclamation-circle"></i> Medium
                                                 </span>
                                             @elseif ($priority == 'Low')
-                                                <span class="badge-purple">
+                                                <span class="badge-resolved">
                                                     <i class="fas fa-exclamation-circle"></i> Low
                                                 </span>
                                             @else
@@ -141,33 +158,36 @@
                                         </td>
 
                                         <td class="text-start">
-                                            @php
-                                                $status = $voc->action_status ?? null;
-                                                $label = config("constants.ticket_status.$status");
-                                                $badge = config("constants.ticket_badges.$status");
-                                            @endphp
-
                                             @if ($label && $badge)
                                                 <span class="{{ $badge }}">{{ $label }}</span>
                                             @else
-                                                <span class="badge-secondary">Unknown</span>
+                                                <span class="badge-secondary">Unassigned</span>
                                             @endif
                                         </td>
 
-
-                                        <td>
-                                            <div class="d-flex align-items-center border-0 gap-2">
-                                                {{-- <img class="agent-avatar rounded-circle"
+                                        @php
+                                            $names = $voc->assignedUsers->pluck('name')->toArray();
+                                        @endphp
+                                        @if (getAuthRole() == 'Admin')
+                                            <td>
+                                                <div class="d-flex align-items-center border-0 gap-2">
+                                                    {{-- <img class="agent-avatar rounded-circle"
                                             src="{{ asset('dashboard-img/10.jpg') }}" alt=""> --}}
-                                                {{ optional($voc->vocAlerts->employees)->emp_name ?? '-' }}
-                                            </div>
-                                        </td>
+                                                    {{ !empty($names) ? implode(', ', $names) : 'Unassigned' }}</div>
+                                            </td>
+                                        @else
+                                            <td>
+                                                <div class="d-flex align-items-center border-0 gap-2">
+                                                    {{-- <img class="agent-avatar rounded-circle"
+                                            src="{{ asset('dashboard-img/10.jpg') }}" alt=""> --}}
+                                                    You</div>
+                                            </td>
+                                        @endif
+                                        {{-- <td class="text-center">
+                                            {{ $voc->score }}
+                                        </td> --}}
 
-                                        <td class="text-center">
-                                            {{ $voc->vocAlerts->nps_score }}
-                                        </td>
-
-                                        <td>
+                                        {{-- <td>
                                             @php
                                                 $action_level = $voc->action_level ?? 'Unknown';
                                             @endphp
@@ -193,14 +213,31 @@
                                                     <i class="fas fa-exclamation-circle"></i> Unknown
                                                 </span>
                                             @endif
-                                        </td>
+                                        </td> --}}
 
 
                                         <td>
-                                            <a class="mt-0 btn btn-sm bg-light text-black"
-                                                href="{{ route('ticket-overview', base64_encode($voc->id)) }}">
-                                               <i class="fa-solid fa-check"></i>
-                                            </a>
+                                            @if (getAuthRole() == 'Admin')
+                                                <a class="mt-0 btn btn-sm bg-light text-black"
+                                                    href="{{ route('ticket-overview', base64_encode($voc->id)) }}">
+                                                    <i class="fa-solid fa-eye"></i>
+                                                </a>
+                                            @else
+                                                @php
+                                                    $icon = 'fa-solid fa-eye'; // default icon
+
+                                                    if ($voc->picked_by == Auth::id() && $voc->status == 3) {
+                                                        $icon = 'fa-solid fa-check';
+                                                    } elseif ($voc->picked_by == Auth::id() && $voc->status == 2) {
+                                                        $icon = 'fa-solid fa-eye';
+                                                    }
+                                                @endphp
+
+                                                <a class="mt-0 btn btn-sm bg-light text-black"
+                                                    href="{{ route('ticket-overview', base64_encode($voc->id)) }}">
+                                                    <i class="{{ $icon }}"></i>
+                                                </a>
+                                            @endif
                                         </td>
                                     </tr>
                                 @empty
@@ -217,39 +254,50 @@
                         </div>
                     </div>
                 </div>
-                <div class="tab-pane fade" id="manualTabs">
+                <div class="tab-pane fade {{ $activeTab == 'manualTabs' ? 'show active' : '' }}" id="manualTabs">
                     <div class="table-responsive">
                         <table class="table align-middle tableDivBox">
                             <thead class="table-light">
                                 <tr class="text-center">
                                     <th style="width: 5%;">#</th>
-                                    <th class="text-start">Survey Type</th>
+                                    <th class="text-start">Ticket Id</th>
+                                    <th class="text-start">Category</th>
                                     <th class="text-start">Priority</th>
                                     <th class="text-start">Status</th>
                                     <th class="text-start">Assigned To</th>
                                     {{-- <th class="text-start">Customer Id</th> --}}
-                                    <th class="text-start">NPS Score</th>
-                                    <th class="text-start">Instance Type</th>
-                                    <th class="text-start">Action</th>
+                                    {{-- <th class="text-start">NPS Score</th> --}}
+                                    {{-- <th class="text-start">Instance Type</th> --}}
+                                    <th class="text-start">Loop</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse ($vocDataManual as $index => $voc)
-                                    <tr>
-                                        <td class="text-center fw-semibold">
-                                            {{ $vocDataManual->firstItem() + $index }}
-                                        </td>
+                                    @php
+                                        $status = $voc->status;
 
+                                        $label = config("constants.ticket_status.$status");
+                                        $badge = config("constants.ticket_badges.$status");
+
+                                        $assignedUser = $voc->assignedUser;
+                                    @endphp
+                                    <tr>
+
+                                        <td class="text-center fw-semibold">
+                                            {{ $vocDataAuto->firstItem() + $index }}
+                                        </td>
+                                        <td class="text-center fw-semibold">
+                                            #{{ $voc->id }} </td>
                                         <td class="text-start">
                                             <div class="d-flex align-items-center gap-2">
                                                 {{-- <i class="fas fa-star text-primary"></i> --}}
-                                                {{ $voc->vocAlerts->touchpoint ?? 'NPS Survey' }}
+                                                {{ $voc->category ?? '-' }}
                                             </div>
                                         </td>
 
                                         <td class="text-start">
                                             @php
-                                                $priority = $voc->vocAlerts->priority_level ?? 'Unknown';
+                                                $priority = $voc->priority_level ?? 'Unknown';
                                             @endphp
 
                                             @if ($priority == 'High')
@@ -257,11 +305,11 @@
                                                     <i class="fas fa-exclamation-circle"></i> High
                                                 </span>
                                             @elseif ($priority == 'Medium')
-                                                <span class="badge-purple">
+                                                <span class="badge-progress">
                                                     <i class="fas fa-exclamation-circle"></i> Medium
                                                 </span>
                                             @elseif ($priority == 'Low')
-                                                <span class="badge-purple">
+                                                <span class="badge-resolved">
                                                     <i class="fas fa-exclamation-circle"></i> Low
                                                 </span>
                                             @else
@@ -272,36 +320,36 @@
                                         </td>
 
                                         <td class="text-start">
-                                            @php
-                                                $status = $voc->action_status ?? null;
-                                                $label = config("constants.ticket_status.$status");
-                                                $badge = config("constants.ticket_badges.$status");
-                                            @endphp
-
                                             @if ($label && $badge)
                                                 <span class="{{ $badge }}">{{ $label }}</span>
                                             @else
-                                                <span class="badge-secondary">Unknown</span>
+                                                <span class="badge-secondary">Unassigned</span>
                                             @endif
                                         </td>
 
-
-                                        <td>
-                                            <div class="d-flex align-items-center border-0 gap-2">
-                                                {{-- <img class="agent-avatar rounded-circle"
+                                        @php
+                                            $names = $voc->assignedUsers->pluck('name')->toArray();
+                                        @endphp
+                                        @if (getAuthRole() == 'Admin')
+                                            <td>
+                                                <div class="d-flex align-items-center border-0 gap-2">
+                                                    {{-- <img class="agent-avatar rounded-circle"
                                             src="{{ asset('dashboard-img/10.jpg') }}" alt=""> --}}
-                                                {{ optional($voc->vocAlerts->employees)->emp_name ?? '-' }}
-                                            </div>
-                                        </td>
+                                                    {{ !empty($names) ? implode(', ', $names) : 'Unassigned' }}</div>
+                                            </td>
+                                        @else
+                                            <td>
+                                                <div class="d-flex align-items-center border-0 gap-2">
+                                                    {{-- <img class="agent-avatar rounded-circle"
+                                            src="{{ asset('dashboard-img/10.jpg') }}" alt=""> --}}
+                                                    You</div>
+                                            </td>
+                                        @endif
+                                        {{-- <td class="text-center">
+                                            {{ $voc->score }}
+                                        </td> --}}
+
                                         {{-- <td>
-                                    {{ optional($voc->vocAlerts->customer)->cust_acc_no ?? '-' }}
-                                </td> --}}
-
-                                        <td class="text-center">
-                                            {{ $voc->vocAlerts->nps_score }}
-                                        </td>
-
-                                        <td>
                                             @php
                                                 $action_level = $voc->action_level ?? 'Unknown';
                                             @endphp
@@ -318,19 +366,40 @@
                                                 <span class="badge-purple">
                                                     <i class="fas fa-exclamation-circle"></i> TRAINING
                                                 </span>
+                                            @elseif ($action_level == 'FEEDBACK')
+                                                <span class="badge-purple">
+                                                    <i class="fas fa-exclamation-circle"></i> FEEDBACK
+                                                </span>
                                             @else
                                                 <span class="badge-secondary">
                                                     <i class="fas fa-exclamation-circle"></i> Unknown
                                                 </span>
                                             @endif
-                                        </td>
+                                        </td> --}}
 
 
                                         <td>
-                                            <a class="mt-0 btn btn-sm bg-light text-black"
-                                                href="{{ route('ticket-overview', base64_encode($voc->id)) }}">
-                                                <i class="far fa-eye"></i>
-                                            </a>
+                                            @if (getAuthRole() == 'Admin')
+                                                <a class="mt-0 btn btn-sm bg-light text-black"
+                                                    href="{{ route('ticket-overview', base64_encode($voc->id)) }}">
+                                                    <i class="fa-solid fa-eye"></i>
+                                                </a>
+                                            @else
+                                                @php
+                                                    $icon = 'fa-solid fa-eye'; // default icon
+
+                                                    if ($voc->picked_by == Auth::id() && $voc->status == 3) {
+                                                        $icon = 'fa-solid fa-check';
+                                                    } elseif ($voc->picked_by == Auth::id() && $voc->status == 2) {
+                                                        $icon = 'fa-solid fa-eye';
+                                                    }
+                                                @endphp
+
+                                                <a class="mt-0 btn btn-sm bg-light text-black"
+                                                    href="{{ route('ticket-overview', base64_encode($voc->id)) }}">
+                                                    <i class="{{ $icon }}"></i>
+                                                </a>
+                                            @endif
                                         </td>
                                     </tr>
                                 @empty

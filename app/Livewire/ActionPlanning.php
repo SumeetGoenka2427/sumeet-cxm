@@ -4,7 +4,9 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use App\Models\ActionPlanningRule;
+use App\Models\AlertTemplate;
 use App\Models\Category;
+use Illuminate\Support\Facades\DB;
 use App\Models\Survey;
 use Illuminate\Support\Facades\Auth;
 
@@ -12,13 +14,14 @@ class ActionPlanning extends Component
 {
     public $survey_id;
     public $status = true;
-    public $category_id;
+    public $category_id = [];
     public $actionPlanningId;
 
     public $rule_type = 'priority';
-    public $priority = null;
+    public $priority = [];
 
     public $incident_count = 3;
+    public $actionRuleId;
     public $grouping;
     public $period;
     public $group_by_agent = false;
@@ -26,10 +29,16 @@ class ActionPlanning extends Component
     public $reply_only = 0;
     public $auto_close = false;
 
-    public $notifications = [
-        'support_event' => '',
-        'customer_event' => '',
-        'customer_auto_reply' => false,
+    public array $notifications = [
+        'support_initiation'          => false,
+        'support_initiation_template' => '',
+        'support_closure'             => false,
+        'support_closure_template'    => '',
+        'customer_initiation'         => false,
+        'customer_initiation_template' => '',
+        'customer_closure'            => false,
+        'customer_closure_template'   => '',
+        'customer_auto_reply'         => false,
     ];
     // Survey types from config constant & categories for dropdown
     public $surveys = [];
@@ -41,23 +50,49 @@ class ActionPlanning extends Component
 
     // Toggle state for notification sections
     public $supportTeamEnabled = false;
+    public $emailTemplate;
     public $customerNotifyEnabled = false;
     public $customerAutoReplyEnabled = false;
 
     public function mount($id = null)
     {
-        $this->categories = Category::select('id', 'name')->get();
-
+        // $this->categories = Category::select('id', 'name')->get();
+        $this->categories = DB::table('master_categories')
+            ->select('id', 'name')
+            ->where('is_active', 1)
+            ->get();
+        $this->loadSurvey();
+        $this->emailTemplate = AlertTemplate::where('status', 1)->get();
         if ($id) {
             $this->actionPlanningId = $id;
             $this->loadExistingRule();
         }
     }
+    public function toggleCategory($id)
+    {
+        if (in_array($id, $this->category_id)) {
+            $this->removeCategory($id);
+        } else {
+            $this->addCategory($id);
+        }
+    }
+    public function addCategory($id)
+    {
+        if (!in_array($id, $this->category_id)) {
+            $this->category_id[] = $id;
+        }
+    }
 
+    public function removeCategory($id)
+    {
+        $this->category_id = array_values(array_filter(
+            $this->category_id,
+            fn($item) => $item != $id
+        ));
+    }
     public function loadSurvey()
     {
-        $this->surveys = Survey::where('category_id', $this->category_id)
-            ->where('client_id', Auth::id())->where('is_published', '1')
+        $this->surveys = Survey::where('client_id', Auth::id())->where('is_published', '1')
             ->pluck('name', 'id')
             ->toArray();
     }
@@ -73,10 +108,11 @@ class ActionPlanning extends Component
         if (!$rule) {
             return;
         }
-
+        $this->actionRuleId = $rule->id;
         // Set category first
-        $this->category_id = $rule->category_id;
-
+        $this->category_id = $rule->category_id
+            ? array_map('intval', explode(',', $rule->category_id))
+            : [];
         // Load surveys for that category so the survey dropdown is populated
         $this->loadSurvey();
 
@@ -97,9 +133,15 @@ class ActionPlanning extends Component
         $this->auto_close     = $config['auto_close'] ?? false;
 
         $this->notifications = $config['notifications'] ?? [
-            'support_event'      => '',
-            'customer_event'     => '',
-            'customer_auto_reply' => false,
+            'support_initiation'           => false,
+            'support_initiation_template'  => '',
+            'support_closure'              => false,
+            'support_closure_template'     => '',
+            'customer_initiation'          => false,
+            'customer_initiation_template' => '',
+            'customer_closure'             => false,
+            'customer_closure_template'    => '',
+            'customer_auto_reply'          => false,
         ];
     }
     /**
@@ -117,9 +159,15 @@ class ActionPlanning extends Component
     public function updatedReplyOnly(): void
     {
         $this->notifications = [
-            'support_event'       => '',
-            'customer_event'      => '',
-            'customer_auto_reply' => false,
+            'support_initiation'           => false,
+            'support_initiation_template'  => '',
+            'support_closure'              => false,
+            'support_closure_template'     => '',
+            'customer_initiation'          => false,
+            'customer_initiation_template' => '',
+            'customer_closure'             => false,
+            'customer_closure_template'    => '',
+            'customer_auto_reply'          => false,
         ];
         $this->auto_close = false;
     }
@@ -140,9 +188,15 @@ class ActionPlanning extends Component
     public function updatedAction(): void
     {
         $this->notifications = [
-            'support_event'       => '',
-            'customer_event'      => '',
-            'customer_auto_reply' => false,
+            'support_initiation'           => false,
+            'support_initiation_template'  => '',
+            'support_closure'              => false,
+            'support_closure_template'     => '',
+            'customer_initiation'          => false,
+            'customer_initiation_template' => '',
+            'customer_closure'             => false,
+            'customer_closure_template'    => '',
+            'customer_auto_reply'          => false,
         ];
     }
 
@@ -152,16 +206,20 @@ class ActionPlanning extends Component
     public function updatedSupportTeamEnabled($value): void
     {
         if (!$value) {
-            $this->notifications['support_initiation'] = false;
-            $this->notifications['support_closure']    = false;
+            $this->notifications['support_initiation']          = false;
+            $this->notifications['support_initiation_template'] = '';
+            $this->notifications['support_closure']             = false;
+            $this->notifications['support_closure_template']    = '';
         }
     }
 
     public function updatedCustomerNotifyEnabled($value): void
     {
         if (!$value) {
-            $this->notifications['customer_initiation'] = false;
-            $this->notifications['customer_closure']    = false;
+            $this->notifications['customer_initiation']          = false;
+            $this->notifications['customer_initiation_template'] = '';
+            $this->notifications['customer_closure']             = false;
+            $this->notifications['customer_closure_template']    = '';
         }
     }
 
@@ -175,20 +233,33 @@ class ActionPlanning extends Component
      */
     protected function rules(): array
     {
-
         $rules = [
-            'survey_id' => 'required|exists:surveys,id',
-            'category_id' => 'required|integer',
+            'category_id' => 'required',
             'rule_type'   => 'required|in:priority,incident_count',
         ];
 
         if ($this->rule_type === 'priority') {
-            $rules['priority'] = 'required|in:High,Medium,Low';
+            $rules['priority'] = 'required|array|min:1';
         }
 
         if ($this->rule_type === 'incident_count') {
             $rules['incident_count'] = 'required|integer|min:1|max:1000';
         }
+
+        // if (!$this->reply_only) {
+        //     if ($this->notifications['support_initiation']) {
+        //         $rules['notifications.support_initiation_template'] = 'required';
+        //     }
+        //     if ($this->notifications['support_closure']) {
+        //         $rules['notifications.support_closure_template'] = 'required';
+        //     }
+        //     if ($this->notifications['customer_initiation']) {
+        //         $rules['notifications.customer_initiation_template'] = 'required';
+        //     }
+        //     if ($this->notifications['customer_closure']) {
+        //         $rules['notifications.customer_closure_template'] = 'required';
+        //     }
+        // }
 
         return $rules;
     }
@@ -196,8 +267,6 @@ class ActionPlanning extends Component
     protected function messages(): array
     {
         return [
-            'survey_id.required' => 'Please select a survey.',
-            'survey_id.in'       => 'The selected survey type is invalid.',
             'category_id.required' => 'Please select a category.',
             'priority.required'    => 'Please select a priority level.',
         ];
@@ -208,28 +277,29 @@ class ActionPlanning extends Component
         $this->successMessage = '';
         $this->errorMessage   = '';
         $this->validate();
-
-        $isUpdate = ActionPlanningRule::where('survey_id', $this->survey_id)
-            ->where('category_id', $this->category_id)
-            ->exists();
-
+        $categoryId = is_array($this->category_id)
+            ? implode(',', $this->category_id)
+            : $this->category_id;
         $config = [
-            'priority'       => $this->rule_type === 'priority' ? $this->priority : null,
+            'priority'       => $this->rule_type === 'priority' ? $this->priority : [],
             'incident_count' => $this->rule_type === 'incident_count' ? $this->incident_count : null,
             'group_by_agent' => $this->group_by_agent,
-            'grouping'       => $this->grouping,   // ← add
-            'period'         => $this->period,     // ← add
+            'grouping'       => $this->grouping,
+            'period'         => $this->period,
             'reply_only'     => $this->reply_only,
             'auto_close'     => $this->auto_close,
             'notifications'  => $this->notifications,
         ];
 
-        ActionPlanningRule::updateOrCreate(
+        $isUpdate = ActionPlanningRule::where('id', $this->actionRuleId)->exists();
+
+        $rule = ActionPlanningRule::updateOrCreate(
             [
-                'survey_id'   => $this->survey_id,
-                'category_id' => $this->category_id,
+                'id' => $this->actionRuleId,
             ],
             [
+                'survey_id'  => $this->survey_id,
+                'category_id'  => $categoryId,
                 'rule_type'  => $this->rule_type,
                 'config'     => $config,
                 'status'     => $this->status ? 1 : 0,
@@ -243,7 +313,6 @@ class ActionPlanning extends Component
 
         $this->js("toastr.success('{$message}')");
     }
-
     public function render()
     {
         return view('livewire.action-planning');
