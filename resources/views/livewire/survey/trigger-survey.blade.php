@@ -291,76 +291,154 @@
 
 
     <div class="modal fade newTriggerModal" id="newTriggerModal">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-lg">
             <div class="modal-content border-0">
+
+                <!-- HEADER -->
                 <div class="modal-header bg-white">
                     <div>
                         <h5 class="modal-title mb-0">Start New Trigger</h5>
                         <p class="mb-0 fs-8">Configure and deploy your survey campaign.</p>
                     </div>
-                    <div class="step-badge text-nowrap">
-                        STEP 1 / 3
+                    <div class="step-badge">
+                        STEP {{ $step }} / 4
                     </div>
                 </div>
+
+                <!-- BODY -->
                 <div class="modal-body p-4">
-                    <div class="stepsDiv">
-                        <div class="stepBox active">
-                            <div class="stepCircle">1</div>
-                            <div class="stepLabel">Select Channel</div>
-                        </div>
-                        <div class="stepBox">
-                            <div class="stepCircle">2</div>
-                            <div class="stepLabel">Metadata</div>
-                        </div>
-                        <div class="stepBox">
-                            <div class="stepCircle">3</div>
-                            <div class="stepLabel">Review</div>
-                        </div>
-                        <div class="stepBox">
-                            <div class="stepCircle">4</div>
-                            <div class="stepLabel">Confirm</div>
-                        </div>
+
+                    <!-- STEP PROGRESS -->
+                    <div class="stepsDiv mb-4">
+                        @foreach ([1 => 'Select', 2 => 'Upload', 3 => 'Validate', 4 => 'Confirm'] as $i => $label)
+                            <div class="stepBox {{ $step == $i ? 'active' : '' }}">
+                                <div class="stepCircle">{{ $i }}</div>
+                                <div class="stepLabel">{{ $label }}</div>
+                            </div>
+                        @endforeach
                     </div>
-                    <div class="row px-md-1">
-                        <div class="col-md-6 col-lg-4 px-md-2">
-                            <div class="channelCard">
-                                <div class="channIcon">
-                                    <i class="bi bi-phone"></i>
-                                </div>
-                                <div class="channelTitle">SMS Gateway</div>
-                                <div class="channelDesc">
-                                    Direct text messaging for high open rates. Best for quick alerts.
+
+                    <!-- STEP 1 -->
+                    @if ($step == 1)
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Select Survey</label>
+                                <select class="form-select" wire:model="survey_id">
+                                    <option value="">Select Survey</option>
+                                    @foreach ($surveys as $id => $name)
+                                        <option value="{{ $id }}">{{ $name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label>Select Channel</label>
+                                <div class="d-flex gap-2">
+                                    <div class="channelCard flex-fill p-3 text-center {{ $channel_type == 'sms' ? 'active border-primary' : '' }}"
+                                        wire:click="selectChannel('sms')">
+                                        <i class="bi bi-phone"></i>
+                                        <div>SMS</div>
+                                    </div>
+
+                                    <div class="channelCard flex-fill p-3 text-center {{ $channel_type == 'email' ? 'active border-primary' : '' }}"
+                                        wire:click="selectChannel('email')">
+                                        <i class="bi bi-envelope"></i>
+                                        <div>Email</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-6 col-lg-4 px-md-2">
-                            <div class="channelCard">
-                                <div class="channIcon">
-                                    <i class="bi bi-chat"></i>
-                                </div>
-                                <div class="channelTitle">WhatsApp Business</div>
-                                <div class="channelDesc">
-                                    Rich media support and interactive buttons. Modern messaging.
-                                </div>
-                            </div>
+                    @endif
+
+                    <!-- STEP 2 -->
+                    @if ($step == 2)
+
+                        <div class="mb-3">
+                            <label>Select Template</label>
+                            <select class="form-select" wire:model="template_id">
+                                <option value="">Select Template</option>
+                                @foreach ($templates as $id => $name)
+                                    <option value="{{ $id }}">{{ $name }}</option>
+                                @endforeach
+                            </select>
                         </div>
-                        <div class="col-md-6 col-lg-4 px-md-2">
-                            <div class="channelCard">
-                                <div class="channIcon">
-                                    <i class="bi bi-envelope"></i>
-                                </div>
-                                <div class="channelTitle">Email Blast</div>
-                                <div class="channelDesc">
-                                    Detailed content delivery with HTML support. Perfect for newsletters.
-                                </div>
-                            </div>
+
+                        <!-- Download Sample -->
+                        <div class="mb-3 d-flex justify-content-between align-items-center">
+                            <label class="form-label mb-0">Upload Data</label>
+
+                            <button class="btn btn-sm btn-outline-primary" wire:click="downloadSample">
+                                <i class="bi bi-download me-1"></i> Download Sample
+                            </button>
                         </div>
-                    </div>
+
+                        <!-- File Upload -->
+                        <div class="mb-3">
+                            <input type="file" class="form-control" wire:model="file" accept=".xlsx,.csv">
+
+                            @error('file')
+                                <small class="text-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div wire:loading wire:target="file" class="text-muted">
+                            Uploading...
+                        </div>
+
+                    @endif
+
+                    <!-- STEP 3 -->
+                    @if ($step == 3)
+
+                        <h6>Validation Results</h6>
+
+                        @if (empty($errorsList))
+                            <div class="alert alert-success">
+                                ✅ No errors found
+                            </div>
+                        @else
+                            <div class="alert alert-danger">
+                                <ul>
+                                    @foreach ($errorsList as $err)
+                                        <li>{{ $err }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                    @endif
+
+                    <!-- STEP 4 -->
+                    @if ($step == 4)
+                        <h6>Confirm Trigger</h6>
+
+                        <div class="card p-3 bg-light">
+                            <p><b>Survey:</b> {{ $surveys[$survey_id] ?? '-' }}</p>
+                            <p><b>Channel:</b> {{ strtoupper($channel_type) }}</p>
+                            <p><b>Template:</b> {{ $templates[$template_id] ?? '-' }}</p>
+                            <p><b>File:</b> Uploaded</p>
+                        </div>
+                    @endif
+
                 </div>
+
+                <!-- FOOTER -->
                 <div class="modal-footer justify-content-between">
-                    <button type="button" class="btn btn-link text-muted text-decoration-none" data-bs-dismiss="modal"><i class="bi bi-arrow-left me-1"></i> Back</button>
-                    <button type="button" class="btn orangeBtn">Select a channel to continue</button>
+
+                    @if ($step > 1)
+                        <button class="btn btn-light" wire:click="back">← Back</button>
+                    @else
+                        <button class="btn btn-link text-muted" data-bs-dismiss="modal">Close</button>
+                    @endif
+
+                    @if ($step < 4)
+                        <button class="btn orangeBtn" wire:click="next">Next →</button>
+                    @else
+                        <button type="button" class="btn btn-success" wire:click="startTrigger">
+                    @endif
+
                 </div>
+
             </div>
         </div>
     </div>

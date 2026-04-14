@@ -8,46 +8,47 @@ use Exception;
 
 class CommunicationManager
 {
+    /**
+     * Resolves and configures the provider for a specific tenant and channel.
+     */
     public function getProvider(int $tenantId, string $channel): CommunicationProvider
     {
-        // 1. Fetch encrypted config from DB
+        // 1. Fetch active config from DB
         $configEntry = TenantVendorConfig::where('tenant_id', $tenantId)
             ->where('channel', $channel)
             ->where('is_active', 1)
             ->firstOrFail();
 
-        // 2. Resolve the class name (In production, map these in a config file)
+        // 2. Resolve the class name
         $className = $this->resolveProviderClass($configEntry->vendor);
 
-        if (!class_exists($className)) {
-            throw new Exception("Provider class {$className} not found.");
+        if (!$className || !class_exists($className)) {
+            throw new Exception("Provider class for vendor '{$configEntry->vendor}' not found or not mapped.");
         }
 
-        // 3. Return the configured provider
+        // 3. Return the configured provider via Laravel Container
         return app($className)->setConfig($configEntry->config_json);
     }
 
-    protected function resolveProviderClass($vendor)
+    /**
+     * Single source of truth for all vendor mappings.
+     */
+    protected function resolveProviderClass(string $vendor): ?string
     {
         $map = [
-            'sendgrid' => \App\Services\Providers\Email\SendGridProvider::class,
+            // Email Providers
+            'smtp'      => \App\Services\Providers\Email\SmtpProvider::class,
+            'sendgrid'  => \App\Services\Providers\Email\SendGridProvider::class,
+            // 'sendgrid'  => \App\Services\Providers\Email\SendGridProvider::class,
+
+            // SMS Providers
             'twilio'    => \App\Services\Providers\Sms\TwilioProvider::class,
-            'smtp'   => \App\Services\Providers\Email\SmtpProvider::class,
-            'smsmenow'   => \App\Services\Providers\Sms\SmsMeNowProvider::class,
-            // Add more mappings here...
+            'smsmenow'  => \App\Services\Providers\Sms\SmsMeNowProvider::class,
+            'msg91'     => \App\Services\Providers\Sms\Msg91Provider::class,
         ];
 
-        return $map[strtolower($vendor)];
-    }
-    protected function resolveProviderClassSms($vendor)
-    {
-        $map = [
-            'twilio'    => \App\Services\Providers\Sms\TwilioProvider::class,
-            'smtp'   => \App\Services\Providers\Email\SmtpProvider::class,
-            'smsmenow'   => \App\Services\Providers\Sms\SmsMeNowProvider::class,
-            // Add more mappings here...
-        ];
+        $vendorKey = strtolower($vendor);
 
-        return $map[strtolower($vendor)];
+        return $map[$vendorKey] ?? null;
     }
 }

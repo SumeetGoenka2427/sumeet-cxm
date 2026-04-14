@@ -10,13 +10,17 @@ class TriggerSurveyController extends Controller
 {
     public function triggerSurvey()
     {
-
         return view('survey.trigger-survey');
     }
-    public function smsChannel()
+    public function channelConfigurations()
     {
 
-        return view('survey.sms-channel');
+        return view('survey.channel-configurations');
+    }
+    public function templateConfigurations()
+    {
+
+        return view('survey.template-configurations');
     }
     public function whatsappChannel()
     {

@@ -11,6 +11,7 @@
     "require": {
         "php": "^8.2",
         "asantibanez/livewire-charts": "^4.1",
+        "aws/aws-sdk-php": "^3.376",
         "barryvdh/laravel-dompdf": "^3.1",
         "jantinnerezo/livewire-alert": "^4.0",
         "joelwmale/livewire-quill": "^5.0",

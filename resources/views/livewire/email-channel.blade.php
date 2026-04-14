@@ -5,10 +5,6 @@
         <div class="d-flex">
             <ul class="navtabs">
                 <li class="tabitem">
-                    <a class="{{ request()->routeIs('whatsapp-channel') ? 'active' : '' }}"
-                        href="{{ route('whatsapp-channel') }}">Whatsapp</a>
-                </li>
-                <li class="tabitem">
                     <a class="{{ request()->routeIs('email-channel') ? 'active' : '' }}"
                         href="{{ route('email-channel') }}">Email Channel</a>
                 </li>
@@ -62,15 +58,6 @@
                 <div class="col-md-6 px-md-2 mb-3">
                     <label class="form-label">Sending Domain</label>
                     <input class="form-control" value="surveys.acmecorp.com">
-                </div>
-
-                <div class="col-md-6 px-md-2 mb-3">
-                    <label class="form-label">Region</label>
-                    <select class="form-select">
-                        <option>US East (N. Virginia)</option>
-                        <option>US West</option>
-                        <option>Europe</option>
-                    </select>
                 </div>
             </div>
         </div>

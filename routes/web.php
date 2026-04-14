@@ -86,7 +86,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('survey-qr-code/{surveyId}', [CreateSurveyController::class, 'surveyQrCode'])->name('survey-qr-code');
 
     Route::get('trigger-survey', [TriggerSurveyController::class, 'triggerSurvey'])->name('trigger-survey');
-    Route::get('sms-channel', [TriggerSurveyController::class, 'smsChannel'])->name('sms-channel');
+    Route::get('channel-configurations', [TriggerSurveyController::class, 'channelConfigurations'])->name('channel-configurations');
+    Route::get('template-configurations', [TriggerSurveyController::class, 'templateConfigurations'])->name('template-configurations');
     Route::get('whatsapp-channel', [TriggerSurveyController::class, 'whatsappChannel'])->name('whatsapp-channel');
     Route::get('email-channel', [TriggerSurveyController::class, 'emailChannel'])->name('email-channel');
     Route::get('transaction', [TriggerSurveyController::class, 'transaction'])->name('transaction');
@@ -279,3 +280,25 @@ Route::post('/survey/q4/{id}', [CxFestController::class, 'storeQ4'])->name('surv
 Route::get('/survey/thankyou/{id?}', [CxFestController::class, 'thankyou'])->name('survey.thankyou');
 Route::get('/rate-delivery-survey/{id}', [CxFestController::class, 'rateDeliverySurvey'])->name('rate-delivery-survey');
 Route::post('/survey/delivery/{id}', [CxFestController::class, 'storeDeliverySurvey'])->name('delivery.survey.store');
+
+
+Route::get('/stream-json', function () {
+    return response()->stream(function () {
+        header('Content-Type: text/event-stream');
+        header('Cache-Control: no-cache');
+
+        for ($i = 1; $i <= 5; $i++) {
+            echo "data: " . json_encode([
+                'message' => "Step {$i}"
+            ]) . "\n\n";
+
+            ob_flush();
+            flush();
+            sleep(1);
+        }
+
+        echo "data: [DONE]\n\n";
+        ob_flush();
+        flush();
+    });
+});
