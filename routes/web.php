@@ -194,6 +194,7 @@ Route::get('/delivery-survey', [DeliverySurveyController::class, 'create']);
 Route::get('/thankyou', [DeliverySurveyController::class, 'thankYou']);
 // Route::post('/delivery-survey', [DeliverySurveyController::class, 'store'])->name('delivery.survey.store');
 Route::get('/voc/analyze-category', [AgentBehaviourVocController::class, 'apiForCategory']);
+Route::get('/assginTickets', [AgentBehaviourVocController::class, 'assginTickets']);
 
 
 Route::get('/warning-pdf/{employee}', function ($employee) {

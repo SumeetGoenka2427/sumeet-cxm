@@ -23,7 +23,6 @@ class TeamSupport extends Component
         $teams = Team::with(['survey', 'members', 'escalationLevels'])
             ->orderBy('created_at', 'desc')
             ->paginate(10);
-
         return view('livewire.team-support', [
             'teams' => $teams
         ]);

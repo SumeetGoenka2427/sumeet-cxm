@@ -14,13 +14,13 @@
                 <table class="table align-middle">
                     <thead class="table-light">
                         <tr>
-                            <th>S no.</th>
-                            <th>Survey</th>
-                            <th>Category</th>
-                            <th>Rule Type</th>
-                            <th>Reply Only</th>
+                            <th style="width:8%;">S no.</th>
+                            {{-- <th>Survey</th> --}}
+                            <th style="width:32%;">Category</th>
+                            <th style="width:20%;">Rule Type</th>
+                            <th style="width:20%;">Reply Only</th>
                             {{-- <th>Priority</th> --}}
-                            <th class="text-center">Actions</th>
+                            <th class="text-center" style="width:20%;">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -31,23 +31,41 @@
 
                                 $replyOnly = ($config['reply_only'] ?? '0') == '1';
 
-                                $priority = strtolower($config['priority'] ?? '');
+                                $priorities = (array) ($config['priority'] ?? []);
 
+                                $categoryNames = DB::table('master_categories')
+                                    ->whereIn('id', explode(',', $rule->category_id))
+                                    ->pluck('name')
+                                    ->join(', ');
                                 $priorityBadge = [
-                                    'high' => 'badge-urgent',
-                                    'medium' => 'badge-progress',
-                                    'low' => 'badge-resolved',
+                                    'High' => 'badge-urgent',
+                                    'Medium' => 'badge-progress',
+                                    'Low' => 'badge-resolved',
                                 ];
                             @endphp
 
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
-                                <td>{{ $rule->survey->name ?? '-' }}</td>
-
-                                <td>{{ $rule->category->name ?? '-' }}</td>
+                                {{-- <td>{{ $rule->survey->name ?? '-' }}</td> --}}
 
                                 <td>
-                                    {{ $rule->rule_type == 'priority' ? 'Priority Based' : 'Incident Count' }}
+                                    <div class="d-flex flex-wrap gap-1">
+                                        {{ $categoryNames }}
+
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (!empty($priorities))
+                                        <div class="d-flex flex-wrap gap-1">
+                                            @foreach ($priorities as $p)
+                                                <span class="{{ $priorityBadge[$p] ?? 'badge-progress' }}">
+                                                    {{ $p }}
+                                                </span>
+                                            @endforeach
+                                        </div>
+                                    @else
+                                        -
+                                    @endif
                                 </td>
 
                                 <td>

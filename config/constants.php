@@ -63,15 +63,15 @@ return [
     ],
 
     'ticket_status' => [
-        'OPEN' => 'Open',
-        'IN_PROGRESS' => 'In Progress',
-        'CLOSED' => 'Closed',
+        '1' => 'Open',
+        '2' => 'In Progress',
+        '3' => 'Closed',
     ],
 
     'ticket_badges' => [
-        'OPEN' => 'badge-progress',
-        'IN_PROGRESS' => 'badge-progress',
-        'CLOSED' => 'badge-resolved',
+        '1' => 'badge-progress',
+        '2' => 'badge-purple',
+        '3' => 'badge-resolved',
     ],
     'status' => [
         1 => 'Active',
@@ -88,17 +88,20 @@ return [
         'High' => [
             'label' => 'High Priority',
             'class' => 'badge-urgent',
-            'desc' => 'Critical issues requiring immediate attention'
+            'desc' => 'Critical service breakdown damaging brand trust—immediate action needed to prevent churn.'
         ],
+
         'Medium' => [
             'label' => 'Medium Priority',
             'class' => 'badge-progress',
-            'desc' => 'Important issues needing timely resolution'
+            'desc' => 'Service gap eroding satisfaction—should be addressed to improve retention.'
         ],
+
         'Low' => [
             'label' => 'Low Priority',
             'class' => 'badge-resolved',
-            'desc' => 'General feedback and minor issues'
+            'desc' => 'Minor preference or observation—log for future consideration.'
         ],
+
     ],
 ];

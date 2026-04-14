@@ -3,14 +3,25 @@
 namespace App\Http\Controllers;
 
 use App\Mail\StakeholderAlertMail;
+use App\Models\ActionPlanningRule;
+use App\Models\AlertTemplate;
 use App\Models\Employee;
+use App\Models\EscalationCcRecipient;
+use App\Models\EscalationLevel;
+use App\Models\MasterCategory;
 use App\Models\Survey;
+use App\Models\Team;
+use App\Models\TicketAssignment;
+use App\Models\VocAlert;
+use App\Models\VocTicketConversation;
+use App\Models\VocTracker;
 use App\SMS\SendCustomerCareSms;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Mail;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Foundation\Auth\User;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
@@ -23,7 +34,7 @@ class AgentBehaviourVocController extends Controller
             ->select('id', 'customer_verbatim')
             ->whereNull('category')
             ->whereNotNull('customer_verbatim')
-            ->limit(50)
+            ->where('status', 0)
             ->get();
 
         if ($vocs->isEmpty()) {
@@ -33,260 +44,102 @@ class AgentBehaviourVocController extends Controller
             ]);
         }
 
-        $payload = [
-            'data' => $vocs->map(function ($voc) {
-                return [
-                    'id'     => $voc->id,
-                    'remark' => (string) ($voc->customer_verbatim ?? ''),
-                ];
-            })->values()->toArray(),
-        ];
+        $totalProcessed = 0;
 
-        try {
-            $response = Http::timeout(30)
-                ->post('http://cxmaiapis.qdegrees.com:8000/analyze', $payload);
+        $vocs->chunk(5)->each(function ($chunk) use (&$totalProcessed) {
 
-            if (!$response->successful()) {
-                Log::error('VOC Analyze API Failed', [
-                    'response' => $response->body(),
-                ]);
+            $payload = [
+                'data' => $chunk->map(function ($voc) {
+                    return [
+                        'id'     => $voc->id,
+                        'remark' => trim((string) $voc->customer_verbatim),
+                    ];
+                })->values()->toArray(),
+            ];
 
-                return response()->json([
-                    'status' => 'FAILED',
-                    'message' => 'External API error',
-                ], 500);
-            }
+            try {
+                $response = Http::timeout(60)
+                    ->connectTimeout(10)
+                    ->retry(3, 2000)
+                    ->post('http://cxmaiapis.qdegrees.com:8000/analyze', $payload);
 
-            $results = $response->json();
-
-            foreach ($results as $result) {
-                DB::table('voc_alerts')
-                    ->where('id', $result['id'])
-                    ->update([
-                        'category'         => $result['category'],
-                        'priority_level'   => $result['priority'],
-                        'sentiment'        => $result['sentiment'],
-                        'recommendations'  => $result['recommendation'],
-                        'observations'     => $result['observation'],
-                        'emotions'         => $result['emotion'],
-                        'confidence_score' => $result['confidence_score'],
-                        'updated_at'       => now(),
+                if (!$response->successful()) {
+                    Log::error('VOC Analyze API Failed', [
+                        'response' => $response->body(),
                     ]);
+                    return; // skip this chunk, continue next
+                }
+
+                $results = $response->json();
+
+                foreach ($results as $result) {
+
+                    DB::table('voc_alerts')
+                        ->where('id', $result['id'])
+                        ->update([
+                            'category'         => $result['category'],
+                            'priority_level'   => $result['priority'],
+                            'sentiment'        => $result['sentiment'],
+                            'emotions'         => $result['emotion'],
+                            'confidence_score' => $result['confidence_score'],
+                            'recommendation' => $result['recommendation'],
+                            'observation' => $result['observation'],
+                            'updated_at'       => now(),
+                        ]);
+
+                    $totalProcessed++;
+                }
+            } catch (\Exception $e) {
+                Log::error('VOC Analyze Exception', [
+                    'error' => $e->getMessage(),
+                ]);
             }
+        });
 
-            // $this->runDailyBehaviourFlow();
-
-            return response()->json([
-                'status' => 'SUCCESS',
-                'updated_records' => count($results),
-            ]);
-        } catch (\Exception $e) {
-            Log::error('VOC Analyze Exception', [
-                'error' => $e->getMessage(),
-            ]);
-
-            return response()->json([
-                'status' => 'FAILED',
-                'message' => 'Internal server error',
-            ], 500);
-        }
+        return response()->json([
+            'status' => 'SUCCESS',
+            'updated_records' => $totalProcessed,
+        ]);
     }
 
-    // public function runDailyBehaviourFlow()
-    // {
-    //     $fromDate = Carbon::now()->subDays(30);
-    //     $monthYear = Carbon::now()->format('Y-m');
-
-    //     $actions = [
-    //         1 => [
-    //             'level' => 'FEEDBACK',
-    //             'view'  => 'emails.agent-recommendation',
-    //             'pdf'   => false,
-    //             'roles' => ['agent', 'l1'],
-    //         ],
-    //         2 => [
-    //             'level' => 'TRAINING',
-    //             'view'  => 'emails.agent-training',
-    //             'pdf'   => false,
-    //             'roles' => ['agent', 'l1'],
-    //         ],
-    //         3 => [
-    //             'level' => 'WARNING',
-    //             'view'  => 'emails.agent-warning',
-    //             'pdf'   => true,
-    //             'roles' => ['agent', 'l1', 'l2'],
-    //         ],
-    //         4 => [
-    //             'level' => 'OFF_DUTY',
-    //             'view'  => 'emails.agent-final-call',
-    //             'pdf'   => true,
-    //             'roles' => ['agent', 'l1', 'l2', 'hr'],
-    //         ],
-    //     ];
-
-    //     $employees = DB::table('voc_alerts')
-    //         ->select('emp_id')
-    //         ->where('created_at', '>=', $fromDate)
-    //         ->groupBy('emp_id')
-    //         ->get();
-
-    //     foreach ($employees as $emp) {
-
-    //         DB::beginTransaction();
-
-    //         try {
-    //             $vocs = DB::table('voc_alerts')
-    //                 ->where('emp_id', $emp->emp_id)
-    //                 ->where('created_at', '>=', $fromDate)
-    //                 ->orderBy('created_at')
-    //                 ->get();
-
-    //             $totalCount = $vocs->count();
-
-    //             foreach ($actions as $count => $config) {
-
-    //                 if ($totalCount < $count) {
-    //                     continue;
-    //                 }
-
-    //                 $exists = DB::table('emp_voc_behaviour_tracker')
-    //                     ->where('emp_id', $emp->emp_id)
-    //                     ->where('action_level', $config['level'])
-    //                     ->where('month_year', $monthYear)
-    //                     ->exists();
-
-    //                 if ($exists) {
-    //                     continue;
-    //                 }
-
-    //                 $triggerVoc = $vocs[$count - 1];
-
-    //                 // Check if this VOC is categorized as Agent Behaviour
-    //                 $isAgentBehaviour = DB::table('voc_alerts')
-    //                     ->where('id', $triggerVoc->id)
-    //                     ->where('category', 'Agent Behaviour')
-    //                     ->exists();
-
-    //                 // Set action status based on category
-    //                 $actionStatus = $isAgentBehaviour ? 'CLOSED' : 'OPEN';
-
-    //                 // Only trigger SMS and email if it's Agent Behaviour
-    //                 if ($isAgentBehaviour) {
-    //                     Log::info('Agent Behaviour VOC detected - triggering notifications', [
-    //                         'voc_id' => $triggerVoc->id,
-    //                         'emp_id' => $emp->emp_id,
-    //                         'action_level' => $config['level']
-    //                     ]);
-    //                     DB::table('emp_voc_behaviour_tracker')->insert([
-    //                         'emp_id'         => $emp->emp_id,
-    //                         'voc_id'         => $triggerVoc->id,
-    //                         'category'       => $triggerVoc->category ?? 'Agent Behaviour', // Store actual category
-    //                         'instance_count' => $count,
-    //                         'action_level'   => $config['level'],
-    //                         'action_status'  => $actionStatus, // CLOSED for Agent Behaviour, OPEN for others
-    //                         'month_year'     => $monthYear,
-    //                         'created_at'     => now(),
-    //                         'updated_at'     => now(),
-    //                     ]);
-    //                     $this->sendActionMail(
-    //                         $emp->emp_id,
-    //                         $triggerVoc,
-    //                         $vocs->take($count),
-    //                         $config,
-    //                         $count
-    //                     );
-
-    //                     $this->notifyCustomer($triggerVoc->cust_phone, $triggerVoc->id);
-    //                 } else {
-    //                     DB::table('emp_voc_behaviour_tracker')->insert([
-    //                         'emp_id'         => $emp->emp_id,
-    //                         'voc_id'         => $triggerVoc->id,
-    //                         'category'       => $triggerVoc->category ?? 'Agent Behaviour', // Store actual category
-    //                         'instance_count' => $count,
-    //                         'action_level'   => $config['level'],
-    //                         'action_status'  => $actionStatus, // CLOSED for Agent Behaviour, OPEN for others
-    //                         'month_year'     => $monthYear,
-    //                         'created_at'     => now(),
-    //                         'updated_at'     => now(),
-    //                     ]);
-
-    //                     Log::info('Tracker record inserted', [
-    //                         'emp_id' => $emp->emp_id,
-    //                         'voc_id' => $triggerVoc->id,
-    //                         'action_status' => $actionStatus,
-    //                         'is_agent_behaviour' => $isAgentBehaviour
-    //                     ]);
-    //                 }
-    //             }
-
-    //             DB::commit();
-    //         } catch (\Exception $e) {
-    //             DB::rollBack();
-    //             Log::error('Agent Behaviour Flow Failed', [
-    //                 'emp_id' => $emp->emp_id,
-    //                 'error'  => $e->getMessage(),
-    //                 'trace'  => $e->getTraceAsString()
-    //             ]);
-
-    //             // Return error response
-    //             return response()->json([
-    //                 'status' => 'FAILED',
-    //                 'message' => 'Flow failed: ' . $e->getMessage()
-    //             ], 500);
-    //         }
-    //     }
-
-    //     return response()->json([
-    //         'status' => 'SUCCESS',
-    //         'message' => 'Agent Behaviour VOC flow executed successfully',
-    //     ]);
-    // }
     public function runDailyBehaviourFlow()
     {
         try {
             Log::info('Behaviour Flow Started');
 
-            $rules = $this->getActionPlanningRules();
-            Log::info('Rules fetched', ['count' => count($rules)]);
+            $surveys = $this->getRuleSurveys();
+            Log::info('Surveys fetched for rule', [
+                'survey_count' => count($surveys)
+            ]);
 
-            foreach ($rules as $rule) {
+            foreach ($surveys as $survey) {
 
-                Log::info('Processing Rule', ['rule_id' => $rule->id]);
+                Log::info('Processing Survey', ['survey_id' => $survey->id]);
 
-                $surveys = $this->getRuleSurveys($rule);
-                Log::info('Surveys fetched for rule', [
-                    'rule_id' => $rule->id,
-                    'survey_count' => count($surveys)
-                ]);
+                $npsQuestions = $this->getNpsQuestion($survey->id);
+                if (!$npsQuestions) {
 
-                foreach ($surveys as $survey) {
+                    Log::warning('NPS Questions not found', [
+                        'survey_id' => $survey->id
+                    ]);
 
-                    Log::info('Processing Survey', ['survey_id' => $survey->id]);
-
-                    $npsQuestions = $this->getNpsQuestion($survey->id);
-                    if (!$npsQuestions) {
-
-                        Log::warning('NPS Questions not found', [
-                            'survey_id' => $survey->id
-                        ]);
-
-                        continue;
-                    }
-                    $npsQuestion = $npsQuestions->where('type', 'nps')->first();
-                    $textQuestion = $npsQuestions->where('type', 'text')->first();
+                    continue;
+                }
+                $npsQuestion = $npsQuestions->where('type', 'nps')->first();
+                $textQuestion = $npsQuestions->where('type', 'text')->first();
+                if ($npsQuestion && $textQuestion) {
                     $responses = $this->getSurveyResponses($survey, $npsQuestion->slug, $textQuestion->slug);
                     Log::info('Responses fetched', [
                         'survey_id' => $survey->id,
                         'response_count' => count($responses)
                     ]);
-
-                    $this->generateVocFromResponses($responses, $rule, $survey);
-
-                    Log::info('VOC Generated', [
-                        'survey_id' => $survey->id,
-                        'rule_id' => $rule->id
-                    ]);
+                    $this->generateVocFromResponses($responses, $survey);
                 }
+
+
+                Log::info('VOC Generated', [
+                    'survey_id' => $survey->id,
+                ]);
             }
 
             Log::info('Behaviour Flow Completed');
@@ -301,24 +154,21 @@ class AgentBehaviourVocController extends Controller
                 'line' => $e->getLine(),
                 'file' => $e->getFile()
             ]);
-
+            dd($e);
             return response()->json([
                 'status' => 'ERROR',
                 'message' => $e->getMessage()
             ]);
         }
     }
-    private function getActionPlanningRules()
+    // private function getActionPlanningRules()
+    // {
+    //     return ActionPlanningRule::where('status', 1)
+    //         ->get();
+    // }
+    private function getRuleSurveys()
     {
-        return DB::table('action_planning_rules')
-            ->where('status', 1)
-            ->get();
-    }
-    private function getRuleSurveys($rule)
-    {
-        return Survey::where('id', $rule->survey_id)
-            ->where('category_id', $rule->category_id)
-            ->where('is_published', '1')
+        return Survey::where('is_published', '1')
             ->get();
     }
     private function getNpsQuestion($surveyId)
@@ -336,6 +186,7 @@ class AgentBehaviourVocController extends Controller
         }
 
         $query = DB::table($table)
+            ->where($scoreSlug, '<', 7)
             ->select('id', $scoreSlug . ' as nps_score', 'created_at');
 
         if ($textSlug) {
@@ -344,7 +195,7 @@ class AgentBehaviourVocController extends Controller
 
         return $query->whereNotNull($scoreSlug)->get();
     }
-    private function generateVocFromResponses($responses, $rule, $survey)
+    private function generateVocFromResponses($responses, $survey)
     {
         $nrTable = "survey_responses_nr_" . $survey->id;
 
@@ -386,179 +237,336 @@ class AgentBehaviourVocController extends Controller
                     'touchpoint' => $survey->name,
                     'customer_verbatim' => $response->feedback_text ?? null,
                     'response_date' => $response->created_at,
-                    'nps_score' => $score,
+                    'score' => $score,
                     'created_at' => now(),
                     'updated_at' => now()
                 ]
             );
         }
     }
-    private function processActionPlanning($rule)
+    public function assginTickets()
     {
-        $config = json_decode($rule->config, true);
+        DB::beginTransaction();
 
-        if (!$config) {
-            return;
+        try {
+
+            $vocs = VocAlert::where('status', 0)->where('sentiment', 'Negative')->get();
+            $categoryMap = MasterCategory::pluck('id', 'name')->toArray();
+
+            foreach ($vocs as $voc) {
+
+                $categoryId = $categoryMap[$voc->category] ?? null;
+                if (!$categoryId) continue;
+                $rule = ActionPlanningRule::whereRaw("FIND_IN_SET(?, category_id)", [$categoryId])->where('survey_id', $voc->survey_id)
+                    ->where('status', 1)
+                    ->first();
+
+                if (!$rule) continue;
+
+                // ✅ Step 3: Process rule
+                $this->processVocWithRule($voc, $rule);
+            }
+
+            DB::commit();
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+
+            Log::error('Assign Tickets Failed', [
+                'error' => $e->getMessage(),
+                'line'  => $e->getLine(),
+                'file'  => $e->getFile()
+            ]);
+
+            throw $e;
         }
+    }
+    private function processVocWithRule($voc, $rule)
+    {
+        $config = $rule->config;
+        if (!$config) return;
 
-        $priority      = $config['priority'] ?? null;
+        $priority      = $config['priority'] ?? [];
         $incidentCount = $config['incident_count'] ?? null;
         $groupByAgent  = $config['group_by_agent'] ?? true;
         $period        = $config['period'] ?? null;
-        $replyOnly     = $config['reply_only'] ?? false;
+        $replyOnly = (bool) ($config['reply_only'] ?? 0);
         $autoClose     = $config['auto_close'] ?? false;
         $notifications = $config['notifications'] ?? [];
 
-        if ($period == 'weekly') {
-            $fromDate = Carbon::now()->subDays(7);
-        } elseif ($period == 'monthly') {
-            $fromDate = Carbon::now()->subDays(30);
-        } elseif ($period == 'quarterly') {
-            $fromDate = Carbon::now()->subDays(90);
-        } else {
-            $fromDate = Carbon::now()->subDays(30);
-        }
+        // ✅ Period filter
+        $days = match ($period) {
+            'weekly' => 7,
+            'monthly' => 30,
+            'quarterly' => 90,
+            default => 30,
+        };
 
+        $fromDate = Carbon::now()->subDays($days);
+
+        if ($voc->created_at < $fromDate) return;
+
+        // ✅ Priority rule
         if ($rule->rule_type == 'priority') {
-            $this->processPriorityRule($priority, $fromDate, $autoClose, $replyOnly, $notifications);
+            // if (!empty($priority) && !in_array($voc->priority_level, $priority)) {
+            //     return;
+            // }
+
+            $this->handleAssignment($voc, $rule, $notifications, $replyOnly, $autoClose);
         }
 
+        // ✅ Incident rule
         if ($rule->rule_type == 'incident_count') {
-            $this->processIncidentRule($incidentCount, $groupByAgent, $fromDate, $autoClose, $notifications);
+
+            $this->handleIncidentRule($voc, $incidentCount, $groupByAgent, $fromDate, $rule, $notifications, $autoClose);
         }
     }
-    private function processPriorityRule($priority, $fromDate, $autoClose, $replyOnly, $notifications)
+    private function handleIncidentRule($voc, $incidentCount, $groupByAgent, $fromDate, $rule, $notifications, $autoClose)
     {
+        if (!$incidentCount) return;
+
         $monthYear = Carbon::now()->format('Y-m');
 
-        $vocs = DB::table('voc_alerts')
-            ->where('priority_level', $priority)
-            ->where('created_at', '>=', $fromDate)
-            ->get();
+        // ✅ progressive count
+        if ($groupByAgent) {
+            $total = DB::table('emp_voc_behaviour_tracker')
+                ->where('emp_id', $voc->emp_id)
+                ->where('month_year', $monthYear)
+                ->count() + 1;
+        } else {
+            $total = DB::table('emp_voc_behaviour_tracker')
+                ->where('category', $voc->category)
+                ->where('month_year', $monthYear)
+                ->count() + 1;
+        }
 
-        foreach ($vocs as $voc) {
+        if ($total < $incidentCount) return;
 
-            $exists = DB::table('emp_voc_behaviour_tracker')
-                ->where('voc_id', $voc->id)
-                ->exists();
+        // ✅ insert tracker
+        DB::table('emp_voc_behaviour_tracker')->insertOrIgnore([
+            'emp_id' => $voc->emp_id,
+            'voc_id' => $voc->id,
+            'category' => $voc->category,
+            'instance_count' => $total,
+            'action_level' => 'FEEDBACK',
+            'action_status' => $autoClose ? 'CLOSED' : 'OPEN',
+            'status' => $autoClose ? 'COMPLETED' : 'PENDING',
+            'month_year' => $monthYear,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
 
-            if ($exists) {
-                continue;
-            }
+        $this->handleEscalation($voc, $total);
 
-            DB::table('emp_voc_behaviour_tracker')->insert([
-                'emp_id' => $voc->emp_id,
-                'voc_id' => $voc->id,
-                'category' => $voc->category,
-                'instance_count' => 1,
-                'action_level' => 'FEEDBACK',
-                'action_status' => $autoClose ? 'CLOSED' : 'OPEN',
-                'month_year' => $monthYear,
-                'created_at' => now(),
+        // ✅ assignment
+        $this->handleAssignment($voc, $rule, $notifications, false, $autoClose);
+
+        // ✅ optional SMS
+        if ((bool) ($notifications['customer_auto_reply'] ?? false) && !empty($voc->cust_phone)) {
+            $this->notifyCustomer($voc->cust_phone, $voc->id);
+        }
+    }
+    private function handleEscalation($voc, $total)
+    {
+        $categoryId = MasterCategory::where('name', $voc->category)->value('id');
+        if (!$categoryId) return;
+
+        $team = Team::whereRaw("FIND_IN_SET(?, category)", [$categoryId])->where('survey_id', $voc->survey_id)->first();
+        if (!$team) return;
+
+        // ✅ match level with count
+        $level = DB::table('escalation_levels')
+            ->where('team_id', $team->id)
+            ->where('level_number', $total)
+            ->where('status', 1)
+            ->first();
+
+        if (!$level) return;
+
+        $tracker = DB::table('emp_voc_behaviour_tracker')
+            ->where('voc_id', $voc->id)
+            ->first();
+
+        if (!$tracker) return;
+
+        if ($tracker->stakeholder_notified == 1) return;
+
+        $createdAt = Carbon::parse($tracker->created_at);
+        $tatEnd = $createdAt->addHours($level->tat_hours);
+
+        if (now()->lt($tatEnd)) return;
+
+        $this->sendEscalationMail($voc, $level);
+
+        DB::table('emp_voc_behaviour_tracker')
+            ->where('voc_id', $voc->id)
+            ->update([
+                'stakeholder_notified' => 1,
                 'updated_at' => now(),
             ]);
+    }
+    private function sendEscalationMail($voc, $level)
+    {
+        $user = Employee::find($level->escalate_to);
+        if (!$user || !$user->email) return;
 
-            if ($replyOnly) {
-                if (!empty($notifications['customer_auto_reply'])) {
-                    $this->notifyCustomer($voc->cust_phone, $voc->id);
-                }
-                continue;
-            }
+        $ccEmails = DB::table('escalation_cc_recipients')
+            ->where('escalation_level_id', $level->id)
+            ->pluck('email')
+            ->toArray();
 
-            if (($notifications['support_event'] ?? null) == 'initiation') {
+        $template = null;
+        if ($level->email_template) {
+            $template = AlertTemplate::find($level->email_template);
+        }
 
-                $this->sendActionMail(
-                    $voc->emp_id,
-                    $voc,
-                    collect([$voc]),
-                    [
-                        'level' => 'FEEDBACK',
-                        'view'  => 'emails.default-template',
-                        'pdf'   => false,
-                        'roles' => ['agent']
-                    ],
-                    1
-                );
-            }
+        $content = $template->content ?? "Escalation triggered.";
+        $subject = $template->name ?? "Escalation Alert";
 
-            if (in_array(($notifications['customer_event'] ?? ''), ['initiation', 'both'])) {
+        $content = str_replace('[TicketID]', $voc->id, $content);
+        $content = str_replace('[Category]', $voc->category, $content);
+
+        Mail::html($content, function ($mail) use ($user, $subject, $ccEmails) {
+            $mail->to($user->email)
+                ->cc($ccEmails)
+                ->subject($subject);
+        });
+    }
+    private function handleAssignment($voc, $rule, $notifications, $replyOnly, $autoClose)
+    {
+        if ($replyOnly) {
+
+            if ((bool) ($notifications['customer_auto_reply'] ?? false) && !empty($voc->cust_phone)) {
                 $this->notifyCustomer($voc->cust_phone, $voc->id);
             }
 
             if ($autoClose) {
 
-                DB::table('emp_voc_behaviour_tracker')
-                    ->where('voc_id', $voc->id)
+                DB::table('voc_alerts')
+                    ->where('id', $voc->id)
                     ->update([
-                        'status' => 'COMPLETED',
-                        'action_status' => 'CLOSED'
+                        'status' => 3,
+                        'is_auto' => 1,
+                        'updated_at' => now(),
+                    ]);
+            } else {
+                DB::table('voc_alerts')
+                    ->where('id', $voc->id)
+                    ->update([
+                        'status' => 1,
+                        'updated_at' => now(),
                     ]);
             }
+
+            return;
         }
+        if (TicketAssignment::where('ticket_id', $voc->id)->exists()) {
+            return;
+        }
+
+        $categoryId = MasterCategory::where('name', $voc->category)->value('id');
+        if (!$categoryId) return;
+
+        $team = Team::with('members.user')->where('survey_id', $voc->survey_id)
+            ->whereRaw("FIND_IN_SET(?, category)", [$categoryId])
+            ->first();
+
+        if (!$team || $team->members->isEmpty()) return;
+
+        $systemUser = User::find(2);
+        $insertData = [];
+
+        foreach ($team->members as $member) {
+
+            if (!$member->user) continue;
+
+            $assignee = $member->user;
+
+            $insertData[] = [
+                'ticket_id' => $voc->id,
+                'user_id'   => $assignee->id,
+                'team_id'   => $team->id,
+                'created_at' => now()
+            ];
+
+            // ✅ log
+            VocTicketConversation::create([
+                'ticket_id' => $voc->id,
+                'sender_type' => 'SYSTEM',
+                'message_type' => 'SYSTEM',
+                'sender_id' => $systemUser?->id,
+                'sender_name' => $systemUser?->name,
+                'message' => "Ticket assigned to {$assignee->name}",
+                'is_internal' => 0,
+                'is_customer_visible' => 1,
+            ]);
+
+            $this->sendAssignmentNotification($rule, $assignee, $voc);
+        }
+
+        TicketAssignment::insertOrIgnore($insertData);
+        $voc->update([
+            'status' => 1
+        ]);
     }
-    private function processIncidentRule($incidentCount, $groupByAgent, $fromDate, $autoClose, $notifications)
+
+    private function sendAssignmentNotification($rule, $user, $ticket)
     {
-        $monthYear = Carbon::now()->format('Y-m');
+        try {
 
-        if ($groupByAgent) {
+            $notifications = $rule->config['notifications'] ?? [];
 
-            $groups = DB::table('voc_alerts')
-                ->select('emp_id', DB::raw('COUNT(*) as total'))
-                ->where('created_at', '>=', $fromDate)
-                ->groupBy('emp_id')
-                ->having('total', '>=', $incidentCount)
-                ->get();
-        } else {
-
-            $groups = DB::table('voc_alerts')
-                ->select('category', DB::raw('COUNT(*) as total'))
-                ->where('created_at', '>=', $fromDate)
-                ->groupBy('category')
-                ->having('total', '>=', $incidentCount)
-                ->get();
-        }
-
-        foreach ($groups as $group) {
-
-            $vocs = DB::table('voc_alerts')
-                ->where($groupByAgent ? 'emp_id' : 'category', $groupByAgent ? $group->emp_id : $group->category)
-                ->where('created_at', '>=', $fromDate)
-                ->get();
-
-            foreach ($vocs as $voc) {
-
-                DB::table('emp_voc_behaviour_tracker')->insertOrIgnore([
-                    'emp_id' => $voc->emp_id,
-                    'voc_id' => $voc->id,
-                    'category' => $voc->category,
-                    'instance_count' => $group->total,
-                    'action_level' => 'FEEDBACK',
-                    'action_status' => $autoClose ? 'CLOSED' : 'OPEN',
-                    'month_year' => $monthYear,
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
-
-                if (($notifications['support_event'] ?? null) == 'initiation') {
-
-                    $this->sendActionMail(
-                        $voc->emp_id,
-                        $voc,
-                        $vocs,
-                        [
-                            'level' => 'FEEDBACK',
-                            'view'  => 'emails.default-template',
-                            'pdf'   => false,
-                            'roles' => ['agent']
-                        ],
-                        $group->total
-                    );
-                }
-
-                if (in_array(($notifications['customer_event'] ?? ''), ['initiation', 'both'])) {
-                    $this->notifyCustomer($voc->cust_phone, $voc->id);
-                }
+            if (empty($notifications['support_initiation'])) {
+                return;
             }
+
+            $templateId = $notifications['support_initiation_template'] ?? null;
+
+            if (!$templateId) {
+                return;
+            }
+
+            $template = AlertTemplate::find($templateId);
+
+            if (!$template) {
+                Log::error('Alert template not found', [
+                    'template_id' => $templateId
+                ]);
+                return;
+            }
+
+            if (empty($user->email)) {
+                Log::error('Assigned user email missing', [
+                    'user_id' => $user->id
+                ]);
+                return;
+            }
+
+            $content = $template->content;
+
+            $content = str_replace('[Name]', $user->name, $content);
+            $content = str_replace('[TicketID]', $ticket->id, $content);
+            $content = str_replace('[Category]', $ticket->category, $content);
+            $content = str_replace('[Priority]', $ticket->priority_level, $content);
+
+            $subject = $template->name . " - Ticket #" . $ticket->id;
+
+            Mail::html($content, function ($mail) use ($user, $subject) {
+                $mail->to($user->email)
+                    ->subject($subject);
+            });
+
+            Log::info('Assignment notification sent', [
+                'ticket_id' => $ticket->id,
+                'user_id' => $user->id
+            ]);
+        } catch (\Exception $e) {
+
+            Log::error('Assignment notification failed', [
+                'error' => $e->getMessage(),
+                'ticket_id' => $ticket->id ?? null,
+                'user_id' => $user->id ?? null
+            ]);
         }
     }
 
@@ -752,6 +760,7 @@ class AgentBehaviourVocController extends Controller
 
         DB::table('emp_voc_behaviour_tracker')
             ->where('voc_id', $vocId)
+            ->where('customer_notified', 0)
             ->update([
                 'customer_notified' => 1,
                 'updated_at' => now(),

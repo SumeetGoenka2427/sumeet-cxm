@@ -15,23 +15,22 @@
                 <table class="table tableDivBox">
                     <thead>
                         <tr>
-                            <th>ID</th>
-                            <th>Team Name</th>
-                            <th>Survey</th>
-                            <th>Category</th>
-                            <th>Members</th>
-                            <th>Status</th>
-                            <th>Created</th>
-                            <th>Actions</th>
+                            <th style="width:5%">ID</th>
+                            <th style="width:20%">Team Name</th>
+                            <th style="width:30%">Categories</th>
+                            <th style="width:10%">Members</th>
+                            <th style="width:10%">Status</th>
+                            <th style="width:10%">Created</th>
+                            <th style="width:15%">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($teams as $team)
                             <tr>
-                                <td>{{ $team->id }}</td>
+                                <td>{{ $loop->iteration }}</td>
                                 <td>{{ $team->team_name }}</td>
-                                <td>{{ $team->survey?->name ?? 'N/A' }}</td>
-                                <td>{{ $team->category }}</td>
+                                {{-- <td>{{ $team->survey?->name ?? 'N/A' }}</td> --}}
+                                <td>{{ $team->category_names }}</td>
                                 <td>{{ $team->members->count() }}</td>
                                 <td>
                                     <span class="badge {{ $team->status ? 'bg-success' : 'bg-secondary' }}">
@@ -40,10 +39,21 @@
                                 </td>
                                 <td>{{ $team->created_at->format('Y-m-d') }}</td>
                                 <td>
-                                    <a href="{{ route('team-details', ['id' => base64_encode($team->id)]) }}"
-                                        class="btn btn-sm btn-primary">
-                                        Edit
-                                    </a>
+                                    <div class="dropdown actionDropdown">
+                                        <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown"
+                                            aria-expanded="false">
+                                            <i class="fa-solid fa-ellipsis"></i>
+                                        </button>
+
+                                        <ul class="dropdown-menu">
+
+                                            <a href="{{ route('team-details', ['id' => base64_encode($team->id)]) }}"
+                                                class="dropdown-item">
+                                                Edit
+                                            </a>
+
+                                        </ul>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

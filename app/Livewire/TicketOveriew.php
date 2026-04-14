@@ -2,25 +2,31 @@
 
 namespace App\Livewire;
 
+use App\Models\ActionPlanningRule;
+use App\Models\AlertTemplate;
+use App\Models\ProdcutReviewConversation;
+use App\Models\Team;
+use App\Models\TicketAssignment;
+use App\Models\VocAlert;
 use App\Models\VocTicketConversation;
-use App\Models\VocTracker;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Illuminate\Support\Facades\Mail;
 
 class TicketOveriew extends Component
 {
     use WithFileUploads;
-    public $attachments = [];
 
+    public $attachments = [];
     public $id;
+    public $assgineId;
     public $vocTracker;
     public $agents = [];
     public $selectedAgent = null;
-    public $closingMessage = 'Ticket has been closed.';
     public $replyMessage = '';
     public $showAllConversations = false;
-
     public function prepareReply()
     {
         $this->replyMessage = '';
@@ -34,115 +40,402 @@ class TicketOveriew extends Component
     {
         $this->id = $id;
 
-        $this->vocTracker = VocTracker::with([
-            'vocAlerts.customer',
-            'conversations',
-            'employees'
+        $this->vocTracker = VocAlert::with([
+            'customer',
+            'conversationsReview.members.user',
+            'assignedUsers'
         ])->findOrFail($id);
 
-        $this->agents = [
-            (object)['emp_id' => 1, 'name' => 'Sarah Mitchell'],
-            (object)['emp_id' => 2, 'name' => 'Alex Thompson'],
-            (object)['emp_id' => 3, 'name' => 'Sam Anderson'],
-            (object)['emp_id' => 4, 'name' => 'Priya Sharma'],
-        ];
-    }
+        $isAdmin = strtolower(getAuthRole()) === 'admin';
 
+        // ✅ ONLY NON-ADMIN CHECK ASSIGNMENT
+        if (!$isAdmin) {
+
+            $isAssigned = $this->vocTracker->assignedUsers
+                ->contains('id', auth()->id());
+
+            if (!$isAssigned) {
+                session()->flash('error', 'You are not assigned to this ticket.');
+                return redirect()->route('ticket-index');
+            }
+
+            // ✅ PICK LOGIC ONLY FOR NON-ADMIN
+            if (!$this->vocTracker->picked_by) {
+
+                $this->vocTracker->update([
+                    'picked_by' => auth()->id(),
+                    'picked_at' => now(),
+                    'status' => 2
+                ]);
+            } elseif ($this->vocTracker->picked_by != auth()->id()) {
+
+                session()->flash('error', 'This ticket is already picked by another user.');
+                return redirect()->route('ticket-index');
+            }
+        }
+
+        // ✅ ADMIN SKIPS ALL ABOVE LOGIC
+
+        // LOAD TEAM
+        $categoryMap = DB::table('master_categories')
+            ->pluck('id', 'name')
+            ->toArray();
+
+        $category_id = $categoryMap[$this->vocTracker->category] ?? null;
+
+        $team = Team::whereRaw("FIND_IN_SET(?, category)", [$category_id])
+            ->with('members.user')
+            ->first();
+
+        $this->agents = [];
+
+        if ($team) {
+            foreach ($team->members as $member) {
+                if ($member->user) {
+                    $this->agents[] = (object)[
+                        'emp_id' => $member->user->id,
+                        'name' => $member->user->name,
+                        'email' => $member->user->email
+                    ];
+                }
+            }
+        }
+    }
+    // public function assignAgent()
+    // {
+    //     if (!$this->selectedAgent) return;
+
+    //     // insert into pivot
+    //     TicketAssignment::firstOrCreate([
+    //         'ticket_id' => $this->vocTracker->id,
+    //         'user_id' => $this->selectedAgent
+    //     ]);
+
+    //     // update status
+    //     $this->vocTracker->update([
+    //         'status' => 1
+    //     ]);
+
+    //     $agent = collect($this->agents)
+    //         ->firstWhere('emp_id', $this->selectedAgent);
+
+    //     // log
+    //     ProdcutReviewConversation::create([
+    //         'ticket_id' => $this->vocTracker->id,
+    //         'message_type' => 'SYSTEM',
+    //         'sender_type' => getAuthRole() ?? 'SYSTEM',
+    //         'sender_id' => Auth::id(),
+    //         'sender_name' => 'System',
+    //         'message' => "Ticket assigned to {$agent->name}",
+    //     ]);
+
+    //     $this->vocTracker->load('assignedUsers', 'conversationsReview');
+
+    //     $this->js("toastr.success('Ticket assigned successfully')");
+    //     $this->dispatch('closeAssignModal');
+    // }
     public function assignAgent()
     {
         if (!$this->selectedAgent) return;
 
-        $agent = collect($this->agents)
-            ->firstWhere('emp_id', $this->selectedAgent);
+        DB::beginTransaction();
 
-        if (!$agent) return;
+        try {
 
-        // Update tracker
-        $this->vocTracker->update([
-            'emp_id' => $agent->emp_id,
-            'assigned_to' => $agent->name,
-            'action_status' => 'OPEN',
-        ]);
+            // insert into pivot
+            TicketAssignment::firstOrCreate([
+                'ticket_id' => $this->vocTracker->id,
+                'user_id' => $this->selectedAgent
+            ]);
 
-        // Save conversation event
-        VocTicketConversation::create([
-            'voc_id' => $this->vocTracker->voc_id,
-            'tracker_id' => $this->vocTracker->id,
-            'survey_id' => null,
-            'message_type' => 'SYSTEM',
-            'sender_type' => 'SYSTEM',
-            'sender_id' => Auth::id(),
-            'sender_name' => 'System',
-            'message' => "Ticket assigned to {$agent->name}",
-            'is_internal' => 0,
-            'is_customer_visible' => 1,
-            'attachment_path' => null,
-        ]);
+            // update status
+            $this->vocTracker->update([
+                'status' => 1
+            ]);
 
-        // Reload conversations
-        $this->vocTracker->load('conversations', 'employees');
+            $agent = collect($this->agents)
+                ->firstWhere('emp_id', $this->selectedAgent);
 
-        $this->dispatch('closeAssignModal');
+            // log
+            VocTicketConversation::create([
+                'ticket_id' => $this->vocTracker->id,
+                'message_type' => 'SYSTEM',
+                'sender_type' => getAuthRole() ?? 'SYSTEM',
+                'sender_id' => Auth::id(),
+                'sender_name' => 'System',
+                'message' => "Ticket assigned to {$agent->name}",
+            ]);
+
+            $category = DB::table('master_categories')
+                ->where('name', $this->vocTracker->category)
+                ->first();
+
+            if ($category) {
+
+                $rules = ActionPlanningRule::where('status', 1)
+                    ->whereRaw("FIND_IN_SET(?, category_id)", [$category->id])
+                    ->get();
+
+                foreach ($rules as $rule) {
+
+                    $config = $rule->config;
+
+                    if (!$config || empty($config['notifications'])) continue;
+
+                    $notifications = $config['notifications'];
+
+
+                    if (!empty($notifications['support_initiation'])) {
+
+                        $templateId = $notifications['support_initiation_template'] ?? null;
+
+                        if ($templateId && $agent) {
+                            $template = AlertTemplate::find($templateId);
+
+                            if ($template) {
+                                if (!empty($agent->email)) {
+                                    $this->sendEmail(
+                                        $agent->email,
+                                        $template,
+                                        $this->vocTracker,
+                                        [
+                                            '[Name]' => $agent->name,
+                                            '[AssignedBy]' => Auth::user()->name
+                                        ]
+                                    );
+                                }
+                            }
+                        }
+                    }
+
+                    if (!empty($notifications['customer_initiation'])) {
+
+                        $templateId = $notifications['customer_initiation_template'] ?? null;
+
+                        if ($templateId && $this->vocTracker->customer) {
+                            $template = AlertTemplate::find($templateId);
+
+                            if ($template) {
+                                if (!empty($agent->email)) {
+                                    $this->sendEmail(
+                                        $this->vocTracker->customer->email,
+                                        $template,
+                                        $this->vocTracker,
+                                        [
+                                            '[Name]' => $this->vocTracker->customer->name
+                                        ]
+                                    );
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            DB::commit();
+
+            $this->vocTracker->load('assignedUsers', 'conversationsReview');
+
+            $this->js("toastr.success('Ticket assigned successfully')");
+            $this->dispatch('closeAssignModal');
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+
+            $this->js("toastr.error('Failed to assign ticket')");
+        }
     }
+    // public function closeTicket()
+    // {
+    //     $user = Auth::user();
+
+    //     $this->vocTracker->update([
+    //         'status' => 3
+    //     ]);
+
+    //     ProdcutReviewConversation::create([
+    //         'ticket_id' => $this->vocTracker->id,
+    //         'message_type' => 'SYSTEM',
+    //         'sender_type' => getAuthRole() ?? 'SYSTEM',
+    //         'sender_id' => $user->id,
+    //         'sender_name' => $user->name,
+    //         'message' => "Ticket has been closed by {$user->name}.",
+    //     ]);
+
+    //     $this->vocTracker->load('conversationsReview');
+
+    //     $this->js("toastr.success('Ticket closed successfully')");
+    // }
     public function closeTicket()
     {
-        if (!$this->vocTracker) return;
+        DB::beginTransaction();
 
-        $this->vocTracker->update([
-            'action_status' => 'CLOSED',
-        ]);
+        try {
 
-        VocTicketConversation::create([
-            'voc_id' => $this->vocTracker->voc_id,
-            'tracker_id' => $this->vocTracker->id,
-            'survey_id' => null,
-            'message_type' => 'SYSTEM',
-            'sender_type' => 'SYSTEM',
-            'sender_id' => Auth::id(),
-            'sender_name' => 'System',
-            'message' => 'Ticket has been closed.',
-            'is_internal' => 0,
-            'is_customer_visible' => 1,
-            'attachment_path' => null,
-        ]);
+            $user = Auth::user();
 
-        $this->vocTracker->load('conversations');
+            // update status
+            $this->vocTracker->update([
+                'status' => 3
+            ]);
+
+            // log
+            VocTicketConversation::create([
+                'ticket_id' => $this->vocTracker->id,
+                'message_type' => 'SYSTEM',
+                'sender_type' => getAuthRole() ?? 'SYSTEM',
+                'sender_id' => $user->id,
+                'sender_name' => $user->name,
+                'message' => "Ticket has been closed by {$user->name}.",
+            ]);
+
+            // =========================
+            // ACTION RULE LOGIC
+            // =========================
+
+            $category = DB::table('master_categories')
+                ->where('name', $this->vocTracker->category)
+                ->first();
+
+            if ($category) {
+                $rules = ActionPlanningRule::where('status', 1)
+                    ->whereRaw("FIND_IN_SET(?, category_id)", [$category->id])
+                    ->get();
+
+                foreach ($rules as $rule) {
+
+                    $config = $rule->config;
+
+                    if (!$config || empty($config['notifications'])) continue;
+
+                    $notifications = $config['notifications'];
+                    // SUPPORT MAIL
+                    if (!empty($notifications['support_closure'])) {
+
+                        $templateId = $notifications['support_closure_template'] ?? null;
+
+                        if ($templateId) {
+
+                            $template = AlertTemplate::find($templateId);
+                            if ($template) {
+                                $this->sendEmail(
+                                    $user->email,
+                                    $template,
+                                    $this->vocTracker,
+                                    [
+                                        '[Name]' => $user->name,
+                                        '[ClosedBy]' => $user->name,
+                                        '[Status]' => 'Closed'
+                                    ]
+                                );
+                            }
+                        }
+                    }
+
+                    // CUSTOMER MAIL
+                    if (!empty($notifications['customer_closure'])) {
+
+                        $templateId = $notifications['customer_closure_template'] ?? null;
+
+                        if ($templateId) {
+                            $template = AlertTemplate::find($templateId);
+
+                            if ($template && $this->vocTracker->customer) {
+                                $this->sendEmail(
+                                    $this->vocTracker->customer->email,
+                                    $template,
+                                    $this->vocTracker,
+                                    [
+                                        '[Name]' => $this->vocTracker->customer->name,
+                                        '[Status]' => 'Closed'
+                                    ]
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+
+            DB::commit();
+
+            $this->vocTracker->load('conversationsReview');
+
+            $this->js("toastr.success('Ticket closed successfully')");
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+            $this->js("toastr.error('Failed to close ticket or send email')");
+        }
+    }
+    public function sendEmail($to, $template, $ticket, $variables = [])
+    {
+        if (empty($to) || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
+            throw new \Exception('Invalid email');
+        }
+
+        $subject = $template->subject ?? 'Ticket Update';
+        $body = $template->content ?? '';
+
+        // default variables
+        $defaultVars = [
+            '[TicketID]' => $ticket->id,
+            '[Category]' => $ticket->category ?? '-',
+            '[Priority]' => $ticket->priority_level ?? '-',
+            '[CustomerName]' => optional($ticket->customer)->name ?? 'User',
+        ];
+
+        // merge custom variables (override default if needed)
+        $variables = array_merge($defaultVars, $variables);
+
+        // replace all variables dynamically
+        foreach ($variables as $key => $value) {
+            $body = str_replace($key, $value, $body);
+        }
+
+        $body = trim($body);
+
+        Mail::send([], [], function ($message) use ($to, $subject, $body) {
+            $message->to($to)
+                ->subject($subject)
+                ->html($body);
+        });
     }
     public function sendReply()
     {
         $this->validate([
             'replyMessage' => 'required|string',
-            'attachments.*' => 'nullable|file|max:10240|mimes:jpg,jpeg,png,mp3,wav,mp4,pdf'
+            'attachments.*' => 'nullable|file|max:10240'
         ]);
 
         $savedFiles = [];
 
-        if ($this->attachments) {
-            foreach ($this->attachments as $file) {
-                $path = $file->store('ticket_replies', 'public');
-                $savedFiles[] = $path;
-            }
+        foreach ($this->attachments ?? [] as $file) {
+            $savedFiles[] = $file->store('ticket_replies', 'public');
         }
+        if ('admin' != strtolower(getAuthRole())) {
+            $this->vocTracker->update([
+                'status' => 2
+            ]);
+        }
+
         VocTicketConversation::create([
-            'voc_id' => $this->vocTracker->voc_id,
-            'tracker_id' => $this->vocTracker->id,
-            'survey_id' => null,
+            'ticket_id' => $this->vocTracker->id,
             'message_type' => 'REPLY',
-            'sender_type' => 'AGENT',
+            'sender_type' => getAuthRole() ?? 'AGENT',
             'sender_id' => Auth::id(),
             'sender_name' => Auth::user()->name,
             'message' => $this->replyMessage,
-            'is_internal' => 0,
             'attachment_path' => json_encode($savedFiles),
-            'is_customer_visible' => 1,
         ]);
 
         $this->replyMessage = '';
 
-        $this->vocTracker->load('conversations');
+        $this->vocTracker->load('conversationsReview');
 
+        $this->js("toastr.success('Reply sent successfully')");
         $this->dispatch('closeReplyModal');
     }
+
     public function removeAttachment($index)
     {
         unset($this->attachments[$index]);

@@ -11,6 +11,7 @@ use App\Models\TeamHierarchyMember;
 use App\Models\TeamModerator;
 use App\Models\User;
 use App\Models\UserRole;
+use App\Models\VocAlert;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
@@ -19,7 +20,7 @@ class TeamDetails extends Component
 {
     public $team_id = null;
     public $team_name = '';
-    public $survey = '';
+    public $survey;
     public $category = '';
     public $status = true;
 
@@ -33,7 +34,7 @@ class TeamDetails extends Component
     public $autoModerator = null;
 
     public $isEditing = false;
-    public $category_id;
+    public $category_id = [];
     public $editingTeamId = null;
     public $roles = [];
 
@@ -45,20 +46,46 @@ class TeamDetails extends Component
 
     public function mount($teamId = null)
     {
-        $this->categories = Category::select('id', 'name')->get();
-
+        $this->categories = DB::table('master_categories')
+            ->where('is_active', 1)->select('id', 'name')->get();
         $this->roles =  UserRole::pluck('role', 'id')->toArray();
         $this->users = [];
         $this->team_id = $teamId;
+        $this->loadSurvey();
         $this->addMember();
         if ($teamId) {
             $this->edit($teamId);
         }
+        // Ensure category_id is always an array
+        if (!is_array($this->category_id)) {
+            $this->category_id = [];
+        }
+    }
+    public function toggleCategory($id)
+    {
+        if (in_array($id, $this->category_id)) {
+            $this->removeCategory($id);
+        } else {
+            $this->addCategory($id);
+        }
+    }
+    public function addCategory($id)
+    {
+        if (!in_array($id, $this->category_id)) {
+            $this->category_id[] = $id;
+        }
+    }
+
+    public function removeCategory($id)
+    {
+        $this->category_id = array_values(array_filter(
+            $this->category_id,
+            fn($item) => $item != $id
+        ));
     }
     public function loadSurvey()
     {
-        $this->surveys = Survey::where('category_id', $this->category_id)
-            ->where('client_id', Auth::id())->where('is_published', '1')
+        $this->surveys = Survey::where('client_id', Auth::id())->where('is_published', '1')
             ->pluck('name', 'id')
             ->toArray();
     }
@@ -123,57 +150,84 @@ class TeamDetails extends Component
     {
         $this->validate([
             'team_name' => 'required|string|max:255',
-            'survey' => 'required|exists:surveys,id',
         ]);
 
-        DB::transaction(function () {
+        try {
 
-            if ($this->isEditing) {
+            DB::transaction(function () {
 
-                $team = Team::findOrFail($this->editingTeamId);
+                if ($this->isEditing) {
 
-                $team->update([
-                    'team_name' => $this->team_name,
-                    'survey_id' => $this->survey,
-                    'category' => $this->category,
-                    'status' => $this->status
-                ]);
+                    $team = Team::findOrFail($this->editingTeamId);
 
-                $team->members()->delete();
-            } else {
+                    $team->update([
+                        'survey_id' => $this->survey,
+                        'team_name' => $this->team_name,
+                        'category' => implode(',', $this->category_id),
+                        'status' => $this->status
+                    ]);
+                } else {
 
-                $team = Team::create([
-                    'team_name' => $this->team_name,
-                    'survey_id' => $this->survey,
-                    'category' => $this->category,
-                    'status' => $this->status
-                ]);
-            }
-
-            foreach ($this->members as $member) {
-                if (!empty($member['user_id'])) {
-                    TeamMember::create([
-                        'team_id' => $team->id,
-                        'user_id' => $member['user_id'],
-                        'is_moderator' => $member['moderator'] ?? false  // add this
+                    $team = Team::create([
+                        'team_name' => $this->team_name,
+                        'category' => implode(',', $this->category_id),
+                        'status' => $this->status
                     ]);
                 }
-            }
-            if ($this->moderatorHierarchy) {
 
-                TeamModerator::create([
-                    'team_id' => $team->id,
-                    'hierarchy_level' => $this->moderatorHierarchy,
-                    'user_id' => User::first()?->id
-                ]);
-            }
-        });
-        $message =  $this->isEditing
-            ? 'Team updated successfully'
-            : 'Team created successfully';
+                $existingIds = [];
+                foreach ($this->members as $member) {
 
-        $this->js("toastr.success('{$message}')");
+                    if (!empty($member['user_id'])) {
+
+                        if (!empty($member['id'])) {
+
+                            $record = TeamMember::find($member['id']);
+
+                            if ($record) {
+                                $record->update([
+                                    'user_id' => (int) $member['user_id'],
+                                    'is_moderator' => !empty($member['moderator']) ? 1 : 0
+                                ]);
+                            }
+                        } else {
+
+                            $record = TeamMember::create([
+                                'team_id' => $team->id,
+                                'user_id' => (int) $member['user_id'],
+                                'is_moderator' => !empty($member['moderator']) ? 1 : 0
+                            ]);
+                        }
+
+                        $existingIds[] = $record->id;
+                    }
+                }
+                TeamMember::where('team_id', $team->id)
+                    ->whereNotIn('id', $existingIds)
+                    ->delete();
+
+                if ($this->moderatorHierarchy) {
+
+                    TeamModerator::updateOrCreate(
+                        ['team_id' => $team->id],
+                        [
+                            'hierarchy_level' => $this->moderatorHierarchy,
+                            'user_id' => User::first()?->id
+                        ]
+                    );
+                }
+            });
+
+            $message = $this->isEditing
+                ? 'Team updated successfully'
+                : 'Team created successfully';
+
+            $this->js("toastr.success('{$message}')");
+        } catch (\Throwable $e) {
+            $this->js("toastr.error('Something went wrong')");
+        }
     }
+
     public function edit($teamId)
     {
         $team = Team::with(['members.user', 'moderators'])->findOrFail($teamId);
@@ -183,7 +237,9 @@ class TeamDetails extends Component
 
         $this->team_name = $team->team_name;
         $this->survey = $team->survey_id;
-        $this->category = $team->category;
+        $this->category_id = is_array($team->category)
+            ? $team->category
+            : (json_decode($team->category, true) ?? explode(',', $team->category));
         $this->status = $team->status;
 
         $this->members = [];
@@ -191,8 +247,9 @@ class TeamDetails extends Component
         foreach ($team->members as $index => $member) {
             $roleId = $member->user->role ?? null;
             $this->members[] = [
-                'role_id'  => $roleId,
-                'user_id'  => $member->user_id,
+                'role_id'  => (int)$roleId,
+                'user_id'  => (int)$member->user_id,
+                'id'  => (int)$member->id,
                 'moderator' => (bool) $member->is_moderator  // cast to bool
             ];
 
