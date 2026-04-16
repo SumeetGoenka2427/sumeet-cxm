@@ -263,6 +263,7 @@ Route::get('/import-nps', function () {
 
 Route::get('/testConnection', [TenantVendorController::class, 'testConnection']);
 Route::get('/sendTestSms', [TenantVendorController::class, 'sendTestSms']);
+Route::get('/testRunTrigger', [TenantVendorController::class, 'testRunTrigger']);
 
 
 
@@ -281,25 +282,3 @@ Route::post('/survey/q4/{id}', [CxFestController::class, 'storeQ4'])->name('surv
 Route::get('/survey/thankyou/{id?}', [CxFestController::class, 'thankyou'])->name('survey.thankyou');
 Route::get('/rate-delivery-survey/{id}', [CxFestController::class, 'rateDeliverySurvey'])->name('rate-delivery-survey');
 Route::post('/survey/delivery/{id}', [CxFestController::class, 'storeDeliverySurvey'])->name('delivery.survey.store');
-
-
-Route::get('/stream-json', function () {
-    return response()->stream(function () {
-        header('Content-Type: text/event-stream');
-        header('Cache-Control: no-cache');
-
-        for ($i = 1; $i <= 5; $i++) {
-            echo "data: " . json_encode([
-                'message' => "Step {$i}"
-            ]) . "\n\n";
-
-            ob_flush();
-            flush();
-            sleep(1);
-        }
-
-        echo "data: [DONE]\n\n";
-        ob_flush();
-        flush();
-    });
-});

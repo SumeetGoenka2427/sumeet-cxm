@@ -21,18 +21,25 @@ class SurveyDataImport implements ToCollection
 
     public function collection(Collection $rows)
     {
-        if ($rows->count() < 2) return;
+        if (!$this->meta || $rows->count() < 2) return;
 
-        $header = $rows[0]->toArray();
-        unset($rows[0]);
+        $header = $rows->first()->toArray();
+        $rows = $rows->skip(1);
 
-        foreach ($rows as $row) {
+        DB::beginTransaction(); // ✅ move outside loop
 
-            $rowData = array_combine($header, $row->toArray());
+        try {
 
-            DB::beginTransaction();
+            foreach ($rows as $row) {
 
-            try {
+                $rowArray = $row->toArray();
+
+                // Prevent array_combine crash
+                if (count($header) !== count($rowArray)) {
+                    continue;
+                }
+
+                $rowData = array_combine($header, $rowArray);
 
                 // =========================
                 // 1. FILTER HIERARCHY
@@ -45,7 +52,6 @@ class SurveyDataImport implements ToCollection
                     $filterName = $this->meta->{"filter_$i"};
 
                     if (!$filterName || empty($rowData[$filterName])) {
-                        $filterIds[$i] = null;
                         continue;
                     }
 
@@ -75,23 +81,24 @@ class SurveyDataImport implements ToCollection
                 }
 
                 // =========================
-                // 2. MAIN TABLE
+                // 2. MAIN TABLE (DYNAMIC)
                 // =========================
+                $mainData = [
+                    'key_1' => $rowData[$this->meta->key_field_1] ?? null,
+                    'key_2' => $rowData[$this->meta->key_field_2] ?? null,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+
+                // ✅ Only insert filters that exist in metadata
+                for ($i = 1; $i <= 5; $i++) {
+                    if (!empty($this->meta->{"filter_$i"})) {
+                        $mainData["f$i"] = $filterIds[$i] ?? null;
+                    }
+                }
+
                 $mainId = DB::table("survey_responses_nr_{$this->surveyId}")
-                    ->insertGetId([
-
-                        'key_1' => $rowData[$this->meta->key_field_1] ?? null,
-                        'key_2' => $rowData[$this->meta->key_field_2] ?? null,
-
-                        'f1' => $filterIds[1] ?? null,
-                        'f2' => $filterIds[2] ?? null,
-                        'f3' => $filterIds[3] ?? null,
-                        'f4' => $filterIds[4] ?? null,
-                        'f5' => $filterIds[5] ?? null,
-
-                        'created_at' => now(),
-                        'updated_at' => now(),
-                    ]);
+                    ->insertGetId($mainData);
 
                 // =========================
                 // 3. CUSTOM FIELDS
@@ -102,23 +109,29 @@ class SurveyDataImport implements ToCollection
                     'updated_at' => now(),
                 ];
 
+                $hasCustomData = false;
+
                 for ($i = 1; $i <= 15; $i++) {
 
                     $metaField = $this->meta->{"meta_$i"};
 
                     if ($metaField && isset($rowData[$metaField])) {
                         $customData["cf$i"] = $rowData[$metaField];
+                        $hasCustomData = true;
                     }
                 }
 
-                DB::table("custom_fields_{$this->surveyId}")
-                    ->insert($customData);
-
-                DB::commit();
-            } catch (\Throwable $e) {
-                DB::rollBack();
-                Log::error($e);
+                // ✅ Insert only if any custom field exists
+                if ($hasCustomData) {
+                    DB::table("custom_fields_{$this->surveyId}")
+                        ->insert($customData);
+                }
             }
+
+            DB::commit();
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            Log::error('Survey Import Failed: ' . $e->getMessage());
         }
     }
 }

@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CommunicationTemplate;
 use App\Models\TenantVendorConfig;
 use App\Services\CommunicationManager;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class TenantVendorController extends Controller
 {
@@ -122,7 +125,6 @@ class TenantVendorController extends Controller
                 'recipient' => $request->to,
                 'timestamp' => now()->toDateTimeString()
             ]);
-
         } catch (\Exception $e) {
             return response()->json([
                 'status'  => 'Error',
@@ -145,5 +147,135 @@ class TenantVendorController extends Controller
             ]);
 
         return response()->json($response->json());
+    }
+
+    public function testRunTrigger()
+    {
+        $triggerId = 3;
+        try {
+            $this->runTrigger($triggerId);
+            return response()->json(['status' => 'Trigger executed successfully']);
+        } catch (\Exception $e) {
+            Log::error('Trigger Execution Error: ' . $e->getMessage());
+            return response()->json(['status' => 'Error executing trigger', 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function runTrigger($triggerId)
+    {
+        $trigger = DB::table('survey_triggers')->find($triggerId);
+
+        if (!$trigger) {
+            throw new \Exception("Trigger not found");
+        }
+
+        $surveyId = $trigger->survey_id;
+
+        $meta = DB::table('metadata_fields')
+            ->where('survey_id', $surveyId)
+            ->first();
+
+        $template = DB::table('channel_templates')->find($trigger->template_id);
+
+        $setting = DB::table('channel_settings')
+            ->where('user_id', $trigger->client_id)
+            ->first();
+
+        if (!$template || !$setting || !$meta) {
+            throw new \Exception("Template / Settings / Metadata missing");
+        }
+
+        $manager = app(CommunicationManager::class);
+
+        $provider = $manager->getProvider(
+            tenantId: $trigger->client_id,
+            channel: $trigger->channel_type
+        );
+
+        $rows = DB::table("survey_responses_nr_{$surveyId}")
+            ->where('is_triggered', 0)
+            ->limit(100)
+            ->get();
+
+        $variables = json_decode($template->variables, true);
+        if (is_string($variables)) {
+            $variables = json_decode($variables, true);
+        }
+        if (!is_array($variables)) {
+            $variables = [];
+        }
+
+        foreach ($rows as $row) {
+
+            $customRow = DB::table("custom_fields_{$surveyId}")
+                ->where('main_record_id', $row->id)
+                ->first();
+
+            $message = $template->message;
+
+            foreach ($variables as $varData) {
+
+                $cleanVar = ltrim($varData['original'], '$');
+                $placeholder = '{$' . $cleanVar . '}';
+
+                if ($varData['type'] === 'static') {
+                    $value = $varData['value'];
+                } else {
+                    $value = $row->{$varData['value']} ?? '';
+                }
+
+                $message = str_replace($placeholder, $value, $message);
+            }
+
+            $to = null;
+            $contactType = $trigger->channel_type === 'email' ? 'email' : 'phone';
+
+            foreach ([1, 2] as $i) {
+
+                if ($meta->{"validation_$i"} === $contactType) {
+                    $to = $row->{"key_$i"} ?? null;
+                    if ($to) break;
+                }
+            }
+            if (!$to && $customRow) {
+
+                for ($i = 1; $i <= 15; $i++) {
+
+                    if ($meta->{"meta_validation_$i"} === $contactType) {
+
+                        $cfColumn = "cf$i";
+                        $to = $customRow->{$cfColumn} ?? null;
+
+                        if ($to) break;
+                    }
+                }
+            }
+
+            if (!$to) {
+                Log::warning("No {$contactType} found for row {$row->id}");
+                continue;
+            }
+
+            try {
+                $provider->send(
+                    to: $to,
+                    message: $message,
+                    extra: [
+                        'variables' => [],
+                        'subject' => 'Survey'
+                    ]
+                );
+
+                DB::table("survey_responses_nr_{$surveyId}")
+                    ->where('id', $row->id)
+                    ->update(['is_triggered' => 1]);
+            } catch (\Throwable $e) {
+                Log::error("Trigger failed for row {$row->id}: " . $e->getMessage());
+            }
+        }
+
+        DB::table('survey_triggers')
+            ->where('id', $triggerId)
+            ->update(['status' => 'completed']);
     }
 }

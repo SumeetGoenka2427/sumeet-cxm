@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Mail;
 class ChannelTemplateManager extends Component
 {
     public $channel_type = 'sms';
+    public $showForm = false;
     public $survey_id;
     public $provider;
     public $surveys = [];
