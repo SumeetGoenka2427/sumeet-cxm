@@ -115,16 +115,46 @@
                                                             </div>
 
                                                             <div class="d-flex gap-2">
+
+                                                                <!-- Finalize Button -->
                                                                 <button type="button" class="btn orangeBtn"
-                                                                    wire:click="finalizeTemplate">
-                                                                    Finalize Template
+                                                                    wire:click="finalizeTemplate"
+                                                                    wire:loading.attr="disabled"
+                                                                    wire:target="finalizeTemplate">
+
+                                                                    <span wire:loading.remove
+                                                                        wire:target="finalizeTemplate">
+                                                                        Finalize Template
+                                                                    </span>
+
+                                                                    <span wire:loading wire:target="finalizeTemplate">
+                                                                        <span
+                                                                            class="spinner-border spinner-border-sm"></span>
+                                                                        Processing...
+                                                                    </span>
                                                                 </button>
 
+
+                                                                <!-- Generate More Button -->
                                                                 <button
                                                                     wire:click="generateMoreLoad({{ $index }})"
-                                                                    class="btn btn-secondary">
-                                                                    Generate More
+                                                                    class="btn btn-secondary"
+                                                                    wire:loading.attr="disabled"
+                                                                    wire:target="generateMoreLoad({{ $index }})">
+
+                                                                    <span wire:loading.remove
+                                                                        wire:target="generateMoreLoad({{ $index }})">
+                                                                        Generate More
+                                                                    </span>
+
+                                                                    <span wire:loading
+                                                                        wire:target="generateMoreLoad({{ $index }})">
+                                                                        <span
+                                                                            class="spinner-border spinner-border-sm"></span>
+                                                                        Generating...
+                                                                    </span>
                                                                 </button>
+
                                                             </div>
                                                         </div>
                                                     @endif

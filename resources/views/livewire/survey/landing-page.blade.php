@@ -203,12 +203,12 @@
 
                                 <div>
                                     <i class="bi bi-chat-left-text"></i>
-                                    {{ number_format(rand(50, 5000)) }} responses
+                                    {{ $data->response_count }} responses
                                 </div>
 
                                 <div>
 
-                                    NPS: {{ rand(1, 100) }}
+                                    NPS: {{ $data->nps_score }}
                                 </div>
 
 
