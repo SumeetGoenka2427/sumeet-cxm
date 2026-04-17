@@ -234,6 +234,7 @@ class SurveyMetadata extends Component
                     }
                 }
                 $table->boolean('is_triggered')->default(false);
+                $table->boolean('is_clicked')->default(false);
                 $table->string('tokken')->nullable();
 
                 $table->timestamps();
