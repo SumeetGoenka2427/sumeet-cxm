@@ -263,7 +263,7 @@ Route::get('/import-nps', function () {
 
 Route::get('/testConnection', [TenantVendorController::class, 'testConnection']);
 Route::get('/sendTestSms', [TenantVendorController::class, 'sendTestSms']);
-Route::get('/testRunTrigger', [TenantVendorController::class, 'testRunTrigger']);
+Route::get('/testRunTrigger/{triggerId}', [TenantVendorController::class, 'testRunTrigger']);
 
 
 

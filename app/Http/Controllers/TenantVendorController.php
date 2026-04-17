@@ -149,9 +149,9 @@ class TenantVendorController extends Controller
         return response()->json($response->json());
     }
 
-    public function testRunTrigger()
+    public function testRunTrigger($triggerId)
     {
-        $triggerId = 3;
+        // $triggerId = 3;
         try {
             $this->runTrigger($triggerId);
             return response()->json(['status' => 'Trigger executed successfully']);
