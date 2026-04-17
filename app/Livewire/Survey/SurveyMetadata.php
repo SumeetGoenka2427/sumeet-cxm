@@ -233,6 +233,8 @@ class SurveyMetadata extends Component
                         $table->integer("f$i")->nullable();
                     }
                 }
+                $table->boolean('is_triggered')->default(false);
+                $table->string('tokken')->nullable();
 
                 $table->timestamps();
             });
