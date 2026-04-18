@@ -443,11 +443,11 @@
                                 </div>
                             @endif
 
-                            <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
+                            {{-- <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
                                 <h3 class="fs-6 fw-bold m-0">Logic Questions Listing</h3>
-                            </div>
+                            </div> --}}
 
-                            <div class="tree mt-4">
+                            {{-- <div class="tree mt-4">
                                 <ul class="p-0">
                                     @php
                                         $questionIndex = collect($questionIndex);
@@ -467,7 +467,7 @@
                                                 </figure>
                                                 <h6 class="fw-semibold fs-7 mb-1">
                                                     {{ $logics->first()->question->question }}</h6>
-                          I                      <small class="text-muted">Click to expand options</small>
+                                                I <small class="text-muted">Click to expand options</small>
                                             </div>
 
                                             @include('layouts.logic-tree', [
@@ -477,6 +477,52 @@
                                         </li>
                                     @endforeach
                                 </ul>
+                            </div> --}}
+                            <div class="card">
+                                <div class="card-header fw-bold">
+                                    Logic Questions Listing
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-bordered align-middle mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th style="width: 25%">Question</th>
+                                                <th style="width: 25%">Condition (When)</th>
+                                                <th style="width: 30%">Next Question</th>
+                                                <th style="width: 10%">Type</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            @foreach ($questionIndex as $logic)
+                                                <tr>
+                                                    <td>
+                                                        {{ $logic->question->question }}
+                                                    </td>
+
+                                                    <td>
+                                                        <span class="badge bg-info">
+                                                            {{ optional($logic->option)->option ?? $logic->trigger_option }}
+                                                        </span>
+                                                    </td>
+
+                                                    <td>
+                                                        {{ optional($logic->nextQuestion)->question ?? 'End Survey' }}
+                                                    </td>
+
+                                                    <td>
+                                                        @if ($logic->is_required)
+                                                            <span class="badge bg-success">Required</span>
+                                                        @else
+                                                            <span class="badge bg-secondary">Optional</span>
+                                                        @endif
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
