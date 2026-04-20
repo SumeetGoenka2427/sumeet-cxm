@@ -47,46 +47,84 @@ class SurveyMetadata extends Component
     public function loadSavedData()
     {
         $meta = MetadataField::where('survey_id', $this->surveyId)->first();
+
         $this->hasMetadata = (bool) $meta;
 
         if ($meta) {
+
             $this->keyFields = [[
-                'key_field_1' => $meta->key_field_1,
-                'key_field_2' => $meta->key_field_2,
+                'key_field_1' => $meta->key_field_1 ?? '',
+                'validation_1' => $meta->validation_1 ?? '',
+                'key_field_2' => $meta->key_field_2 ?? '',
+                'validation_2' => $meta->validation_2 ?? '',
             ]];
+
             $this->filterFields = [[
-                'filter_1' => $meta->filter_1,
-                'filter_2' => $meta->filter_2,
-                'filter_3' => $meta->filter_3,
-                'filter_4' => $meta->filter_4,
-                'filter_5' => $meta->filter_5,
+                'filter_1' => $meta->filter_1 ?? '',
+                'validation_1' => $meta->filter_validation_1 ?? '',
+
+                'filter_2' => $meta->filter_2 ?? '',
+                'validation_2' => $meta->filter_validation_2 ?? '',
+
+                'filter_3' => $meta->filter_3 ?? '',
+                'validation_3' => $meta->filter_validation_3 ?? '',
+
+                'filter_4' => $meta->filter_4 ?? '',
+                'validation_4' => $meta->filter_validation_4 ?? '',
+
+                'filter_5' => $meta->filter_5 ?? '',
+                'validation_5' => $meta->filter_validation_5 ?? '',
             ]];
+
             $this->customFields = [];
 
             foreach (range(1, 15) as $i) {
+
                 $fieldName = $meta->{"meta_$i"} ?? null;
+                $validation = $meta->{"meta_validation_$i"} ?? '';
+
                 if ($fieldName) {
-                    $this->customFields[] = ['name' => $fieldName, 'validation' => ''];
+                    $this->customFields[] = [
+                        'name' => $fieldName,
+                        'validation' => $validation,
+                    ];
                 }
             }
+
             if (empty($this->customFields)) {
                 $this->customFields = [['name' => '', 'validation' => '']];
             }
+        } else {
+            $this->keyFields = [[
+                'key_field_1' => '',
+                'validation_1' => '',
+                'key_field_2' => '',
+                'validation_2' => '',
+            ]];
+
+            $this->filterFields = [[
+                'filter_1' => '',
+                'validation_1' => '',
+                'filter_2' => '',
+                'validation_2' => '',
+                'filter_3' => '',
+                'validation_3' => '',
+                'filter_4' => '',
+                'validation_4' => '',
+                'filter_5' => '',
+                'validation_5' => '',
+            ]];
+
+            $this->customFields = [['name' => '', 'validation' => '']];
         }
 
         $this->remaining = 15 - count($this->customFields);
 
-        // ✅ Token check
         $token = SurveyAccessToken::where('survey_id', $this->surveyId)->first();
-        if ($token) {
-            $this->token_exists = true;
-            $this->token_masked = $token->token_masked;
-        } else {
-            $this->token_exists = false;
-            $this->token_masked = null;
-        }
 
-        // ✅ Decide edit/view mode
+        $this->token_exists = (bool) $token;
+        $this->token_masked = $token->token_masked ?? null;
+
         $this->viewMode = $this->hasMetadata && $this->token_exists;
     }
 
@@ -109,6 +147,16 @@ class SurveyMetadata extends Component
 
     public function saveAll()
     {
+        $key1 = $this->keyFields[0]['validation_1'] ?? null;
+        $key2 = $this->keyFields[0]['validation_2'] ?? null;
+
+        if (
+            !in_array($key1, ['email', 'phone']) &&
+            !in_array($key2, ['email', 'phone'])
+        ) {
+            $this->js("toastr.error('At least one key field must be Email or Phone')");
+            return;
+        }
         $tokenExists = SurveyAccessToken::where('survey_id', $this->surveyId)->exists();
         if ($tokenExists) {
             $this->js("toastr.error('Metadata is locked and cannot be changed after an access token was generated.')");
@@ -116,19 +164,33 @@ class SurveyMetadata extends Component
         }
 
         $metaData = [
-            // 'client-id'  => $this->surveyId,
             'survey_id'  => $this->surveyId,
+
             'key_field_1' => $this->keyFields[0]['key_field_1'] ?? '',
+            'validation_1' => $this->keyFields[0]['validation_1'] ?? '',
+
             'key_field_2' => $this->keyFields[0]['key_field_2'] ?? '',
-            'filter_1'    => $this->filterFields[0]['filter_1'] ?? '',
-            'filter_2'    => $this->filterFields[0]['filter_2'] ?? '',
-            'filter_3'    => $this->filterFields[0]['filter_3'] ?? '',
-            'filter_4'    => $this->filterFields[0]['filter_4'] ?? '',
-            'filter_5'    => $this->filterFields[0]['filter_5'] ?? '',
+            'validation_2' => $this->keyFields[0]['validation_2'] ?? '',
+
+            'filter_1' => $this->filterFields[0]['filter_1'] ?? '',
+            'filter_validation_1' => $this->filterFields[0]['validation_1'] ?? '',
+
+            'filter_2' => $this->filterFields[0]['filter_2'] ?? '',
+            'filter_validation_2' => $this->filterFields[0]['validation_2'] ?? '',
+
+            'filter_3' => $this->filterFields[0]['filter_3'] ?? '',
+            'filter_validation_3' => $this->filterFields[0]['validation_3'] ?? '',
+
+            'filter_4' => $this->filterFields[0]['filter_4'] ?? '',
+            'filter_validation_4' => $this->filterFields[0]['validation_4'] ?? '',
+
+            'filter_5' => $this->filterFields[0]['filter_5'] ?? '',
+            'filter_validation_5' => $this->filterFields[0]['validation_5'] ?? '',
         ];
 
         foreach (range(1, 15) as $i) {
             $metaData["meta_$i"] = $this->customFields[$i - 1]['name'] ?? null;
+            $metaData["meta_validation_$i"] = $this->customFields[$i - 1]['validation'] ?? null;
         }
 
         MetadataField::updateOrCreate(
@@ -171,6 +233,9 @@ class SurveyMetadata extends Component
                         $table->integer("f$i")->nullable();
                     }
                 }
+                $table->boolean('is_triggered')->default(false);
+                $table->boolean('is_clicked')->default(false);
+                $table->string('tokken')->nullable();
 
                 $table->timestamps();
             });
@@ -195,6 +260,7 @@ class SurveyMetadata extends Component
             });
         }
     }
+
     protected function ensureCustomFieldsTableExists()
     {
         $tableName = "custom_fields_{$this->surveyId}";

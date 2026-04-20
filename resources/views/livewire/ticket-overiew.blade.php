@@ -2,6 +2,21 @@
     @livewire('survey.survey-sidebar')
     <div class="dashboardMain mainSection">
         @include('layouts.survey-nav-header')
+        @php
+
+            $conversations = $vocTracker->conversationsReview;
+
+            $currentStatus = $vocTracker->status;
+
+            $assignedUsers = $vocTracker->assignedUsers->pluck('name')->toArray();
+        @endphp
+        @php
+            $isAssigned = true;
+
+            if (strtolower(getAuthRole()) !== 'admin') {
+                $isAssigned = $vocTracker->assignedUsers->contains('id', auth()->id());
+            }
+        @endphp
         <div class="row px-md-2">
             <div class="col-md-8 px-md-2">
                 <div class="cardBox mb-3">
@@ -12,23 +27,28 @@
                             <a href="{{ route('ticket-index') }}" class="btn btn-secondary py-2">
                                 <i class="fas fa-arrow-left"></i> Back
                             </a>
-
-
                         </div>
 
                         <div class="d-flex align-items-center gap-2 ticketBtn">
 
-
-                            @if (!in_array($vocTracker->action_status, ['OPEN', 'IN_PROGRESS']))
+                            @if (!in_array($currentStatus, [1, 2]) && strtolower(getAuthRole()) == 'admin')
                                 <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal"
                                     data-bs-target="#assignModalBox">
                                     Assign
                                 </button>
                             @endif
 
-                            @if (in_array($vocTracker->action_status, ['OPEN', 'IN_PROGRESS']))
-                                <button type="button" class="btn btn-outline-danger" wire:click="closeTicket">
-                                    Close Ticket
+                            @if (in_array($currentStatus, [1, 2]))
+                                <button type="button" class="btn btn-outline-danger" wire:click="closeTicket"
+                                    wire:loading.attr="disabled" wire:target="closeTicket">
+                                    <span wire:loading.remove wire:target="closeTicket">
+                                        Close Ticket
+                                    </span>
+
+                                    <span wire:loading wire:target="closeTicket">
+                                        <span class="spinner-border spinner-border-sm me-1"></span>
+                                        Closing...
+                                    </span>
                                 </button>
                             @endif
                             @if ($vocTracker->action_level == 'WARNING')
@@ -47,26 +67,54 @@
                         <div class="col-md-4">
                             <div class="label-small mb-1">ASSIGNED TO</div>
                             <div class="d-flex align-items-center gap-2 select-box">
-                                <div class="agent-avatar">
-                                    {{ strtoupper(substr(trim($vocTracker->assigned_to ?? 'U'), 0, 1)) }}
-                                </div>
-                                <strong>{{ $vocTracker->assigned_to ?? 'Unassigned' }}</strong>
+                                {{-- <div class="agent-avatar">
+                                    {{ strtoupper(substr(trim($assignedUser->name ?? 'U'), 0, 1)) }}
+                                </div> --}}
+                                @if (getAuthRole() == 'Admin')
+                                    <strong>
+                                        {{ !empty($assignedUsers) ? implode(', ', $assignedUsers) : 'Unassigned' }}
+                                    </strong>
+                                @else
+                                    <strong>You</strong>
+                                @endif
                             </div>
                         </div>
+
                         <div class="col-md-4">
                             <div class="label-small mb-1">STATUS</div>
                             <div
                                 class="d-flex align-items-center justify-content-center select-box badge-progress gap-2">
-                                <strong>{{ $vocTracker->action_status ?? '-' }}</strong>
+                                <strong>{{ config('constants.ticket_status')[$currentStatus] ?? '-' }}</strong>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="label-small mb-1">SURVEY TYPE</div>
-                            <div
-                                class="d-flex align-items-center justify-content-center select-box badge-soft-primary gap-2">
-                                <strong>NPS</strong>
+                        @if (!is_null($vocTracker->review_id))
+                            <div class="col-md-4">
+                                <div class="label-small mb-1">Review ID</div>
+                                <div
+                                    class="d-flex align-items-center justify-content-center select-box badge-soft-primary gap-2">
+                                    <strong>{{ $vocTracker->review_id ?? null }}</strong>
+                                </div>
                             </div>
-                        </div>
+                        @endif
+                        @if (!is_null($vocTracker->product_asin))
+                            <div class="col-md-4">
+                                <div class="label-small mb-1">Product Code</div>
+                                <div
+                                    class="d-flex align-items-center justify-content-center select-box badge-soft-primary gap-2">
+                                    <strong>{{ $vocTracker->product_asin ?? null }}</strong>
+                                </div>
+                            </div>
+                        @endif
+                        @if (!is_null($vocTracker->variant_asin))
+                            <div class="col-md-4">
+                                <div class="label-small mb-1">Variant Code</div>
+                                <div
+                                    class="d-flex align-items-center justify-content-center select-box badge-soft-primary gap-2">
+                                    <strong>{{ $vocTracker->variant_asin ?? null }}</strong>
+                                </div>
+                            </div>
+                        @endif
+
                         <div class="col-md-4">
                             <div class="label-small mb-2">CATEGORY</div>
                             <div class="d-flex gap-2 flex-wrap">
@@ -75,16 +123,17 @@
                                 {{-- <span class="badge badge-soft-purple px-3 py-2 rounded-pill">Billing</span> --}}
                             </div>
                         </div>
-                        <div class="col-md-4">
+
+                        {{-- <div class="col-md-4">
                             <div class="label-small mb-1">Instance Count</div>
                             <div class="d-flex align-items-center justify-content-center select-box gap-2">
                                 <strong>{{ $vocTracker->instance_count ?? '-' }}</strong>
                             </div>
-                        </div>
+                        </div> --}}
                         <div class="col-md-4">
                             <div class="label-small mb-1">PRIORITY</div>
                             <div class="badge-urgent d-flex align-items-center justify-content-center select-box gap-2">
-                                <strong>{{ $vocTracker->vocAlerts->priority_level ?? '-' }}</strong>
+                                <strong>{{ $vocTracker->priority_level ?? '-' }}</strong>
                             </div>
                         </div>
                     </div>
@@ -95,128 +144,152 @@
                         <h5 class="fs-6 mb-0">Conversations</h5>
                         <button type="button" class="btn orangeBtn mt-3" data-bs-toggle="modal"
                             data-bs-target="#replyModalBox" wire:click="prepareReply">
-                            <i class="fas fa-paper-plane"></i> Add Note
+                            <i class="fas fa-paper-plane"></i> Reply
                         </button>
                     </div>
 
                     <div class="chat-wrapper position-relative">
 
-                        @php
-                            $conversations = $vocTracker->conversations
-                                ->where('is_internal', 0)
-                                ->sortByDesc('created_at');
+                        @if ($isAssigned)
 
-                            $displayed = $showAllConversations ? $conversations : $conversations->take(5);
-                        @endphp
-
-
-                        {{-- Loader (ONLY for Read More) --}}
-
-
-
-                        @forelse($displayed as $conversation)
                             @php
-                                $type = strtolower($conversation->sender_type);
-                                $isSystem = $conversation->sender_type === 'SYSTEM';
+                                $visibleConversations = $conversations
+                                    ->where('is_internal', 0)
+                                    ->filter(function ($conversation) {
+                                        // ✅ admin sees all
+                                        if (strtolower(getAuthRole()) === 'admin') {
+                                            return true;
+                                        }
+
+                                        // ✅ hide system assignment logs of others
+                                        if ($conversation->sender_type === 'SYSTEM') {
+                                            // show only if message contains current user name
+                                            return str_contains(
+                                                strtolower($conversation->message),
+                                                strtolower(auth()->user()->name),
+                                            );
+                                        }
+
+                                        // ✅ always show own messages + replies
+                                        return true;
+                                    })
+                                    ->sortByDesc('created_at');
+
+                                $displayed = $showAllConversations
+                                    ? $visibleConversations
+                                    : $visibleConversations->take(5);
                             @endphp
 
-                            <div class="chat-item">
 
-                                {{-- Avatar --}}
-                                @if ($isSystem)
-                                    <div class="avatarImage system">
-                                        <i class="fa-solid fa-robot"></i>
-                                    </div>
-                                @else
-                                    <div class="avatarImage {{ $type }}">
-                                        {{ strtoupper(substr(trim($conversation->sender_name ?? 'U'), 0, 1)) }}
-                                    </div>
-                                @endif
+                            {{-- Loader (ONLY for Read More) --}}
 
-                                {{-- Bubble --}}
-                                <div class="bubbleBox {{ $type }}">
-                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <div>
-                                            <strong class="fw-semibold text-black">
-                                                {{ $conversation->sender_name ?? 'System' }}
-                                            </strong>
 
-                                            <span class="tagDiv {{ $type }} ms-2">
-                                                {{ $conversation->sender_type }}
-                                            </span>
+
+                            @forelse($displayed as $conversation)
+                                @php
+                                    $type = strtolower($conversation->sender_type);
+                                    $isSystem = $conversation->sender_type === 'SYSTEM';
+                                @endphp
+
+                                <div class="chat-item">
+
+                                    {{-- Avatar --}}
+                                    @if ($isSystem)
+                                        <div class="avatarImage system">
+                                            <i class="fa-solid fa-robot"></i>
                                         </div>
-
-                                        <div class="timeDiv">
-                                            {{ \Carbon\Carbon::parse($conversation->created_at)->diffForHumans() }}
+                                    @else
+                                        <div class="avatarImage {{ $type }}">
+                                            {{ strtoupper(substr(trim($conversation->sender_name ?? 'U'), 0, 1)) }}
                                         </div>
-                                    </div>
-
-                                    <p class="mb-0 {{ $isSystem ? 'fst-italic' : '' }}">
-                                        {{ $conversation->message }}
-                                    </p>
-                                    @if ($conversation->attachment_path)
-                                        @php
-                                            $files = json_decode($conversation->attachment_path, true);
-                                        @endphp
-
-                                        @if (is_array($files))
-                                            <div class="mt-2 d-flex flex-column gap-1">
-
-                                                @foreach ($files as $file)
-                                                    @php
-                                                        $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));
-                                                    @endphp
-
-                                                    @if (in_array($extension, ['jpg', 'jpeg', 'png']))
-                                                        <img src="{{ asset('storage/' . $file) }}"
-                                                            class="img-fluid rounded cursor-pointer"
-                                                            style="max-width:150px; cursor:pointer;"
-                                                            onclick="showPreview('{{ asset('storage/' . $file) }}')">
-                                                    @elseif (in_array($extension, ['mp3', 'wav']))
-                                                        <audio controls style="max-width:250px;">
-                                                            <source src="{{ asset('storage/' . $file) }}">
-                                                        </audio>
-                                                    @elseif (in_array($extension, ['mp4']))
-                                                        <video controls
-                                                            style="width:250px; height:150px; object-fit:cover; border-radius:8px;">
-                                                            <source src="{{ asset('storage/' . $file) }}">
-                                                        </video>
-                                                    @else
-                                                        <a href="{{ asset('storage/' . $file) }}" target="_blank">
-                                                            📎 {{ basename($file) }}
-                                                        </a>
-                                                    @endif
-                                                @endforeach
-
-                                            </div>
-                                        @endif
                                     @endif
+
+                                    {{-- Bubble --}}
+                                    <div class="bubbleBox {{ $type }}">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <div>
+                                                <strong class="fw-semibold text-black">
+                                                    {{ $conversation->sender_name ?? 'System' }}
+                                                </strong>
+
+                                                <span class="tagDiv {{ $type }} ms-2">
+                                                    {{ $conversation->sender_type }}
+                                                </span>
+                                            </div>
+
+                                            <div class="timeDiv">
+                                                {{ \Carbon\Carbon::parse($conversation->created_at)->diffForHumans() }}
+                                            </div>
+                                        </div>
+
+                                        <p class="mb-0 {{ $isSystem ? 'fst-italic' : '' }}">
+                                            {{ $conversation->message }}
+                                        </p>
+                                        @if ($conversation->attachment_path)
+                                            @php
+                                                $files = json_decode($conversation->attachment_path, true);
+                                            @endphp
+
+                                            @if (is_array($files))
+                                                <div class="mt-2 d-flex flex-column gap-1">
+
+                                                    @foreach ($files as $file)
+                                                        @php
+                                                            $extension = strtolower(
+                                                                pathinfo($file, PATHINFO_EXTENSION),
+                                                            );
+                                                        @endphp
+
+                                                        @if (in_array($extension, ['jpg', 'jpeg', 'png']))
+                                                            <img src="{{ asset('storage/' . $file) }}"
+                                                                class="img-fluid rounded cursor-pointer"
+                                                                style="max-width:150px; cursor:pointer;"
+                                                                onclick="showPreview('{{ asset('storage/' . $file) }}')">
+                                                        @elseif (in_array($extension, ['mp3', 'wav']))
+                                                            <audio controls style="max-width:250px;">
+                                                                <source src="{{ asset('storage/' . $file) }}">
+                                                            </audio>
+                                                        @elseif (in_array($extension, ['mp4']))
+                                                            <video controls
+                                                                style="width:250px; height:150px; object-fit:cover; border-radius:8px;">
+                                                                <source src="{{ asset('storage/' . $file) }}">
+                                                            </video>
+                                                        @else
+                                                            <a href="{{ asset('storage/' . $file) }}" target="_blank">
+                                                                📎 {{ basename($file) }}
+                                                            </a>
+                                                        @endif
+                                                    @endforeach
+
+                                                </div>
+                                            @endif
+                                        @endif
+
+                                    </div>
 
                                 </div>
 
-                            </div>
+                            @empty
+                                <div class="text-center text-muted py-4">
+                                    No conversations yet.
+                                </div>
+                            @endforelse
 
-                        @empty
-                            <div class="text-center text-muted py-4">
-                                No conversations yet.
-                            </div>
-                        @endforelse
+                            <div wire:loading.flex wire:target="showAllChats"
+                                class="justify-content-center align-items-center py-4">
 
-                        <div wire:loading.flex wire:target="showAllChats"
-                            class="justify-content-center align-items-center py-4">
-
-                            <div class="spinner-border text-warning" role="status"></div>
-                        </div>
-                        {{-- Read More Button --}}
-                        @if (!$showAllConversations && $conversations->count() > 5)
-                            <div class="text-center mt-3">
-                                <button class="btn btn-outline-secondary btn-sm" wire:click="showAllChats"
-                                    wire:loading.attr="disabled" wire:target="showAllChats">
-                                    Read More
-                                </button>
+                                <div class="spinner-border text-warning" role="status"></div>
                             </div>
+                            {{-- Read More Button --}}
+                            @if (!$showAllConversations && $conversations->count() > 5)
+                                <div class="text-center mt-3">
+                                    <button class="btn btn-outline-secondary btn-sm" wire:click="showAllChats"
+                                        wire:loading.attr="disabled" wire:target="showAllChats">
+                                        Read More
+                                    </button>
+                                </div>
+                            @endif
                         @endif
-
                     </div>
 
                 </div>
@@ -224,89 +297,155 @@
 
             </div>
             <div class="col-md-4 px-md-2">
-                <div class="cardBox mb-3">
-                    <h5 class="fs-6 mb-3">Customer Details</h5>
+                @if ($vocTracker->vocAlerts?->customer)
+                    <div class="cardBox mb-3">
+                        <h5 class="fs-6 mb-3">Customer Details</h5>
 
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        <div class="fs-7 fw-semibold text-black">
-                            {{ $vocTracker->vocAlerts?->customer?->cust_acc_no ? '#' . $vocTracker->vocAlerts->customer->cust_acc_no : '-' }}
-                        </div>
-                    </div>
-
-                    <div class="infoParent">
-                        <div class="d-flex align-items-center gap-2 mb-2">
-                            <span class="fw-semibold">Contact Number:</span>
-
-                            @php
-                                $phone = $vocTracker->vocAlerts?->customer?->phone;
-                            @endphp
-
-                            <span class="text-black">
-                                {{ $phone ?? '-' }}
-                            </span>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="cardBox mb-3">
-                    <h5 class="fs-6 mb-3">FeedBack</h5>
-
-                    <div class="d-flex align-items-start gap-2 mb-3">
-                        <div class="fs-7 fw-semibold text-black">
-                            {{ $vocTracker->vocAlerts?->translated_lang ?? ($vocTracker->vocAlerts?->customer_verbatim ?? '-') }}
-                        </div>
-                    </div>
-
-                    <div class="d-flex align-items-center gap-2 flex-wrap">
-
-                        @if ($vocTracker->vocAlerts?->sentiment)
-                            <span class="badge px-3 py-2 border border-warning text-warning bg-transparent">
-                                Sentiment: {{ ucfirst($vocTracker->vocAlerts->sentiment) }}
-                            </span>
-                        @endif
-
-                        @if ($vocTracker->vocAlerts?->emotions)
-                            <span class="badge px-3 py-2 border border-warning text-warning bg-transparent">
-                                Emotion: {{ $vocTracker->vocAlerts->emotions }}
-                            </span>
-                        @endif
-
-                    </div>
-                </div>
-
-                <div class="cardBox mb-3">
-                    <h5 class="fs-6 mb-3">Agent Details</h5>
-
-                    <div class="d-flex align-items-center justify-content-between mb-3">
-
-                        <div>
-                            <div class="fs-6 fw-semibold text-black">
-                                {{ $vocTracker->employees->emp_name ?? '-' }}
-                            </div>
-                            <div class="fs-8">
-                                {{ $vocTracker->employees->emp_id ?? '-' }}
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="fs-7 fw-semibold text-black">
+                                {{ $vocTracker->vocAlerts?->customer?->cust_acc_no ? '#' . $vocTracker->vocAlerts->customer->cust_acc_no : '-' }}
                             </div>
                         </div>
 
-                        {{-- <div class="text-end">
+                        <div class="infoParent">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="fw-semibold">Contact Number:</span>
+
+                                @php
+                                    $phone = $vocTracker->vocAlerts?->customer?->phone;
+                                @endphp
+
+                                <span class="text-black">
+                                    {{ $phone ?? '-' }}
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                @endif
+                @php
+                    $intentMap = [
+                        'praise' => ['color' => 'success', 'icon' => 'bi-hand-thumbs-up'],
+                        'complaint' => ['color' => 'danger', 'icon' => 'bi-exclamation-circle'],
+                        'neutral tone' => ['color' => 'secondary', 'icon' => 'bi-dash-circle'],
+                        'inquiry' => ['color' => 'info', 'icon' => 'bi-question-circle'],
+                    ];
+
+                    $emotionMap = [
+                        'happy' => ['color' => 'success', 'icon' => 'bi-emoji-smile'],
+                        'frustrated' => ['color' => 'danger', 'icon' => 'bi-emoji-angry'],
+                        'neutral' => ['color' => 'secondary', 'icon' => 'bi-emoji-neutral'],
+                        'satisfied' => ['color' => 'primary', 'icon' => 'bi-emoji-laughing'],
+                    ];
+
+                    $sentimentMap = [
+                        'positive' => ['color' => 'success', 'icon' => 'bi-graph-up'],
+                        'negative' => ['color' => 'danger', 'icon' => 'bi-graph-down'],
+                        'neutral' => ['color' => 'secondary', 'icon' => 'bi-dash'],
+                    ];
+
+                    $intentKey = strtolower($vocTracker->intent ?? '');
+                    $emotionKey = strtolower($vocTracker->emotions ?? '');
+                    $sentimentKey = strtolower($vocTracker->sentiment ?? '');
+
+                    $intentData = $intentMap[$intentKey] ?? ['color' => 'dark', 'icon' => 'bi-circle'];
+                    $emotionData = $emotionMap[$emotionKey] ?? ['color' => 'dark', 'icon' => 'bi-circle'];
+                    $sentimentData = $sentimentMap[$sentimentKey] ?? ['color' => 'dark', 'icon' => 'bi-circle'];
+                @endphp
+
+                <div class="cardBox mb-3">
+                    <h5 class="fs-6 fw-semibold text-dark mb-2">Customer Feedback</h5>
+
+                    <div class="p-2 rounded" style="background:#f8f9fa;">
+                        <div class="fs-6 text-dark" style="line-height:1.5;">
+                            "{{ $vocTracker->translated_lang ?? ($vocTracker->customer_verbatim ?? '-') }}"
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3 flex-wrap mt-3">
+
+                        @if ($vocTracker->sentiment)
+                            <div class="d-flex align-items-center gap-1 text-{{ $sentimentData['color'] }}">
+                                <i class="bi {{ $sentimentData['icon'] }} "
+                                    style="text-shadow: 0 0 1px currentColor;"></i>
+                                <small class="text-muted">Sentiment</small>
+                                <span class="fw-semibold">{{ ucfirst($vocTracker->sentiment) }}</span>
+                            </div>
+                        @endif
+
+                        @if ($vocTracker->emotions)
+                            <div class="d-flex align-items-center gap-1 text-{{ $emotionData['color'] }}">
+                                <i class="bi {{ $emotionData['icon'] }}"
+                                    style="text-shadow: 0 0 1px currentColor;"></i>
+                                <small class="text-muted">Emotion</small>
+                                <span class="fw-semibold">{{ $vocTracker->emotions }}</span>
+                            </div>
+                        @endif
+
+                        @if ($vocTracker->intent)
+                            <div class="d-flex align-items-center gap-1 text-{{ $intentData['color'] }}">
+                                <i class="bi {{ $intentData['icon'] }}"
+                                    style="text-shadow: 0 0 1px currentColor;"></i>
+                                <small class="text-muted">Intent</small>
+                                <span class="fw-semibold">{{ $vocTracker->intent }}</span>
+                            </div>
+                        @endif
+
+                    </div>
+                </div>
+                <div class="cardBox mb-3">
+                    <h5 class="fs-6 fw-semibold text-dark mb-2">Recommendations</h5>
+
+                    <div class="p-2 rounded" style="background:#f8f9fa;">
+                        <div class="fs-10 text-dark" style="line-height:1.5;">
+                            {{ $vocTracker->recommendations ?? '-' }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cardBox mb-3">
+                    <h5 class="fs-6 fw-semibold text-dark mb-2">Observations</h5>
+
+                    <div class="p-2 rounded" style="background:#f8f9fa;">
+                        <div class="fs-10 text-dark" style="line-height:1.5;">
+                            {{ $vocTracker->observations ?? '-' }}
+                        </div>
+                    </div>
+                </div>
+                @if ($vocTracker->employees?->emp_name)
+                    <div class="cardBox mb-3">
+                        <h5 class="fs-6 mb-3">Agent Details</h5>
+
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+
+                            <div>
+                                <div class="fs-6 fw-semibold text-black">
+                                    {{ $vocTracker->employees->emp_name ?? '-' }}
+                                </div>
+                                <div class="fs-8">
+                                    {{ $vocTracker->employees->emp_id ?? '-' }}
+                                </div>
+                            </div>
+
+                            {{-- <div class="text-end">
                             <div class="fs-8 text-muted">Instance</div>
                             <div class="fs-5 fw-bold">
                                 {{ $vocTracker->instance_count ?? 0 }}
                             </div>
                         </div> --}}
 
-                    </div>
+                        </div>
 
 
-                    {{-- <div class="infoParent">
+                        {{-- <div class="infoParent">
                         <div class="d-flex align-items-center gap-2 mb-2">
                             <div class="iconBox">✉️</div>
                             <a href="mailto:{{ $vocTracker->employees->email ?? '-' }}"
                                 class="emailTxt">{{ $vocTracker->employees->email ?? '-' }}</a>
                         </div>
                     </div> --}}
-                </div>
+                    </div>
+                @endif
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 mb-3">Ticket Metadata</h5>
 
@@ -348,12 +487,10 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
 
-    <!-- Modal -->
     <div class="modal fade viewModalBox replyModalBox" id="replyModalBox" wire:ignore.self>
 
         <div class="modal-dialog">
@@ -364,14 +501,13 @@
                         <div class="d-flex align-items-center gap-3">
                             <div class="mail-icon">✉️</div>
                             <div>
-                                <div class="d-flex align-items-center gap-2">
+                                {{-- <div class="d-flex align-items-center gap-2">
                                     <span class="senderName fs-6">
                                         {{ auth()->user()->name }}
                                     </span>
-                                </div>
-                                <div class="emailDiv ms-0">
-                                    To: {{ $vocTracker->assigned_to ?? '-' }}
-                                </div>
+                                </div> --}}
+                                {{-- <div class="emailDiv ms-0">
+                                    To: {{ !empty($assignedUsers) ? implode(', ', $assignedUsers) : '-' }} </div> --}}
                             </div>
                         </div>
 
@@ -433,7 +569,7 @@
                             </label>
 
                             <button type="button" class="btn orangeBtn" wire:click="sendReply">
-                                <i class="fas fa-paper-plane me-1"></i> Add Note
+                                <i class="fas fa-paper-plane me-1"></i> Reply
                             </button>
 
                         </div>
@@ -444,7 +580,6 @@
             </div>
         </div>
     </div>
-
     <div class="modal fade viewModalBox assignModalBox" id="assignModalBox">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -470,13 +605,22 @@
                         @endforeach
                     </ul>
                     <hr>
-                    <button type="button" class="btn orangeBtn" wire:click="assignAgent">
-                        Assign
+                    <button type="button" class="btn orangeBtn" wire:click="assignAgent"
+                        wire:loading.attr="disabled" wire:target="assignAgent">
+                        <span wire:loading.remove wire:target="assignAgent">
+                            Assign
+                        </span>
+
+                        <span wire:loading wire:target="assignAgent">
+                            <span class="spinner-border spinner-border-sm me-1"></span>
+                            Assigning...
+                        </span>
                     </button>
                 </div>
             </div>
         </div>
     </div>
+
     <div class="modal fade" id="mediaPreviewModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content bg-transparent border-0">

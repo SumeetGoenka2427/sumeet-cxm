@@ -1,5 +1,8 @@
 <?php
 
+use App\Models\UserRole;
+use Illuminate\Support\Facades\Auth;
+
 function getNpsAnalysisData()
 {
     try {
@@ -49,4 +52,48 @@ function number_IN($number)
     }
     //return the converted number:
     return $number;
+}
+if (!function_exists('getAuthRole')) {
+    function getAuthRole()
+    {
+        $roleId = Auth::check() ? Auth::user()->role : null;
+        $role = UserRole::find($roleId);
+        if (!is_null($role)) {
+            return $role->role;
+        }
+    }
+}
+
+if (!function_exists('applyUserConversationScope')) {
+    function applyUserConversationScope($query, $role)
+    {
+        $restrictedRoles = [
+            'cre',
+            'ecommerce',
+            'manufacturing',
+            'analyst',
+            'website',
+            'director'
+        ];
+
+        if (in_array(strtolower($role), $restrictedRoles)) {
+
+            $query->where('is_picked', 0)
+                ->whereHas('members', function ($q) {
+                    $q->where('user_id', auth()->id());
+                });
+        }
+
+        return $query;
+    }
+}
+if (!function_exists('getAuthAssignedUserName')) {
+    function getAuthAssignedUserName($conversations)
+    {
+        return $conversations
+            ->first(function ($conv) {
+                return $conv->members && $conv->members->user_id == auth()->id();
+            })
+            ?->members?->user?->name;
+    }
 }

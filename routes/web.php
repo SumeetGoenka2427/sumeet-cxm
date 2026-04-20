@@ -16,6 +16,7 @@ use App\Http\Controllers\Survey\CreateSurveyController;
 use App\Http\Controllers\Survey\TriggerSurveyController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\SurveyController;
+use App\Http\Controllers\TenantVendorController;
 use App\Http\Controllers\UserController;
 use App\Imports\NpsFeedbackImport;
 use App\Livewire\EscalationMatrixForm;
@@ -86,7 +87,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('survey-qr-code/{surveyId}', [CreateSurveyController::class, 'surveyQrCode'])->name('survey-qr-code');
 
     Route::get('trigger-survey', [TriggerSurveyController::class, 'triggerSurvey'])->name('trigger-survey');
-    Route::get('sms-channel', [TriggerSurveyController::class, 'smsChannel'])->name('sms-channel');
+    Route::get('channel-configurations', [TriggerSurveyController::class, 'channelConfigurations'])->name('channel-configurations');
+    Route::get('template-configurations', [TriggerSurveyController::class, 'templateConfigurations'])->name('template-configurations');
     Route::get('whatsapp-channel', [TriggerSurveyController::class, 'whatsappChannel'])->name('whatsapp-channel');
     Route::get('email-channel', [TriggerSurveyController::class, 'emailChannel'])->name('email-channel');
     Route::get('transaction', [TriggerSurveyController::class, 'transaction'])->name('transaction');
@@ -95,7 +97,16 @@ Route::middleware(['auth'])->group(function () {
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
     Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');
     Route::get('ticket-overview/{id}', [ActionPlanningController::class, 'ticketOverview'])->name('ticket-overview');
+
     Route::get('alert-template', [ActionPlanningController::class, 'alertTemplate'])->name('alert-template');
+    Route::get('/alert-templates', [ActionPlanningController::class, 'index'])->name('alert.templates');
+    Route::post('/alert-templates/store', [ActionPlanningController::class, 'store'])->name('alert.templates.store');
+    Route::get('/alert-templates/{id}', [ActionPlanningController::class, 'show'])->name('alert.templates.show');
+    Route::post('/alert-templates/update/{id}', [ActionPlanningController::class, 'update'])->name('alert.templates.update');
+    Route::delete('/alert-templates/delete/{id}', [ActionPlanningController::class, 'delete'])->name('alert.templates.delete');
+    Route::get('/alert-templates', [ActionPlanningController::class, 'index'])->name('alert.templates');
+    Route::get('/alert-templates-filter', [ActionPlanningController::class, 'filter'])->name('alert.templates.filter');
+
     Route::get('action-planning/{id?}', [ActionPlanningController::class, 'actionPlanning'])->name('action-planning');
     Route::get('action-planning-listing', [ActionPlanningController::class, 'actionPlanningListing'])->name('action-planning-listing');
     Route::get('support-team', [ActionPlanningController::class, 'teamSupport'])->name('team-support');
@@ -190,6 +201,7 @@ Route::get('/delivery-survey', [DeliverySurveyController::class, 'create']);
 Route::get('/thankyou', [DeliverySurveyController::class, 'thankYou']);
 // Route::post('/delivery-survey', [DeliverySurveyController::class, 'store'])->name('delivery.survey.store');
 Route::get('/voc/analyze-category', [AgentBehaviourVocController::class, 'apiForCategory']);
+Route::get('/assginTickets', [AgentBehaviourVocController::class, 'assginTickets']);
 
 
 Route::get('/warning-pdf/{employee}', function ($employee) {
@@ -254,6 +266,12 @@ Route::get('/import-nps', function () {
     Excel::import(new NpsFeedbackImport, storage_path('app/nps_data.xlsx'));
     return 'NPS Data Imported Successfully';
 });
+
+
+Route::get('/testConnection', [TenantVendorController::class, 'testConnection']);
+Route::get('/sendTestSms', [TenantVendorController::class, 'sendTestSms']);
+Route::get('/testRunTrigger/{triggerId}', [TenantVendorController::class, 'testRunTrigger']);
+
 
 
 Route::get('/cx-survey', [CxFestController::class, 'cxSurvey'])->name('cx-survey');

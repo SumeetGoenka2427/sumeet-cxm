@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class Team extends Model
 {
@@ -43,5 +44,18 @@ class Team extends Model
     public function escalationLevels()
     {
         return $this->hasMany(EscalationLevel::class);
+    }
+    public function getCategoryNamesAttribute()
+    {
+        if (!$this->category) {
+            return '-';
+        }
+
+        $ids = explode(',', $this->category);
+
+        return DB::table('master_categories')
+            ->whereIn('id', $ids)
+            ->pluck('name')
+            ->implode(', ');
     }
 }

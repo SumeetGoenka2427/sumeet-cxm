@@ -5,6 +5,7 @@ namespace App\Livewire\Survey;
 use App\Models\Question;
 use App\Models\Survey;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Livewire\Component;
 
@@ -61,7 +62,7 @@ class LandingPage extends Component
 
         if ($survey->is_published == '1') {
             $this->ensureResponseTableExists($surveyId);
-            $this->ensureNrTableExists($surveyId);
+            // $this->ensureNrTableExists($surveyId);
         }
     }
 
@@ -109,46 +110,95 @@ class LandingPage extends Component
         }
     }
 
-    protected function ensureNrTableExists($surveyId)
-    {
-        $tableName = "survey_responses_nr_{$surveyId}";
+    // protected function ensureNrTableExists($surveyId)
+    // {
+    //     $tableName = "survey_responses_nr_{$surveyId}";
 
-        if (!Schema::hasTable($tableName)) {
-            Schema::create($tableName, function ($table) {
-                $table->id();
-                $table->string('name', 50)->nullable();
-                $table->string('number', 15)->nullable();
-                $table->tinyInteger('is_click')->default(0)->nullable(false);
-                $table->tinyInteger('is_triggered')->default(0)->nullable(false);
-                $table->string('tokken', 10)->nullable();
-                $table->timestamps();
-            });
-        } else {
-            $columns = [
-                'name' => fn($table) => $table->string('name', 50)->nullable(),
-                'number' => fn($table) => $table->string('number', 15)->nullable(),
-                'is_click' => fn($table) => $table->tinyInteger('is_click')->default(0)->nullable(false),
-                'is_triggered' => fn($table) => $table->tinyInteger('is_triggered')->default(0)->nullable(false),
-                'tokken' => fn($table) => $table->string('tokken', 10)->nullable(),
-            ];
+    //     if (!Schema::hasTable($tableName)) {
+    //         Schema::create($tableName, function ($table) {
+    //             $table->id();
+    //             $table->string('name', 50)->nullable();
+    //             $table->string('number', 15)->nullable();
+    //             $table->tinyInteger('is_click')->default(0)->nullable(false);
+    //             $table->tinyInteger('is_triggered')->default(0)->nullable(false);
+    //             $table->string('tokken', 10)->nullable();
+    //             $table->timestamps();
+    //         });
+    //     } else {
+    //         $columns = [
+    //             'name' => fn($table) => $table->string('name', 50)->nullable(),
+    //             'number' => fn($table) => $table->string('number', 15)->nullable(),
+    //             'is_click' => fn($table) => $table->tinyInteger('is_click')->default(0)->nullable(false),
+    //             'is_triggered' => fn($table) => $table->tinyInteger('is_triggered')->default(0)->nullable(false),
+    //             'tokken' => fn($table) => $table->string('tokken', 10)->nullable(),
+    //         ];
 
-            foreach ($columns as $col => $definition) {
-                if (!Schema::hasColumn($tableName, $col)) {
-                    Schema::table($tableName, function ($table) use ($definition) {
-                        $definition($table);
-                    });
-                }
-            }
-        }
-    }
+    //         foreach ($columns as $col => $definition) {
+    //             if (!Schema::hasColumn($tableName, $col)) {
+    //                 Schema::table($tableName, function ($table) use ($definition) {
+    //                     $definition($table);
+    //                 });
+    //             }
+    //         }
+    //     }
+    // }
+
     public function render()
     {
         $userId = Auth::id();
 
-        $query = Survey::query()
+        $surveys = Survey::with('questions')
             ->where('client_id', $userId)
-            ->latest();
-        $surveys = $query->limit(9)->get();
+            ->latest()
+            ->limit(9)
+            ->get()
+            ->map(function ($survey) {
+
+                $tableName = 'survey_responses_' . $survey->id;
+
+                $survey->response_count = 0;
+                $survey->nps_score = null;
+
+                try {
+                    if (DB::getSchemaBuilder()->hasTable($tableName)) {
+
+                        // total responses
+                        $survey->response_count = DB::table($tableName)->count();
+
+                        // find NPS question
+                        $npsQuestion = $survey->questions
+                            ->where('type', 'nps')
+                            ->first();
+
+                        if ($npsQuestion && $survey->response_count > 0) {
+
+                            $slug = $npsQuestion->slug;
+
+                            // get all scores
+                            $scores = DB::table($tableName)
+                                ->whereNotNull($slug)
+                                ->pluck($slug)
+                                ->toArray();
+
+                            $total = count($scores);
+
+                            if ($total > 0) {
+
+                                $promoters = collect($scores)->filter(fn($s) => $s >= 9)->count();
+                                $detractors = collect($scores)->filter(fn($s) => $s <= 6)->count();
+
+                                // NPS formula
+                                $survey->nps_score = round((($promoters - $detractors) / $total) * 100);
+                            }
+                        }
+                    }
+                } catch (\Exception $e) {
+                    $survey->response_count = 0;
+                    $survey->nps_score = null;
+                }
+
+                return $survey;
+            });
 
         return view('livewire.survey.landing-page', compact('surveys'));
     }

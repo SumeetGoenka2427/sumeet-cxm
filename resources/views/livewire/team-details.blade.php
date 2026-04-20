@@ -3,20 +3,6 @@
         @livewire('survey.survey-sidebar')
         <div class="dashboardMain mainSection">
             @include('layouts.survey-nav-header')
-
-            @if (session()->has('success'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{ session('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
-
-            @if ($isEditing)
-                <div class="alert alert-info mb-3">
-                    Editing Team: <strong>{{ $team_name }}</strong>
-                    <button wire:click="cancelEdit" class="btn btn-sm btn-outline-secondary ms-3">Cancel</button>
-                </div>
-            @endif
             <div class="d-flex justify-content-between align-items-center mb-3">
 
                 <h5 class="fs-6 mb-0">Team Configuration</h5>
@@ -54,14 +40,97 @@
                                     <span class="text-danger small">{{ $message }}</span>
                                 @enderror
                             </div>
+                            <div class="col-md-6 mb-3">
+                                <label
+                                    class="form-label fw-semibold text-secondary small text-uppercase">Category</label>
+
+                                <div class="chip-container">
+                                    @foreach ($categories as $category)
+                                        <span wire:click="toggleCategory({{ $category->id }})"
+                                            class="chip {{ in_array($category->id, $category_id) ? 'chip-active' : '' }}">
+                                            {{ $category->name }}
+                                            @if (in_array($category->id, $category_id))
+                                                <span class="chip-x">✕</span>
+                                            @endif
+                                        </span>
+                                    @endforeach
+                                </div>
+
+                                @error('category_id')
+                                    <span class="text-danger" style="font-size:0.75rem">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            <style>
+                                .chip-container {
+                                    display: flex;
+                                    flex-wrap: wrap;
+                                    gap: 6px;
+                                    padding: 10px 12px;
+                                    border: 1.5px solid #e2e8f0;
+                                    border-radius: 10px;
+                                    background: #f8fafc;
+                                    max-height: 130px;
+                                    overflow-y: auto;
+                                }
+
+                                .chip-container::-webkit-scrollbar {
+                                    width: 4px;
+                                }
+
+                                .chip-container::-webkit-scrollbar-thumb {
+                                    background: #cbd5e1;
+                                    border-radius: 4px;
+                                }
+
+                                .chip {
+                                    display: inline-flex;
+                                    align-items: center;
+                                    gap: 5px;
+                                    padding: 4px 12px;
+                                    border-radius: 999px;
+                                    border: 1.5px solid #cbd5e1;
+                                    background: #ffffff;
+                                    color: #475569;
+                                    font-size: 0.78rem;
+                                    font-weight: 500;
+                                    cursor: pointer;
+                                    user-select: none;
+                                    transition: all 0.15s ease;
+                                    white-space: nowrap;
+                                }
+
+                                .chip:hover {
+                                    border-color: #3b82f6;
+                                    color: #3b82f6;
+                                    background: #eff6ff;
+                                }
+
+                                .chip-active {
+                                    background: #1e40af;
+                                    border-color: #1e40af;
+                                    color: #fff;
+                                }
+
+                                .chip-active:hover {
+                                    background: #1e3a8a;
+                                    border-color: #1e3a8a;
+                                    color: #fff;
+                                }
+
+                                .chip-x {
+                                    font-size: 0.65rem;
+                                    opacity: 0.8;
+                                }
+                            </style>
 
                             <div class="col-md-6">
                                 <label class="form-label">Survey <span class="text-danger">*</span></label>
                                 <select class="form-select @error('survey') is-invalid @enderror" wire:model="survey">
                                     <option value="">Select Survey</option>
-                                    @foreach ($surveys as $data)
-                                        <option value="{{ $data->id }}">
-                                            {{ $data->name }}
+                                    @foreach ($surveys as $id => $data)
+                                        <option value="{{ $id }}">
+                                            {{ $data }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -70,19 +139,6 @@
                                 @enderror
                             </div>
 
-                            <div class="col-md-6">
-                                <label class="form-label">Category <span class="text-danger">*</span></label>
-                                <select class="form-select @error('category') is-invalid @enderror"
-                                    wire:model="category">
-                                    <option value="">Select Category</option>
-                                    @foreach ($categories as $cat)
-                                        <option value="{{ $cat->id }}">{{ $cat->name }}</option>
-                                    @endforeach
-                                </select>
-                                @error('category')
-                                    <span class="text-danger small">{{ $message }}</span>
-                                @enderror
-                            </div>
 
                             <div class="col-md-6 d-flex align-items-center gap-2 pt-3">
                                 <label class="form-label mb-0">Status</label>
@@ -118,10 +174,8 @@
                                 <ul class="memberList my-md-4">
 
                                     @foreach ($members as $index => $member)
-                                        <li>
-
+                                        <li wire:key="member-{{ $index }}">
                                             <div class="memberBox d-flex gap-2">
-
                                                 <select class="form-select"
                                                     wire:model.live="members.{{ $index }}.role_id">
                                                     <option value="">Select Role</option>
@@ -130,7 +184,6 @@
                                                         </option>
                                                     @endforeach
                                                 </select>
-
 
                                                 <select class="form-select"
                                                     wire:model="members.{{ $index }}.user_id">
@@ -143,13 +196,18 @@
                                                     @endif
                                                 </select>
 
-
+                                                <!-- Moderator checkbox -->
+                                                <div class="d-flex align-items-center gap-1">
+                                                    <input type="checkbox" class="form-check-input"
+                                                        wire:model="members.{{ $index }}.moderator"
+                                                        id="moderator_{{ $index }}">
+                                                    <label class="form-check-label"
+                                                        for="moderator_{{ $index }}">Moderator</label>
+                                                </div>
 
                                                 <div class="remove" wire:click="removeMember({{ $index }})">×
                                                 </div>
-
                                             </div>
-
                                         </li>
                                     @endforeach
 
@@ -165,7 +223,15 @@
                                     </li>
 
                                 </ul>
+                                <div class="text-end mt-3">
 
+                                    <button type="button" wire:click="save" class="btn orangeBtn">
+
+                                        {{ $isEditing ? 'Update Team' : 'Save Team' }}
+
+                                    </button>
+
+                                </div>
                             </div>
 
                             {{-- <div class="tab-pane fade" id="hierarchyTab">
@@ -204,7 +270,7 @@
                         </div>
                     </div>
 
-                    <div class="cardBox mb-3">
+                    {{-- <div class="cardBox mb-3">
                         <h5 class="fs-6 mb-3">Moderator Configuration</h5>
                         <div class="row surveyForm">
                             <div class="col-md-6">
@@ -228,7 +294,7 @@
 
                         </div>
 
-                    </div>
+                    </div> --}}
                 </div>
 
 
@@ -274,21 +340,30 @@
                                             <td>{{ $esc->user->name ?? '-' }}</td>
 
                                             <td>
-                                                <span
-                                                    class="badge {{ $esc->status ? 'bg-success' : 'bg-secondary' }}">
+                                                <span class="badge {{ $esc->status ? 'bg-success' : 'bg-secondary' }}">
                                                     {{ $esc->status ? 'Active' : 'Inactive' }}
                                                 </span>
                                             </td>
 
                                             <td>{{ $esc->created_at->format('Y-m-d') }}</td>
 
+
                                             <td>
+                                                <div class="dropdown actionDropdown">
+                                                    <button class="dropdownToggleBtn" type="button"
+                                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa-solid fa-ellipsis"></i>
+                                                    </button>
 
-                                                <a href="{{ route('escalation-matrix', ['teamId' => base64_encode($team_id), 'id' => base64_encode($esc->id)]) }}"
-                                                    class="btn btn-sm btn-primary">
-                                                    Edit
-                                                </a>
+                                                    <ul class="dropdown-menu">
 
+                                                        <a href="{{ route('escalation-matrix', ['teamId' => base64_encode($team_id), 'id' => base64_encode($esc->id)]) }}"
+                                                            class="dropdown-item">
+                                                            Edit
+                                                        </a>
+
+                                                    </ul>
+                                                </div>
                                             </td>
 
                                         </tr>

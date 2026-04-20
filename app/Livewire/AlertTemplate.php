@@ -78,6 +78,7 @@ class AlertTemplate extends Component
     #[On('save-template-from-js')]
     public function saveTemplateFromJs($data)
     {
+        dd($data);
         $this->name = $data['name'];
         $this->priority = $data['priority'];
         $this->channels = $data['channels'];

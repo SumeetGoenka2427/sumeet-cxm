@@ -14,10 +14,11 @@
                                 <i class="bi bi-arrow-repeat"></i> Generate Link
                             </button>
                         </div>
+
                         <div class="mb-3">
                             <label class="form-label">Access Link</label>
                             <div class="position-relative mb-1">
-                                <input class="form-control mb-0" value="https://surveyflow.app/s/v3/9281-kj92-l0q">
+                                <input class="form-control mb-0" value="{{ url('start-survey/' . $surveyUrlId) }}">
                                 <button class="copyBtn">
                                     <i class="bi bi-clipboard"></i>
                                 </button>
@@ -62,7 +63,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="mb-3">
+                        {{-- <div class="mb-3">
                             <div class="d-flex justify-content-between mb-1">
                                 <div class="settingTitle">Total Response Limit</div>
                                 <div class="sliderValue">
@@ -75,7 +76,7 @@
                                 <span>UNLIMITED</span>
                                 <span>5,000 LIMIT</span>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
                 @php
@@ -83,7 +84,7 @@
                         'surveyId' => base64_encode($surveyId),
                     ]);
                 @endphp
- 
+
                 <div class="col-lg-4">
                     <!-- QR -->
                     <div class="cardBox mb-3 qrcodeFixed">
@@ -97,7 +98,7 @@
                         </div> --}}
                     </div>
 
-                    <!-- LINK 
+                    <!-- LINK
                     <div class="cardBox mb-3">
                         <h5 class="fs-6 mb-0 fw-semibold text-capitalize">Survey Link</h5>
                         <div class="input-group mt-2">

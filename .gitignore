@@ -2,7 +2,8 @@
 # DEPENDENCIES
 # ===========================================
 /node_modules
-/vendor
+/vendor/*
+
 
 # ===========================================
 # LARAVEL SPECIFIC DIRECTORIES

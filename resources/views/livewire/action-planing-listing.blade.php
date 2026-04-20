@@ -14,38 +14,58 @@
                 <table class="table align-middle">
                     <thead class="table-light">
                         <tr>
-                            <th>Survey</th>
-                            <th>Category</th>
-                            <th>Rule Type</th>
-                            <th>Reply Only</th>
-                            <th>Priority</th>
-                            <th class="text-center">Actions</th>
+                            <th style="width:8%;">S no.</th>
+                            {{-- <th>Survey</th> --}}
+                            <th style="width:32%;">Category</th>
+                            <th style="width:20%;">Rule Type</th>
+                            <th style="width:20%;">Reply Only</th>
+                            {{-- <th>Priority</th> --}}
+                            <th class="text-center" style="width:20%;">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
 
                         @forelse($actionPlanningData as $rule)
                             @php
-                                $config = json_decode($rule->config, true);
+                                $config = is_array($rule->config) ? $rule->config : json_decode($rule->config, true);
 
-                                $replyOnly = ($config['action'] ?? '') == 'reply';
+                                $replyOnly = ($config['reply_only'] ?? '0') == '1';
 
-                                $priority = $config['priority'] ?? null;
+                                $priorities = (array) ($config['priority'] ?? []);
 
+                                $categoryNames = DB::table('master_categories')
+                                    ->whereIn('id', explode(',', $rule->category_id))
+                                    ->pluck('name')
+                                    ->join(', ');
                                 $priorityBadge = [
-                                    'high' => 'badge-urgent',
-                                    'medium' => 'badge-progress',
-                                    'low' => 'badge-resolved',
+                                    'High' => 'badge-urgent',
+                                    'Medium' => 'badge-progress',
+                                    'Low' => 'badge-resolved',
                                 ];
                             @endphp
 
                             <tr>
-                                <td>{{ $rule->survey->name ?? '-' }}</td>
-
-                                <td>{{ $rule->category->name ?? '-' }}</td>
+                                <td>{{ $loop->iteration }}</td>
+                                {{-- <td>{{ $rule->survey->name ?? '-' }}</td> --}}
 
                                 <td>
-                                    {{ $rule->rule_type == 'priority' ? 'Priority Based' : 'Incident Count' }}
+                                    <div class="d-flex flex-wrap gap-1">
+                                        {{ $categoryNames }}
+
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (!empty($priorities))
+                                        <div class="d-flex flex-wrap gap-1">
+                                            @foreach ($priorities as $p)
+                                                <span class="{{ $priorityBadge[$p] ?? 'badge-progress' }}">
+                                                    {{ $p }}
+                                                </span>
+                                            @endforeach
+                                        </div>
+                                    @else
+                                        -
+                                    @endif
                                 </td>
 
                                 <td>
@@ -56,7 +76,7 @@
                                     @endif
                                 </td>
 
-                                <td>
+                                {{-- <td>
                                     @if ($priority)
                                         <span class="{{ $priorityBadge[$priority] ?? 'badge-progress' }}">
                                             {{ ucfirst($priority) }}
@@ -64,7 +84,7 @@
                                     @else
                                         -
                                     @endif
-                                </td>yy
+                                </td> --}}
 
                                 <td class="text-center">
                                     <div class="dropdown actionDropdown">
@@ -74,16 +94,17 @@
 
                                         <ul class="dropdown-menu">
                                             <li>
-                                                <a href="#" wire:click="edit({{ base64_encode($rule->id) }})">
+                                                <a
+                                                    href="{{ route('action-planning', ['id' => base64_encode($rule->id)]) }}">
                                                     <i class="far fa-edit me-1"></i> Edit
                                                 </a>
                                             </li>
 
-                                            <li>
+                                            {{-- <li>
                                                 <a href="#" wire:click="delete({{ base64_encode($rule->id) }})">
                                                     <i class="fas fa-trash-alt me-1"></i> Delete
                                                 </a>
-                                            </li>
+                                            </li> --}}
                                         </ul>
                                     </div>
                                 </td>
