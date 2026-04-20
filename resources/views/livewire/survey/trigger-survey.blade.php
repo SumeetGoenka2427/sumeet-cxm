@@ -17,7 +17,7 @@
                         <div class="cardIcon icon-purple">
                             <i class="bi bi-people"></i>
                         </div>
-                        <span class="growth-badge">↗ 12%</span>
+                        <span class="green-badge">↗ 12%</span>
                     </div>
                     <p>Total Recipients</p>
                     <b class="border-end-0  fs-5 text-black fw-bold">124,592</b>
@@ -29,7 +29,7 @@
                         <div class="cardIcon icon-green">
                             <i class="bi bi-check-circle"></i>
                         </div>
-                        <span class="growth-badge">↗ 0.4%</span>
+                        <span class="green-badge">↗ 0.4%</span>
                     </div>
                     <p>Avg. Success Rate</p>
                     <div class="value"></div>

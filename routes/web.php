@@ -6,6 +6,7 @@ use App\Http\Controllers\ActionPlanningController;
 use App\Http\Controllers\AgentBehaviourVocController;
 use App\Http\Controllers\CxFestController;
 use App\Http\Controllers\dashboard\CrosstabController;
+use App\Http\Controllers\dashboard\DashboardController;
 use App\Http\Controllers\dashboard\DemoController;
 use App\Http\Controllers\dashboard\NewDashboardController;
 use App\Http\Controllers\DeliverySurveyController;
@@ -101,6 +102,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/team-details/{id?}', [ActionPlanningController::class, 'teamDetails'])->name('team-details');
     Route::get('/escalation-matrix/{teamId?}/{id?}', [ActionPlanningController::class, 'escalationMatrix'])
         ->name('escalation-matrix');
+
+    Route::controller(DashboardController::class)->group(function () {
+        Route::get('dashboard-campaign', 'dashboardCampaign')->name('dashboard.campaign');
+        Route::get('dashboard-snapshot', 'dashboardSnapshot')->name('dashboard.snapshot');
+        Route::get('sentiment-analysis', 'sentimentAnalysis')->name('dashboard.sentiment-analysis');
+    });
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
     Route::get('geographical-drilldown', [DemoController::class, 'index']);
