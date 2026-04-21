@@ -47,6 +47,64 @@
                         </svg><span>Home</span>
                     </a>
                 </li>
+                <li
+                    class="sidebar-dropdown {{ request()->routeIs('summary.*') || request()->routeIs('add.campaign') || request()->routeIs('survey.*') || request()->routeIs('text.*') ? 'active open' : '' }}">
+
+                    <!-- MAIN MENU -->
+                    <a href="javascript:void(0);" class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 19 19">
+                                <path
+                                    d="M10.1714 0.27815L18.7198 8.82824C19.3182 9.42675 18.8946 10.4499 18.0483 10.4499H17.0985V16.15C17.0985 16.9058 16.7983 17.6308 16.2639 18.1652C15.7295 18.6997 15.0047 19 14.249 19H13.2992V12.3499C13.2992 11.623 13.0215 10.9235 12.5229 10.3946C12.0243 9.86565 11.3425 9.5473 10.6169 9.50465L10.4497 9.4999H8.55008C7.79435 9.4999 7.06957 9.80017 6.53519 10.3347C6.00081 10.8691 5.7006 11.5941 5.7006 12.3499V19H4.75078C3.99505 19 3.27028 18.6997 2.7359 18.1652C2.20152 17.6308 1.90131 16.9058 1.90131 16.15V10.4499H0.951484C0.106141 10.4499 -0.318431 9.42675 0.279959 8.82824L8.82837 0.27815C9.00649 0.100051 9.24804 0 9.4999 0C9.75176 0 9.99331 0.100051 10.1714 0.27815Z" />
+                            </svg>
+                            <span>Campaign</span>
+                        </div>
+                        <span class="arrow">▾</span>
+                    </a>
+
+                    <!-- SUB MENU -->
+                    <ul class="submenu list-unstyled ms-3 mt-2">
+
+                        <li>
+                            <a class="{{ request()->routeIs('add.campaign') ? 'active' : '' }}"
+                                href="{{ route('add.campaign') }}">
+                                Add Campaign
+                            </a>
+                        </li>
+                        <li>
+                            <a class="{{ request()->routeIs('summary.campaign') ? 'active' : '' }}"
+                                href="{{ route('summary.campaign') }}">
+                                Overview
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="{{ request()->routeIs('survey.analytics') ? 'active' : '' }}"
+                                href="{{ route('survey.analytics') }}">
+                                Survey Analytics
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="{{ request()->routeIs('text.analytics') ? 'active' : '' }}"
+                                href="{{ route('text.analytics') }}">
+                                Text Analytics
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="" href="#">
+                                Deep Dive
+                            </a>
+                        </li>
+                        <li>
+                            <a class="" href="#">
+                                Track Actions
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
                 <li>
                     <a class="{{ request()->routeIs('ai-analysis') ? 'active' : '' }}"
                         href="{{ route('ai-analysis') }}">
@@ -190,8 +248,9 @@
                 <li>
                     <a class="{{ request()->routeIs('demo.social.media.tabs') ? 'active' : '' }}"
                         href="{{ route('demo.social.media.tabs') }}"><svg class="svg-inline--fa fa-share-alt fa-w-14"
-                            aria-hidden="true" focusable="false" data-prefix="fas" data-icon="share-alt" role="img"
-                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="15" height="15">
+                            aria-hidden="true" focusable="false" data-prefix="fas" data-icon="share-alt"
+                            role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="15"
+                            height="15">
                             <path fill="currentColor"
                                 d="M352 320c-22.608 0-43.387 7.819-59.79 20.895l-102.486-64.054a96.551 96.551 0 0 0 0-41.683l102.486-64.054C308.613 184.181 329.392 192 352 192c53.019 0 96-42.981 96-96S405.019 0 352 0s-96 42.981-96 96c0 7.158.79 14.13 2.276 20.841L155.79 180.895C139.387 167.819 118.608 160 96 160c-53.019 0-96 42.981-96 96s42.981 96 96 96c22.608 0 43.387-7.819 59.79-20.895l102.486 64.054A96.301 96.301 0 0 0 256 416c0 53.019 42.981 96 96 96s96-42.981 96-96-42.981-96-96-96z">
                             </path>
@@ -207,7 +266,8 @@
 
 
                 <li>
-                    <a href="{{ route('landing-page') }}" class="{{ Route::is('landing-page') ? 'active' : '' }}"><svg
+                    <a href="{{ route('landing-page') }}"
+                        class="{{ Route::is('landing-page') ? 'active' : '' }}"><svg
                             xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 17"
                             fill="none">
                             <path

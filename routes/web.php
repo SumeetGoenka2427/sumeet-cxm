@@ -114,6 +114,10 @@ Route::middleware(['auth'])->group(function () {
         ->name('escalation-matrix');
 
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
+    Route::get('add-campaign', [DemoController::class, 'addCampaign'])->name('add.campaign');
+    Route::get('summary-campaign', [DemoController::class, 'summaryCampaign'])->name('summary.campaign');
+    Route::get('survey-analytics', [DemoController::class, 'surveyAnalytics'])->name('survey.analytics');
+    Route::get('text-analytics', [DemoController::class, 'textAnalytics'])->name('text.analytics');
     Route::get('geographical-drilldown', [DemoController::class, 'index']);
     Route::get('state-wise-analysis', [DemoController::class, 'index'])->name('demo.dashboard');
     Route::get('getZones', [DemoController::class, 'getZones']);
