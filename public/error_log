@@ -1,0 +1,143 @@
+[08-Apr-2026 06:53:33 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[08-Apr-2026 06:54:15 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[13-Apr-2026 07:35:50 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[16-Apr-2026 04:31:30 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[16-Apr-2026 04:56:25 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[16-Apr-2026 10:27:00 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:27:00 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:27:00 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php:41
+Stack trace:
+#0 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php(45): {closure}('b067bc7112e384b...', '/home/surveycxm...')
+#1 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/autoload.php(22): ComposerAutoloaderInit00faa991280b093f6bc256841a6e3dfe::getLoader()
+#2 /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php(12): require('/home/surveycxm...')
+#3 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:27:10 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:27:10 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:27:10 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php:41
+Stack trace:
+#0 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php(45): {closure}('b067bc7112e384b...', '/home/surveycxm...')
+#1 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/autoload.php(22): ComposerAutoloaderInit00faa991280b093f6bc256841a6e3dfe::getLoader()
+#2 /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php(12): require('/home/surveycxm...')
+#3 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:27:12 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:27:12 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:27:12 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php:41
+Stack trace:
+#0 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php(45): {closure}('b067bc7112e384b...', '/home/surveycxm...')
+#1 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/autoload.php(22): ComposerAutoloaderInit00faa991280b093f6bc256841a6e3dfe::getLoader()
+#2 /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php(12): require('/home/surveycxm...')
+#3 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:27:32 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:27:32 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:27:32 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php:41
+Stack trace:
+#0 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php(45): {closure}('b067bc7112e384b...', '/home/surveycxm...')
+#1 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/autoload.php(22): ComposerAutoloaderInit00faa991280b093f6bc256841a6e3dfe::getLoader()
+#2 /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php(12): require('/home/surveycxm...')
+#3 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:28:00 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:28:00 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:28:00 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php:41
+Stack trace:
+#0 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php(45): {closure}('b067bc7112e384b...', '/home/surveycxm...')
+#1 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/autoload.php(22): ComposerAutoloaderInit00faa991280b093f6bc256841a6e3dfe::getLoader()
+#2 /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php(12): require('/home/surveycxm...')
+#3 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:28:05 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:28:05 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:28:05 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php:41
+Stack trace:
+#0 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php(45): {closure}('b067bc7112e384b...', '/home/surveycxm...')
+#1 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/autoload.php(22): ComposerAutoloaderInit00faa991280b093f6bc256841a6e3dfe::getLoader()
+#2 /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php(12): require('/home/surveycxm...')
+#3 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:32:15 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:32:15 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:32:15 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php:41
+Stack trace:
+#0 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php(45): {closure}('b067bc7112e384b...', '/home/surveycxm...')
+#1 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/autoload.php(22): ComposerAutoloaderInit00faa991280b093f6bc256841a6e3dfe::getLoader()
+#2 /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php(12): require('/home/surveycxm...')
+#3 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:32:17 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:32:17 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 10:32:17 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/../mtdowling/jmespath.php/src/JmesPath.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php:41
+Stack trace:
+#0 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php(45): {closure}('b067bc7112e384b...', '/home/surveycxm...')
+#1 /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/autoload.php(22): ComposerAutoloaderInit00faa991280b093f6bc256841a6e3dfe::getLoader()
+#2 /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php(12): require('/home/surveycxm...')
+#3 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/vendor/composer/autoload_real.php on line 41
+[16-Apr-2026 11:32:10 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 06:43:37 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:43:38 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:43:38 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:44:00 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:44:00 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:44:00 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:44:01 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:44:01 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:44:01 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:44:35 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:44:35 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:44:35 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:47:48 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:47:48 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:47:48 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:48:41 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:48:41 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:48:41 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:48:48 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:48:48 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:48:48 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:49:13 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:49:13 UTC] PHP Warning:  require(/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:49:13 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/surveycxm/public_html/AllPre/demosurveycxm/public/../vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/surveycxm/public_html/AllPre/demosurveycxm/public/index.php on line 12
+[17-Apr-2026 06:58:42 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 06:58:53 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 06:59:07 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 06:59:11 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 06:59:14 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 06:59:27 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 07:00:59 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 07:01:06 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 07:01:18 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 07:03:19 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 07:03:27 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 07:03:41 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 07:11:03 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 07:12:54 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 07:13:04 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 07:14:04 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186
+[17-Apr-2026 07:17:32 UTC] PHP Deprecated:  Optional parameter $page declared before required parameter $index is implicitly treated as a required parameter in /home/surveycxm/public_html/AllPre/demosurveycxm/app/Livewire/Survey/CreateSurvey.php on line 186

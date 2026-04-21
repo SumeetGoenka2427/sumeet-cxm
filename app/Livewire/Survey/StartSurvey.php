@@ -162,7 +162,7 @@ class StartSurvey extends Component
     {
         $updated = DB::table("survey_responses_nr_{$this->survey_id}")
             ->where('tokken', $this->surveyResponse)
-            ->update(['is_click' => 1]);
+            ->update(['is_clicked' => 1]);
 
         $this->survey = Survey::with('languages', 'surveyBehaviour', 'surveyTheme')
             ->where('is_published', '1')

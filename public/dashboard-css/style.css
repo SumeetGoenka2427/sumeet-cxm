@@ -5586,11 +5586,19 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     color: #7b8794;
 }
 
-.growth-badge {
+.green-badge {
     font-size: 12px;
     padding: 3px 10px;
     background: #eaf8f1;
     color: #22a06b;
+    border-radius: 20px;
+}
+
+.red-badge {
+    font-size: 12px;
+    padding: 3px 10px;
+    background: #fde8e8;
+    color: #dc2626;
     border-radius: 20px;
 }
 
@@ -5966,7 +5974,251 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     border-radius: 6px;
     font-weight: 500;
 }
-.navtabs>.tabitem a.active{
-    background: #f47321 ;
+
+.navtabs>.tabitem a.active {
+    background: #f47321;
+    color: #fff;
+}
+
+
+
+.cp-mini-wrapper {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.cp-mini-card {
+    flex: 1;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    background: #fff;
+}
+
+
+
+.cp-mini-title {
+    font-size: 12px;
+    margin-top: 5px;
+    color: #6c757d;
+}
+
+.cp-mini-value {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.cp-mini-growth {
+    font-size: 12px;
+}
+
+.cp-green {
+    color: #28a745;
+}
+
+.cp-red {
+    color: #dc3545;
+}
+
+
+/* Highlight Cards */
+.cp-highlight {
+    border-radius: 12px;
+    padding: 18px;
+    height: 100%;
+}
+
+.cp-highlight-green {
+    background: #eaf7ef;
+    border: 1px solid #cfe8d8;
+}
+
+.cp-highlight-red {
+    background: #fdeeee;
+    border: 1px solid #f3caca;
+}
+
+.cp-highlight-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cp-highlight-title {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.cp-deep-link {
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.cp-deep-green {
+    color: #198754;
+}
+
+.cp-deep-red {
+    color: #dc3545;
+}
+
+.cp-highlight strong {
+    font-size: 13px;
+    margin-top: 8px;
+    color: #000;
+    font-weight: 600;
+}
+
+.cp-highlight p {
+    font-size: 12px;
+    margin: 0px;
+}
+
+
+
+.cp-recommendation {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.cp-rec-label {
+    font-weight: 600;
+    font-size: 11px;
+    color: #6c757d;
+}
+
+
+.tp-toggle {
+    background: #f1f3f5;
+    border-radius: 8px;
+    padding: 3px;
+    display: flex;
+}
+
+.tp-toggle button {
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.tp-toggle .active {
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Row */
+.tp-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+
+
+.tp-icon {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    background: #f1f3f5;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+}
+
+/* Titles */
+.tp-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tp-feedback {
+    font-size: 11px;
+    color: #6c757d;
+}
+
+
+.tp-metric {
+    font-size: 11px;
+    color: #6c757d;
+}
+
+.tp-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #5c6ac4;
+}
+
+/* Progress */
+.tp-progress {
+    height: 6px;
+    background: #e9ecef;
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.tp-bar {
+    height: 100%;
+    background: #5c6ac4;
+    border-radius: 10px;
+}
+
+/* Bottom row */
+.tp-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.tp-status-positive {
+    color: #28a745;
+}
+
+.tp-status-excellent {
+    color: #20c997;
+}
+
+.tp-status-neutral {
+    color: #f59f00;
+}
+
+.tp-status-improving {
+    color: #5c6ac4;
+}
+
+.tp-link {
+    text-decoration: none;
+    color: #5c6ac4;
+    font-weight: 500;
+}
+
+.tp-btn {
+    margin-top: 20px;
+    width: 100%;
+    border: 1px solid #5c6ac4;
+    color: #5c6ac4;
+    background: transparent;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    max-width: 300px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tp-btn:hover {
+    background: #5c6ac4;
     color: #fff;
 }
