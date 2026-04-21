@@ -28,6 +28,26 @@ class DemoController extends Controller
         return view('demo.summary-dashboard');
     }
 
+    public function summaryCampaign()
+    {
+        return view('demo.summary-campaign');
+    }
+
+    public function addCampaign()
+    {
+        return view('demo.add-campaign');
+    }
+
+    public function surveyAnalytics()
+    {
+        return view('demo.survey-analytics');
+    }
+
+    public function textAnalytics()
+    {
+        return view('demo.text-analytics');
+    }
+
     public function crosstab()
     {
         return view('demo.crosstab');
