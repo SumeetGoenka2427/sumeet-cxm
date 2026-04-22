@@ -4,7 +4,7 @@
     <div class="dashboardMain mainSection pb-4">
         @include('layouts.survey-nav-header')
         <style>
-            .custom-modal-overlay {
+            .custom-modal-overlay {a
                 position: fixed;
                 top: 0;
                 left: 0;

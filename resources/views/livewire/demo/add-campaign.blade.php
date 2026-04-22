@@ -32,7 +32,7 @@
             <div class="card shadow-sm border-0 mb-4">
                 <div class="card-body">
 
-                    <form wire:submit.prevent="{{ $isEdit ? 'update' : 'save' }}">
+                    <form wire:submit.prevent="{{ $isEdit ? 'update' : 'saveSurveys' }}">
                         <div class="row g-3">
 
                             {{-- Campaign Name --}}
@@ -47,22 +47,6 @@
                                 @enderror
                             </div>
 
-                            {{-- Survey --}}
-                            <div class="col-md-4">
-                                <label class="form-label">Survey</label>
-                                <select wire:model.defer="survey_id"
-                                    class="form-select @error('survey_id') is-invalid @enderror">
-                                    <option value="">Select Survey</option>
-
-                                    @foreach ($surveys as $id => $name)
-                                        <option value="{{ $id }}">{{ $name }}</option>
-                                    @endforeach
-                                </select>
-
-                                @error('survey_id')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
 
                             {{-- Status --}}
                             <div class="col-md-2">
@@ -103,7 +87,7 @@
                                 <tr>
                                     <th>#</th>
                                     <th>Campaign</th>
-                                    <th>Survey</th>
+                                    {{-- <th>Survey</th> --}}
                                     <th>Status</th>
                                     <th>Created</th>
                                     <th width="140">Action</th>
@@ -119,7 +103,7 @@
                                             {{ $camp->campaign_name }}
                                         </td>
 
-                                        <td>{{ $camp->survey_name }}</td>
+                                        {{-- <td>{{ $camp->surveys->name }}</td> --}}
 
                                         <td>
                                             <span
@@ -137,6 +121,10 @@
                                                 <button wire:click="edit({{ $camp->id }})"
                                                     class="btn btn-sm btn-outline-primary">
                                                     Edit
+                                                </button>
+                                                <button wire:click="openModal({{ $camp->id }})"
+                                                    class="btn btn-sm btn-outline-success">
+                                                    Add survey
                                                 </button>
                                             </div>
                                         </td>
@@ -158,4 +146,190 @@
 
         </div>
     </div>
+    @if ($showModal)
+        <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+            <div class="modal-dialog modal-lg" style="max-width: 540px;">
+                <div class="modal-content border-0 shadow-lg">
+
+                    <div class="modal-header border-0 pb-2 px-4">
+                        <div>
+                            <h5 class="modal-title fw-semibold mb-1" style="font-size: 1.125rem;">Add Surveys</h5>
+                            <p class="text-muted mb-0" style="font-size: 0.8125rem;">Select surveys to add to your
+                                collection</p>
+                        </div>
+                        <button type="button" class="btn-close btn-sm" wire:click="closeModal"></button>
+                    </div>
+
+                    <div class="modal-body px-4 py-3">
+
+                        <!-- Available Surveys (Chip Selection) -->
+                        <div>
+                            <label class="form-label text-uppercase text-muted fw-semibold mb-2"
+                                style="font-size: 0.6875rem; letter-spacing: 0.5px;">Available Surveys</label>
+                            <div class="available-surveys-container">
+                                @forelse ($surveys as $id => $name)
+                                    @php
+                                        $isSelected = in_array(
+                                            (int) $id,
+                                            array_map('intval', $tempSelectedSurveys ?? []),
+                                        );
+                                    @endphp
+
+                                    <button type="button"
+                                        class="btn rounded-pill survey-chip {{ $isSelected ? 'btn-primary text-white' : 'btn-outline-secondary' }}"
+                                        wire:click="toggleSurvey({{ $id }})">
+
+                                        <i class="bi {{ $isSelected ? 'bi-check-circle' : 'bi-plus-circle' }}"
+                                            style="font-size: 0.75rem;"></i>
+
+                                        <span>{{ $name }}</span>
+                                    </button>
+                                @empty
+                                    <p class="text-muted text-center py-4">
+                                        No surveys available
+                                    </p>
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer border-0 bg-light pt-3 px-4" style="border-radius: 0 0 1rem 1rem;">
+                        <button class="btn btn-light px-4 border" wire:click="closeModal"
+                            style="font-size: 0.875rem; font-weight: 500;">
+                            Cancel
+                        </button>
+                        <button class="btn btn-primary px-4" style="font-size: 0.875rem; font-weight: 500;"
+                            wire:click="save" @if (empty($tempSelectedSurveys)) disabled @endif>
+                            <i class="bi bi-check-circle" style="font-size: 0.8125rem;"></i> Add
+
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <style>
+            /* Selected chips container */
+            .selected-chips-container {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                max-width: 100%;
+            }
+
+            .selected-chip {
+                padding: 6px 12px;
+                font-size: 0.8125rem;
+                font-weight: 500;
+                max-width: 100%;
+                transition: all 0.2s ease;
+            }
+
+            .chip-text {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                max-width: 100%;
+            }
+
+            /* Available surveys container */
+            .available-surveys-container {
+                border: 1px solid #e5e7eb;
+                background: #fafafa;
+                border-radius: 8px;
+                padding: 12px;
+                max-height: 280px;
+                overflow-y: auto;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                align-content: flex-start;
+            }
+
+            .survey-chip {
+                padding: 6px 16px;
+                font-size: 0.8125rem;
+                font-weight: 500;
+                border-color: #d1d5db;
+                color: #4b5563;
+                transition: all 0.2s ease;
+                white-space: nowrap;
+                max-width: 100%;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .survey-chip span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .survey-chip:hover {
+                background-color: #0d6efd !important;
+                color: white !important;
+                border-color: #0d6efd !important;
+                transform: translateY(-1px);
+                box-shadow: 0 2px 4px rgba(13, 110, 253, 0.2);
+            }
+
+            .modal-content {
+                border-radius: 12px;
+            }
+
+            .badge:hover {
+                box-shadow: 0 2px 8px rgba(13, 110, 253, 0.25);
+            }
+
+            /* Custom scrollbar */
+            .available-surveys-container::-webkit-scrollbar {
+                width: 5px;
+            }
+
+            .available-surveys-container::-webkit-scrollbar-track {
+                background: transparent;
+            }
+
+            .available-surveys-container::-webkit-scrollbar-thumb {
+                background-color: #d1d5db;
+                border-radius: 10px;
+            }
+
+            .available-surveys-container::-webkit-scrollbar-thumb:hover {
+                background-color: #9ca3af;
+            }
+
+            /* Button refinements */
+            .btn-close {
+                transition: transform 0.2s ease;
+            }
+
+            .btn-close:hover {
+                transform: rotate(90deg);
+            }
+
+            .btn {
+                border-radius: 8px;
+            }
+
+            .btn-primary:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+
+            /* Responsive adjustments */
+            @media (max-width: 576px) {
+                .modal-dialog {
+                    max-width: 95% !important;
+                    margin: 1rem auto;
+                }
+
+                .selected-chip,
+                .survey-chip {
+                    font-size: 0.75rem;
+                }
+            }
+        </style>
+    @endif
 </div>

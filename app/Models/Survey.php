@@ -22,7 +22,10 @@ class Survey extends Model
             $builder->where('is_template', '!=', 'Y');
         });
     }
-
+    public function campaign()
+    {
+        return $this->belongsToMany(Campaign::class, 'campaign_survey', 'survey_id', 'campaign_id');
+    }
     public function questions()
     {
         return $this->hasMany(Question::class);

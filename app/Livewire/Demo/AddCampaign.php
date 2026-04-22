@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Demo;
 
+use App\Models\Campaign;
+use App\Models\CampaignSurvey;
 use App\Models\Survey;
 use Livewire\Component;
 use Illuminate\Support\Facades\DB;
@@ -10,60 +12,149 @@ use Illuminate\Support\Facades\Auth;
 class AddCampaign extends Component
 {
     public $campaign_name;
-    public $survey_id;
     public $status = 'active';
-
-    public $surveys = [];
+    public $selectedSurveys = []; // Store as [id => name]
+    public $searchTerm = '';
     public $campaigns = [];
+    public $surveys = [];
+    public $selectedCampaignSurveys = [];
+    public $tempSelectedSurveys = [];
 
     public $campaign_id;
     public $isEdit = false;
+    public $showModal = false;
+
+    public function openModal($camId)
+    {
+        $this->campaign_id = $camId;
+
+        $this->selectedSurveys = CampaignSurvey::where('campaign_id', $camId)
+            ->pluck('survey_id')
+            ->toArray();
+
+        $this->tempSelectedSurveys = $this->selectedSurveys;
+
+        $assignedSurveyIds = CampaignSurvey::where('campaign_id', '!=', $camId)
+            ->pluck('survey_id')
+            ->toArray();
+
+        $this->surveys = Survey::where('client_id', Auth::id())
+            ->where('is_published', 1)
+            ->where(function ($query) use ($assignedSurveyIds, $camId) {
+                $query->whereNotIn('id', $assignedSurveyIds);
+            })
+            ->pluck('name', 'id')
+            ->toArray();
+
+        $this->showModal = true;
+    }
+    public function closeModal()
+    {
+        $this->showModal = false;
+        $this->searchTerm = '';
+    }
 
     public function mount()
     {
-        $this->surveys = Survey::where('client_id', Auth::id())
-            ->pluck('name', 'id')
-            ->toArray();
 
         $this->loadCampaigns();
     }
 
-    public function loadCampaigns()
+    public function getSurveysProperty()
     {
-        $this->campaigns = DB::table('campaigns')
-            ->where('campaigns.client_id', Auth::id())
-            ->join('surveys', 'campaigns.survey_id', '=', 'surveys.id')
-            ->select('campaigns.*', 'surveys.name as survey_name')
-            ->orderByDesc('campaigns.id')
-            ->get();
+        $query = Survey::where('client_id', Auth::id());
+
+        if ($this->searchTerm) {
+            $query->where('name', 'like', '%' . $this->searchTerm . '%');
+        }
+
+        $assignedSurveyIds = DB::table('campaign_survey')
+            ->pluck('survey_id')
+            ->toArray();
+
+        if ($this->isEdit && $this->campaign_id) {
+            $currentCampaignSurveyIds = DB::table('campaign_survey')
+                ->where('campaign_id', $this->campaign_id)
+                ->pluck('survey_id')
+                ->toArray();
+
+            $assignedSurveyIds = array_diff($assignedSurveyIds, $currentCampaignSurveyIds);
+        }
+
+        $selectedIds = array_keys($this->selectedSurveys);
+        $excludeIds = array_merge($assignedSurveyIds, $selectedIds);
+
+        if (!empty($excludeIds)) {
+            $query->whereNotIn('id', $excludeIds);
+        }
+
+        return $query->pluck('name', 'id')->toArray();
     }
 
-    public function save()
+    public function addSurvey($id)
+    {
+        if (!isset($this->selectedSurveys[$id])) {
+            $this->selectedSurveys[$id] = $id;
+        }
+    }
+
+    public function saveSurveys()
     {
         $this->validate([
             'campaign_name' => 'required|string|max:255',
-            'survey_id' => 'required|exists:surveys,id',
         ]);
 
-        $name = $this->campaign_name; // store before reset
-
-        DB::table('campaigns')->insert([
+        $campaign = Campaign::create([
             'campaign_name' => $this->campaign_name,
-            'survey_id' => $this->survey_id,
             'status' => $this->status,
             'client_id' => Auth::id(),
-            'created_at' => now(),
-            'updated_at' => now(),
         ]);
+
+
+        session()->flash('message', 'Campaign created successfully.');
 
         $this->resetForm();
         $this->loadCampaigns();
     }
 
+    public function loadCampaigns()
+    {
+        $this->campaigns = Campaign::where('client_id', Auth::id())
+            ->orderByDesc('id')
+            ->get();
+    }
+
+    public function save()
+    {
+        try {
+            $delete = CampaignSurvey::where('campaign_id', $this->campaign_id)->delete();
+            if (!empty($this->tempSelectedSurveys)) {
+
+                $insertData = [];
+
+                foreach ($this->tempSelectedSurveys as $surveyId) {
+                    $insertData[] = [
+                        'campaign_id' => $this->campaign_id,
+                        'survey_id' => $surveyId,
+                    ];
+                }
+
+                CampaignSurvey::insert($insertData);
+            }
+
+            session()->flash('message', 'Campaign updated successfully.');
+
+            $this->resetForm();
+            $this->closeModal();
+            $this->loadCampaigns();
+        } catch (\Exception $e) {
+            session()->flash('error', 'Error: ' . $e->getMessage());
+        }
+    }
+
     public function edit($id)
     {
-        $campaign = DB::table('campaigns')
-            ->where('id', $id)
+        $campaign = Campaign::where('id', $id)
             ->where('client_id', Auth::id())
             ->first();
 
@@ -71,7 +162,6 @@ class AddCampaign extends Component
 
         $this->campaign_id = $campaign->id;
         $this->campaign_name = $campaign->campaign_name;
-        $this->survey_id = $campaign->survey_id;
         $this->status = $campaign->status;
 
         $this->isEdit = true;
@@ -81,30 +171,100 @@ class AddCampaign extends Component
     {
         $this->validate([
             'campaign_name' => 'required|string|max:255',
-            'survey_id' => 'required|exists:surveys,id',
         ]);
 
-        DB::table('campaigns')
-            ->where('id', $this->campaign_id)
-            ->where('client_id', Auth::id()) // security fix
-            ->update([
-                'campaign_name' => $this->campaign_name,
-                'survey_id' => $this->survey_id,
-                'status' => $this->status,
-                'updated_at' => now(),
-            ]);
+        try {
+            $campaign = Campaign::where('id', $this->campaign_id)
+                ->where('client_id', Auth::id())
+                ->first();
 
-        $this->resetForm();
-        $this->loadCampaigns();
+            if ($campaign) {
+                $campaign->update([
+                    'campaign_name' => $this->campaign_name,
+                    'status' => $this->status,
+                ]);
+
+                // Update survey relationships
+                DB::table('campaign_survey')
+                    ->where('campaign_id', $this->campaign_id)
+                    ->delete();
+
+                if (!empty($this->selectedSurveys)) {
+                    $insertData = [];
+                    foreach (array_keys($this->selectedSurveys) as $surveyId) {
+                        $insertData[] = [
+                            'campaign_id' => $this->campaign_id,
+                            'survey_id' => $surveyId,
+                        ];
+                    }
+                    DB::table('campaign_survey')->insert($insertData);
+                }
+
+                session()->flash('message', 'Campaign updated successfully.');
+            }
+
+            $this->resetForm();
+            $this->loadCampaigns();
+        } catch (\Exception $e) {
+            session()->flash('error', 'Error updating campaign: ' . $e->getMessage());
+        }
+    }
+
+    public function delete($id)
+    {
+        try {
+            $campaign = Campaign::where('id', $id)
+                ->where('client_id', Auth::id())
+                ->first();
+
+            if ($campaign) {
+                // Delete relationships (cascade will handle this)
+                DB::table('campaign_survey')
+                    ->where('campaign_id', $id)
+                    ->delete();
+
+                $campaign->delete();
+
+                session()->flash('message', 'Campaign deleted successfully.');
+                $this->loadCampaigns();
+            }
+        } catch (\Exception $e) {
+            session()->flash('error', 'Error deleting campaign: ' . $e->getMessage());
+        }
+    }
+    public function toggleSurvey($id)
+    {
+        $selected = collect($this->tempSelectedSurveys ?? []);
+
+        if ($selected->contains($id)) {
+            $this->tempSelectedSurveys = $selected->reject(fn($item) => $item == $id)->values()->toArray();
+        } else {
+            $this->tempSelectedSurveys[] = $id;
+        }
+    }
+    public function removeSurveyFromCampaign($campaignId, $surveyId)
+    {
+        try {
+            DB::table('campaign_survey')
+                ->where('campaign_id', $campaignId)
+                ->where('survey_id', $surveyId)
+                ->delete();
+
+            session()->flash('message', 'Survey removed from campaign.');
+            $this->loadCampaigns();
+        } catch (\Exception $e) {
+            session()->flash('error', 'Error removing survey: ' . $e->getMessage());
+        }
     }
 
     public function resetForm()
     {
         $this->campaign_id = null;
         $this->campaign_name = '';
-        $this->survey_id = '';
         $this->status = 'active';
         $this->isEdit = false;
+        $this->selectedSurveys = [];
+        $this->searchTerm = '';
     }
 
     public function render()
