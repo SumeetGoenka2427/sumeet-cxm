@@ -24,7 +24,7 @@
                         </div>
                         <span class="green-badge">+12.5%</span>
                     </div>
-                    <p>Total Triggered</p>
+                    <p class="mb-0">Total Triggered</p>
                     <b class="border-end-0  fs-5 text-black fw-bold">124,592</b>
                 </div>
             </div>
@@ -36,8 +36,7 @@
                         </div>
                         <span class="red-badge">-8.1%</span>
                     </div>
-                    <p>Total Received</p>
-                    <div class="value"></div>
+                    <p class="mb-0">Total Received</p>
                     <b class="border-end-0  fs-5 text-black fw-bold">142</b>
                 </div>
             </div>
@@ -49,7 +48,7 @@
                         </div>
                         <span class="green-badge">+4.2%</span>
                     </div>
-                    <p>Average Response Rate</p>
+                     <p class="mb-0">Average Response Rate</p>
                     <b class="border-end-0  fs-5 text-black fw-bold">24.8%</b>
                 </div>
             </div>

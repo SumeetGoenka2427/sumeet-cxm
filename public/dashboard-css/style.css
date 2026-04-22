@@ -2368,6 +2368,7 @@ img.topImg {
     background: rgba(250, 84, 14, .88);
     z-index: 1;
 }
+
 .no-pseudo-label label::before {
     content: none !important;
     display: none !important;
@@ -2375,6 +2376,7 @@ img.topImg {
     padding: 0 !important;
     width: 0 !important;
 }
+
 .nps5Rating4 .bottomBar span:nth-child(2)::after {
     background: rgba(249, 137, 4, .88);
 }
@@ -4934,6 +4936,9 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .text-green {
     color: #1ea44b !important;
 }
+.text-red {
+    color: #fe1d1d !important;
+}
 
 .text-purple {
     color: #7b3fe4 !important;
@@ -5557,6 +5562,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 
 
 .cardIcon {
+    min-width: 35px;
     width: 35px;
     height: 35px;
     border-radius: 10px;
@@ -5564,6 +5570,10 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     align-items: center;
     justify-content: center;
     font-size: 18px;
+}
+
+.cardIcon i {
+    line-height: 0;
 }
 
 .icon-purple {
@@ -5584,6 +5594,11 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .icon-gray {
     background: #f1f3f6;
     color: #7b8794;
+}
+
+.icon-danger {
+    background: #ffecec;
+    color: #fe1d1d;
 }
 
 .green-badge {
@@ -6221,4 +6236,197 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .tp-btn:hover {
     background: #5c6ac4;
     color: #fff;
+}
+
+
+/* Filters */
+.theme-filters select {
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+
+
+.theme-rank {
+    width: 32px;
+    height: 32px;
+    background: #edf2f9;
+    color: #515151;
+    font-weight: 500;
+    border-radius: 4px;
+    text-align: center;
+    line-height: 32px;
+    font-size: 12px;
+}
+
+.theme-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #000;
+    margin-bottom: 3px;
+}
+
+.theme-meta {
+    font-size: 11px;
+    color: #6c757d;
+}
+
+.theme-tag {
+    background: #f1f3f5;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+    font-weight: normal;
+    display: inline-block;
+}
+
+.theme-impact-label {
+    font-size: 10px;
+    color: #6c757d;
+}
+
+.theme-bar {
+    height: 6px;
+    background: #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 3px;
+}
+
+.theme-fill {
+    height: 100%;
+    background: #2fb7a4;
+}
+
+.theme-percent {
+    font-size: 11px;
+    color: #2fb7a4;
+    font-weight: 600;
+    text-align: right;
+}
+
+
+.ins-card {
+    border-radius: 10px;
+    padding: 18px;
+    height: 100%;
+}
+
+.ins-info {
+    background: #eef2ff;
+    border: 1px solid #dfe3ff;
+}
+
+.ins-alert {
+    background: #fdeeee;
+    border: 1px solid #f3caca;
+}
+
+.ins-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #000;
+}
+
+.ins-icon-info {
+    color: #5c6ac4;
+}
+
+.ins-icon-alert {
+    color: #dc3545;
+}
+
+.ins-text {
+    font-size: 13px;
+    color: #495057;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+.ins-text strong {
+    font-weight: 600;
+}
+
+.perf-badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-left: 5px;
+}
+
+.perf-blue {
+    background: #e6f0ff;
+    color: #3b82f6;
+}
+
+.perf-red {
+    background: #fde2e4;
+    color: #e11d48;
+}
+
+
+/* Item */
+.kci-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    background: #f6f8ff;
+    padding: 15px;
+    border-radius: 4px;
+}
+
+.kci-bullet {
+    min-width: 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+}
+
+/* Bullet Colors */
+.kci-green {
+    background: #e6f4ea;
+    color: #28a745;
+}
+
+.kci-blue {
+    background: #e6f0ff;
+    color: #3b82f6;
+}
+
+.kci-red {
+    background: #fdeeee;
+    color: #dc3545;
+}
+
+.kci-pink {
+    background: #fde2e4;
+    color: #e11d48;
+}
+
+/* Text */
+.kci-head {
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+}
+
+.kci-text {
+    font-size: 12px;
+    color: #495057;
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+/* Quote */
+.kci-quote {
+    border-left: 3px solid #e11d48;
+    padding-left: 10px;
+    font-style: italic;
 }
