@@ -11,6 +11,6 @@ class Campaign extends Model
 
     public function surveys()
     {
-        return $this->belongsToMany(Survey::class, 'campaign_survey', 'campaign_id', 'survey_id');
+        return $this->belongsToMany(Survey::class, 'campaign_survey', 'campaign_id', 'survey_id')->with('questions');
     }
 }

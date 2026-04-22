@@ -79,10 +79,10 @@ return [
     ],
 
     'SURVEY_TYPE' => [
-        'CSAT' => 'CSAT - Customer Satisfaction',
-        'NPS' => 'NPS - Net Promoter Score',
-        'CES' => 'CES - Customer Effort Score',
-        'POST_PURCHASE' => 'Post-Purchase Survey',
+        'CSAT' => 'CSAT',
+        'NPS' => 'NPS',
+        'CES' => 'CES',
+        'TEXT' => 'JOURNEY',
     ],
     'PRIORITY_TYPE' => [
         'High' => [

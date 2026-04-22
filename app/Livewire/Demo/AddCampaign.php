@@ -21,13 +21,14 @@ class AddCampaign extends Component
     public $tempSelectedSurveys = [];
 
     public $campaign_id;
+    public $surveyType;
     public $isEdit = false;
     public $showModal = false;
 
     public function openModal($camId)
     {
         $this->campaign_id = $camId;
-
+        $campaignData = Campaign::find($camId);
         $this->selectedSurveys = CampaignSurvey::where('campaign_id', $camId)
             ->pluck('survey_id')
             ->toArray();
@@ -39,9 +40,12 @@ class AddCampaign extends Component
             ->toArray();
 
         $this->surveys = Survey::where('client_id', Auth::id())
-            ->where('is_published', 1)
+            ->where('is_published', '1')
             ->where(function ($query) use ($assignedSurveyIds, $camId) {
                 $query->whereNotIn('id', $assignedSurveyIds);
+            })
+            ->whereHas('questions', function ($q) use ($campaignData) {
+                $q->where('type', strtolower($campaignData->type));
             })
             ->pluck('name', 'id')
             ->toArray();
@@ -107,11 +111,11 @@ class AddCampaign extends Component
         $campaign = Campaign::create([
             'campaign_name' => $this->campaign_name,
             'status' => $this->status,
+            'type' => $this->surveyType,
             'client_id' => Auth::id(),
         ]);
 
-
-        session()->flash('message', 'Campaign created successfully.');
+        $this->js("toastr.success('Campaign created successfully.')");
 
         $this->resetForm();
         $this->loadCampaigns();
@@ -127,7 +131,7 @@ class AddCampaign extends Component
     public function save()
     {
         try {
-            $delete = CampaignSurvey::where('campaign_id', $this->campaign_id)->delete();
+            CampaignSurvey::where('campaign_id', $this->campaign_id)->delete();
             if (!empty($this->tempSelectedSurveys)) {
 
                 $insertData = [];
@@ -142,7 +146,7 @@ class AddCampaign extends Component
                 CampaignSurvey::insert($insertData);
             }
 
-            session()->flash('message', 'Campaign updated successfully.');
+            $this->js("toastr.success('Campaign updated successfully.')");
 
             $this->resetForm();
             $this->closeModal();
@@ -162,8 +166,8 @@ class AddCampaign extends Component
 
         $this->campaign_id = $campaign->id;
         $this->campaign_name = $campaign->campaign_name;
+        $this->surveyType = $campaign->type;
         $this->status = $campaign->status;
-
         $this->isEdit = true;
     }
 
@@ -172,7 +176,6 @@ class AddCampaign extends Component
         $this->validate([
             'campaign_name' => 'required|string|max:255',
         ]);
-
         try {
             $campaign = Campaign::where('id', $this->campaign_id)
                 ->where('client_id', Auth::id())
@@ -182,25 +185,10 @@ class AddCampaign extends Component
                 $campaign->update([
                     'campaign_name' => $this->campaign_name,
                     'status' => $this->status,
+                    'type' => $this->surveyType,
                 ]);
 
-                // Update survey relationships
-                DB::table('campaign_survey')
-                    ->where('campaign_id', $this->campaign_id)
-                    ->delete();
-
-                if (!empty($this->selectedSurveys)) {
-                    $insertData = [];
-                    foreach (array_keys($this->selectedSurveys) as $surveyId) {
-                        $insertData[] = [
-                            'campaign_id' => $this->campaign_id,
-                            'survey_id' => $surveyId,
-                        ];
-                    }
-                    DB::table('campaign_survey')->insert($insertData);
-                }
-
-                session()->flash('message', 'Campaign updated successfully.');
+                $this->js("toastr.success('Campaign updated successfully.')");
             }
 
             $this->resetForm();
@@ -262,6 +250,7 @@ class AddCampaign extends Component
         $this->campaign_id = null;
         $this->campaign_name = '';
         $this->status = 'active';
+        $this->surveyType = '';
         $this->isEdit = false;
         $this->selectedSurveys = [];
         $this->searchTerm = '';
