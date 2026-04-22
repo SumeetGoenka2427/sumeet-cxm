@@ -6349,3 +6349,84 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 .ins-text strong {
     font-weight: 600;
 }
+
+.perf-badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-left: 5px;
+}
+
+.perf-blue {
+    background: #e6f0ff;
+    color: #3b82f6;
+}
+
+.perf-red {
+    background: #fde2e4;
+    color: #e11d48;
+}
+
+
+/* Item */
+.kci-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    background: #f6f8ff;
+    padding: 15px;
+    border-radius: 4px;
+}
+
+.kci-bullet {
+    min-width: 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+}
+
+/* Bullet Colors */
+.kci-green {
+    background: #e6f4ea;
+    color: #28a745;
+}
+
+.kci-blue {
+    background: #e6f0ff;
+    color: #3b82f6;
+}
+
+.kci-red {
+    background: #fdeeee;
+    color: #dc3545;
+}
+
+.kci-pink {
+    background: #fde2e4;
+    color: #e11d48;
+}
+
+/* Text */
+.kci-head {
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+}
+
+.kci-text {
+    font-size: 12px;
+    color: #495057;
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+/* Quote */
+.kci-quote {
+    border-left: 3px solid #e11d48;
+    padding-left: 10px;
+    font-style: italic;
+}
