@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\CommunicationTemplate;
+use App\Models\SmsLog;
 use App\Models\TenantVendorConfig;
 use App\Services\CommunicationManager;
+use App\SMS\ShortUrlConverter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
@@ -220,6 +222,13 @@ class TenantVendorController extends Controller
 
                 if ($varData['type'] === 'static') {
                     $value = $varData['value'];
+                } elseif ($varData['type'] === 'dynamic' && $varData['value'] === 'survey_link') {
+
+                    $encodedId = base64_encode($surveyId);
+                    $surveyLink = url('start-survey/' . $encodedId);
+
+                    $shortUrlConverter = new ShortUrlConverter();
+                    $value = $shortUrlConverter->convertUrl($surveyLink);
                 } else {
                     $value = $row->{$varData['value']} ?? '';
                 }
@@ -257,7 +266,7 @@ class TenantVendorController extends Controller
             }
 
             try {
-                $provider->send(
+                $response = $provider->send(
                     to: $to,
                     message: $message,
                     extra: [
@@ -265,6 +274,25 @@ class TenantVendorController extends Controller
                         'subject' => 'Survey'
                     ]
                 );
+
+                if ($response) {
+
+                    $smsData = $response['smslist']['sms'] ?? [];
+
+                    SmsLog::create([
+                        'message_id'   => $smsData['messageid'] ?? null,
+                        'response'     => json_encode($response),
+                        'survey_id'    => $surveyId,
+                        'customer_id'  => $row->id,
+                        'phone_number' => $smsData['mobileno'] ?? $to,
+                        'created_at'   => now(),
+                        'updated_at'   => now(),
+                    ]);
+
+                    Log::info("SMS sent to {$to}");
+                } else {
+                    Log::warning("SMS failed for {$to}");
+                }
 
                 DB::table("survey_responses_nr_{$surveyId}")
                     ->where('id', $row->id)
