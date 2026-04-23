@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\dashboard;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
@@ -11,9 +12,11 @@ class DashboardController extends Controller
         return view('dashboard.campaign');
     }
 
-    public function dashboardSnapshot()
+    public function dashboardSnapshot($id)
     {
-        return view('dashboard.snapshot');
+        $id = base64_decode($id);
+
+        return view('dashboard.snapshot', compact('id'));
     }
 
     public function sentimentAnalysis()

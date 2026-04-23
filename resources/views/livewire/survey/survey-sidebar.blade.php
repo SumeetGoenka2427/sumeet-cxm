@@ -55,9 +55,9 @@
                         <li class="{{ request()->routeIs('dashboard.campaign') ? 'current' : '' }}">
                             <a href="{{ route('dashboard.campaign') }}"><span>Campaign</span></a>
                         </li>
-                        <li class="{{ request()->routeIs('dashboard.snapshot') ? 'current' : '' }}">
+                        {{-- <li class="{{ request()->routeIs('dashboard.snapshot') ? 'current' : '' }}">
                             <a href="{{ route('dashboard.snapshot') }}"><span>Snapshot</span></a>
-                        </li>
+                        </li> --}}
                         <li class="{{ request()->routeIs('dashboard.sentiment-analysis') ? 'current' : '' }}">
                             <a href="{{ route('dashboard.sentiment-analysis') }}"><span>Sentiment Analysis</span></a>
                         </li>

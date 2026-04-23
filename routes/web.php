@@ -116,7 +116,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::controller(DashboardController::class)->group(function () {
         Route::get('dashboard-campaign', 'dashboardCampaign')->name('dashboard.campaign');
-        Route::get('dashboard-snapshot', 'dashboardSnapshot')->name('dashboard.snapshot');
+        Route::get('dashboard-snapshot/{id}', 'dashboardSnapshot')->name('dashboard.snapshot');
         Route::get('sentiment-analysis', 'sentimentAnalysis')->name('dashboard.sentiment-analysis');
         Route::get('trend-analysis', 'trendAnalysis')->name('dashboard.trend-analysis');
         Route::get('customer-vocs', 'customerVocs')->name('dashboard.customer-vocs');
