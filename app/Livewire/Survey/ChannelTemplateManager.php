@@ -16,10 +16,11 @@ class ChannelTemplateManager extends Component
     public $showForm = false;
     public $survey_id;
     public $provider;
+    public $link;
     public $surveys = [];
     public $template_name;
     public $external_template_id;
-    public $message;
+    public $message = '{$link}';
     public $variables = [];
     public $variableMapping = [];
     public $metadataFields = [];
@@ -108,13 +109,26 @@ class ChannelTemplateManager extends Component
 
     public function updatedMessage($value)
     {
-        preg_match_all('/\{(.*?)\}/', $value, $matches);
+        $linkRemoved = !str_contains($value, '{$link}');
 
-        $newVars = array_unique($matches[1] ?? []);
+        $clean = str_replace('{$link}', '', $value);
+
+        preg_match_all('/\{(.*?)\}/', $clean, $matches);
+
+        $rawVars = array_unique($matches[1] ?? []);
+
+        $newVars = [];
         $newMapping = [];
 
-        foreach ($newVars as $var) {
+        foreach ($rawVars as $var) {
+
+            if ($var === '$link') {
+                continue;
+            }
+
             $safeKey = preg_replace('/[^a-zA-Z0-9_]/', '_', $var);
+
+            $newVars[] = $var;
 
             $newMapping[$safeKey] = $this->variableMapping[$safeKey] ?? [
                 'original' => $var,
@@ -123,6 +137,15 @@ class ChannelTemplateManager extends Component
             ];
         }
 
+        if ($linkRemoved) {
+            $this->js("toastr.error('{link} cannot be removed')");
+        }
+
+        // ✅ Restore {$link}
+        $this->message = str_contains($value, '{$link}')
+            ? $value
+            : trim($clean) . ' {$link}';
+
         $this->variables = $newVars;
         $this->variableMapping = $newMapping;
     }
@@ -130,6 +153,17 @@ class ChannelTemplateManager extends Component
     public function save()
     {
         try {
+            $cleanMessage = str_replace('{$link}', '', $this->message);
+
+            $finalMessage = trim($cleanMessage) . ' {$link}';
+
+            $mapping = $this->variableMapping ?? [];
+
+            $mapping['link'] = [
+                'original' => '$link',
+                'type' => 'dynamic',
+                'value' => 'survey_link'
+            ];
 
             $data = [
                 'user_id' => auth()->id(),
@@ -137,13 +171,13 @@ class ChannelTemplateManager extends Component
                 'channel_type' => $this->channel_type,
                 'template_name' => $this->template_name,
                 'external_template_id' => $this->external_template_id,
-                'message' => $this->message,
-                'variables' => $this->variableMapping ? json_encode($this->variableMapping) : null,
+                'message' => $finalMessage,
+                'variables' => !empty($mapping) ? json_encode($mapping) : null,
                 'provider' => $this->provider,
             ];
 
             if ($this->editId) {
-                ChannelTemplate::find($this->editId)->update($data);
+                ChannelTemplate::find($this->editId)?->update($data);
                 $msg = 'Template updated successfully';
             } else {
                 ChannelTemplate::create($data);
@@ -193,7 +227,7 @@ class ChannelTemplateManager extends Component
         $this->survey_id = '';
         $this->template_name = '';
         $this->external_template_id = '';
-        $this->message = '';
+        $this->message = '{$link}';
         $this->variableMapping = [];
     }
 
