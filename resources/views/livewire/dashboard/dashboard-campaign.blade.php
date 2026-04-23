@@ -22,7 +22,7 @@
                         <div class="cardIcon icon-purple">
                             <i class="bi bi-people"></i>
                         </div>
-                        {{-- <span class="green-badge">+12.5%</span> --}}
+                        <span class="green-badge">+12.5%</span>
                     </div>
                     <p class="mb-0">Total Triggered</p>
                     <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalTriggerd }}</b>
@@ -34,7 +34,7 @@
                         <div class="cardIcon icon-green">
                             <i class="bi bi-check-circle"></i>
                         </div>
-                        {{-- <span class="red-badge">-8.1%</span> --}}
+                        <span class="red-badge">-8.1%</span>
                     </div>
                     <p class="mb-0">Total Received</p>
                     <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalRecived }}</b>
@@ -46,7 +46,7 @@
                         <div class="cardIcon icon-orange">
                             <i class="bi bi-activity"></i>
                         </div>
-                        {{-- <span class="green-badge">+4.2%</span> --}}
+                        <span class="green-badge">+4.2%</span>
                     </div>
                     <p class="mb-0">Average Response Rate</p>
                     <b class="border-end-0  fs-5 text-black fw-bold"> {{ $avgResponseRate }}%
@@ -128,7 +128,8 @@
                                         </button>
                                         <ul class="dropdown-menu">
                                             <li>
-                                                <a href="#" class="dropdown-item">Snapshot</a>
+                                                <a href="{{ route('dashboard.snapshot', ['id' => base64_encode($camp->id)]) }}"
+                                                    class="dropdown-item">Snapshot</a>
                                             </li>
                                         </ul>
                                     </div>
