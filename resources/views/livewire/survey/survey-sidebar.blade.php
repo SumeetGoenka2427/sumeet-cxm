@@ -61,6 +61,12 @@
                         <li class="{{ request()->routeIs('dashboard.sentiment-analysis') ? 'current' : '' }}">
                             <a href="{{ route('dashboard.sentiment-analysis') }}"><span>Sentiment Analysis</span></a>
                         </li>
+                        <li class="{{ request()->routeIs('dashboard.trend-analysis') ? 'current' : '' }}">
+                            <a href="{{ route('dashboard.trend-analysis') }}"><span>Trend Analysis</span></a>
+                        </li>
+                        <li class="{{ request()->routeIs('dashboard.customer-vocs') ? 'current' : '' }}">
+                            <a href="{{ route('dashboard.customer-vocs') }}"><span>Customer Vocs</span></a>
+                        </li>
                     </ul>
                 </li>
                 <li>
