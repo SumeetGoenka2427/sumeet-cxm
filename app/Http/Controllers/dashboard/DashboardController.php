@@ -20,4 +20,14 @@ class DashboardController extends Controller
     {
         return view('dashboard.sentiment-analysis');
     }
+
+    public function trendAnalysis()
+    {
+        return view('dashboard.trend-analysis');
+    }
+
+    public function customerVocs()
+    {
+        return view('dashboard.customer-vocs');
+    }
 }
