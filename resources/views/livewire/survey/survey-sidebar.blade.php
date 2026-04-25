@@ -103,7 +103,7 @@
                                 Add Campaign
                             </a>
                         </li>
-                        <li>
+                        {{-- <li>
                             <a class="{{ request()->routeIs('summary.campaign') ? 'active' : '' }}"
                                 href="{{ route('summary.campaign') }}">
                                 Overview
@@ -133,7 +133,7 @@
                             <a class="" href="#">
                                 Track Actions
                             </a>
-                        </li>
+                        </li> --}}
 
                     </ul>
                 </li>

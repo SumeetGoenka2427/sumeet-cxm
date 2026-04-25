@@ -34,6 +34,7 @@ Route::get('/react', function () {
 });
 Route::get('/testSMS', [AiController::class, 'testSMS']);
 Route::get('/getPlaceDetails', [DemoController::class, 'getPlaceDetails']);
+Route::get('/makeSentimentTable', [DemoController::class, 'makeSentimentTable']);
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::get('/makeTable', [DemoController::class, 'makeTable']);
