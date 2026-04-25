@@ -82,7 +82,7 @@ return [
         'CSAT' => 'CSAT',
         'NPS' => 'NPS',
         'CES' => 'CES',
-        'TEXT' => 'JOURNEY',
+        'JOURNEY' => 'JOURNEY',
     ],
     'PRIORITY_TYPE' => [
         'High' => [
