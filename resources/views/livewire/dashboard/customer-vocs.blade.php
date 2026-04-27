@@ -13,26 +13,33 @@
                 </button>
             </div> --}}
         </div>
+        @livewire('filters')
+
         <div class="row px-md-1">
             <div class="col-md-4 px-md-2">
                 <div class="cardBox mb-3 themeCardSticy">
                     <div class="thm-title">THEMES & SUB-THEMES</div>
                     <div class="accordion thm-accordion" id="themeAccordion">
-                        @foreach($category as $key => $cate)
-                        @php
-                            $collapseId = \Illuminate\Support\Str::slug($key);
-                        @endphp
+                        @foreach ($category as $key => $cate)
+                            @php
+                                $collapseId = \Illuminate\Support\Str::slug($key);
+                            @endphp
                             <div class="accordion-item">
                                 <h2 class="accordion-header">
-                                    <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#{{$collapseId}}">
-                                        {{$key}} <span class="thm-count">{{ $cate->sum('total') }}</span>
+                                    <button class="accordion-button" data-bs-toggle="collapse"
+                                        data-bs-target="#{{ $collapseId }}">
+                                        {{ $key }} <span class="thm-count">{{ $cate->sum('total') }}</span>
                                     </button>
                                 </h2>
-                                <div id="{{$collapseId}}" class="accordion-collapse collapse show" data-bs-parent="#themeAccordion">
+                                <div id="{{ $collapseId }}" class="accordion-collapse collapse show"
+                                    data-bs-parent="#themeAccordion">
                                     <div class="accordion-body p-0">
                                         <div class="thm-list">
-                                            @foreach($cate as $value)
-                                                <div class="thm-item     {{ ($selectedCategory == $key && $selectedSubCategory == $value->sub_category) ? 'active' : '' }}" wire:click="filterBy('{{ $key }}', '{{ $value->sub_category }}')" style="cursor:pointer;">{{$value->sub_category}} <span class="thm-num">1</span></div>
+                                            @foreach ($cate as $value)
+                                                <div class="thm-item     {{ $selectedCategory == $key && $selectedSubCategory == $value->sub_category ? 'active' : '' }}"
+                                                    wire:click="filterBy('{{ $key }}', '{{ $value->sub_category }}')"
+                                                    style="cursor:pointer;">{{ $value->sub_category }} <span
+                                                        class="thm-num">1</span></div>
                                             @endforeach
                                             <!-- <div class="thm-item">Packaging <span class="thm-num">12</span></div>
                                             <div class="thm-item">Materials <span class="thm-num">12</span></div> -->
@@ -120,23 +127,24 @@
                     </div>
 
                     <!-- Card 1 -->
-                    @foreach($customerVocs as $customerVoc)
+                    @foreach ($customerVocs as $customerVoc)
                         <div class="rev-card rev-{{ strtolower($customerVoc->sentiment) }}">
                             <div class="rev-top">
                                 <div class="rev-user">
                                     <img src="https://i.pravatar.cc/40?img=1" class="rev-avatar">
                                     <div>
                                         <div class="rev-name">{{ $customerVoc->cust_name }}</div>
-                                        <div class="rev-meta">{{ date("Y-m-d", strtotime( $customerVoc->created_at)) }} • Durability</div>
+                                        <div class="rev-meta">{{ date('Y-m-d', strtotime($customerVoc->created_at)) }}
+                                            • Durability</div>
                                     </div>
                                 </div>
-                                <div class="badge-urgent">{{$customerVoc->sentiment}}</div>
+                                <div class="badge-urgent">{{ $customerVoc->sentiment }}</div>
                             </div>
                             <div class="rev-text">{{ $customerVoc->customer_verbatim }}</div>
                             @php
                                 $keywords = '';
-                                if($customerVoc->keyword && $customerVoc->keyword != '') {
-                                    $keywords = '#'.implode('#', explode(',', $customerVoc->keyword));
+                                if ($customerVoc->keyword && $customerVoc->keyword != '') {
+                                    $keywords = '#' . implode('#', explode(',', $customerVoc->keyword));
                                 }
                             @endphp
                             <div class="rev-tags"> {{ $keywords }} </div>

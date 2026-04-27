@@ -2,10 +2,13 @@
     @livewire('survey.survey-sidebar')
     <div class="dashboardMain mainSection ">
         @include('layouts.survey-nav-header')
+
         <div class="mb-3">
             <h2 class="fs-5 mb-0">Sentiment Analysis</h2>
             <p>Detailed thematic analysis and keyword extraction across channels and touchpoints.</p>
         </div>
+        @livewire('filters')
+
         <div class="row px-lg-1">
             <div class="col-lg-3 mb-3 px-lg-2">
                 <div class="cardBox h-100">
