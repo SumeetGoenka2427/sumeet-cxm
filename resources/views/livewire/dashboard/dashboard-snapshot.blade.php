@@ -14,7 +14,7 @@
                 </button>
             </div> --}}
         </div>
-        @livewire('filters', ['campaignId' => $campaignId])
+        {{-- @livewire('filters', ['campaignId' => $campaignId]) --}}
 
         <div class="row px-lg-1">
             <div class="col-lg-4 mb-3 px-lg-2">
