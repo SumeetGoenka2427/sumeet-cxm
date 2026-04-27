@@ -14,26 +14,27 @@
         </div>
 
         <div class="d-flex mb-3">
-            <button class="btn btn-sm {{ $activeTab == 'sms' ? 'btn-primary' : 'btn-light' }}"
+            <button class="btn btn-sm justify-content-center {{ $activeTab == 'sms' ? 'btn-primary' : 'btn-light' }}"
                 wire:click="$set('activeTab','sms')">
                 SMS
             </button>
 
-            <button class="btn btn-sm ms-2 {{ $activeTab == 'email' ? 'btn-primary' : 'btn-light' }}"
+            <button
+                class="btn btn-sm justify-content-center ms-2 {{ $activeTab == 'email' ? 'btn-primary' : 'btn-light' }}"
                 wire:click="$set('activeTab','email')">
                 Email
             </button>
         </div>
 
         <div class="row px-lg-1">
-            <div class="col-lg-8 px-lg-2">
+            <div class="col-lg-8 px-lg-2 surveyForm mb-3">
 
                 @if ($activeTab === 'sms')
                     <div>
 
                         <div class="cardBox mb-3">
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h5 class="mb-0">SMS Provider Configuration</h5>
+                                <h5 class="fs-6 fw-semibold text-capitalize mb-0">SMS Provider Configuration</h5>
 
                                 <a href="{{ route('template-configurations') }}" class="btn btn-sm btn-primary">
                                     Manage Templates
@@ -65,7 +66,7 @@
                         </div>
 
                         <div class="cardBox mb-3">
-                            <h5>Sender Identity</h5>
+                            <h5 class="fs-6 fw-semibold text-capitalize mb-3">Sender Identity</h5>
 
                             <div class="mb-3">
                                 <label class="form-label">Sender ID</label>
@@ -87,7 +88,7 @@
 
                         <div class="cardBox mb-3">
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h5 class="mb-0">Email Provider Configuration</h5>
+                                <h5 class="fs-6 fw-semibold text-capitalize mb-0">Email Provider Configuration</h5>
 
                                 <a href="{{ route('template-configurations') }}" class="btn btn-sm btn-primary">
                                     Manage Templates
@@ -119,7 +120,7 @@
                         </div>
 
                         <div class="cardBox mb-3">
-                            <h5>Email Identity</h5>
+                            <h5 class="fs-6 fw-semibold text-capitalize mb-3">Email Identity</h5>
 
                             <div class="mb-3">
                                 <label class="form-label">From Email</label>
@@ -139,10 +140,11 @@
 
                     </div>
                 @endif
-
-                <button class="btn btn-primary" wire:click="save">
-                    Save Settings
-                </button>
+                <div class="text-center">
+                    <button class="btn btn-primary mx-auto" wire:click="save">
+                        Save Settings
+                    </button>
+                </div>
 
                 @if (session()->has('success'))
                     <div class="alert alert-success mt-2">
