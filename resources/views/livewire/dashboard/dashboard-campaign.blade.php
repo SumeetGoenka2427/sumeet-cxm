@@ -59,9 +59,9 @@
         <div class="cardBox mb-3">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h5 class="fs-6 fw-semibold text-capitalize mb-0">Active Campaigns</h5>
-                <button class="btn btn-sm btn-light border fs-8">
+                {{-- <button class="btn btn-sm btn-light border fs-8">
                     <i class="fa fa-download"></i> Export CSV
-                </button>
+                </button> --}}
             </div>
             <div class="table-responsive tableDiv2">
                 <table class="table align-middle">

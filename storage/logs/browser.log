@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [2026-04-23 05:31:15] local.ERROR: Script error. null 0 0 null {"url":"https://surevycxm-main.dev/text-analytics","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-04-23T05:31:14.856Z"} 
 [2026-04-23 05:31:15] local.ERROR: Script error. null 0 0 null {"url":"https://surevycxm-main.dev/text-analytics","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-04-23T05:31:14.856Z"} 
 [2026-04-23 05:31:23] local.WARNING: Highcharts warning: Consider including the "accessibility.js" module to make your chart more usable for people with disabilities. Set the "accessibility.enabled" option to false to remove this warning. See https://www.highcharts.com/docs/accessibility/accessibility-module. {"url":"https://surevycxm-main.dev/trend-analysis","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-04-23T05:31:23.120Z"} 
@@ -192,3 +193,5 @@
 [2026-04-27 04:42:57] local.ERROR: Script error. null 0 0 null {"url":"http://127.0.0.1:8000/dashboard-summary","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-04-27T04:42:54.646Z"} 
 [2026-04-27 04:43:35] local.WARNING: Detected multiple instances of Alpine running {"url":"http://127.0.0.1:8000/dashboard-campaign","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-04-27T04:43:34.686Z"} 
 [2026-04-27 04:43:50] local.WARNING: Detected multiple instances of Alpine running {"url":"http://127.0.0.1:8000/customer-vocs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-04-27T04:43:49.117Z"} 
+=======
+>>>>>>> 8e141925fbf998405348e82f0fa0815a19c0f48c
