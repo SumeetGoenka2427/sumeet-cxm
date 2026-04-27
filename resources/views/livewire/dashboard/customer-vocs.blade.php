@@ -13,7 +13,7 @@
                 </button>
             </div> --}}
         </div>
-        @livewire('filters')
+        {{-- @livewire('filters') --}}
 
         <div class="row px-md-1">
             <div class="col-md-4 px-md-2">
