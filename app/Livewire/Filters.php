@@ -28,18 +28,16 @@ class Filters extends Component {
     }
 
     public function updatedSelected($value, $key) {
-        $level = (int) $key;
         $surveyData = DB::table('campaign_survey')->where('campaign_id', $this->campaignId)->where('is_filter', 1)->first();
-        $nextLevel = $level + 1;
-        unset($this->selected[$nextLevel]);
-        $children = DB::table('filter_hierarchy_'.$surveyData->survey_id)->where('level', $nextLevel)->where('parent_id', $value)->pluck('value', 'id');
-        if ($children->count()) {
-            if (isset($this->filters[$nextLevel])) {
-                $this->filters[$nextLevel]['values'] = $children;
-            }
-        } else {
-            if (isset($this->filters[$nextLevel])) {
-                $this->filters[$nextLevel]['values'] = collect([]);
+        $children = DB::table('filter_hierarchy_'.$surveyData->survey_id)->where('parent_id', $value)->get();
+        if ($children->isEmpty()) {
+            return;
+        }
+        $grouped = $children->groupBy('level');
+        foreach ($grouped as $level => $items) {
+            unset($this->selected[$level]);
+            if (isset($this->filters[$level])) {
+                $this->filters[$level]['values'] = $items->pluck('value', 'id');
             }
         }
     }
