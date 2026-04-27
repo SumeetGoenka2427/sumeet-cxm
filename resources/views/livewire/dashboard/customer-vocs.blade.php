@@ -4,14 +4,14 @@
         @include('layouts.survey-nav-header')
         <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
             <h2 class="fs-5 mb-1">VOC Deep Dive</h2>
-            <div class="col-md-auto ms-auto d-flex gap-2 align-items-center">
+            {{-- <div class="col-md-auto ms-auto d-flex gap-2 align-items-center">
                 <button class="btn btn-outline-secondary btn-sm px-3">
                     <i class="bi bi-funnel"></i> Filter
                 </button>
                 <button class="btn btn-outline-secondary btn-sm px-3">
                     <i class="bi bi-calendar"></i> Date Range
                 </button>
-            </div>
+            </div> --}}
         </div>
         <div class="row px-md-1">
             <div class="col-md-4 px-md-2">
@@ -145,7 +145,7 @@
                             </div>
                         </div>
                     @endforeach
-                    
+
 
                     <!-- Card 2 -->
                     <!-- <div class="rev-card rev-neutral">
