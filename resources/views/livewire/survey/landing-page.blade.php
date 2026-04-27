@@ -207,8 +207,7 @@
                                 </div>
 
                                 <div>
-
-                                    NPS: {{ $data->nps_score }}
+                                    {{ $data->score_type . ':' . $data->score }}
                                 </div>
 
 

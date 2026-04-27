@@ -28,7 +28,9 @@ class AddCampaign extends Component
     public function openModal($camId)
     {
         $this->campaign_id = $camId;
+
         $campaignData = Campaign::find($camId);
+
         $this->selectedSurveys = CampaignSurvey::where('campaign_id', $camId)
             ->pluck('survey_id')
             ->toArray();
@@ -39,16 +41,17 @@ class AddCampaign extends Component
             ->pluck('survey_id')
             ->toArray();
 
-        $this->surveys = Survey::where('client_id', Auth::id())
+        $query = Survey::where('client_id', Auth::id())
             ->where('is_published', '1')
-            ->where(function ($query) use ($assignedSurveyIds, $camId) {
-                $query->whereNotIn('id', $assignedSurveyIds);
-            })
-            ->whereHas('questions', function ($q) use ($campaignData) {
+            ->whereNotIn('id', $assignedSurveyIds);
+
+        if (strtolower($campaignData->type) !== 'journey') {
+            $query->whereHas('questions', function ($q) use ($campaignData) {
                 $q->where('type', strtolower($campaignData->type));
-            })
-            ->pluck('name', 'id')
-            ->toArray();
+            });
+        }
+
+        $this->surveys = $query->pluck('name', 'id')->toArray();
 
         $this->showModal = true;
     }

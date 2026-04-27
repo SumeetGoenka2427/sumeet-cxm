@@ -11,7 +11,7 @@ use Livewire\Component;
 
 class LandingPage extends Component
 {
-    public $surveyId, $surveyName;
+    public $surveyId, $surveyName, $score_type;
     public $showTemplateModal = false;
 
     public function openTemplateModal()
@@ -157,24 +157,24 @@ class LandingPage extends Component
                 $tableName = 'survey_responses_' . $survey->id;
 
                 $survey->response_count = 0;
-                $survey->nps_score = null;
+                $survey->score = null;
+                $survey->score_type = null;
 
                 try {
                     if (DB::getSchemaBuilder()->hasTable($tableName)) {
 
-                        // total responses
                         $survey->response_count = DB::table($tableName)->count();
 
-                        // find NPS question
-                        $npsQuestion = $survey->questions
-                            ->where('type', 'nps')
+                        $question = $survey->questions
+                            ->whereIn('type', ['nps', 'csat', 'ces'])
                             ->first();
 
-                        if ($npsQuestion && $survey->response_count > 0) {
+                        if ($question && $survey->response_count > 0) {
 
-                            $slug = $npsQuestion->slug;
+                            $slug = $question->slug;
+                            $type = $question->type;
+                            $survey->score_type = $type; // ✅ send to frontend
 
-                            // get all scores
                             $scores = DB::table($tableName)
                                 ->whereNotNull($slug)
                                 ->pluck($slug)
@@ -184,17 +184,36 @@ class LandingPage extends Component
 
                             if ($total > 0) {
 
-                                $promoters = collect($scores)->filter(fn($s) => $s >= 9)->count();
-                                $detractors = collect($scores)->filter(fn($s) => $s <= 6)->count();
+                                switch ($type) {
 
-                                // NPS formula
-                                $survey->nps_score = round((($promoters - $detractors) / $total) * 100);
+                                    case 'nps':
+                                        $promoters = collect($scores)->filter(fn($s) => $s >= 9)->count();
+                                        $detractors = collect($scores)->filter(fn($s) => $s <= 6)->count();
+
+                                        $survey->score = round((($promoters - $detractors) / $total) * 100);
+                                        break;
+
+                                    case 'csat':
+                                        // usually 4 & 5 are satisfied
+                                        $positive = collect($scores)->filter(fn($s) => $s >= 4)->count();
+
+                                        $survey->score = round(($positive / $total) * 100);
+                                        break;
+
+                                    case 'ces':
+                                        // lower score = better (1-7 scale usually)
+                                        $avg = collect($scores)->avg();
+
+                                        $survey->score = round($avg, 2);
+                                        break;
+                                }
                             }
                         }
                     }
                 } catch (\Exception $e) {
                     $survey->response_count = 0;
-                    $survey->nps_score = null;
+                    $survey->score = null;
+                    $survey->score_type = null;
                 }
 
                 return $survey;

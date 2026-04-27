@@ -364,11 +364,21 @@
                                                                 ['img' => 'great-img6.svg', 'label' => 'Great'],
                                                             ],
                                                             5 => [
-                                                                ['img' => 'terrible-img6.svg', 'label' => 'Terrible'],
-                                                                ['img' => 'bad-img6.svg', 'label' => 'Bad'],
-                                                                ['img' => 'okay-img6.svg', 'label' => 'Okay'],
-                                                                ['img' => 'good-img6.svg', 'label' => 'Good'],
-                                                                ['img' => 'great-img6.svg', 'label' => 'Great'],
+                                                                // NEW UPDATE
+                                                                // OLD labels brfore 27 april 2026
+                                                                // ['img' => 'terrible-img6.svg', 'label' => 'Terrible'],
+                                                                // ['img' => 'bad-img6.svg', 'label' => 'Bad'],
+                                                                // ['img' => 'okay-img6.svg', 'label' => 'Okay'],
+                                                                // ['img' => 'good-img6.svg', 'label' => 'Good'],
+                                                                // ['img' => 'great-img6.svg', 'label' => 'Great'],
+
+                                                                // New labels after 27 april 2026
+                                                                ['img' => 'terrible-img6.svg', 'label' => 'Very Dissatisfied'],
+                                                                ['img' => 'bad-img6.svg', 'label' => 'Dissatisfied'],
+                                                                ['img' => 'okay-img6.svg', 'label' => 'Neutral'],
+                                                                ['img' => 'good-img6.svg', 'label' => 'Satisfied'],
+                                                                ['img' => 'great-img6.svg', 'label' => 'Very Satisfied'],
+
                                                             ],
                                                             7 => [
                                                                 ['img' => 'terrible-img6.svg', 'label' => 'Worst'],

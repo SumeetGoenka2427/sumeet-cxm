@@ -16,6 +16,7 @@ class DashboardCampaign extends Component
     public $totalTriggerd = 0;
     public $totalRecived = 0;
     public $avgResponseRate;
+
     public function calculateStats($campaigns)
     {
         foreach ($campaigns as $campaign) {
@@ -24,12 +25,13 @@ class DashboardCampaign extends Component
             $campaign->total_response = 0;
 
             foreach ($campaign->surveys as $survey) {
+                $nrTable = 'survey_responses_nr_' . $survey->id;
 
-                $triggerCount = DB::table('survey_triggers')
-                    ->where('survey_id', $survey->id)
-                    ->sum('total_records');
-
-                $campaign->total_triggered += $triggerCount;
+                if (Schema::hasTable($nrTable)) {
+                    $triggerCount = DB::table($nrTable)->where('is_triggered', 1)->count();
+                    $campaign->total_triggered += $triggerCount;
+                }
+                
                 $table = 'survey_responses_' . $survey->id;
 
                 if (Schema::hasTable($table)) {
