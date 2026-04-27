@@ -39,9 +39,9 @@
                                         padding: 10px;
                                     ">
                             @if (!empty($theme->logo))
-                                <div class="">
+                                <div class="pt-4">
                                     <img src="{{ Storage::url($theme->logo) }}" alt="Logo"
-                                        style="max-height: 25px; margin-bottom: 4px;">
+                                        style="max-height: 40px; margin-bottom: 4px;">
                                 </div>
                             @endif
                             @if (!empty($theme->header_text))
