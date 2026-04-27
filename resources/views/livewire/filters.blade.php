@@ -28,7 +28,19 @@
         </div>
 
         {{-- Channel --}}
-        <div class="col-md-2">
+        @foreach(collect($filters)->sortBy('level') as $filter)
+            <div class="col-md-2">
+                <label class="form-label small mb-1">{{ $filter['label'] }}</label>
+
+                <select class="form-select form-select-sm" wire:model.live="selected.{{ $filter['level'] }}">
+                    <option value="">Select {{ $filter['label'] }}</option>
+                    @foreach($filter['values'] as $id => $value)
+                        <option value="{{ $id }}">{{ $value }}</option>
+                    @endforeach
+                </select>
+            </div>
+        @endforeach
+        <!-- <div class="col-md-2">
             <label class="form-label small mb-1">Channel</label>
             <select class="form-select form-select-sm" wire:model="channel">
                 <option value="">All</option>
@@ -36,29 +48,9 @@
                 <option value="email">Email</option>
                 <option value="mobile">Mobile</option>
             </select>
-        </div>
+        </div> -->
 
-        {{-- Survey --}}
-        <div class="col-md-2">
-            <label class="form-label small mb-1">Survey</label>
-            <select class="form-select form-select-sm" wire:model="survey">
-                <option value="">All</option>
-                <option value="nps">NPS</option>
-                <option value="csat">CSAT</option>
-                <option value="ces">CES</option>
-            </select>
-        </div>
-
-        {{-- Status --}}
-        <div class="col-md-2">
-            <label class="form-label small mb-1">Sentiment</label>
-            <select class="form-select form-select-sm" wire:model="status">
-                <option value="">All</option>
-                <option value="positive">Positive</option>
-                <option value="neutral">Neutral</option>
-                <option value="negative">Negative</option>
-            </select>
-        </div>
+       
 
     </div>
 
