@@ -13,42 +13,40 @@
                 </button>
             </div>
         </div>
-
         <div class="row px-md-1">
             <div class="col-md-4 px-md-2">
                 <div class="cardBox mb-3 themeCardSticy">
                     <div class="thm-title">THEMES & SUB-THEMES</div>
                     <div class="accordion thm-accordion" id="themeAccordion">
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#pq">
-                                    Product Quality <span class="thm-count">42</span>
-                                </button>
-                            </h2>
-                            <div id="pq" class="accordion-collapse collapse show"
-                                data-bs-parent="#themeAccordion">
-                                <div class="accordion-body p-0">
-                                    <div class="thm-list">
-                                        <div class="thm-item active">
-                                            Durability <span class="thm-num">18</span>
-                                        </div>
-                                        <div class="thm-item">
-                                            Packaging <span class="thm-num">12</span>
-                                        </div>
-                                        <div class="thm-item">
-                                            Materials <span class="thm-num">12</span>
+                        @foreach($category as $key => $cate)
+                        @php
+                            $collapseId = \Illuminate\Support\Str::slug($key);
+                        @endphp
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#{{$collapseId}}">
+                                        {{$key}} <span class="thm-count">{{ $cate->sum('total') }}</span>
+                                    </button>
+                                </h2>
+                                <div id="{{$collapseId}}" class="accordion-collapse collapse show" data-bs-parent="#themeAccordion">
+                                    <div class="accordion-body p-0">
+                                        <div class="thm-list">
+                                            @foreach($cate as $value)
+                                                <div class="thm-item     {{ ($selectedCategory == $key && $selectedSubCategory == $value->sub_category) ? 'active' : '' }}" wire:click="filterBy('{{ $key }}', '{{ $value->sub_category }}')" style="cursor:pointer;">{{$value->sub_category}} <span class="thm-num">1</span></div>
+                                            @endforeach
+                                            <!-- <div class="thm-item">Packaging <span class="thm-num">12</span></div>
+                                            <div class="thm-item">Materials <span class="thm-num">12</span></div> -->
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        @endforeach
 
                         <!-- User Interface -->
-                        <div class="accordion-item">
+                        <!-- <div class="accordion-item">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" data-bs-toggle="collapse"
-                                    data-bs-target="#ui">
-                                    User Interface <span class="thm-count">28</span>
+                                    data-bs-target="#ui"> User Interface <span class="thm-count">28</span>
                                 </button>
                             </h2>
                             <div id="ui" class="accordion-collapse collapse" data-bs-parent="#themeAccordion">
@@ -60,10 +58,10 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
 
                         <!-- Customer Support -->
-                        <div class="accordion-item">
+                        <!-- <div class="accordion-item">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" data-bs-toggle="collapse"
                                     data-bs-target="#cs">
@@ -79,7 +77,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
 
                     </div>
 
@@ -110,8 +108,10 @@
                         </div>
 
                         <div class="d-flex gap-2 rev-filter mb-3">
-                            <select class="form-select">
-                                <option>Sort: Newest</option>
+                            <select class="form-select" wire:change="sortChanged($event.target.value)">
+                                <option>Sort By</option>
+                                <option value='DESC'>Newest</option>
+                                <option value='ASC'>Oldest</option>
                             </select>
                             <select class="form-select">
                                 <option>Sentiment: All</option>
@@ -120,42 +120,35 @@
                     </div>
 
                     <!-- Card 1 -->
-                    <div class="rev-card rev-negative">
-
-                        <div class="rev-top">
-                            <div class="rev-user">
-                                <img src="https://i.pravatar.cc/40?img=1" class="rev-avatar">
-                                <div>
-                                    <div class="rev-name">Alex Thompson</div>
-                                    <div class="rev-meta">2024-05-12 • Durability</div>
+                    @foreach($customerVocs as $customerVoc)
+                        <div class="rev-card rev-{{ strtolower($customerVoc->sentiment) }}">
+                            <div class="rev-top">
+                                <div class="rev-user">
+                                    <img src="https://i.pravatar.cc/40?img=1" class="rev-avatar">
+                                    <div>
+                                        <div class="rev-name">{{ $customerVoc->cust_name }}</div>
+                                        <div class="rev-meta">{{ date("Y-m-d", strtotime( $customerVoc->created_at)) }} • Durability</div>
+                                    </div>
                                 </div>
+                                <div class="badge-urgent">{{$customerVoc->sentiment}}</div>
                             </div>
-
-                            <div class="badge-urgent">negative</div>
+                            <div class="rev-text">{{ $customerVoc->customer_verbatim }}</div>
+                            @php
+                                $keywords = '';
+                                if($customerVoc->keyword && $customerVoc->keyword != '') {
+                                    $keywords = '#'.implode('#', explode(',', $customerVoc->keyword));
+                                }
+                            @endphp
+                            <div class="rev-tags"> {{ $keywords }} </div>
+                            <div class="rev-footer">
+                                <a href="#" class="rev-action">Select for Action →</a>
+                            </div>
                         </div>
-
-                        <div class="rev-text">
-                            The product feels a bit flimsy compared to the previous version. After only two weeks of
-                            use,
-                            the hinge started squeaking. I'm worried it won't last more than a few months of daily
-                            usage.
-                        </div>
-
-                        <div class="rev-tags">
-                            <span class="rev-tag">#flimsy</span>
-                            <span class="rev-tag">#squeaking</span>
-                            <span class="rev-tag">#hinge</span>
-                            <span class="rev-tag">#durability</span>
-                        </div>
-
-                        <div class="rev-footer">
-                            <a href="#" class="rev-action">Select for Action →</a>
-                        </div>
-
-                    </div>
+                    @endforeach
+                    
 
                     <!-- Card 2 -->
-                    <div class="rev-card rev-neutral">
+                    <!-- <div class="rev-card rev-neutral">
 
                         <div class="rev-top">
                             <div class="rev-user">
@@ -184,7 +177,7 @@
                             <a href="#" class="rev-action">Select for Action →</a>
                         </div>
 
-                    </div>
+                    </div> -->
 
                     <!-- Load more -->
                     <div class="rev-load">
