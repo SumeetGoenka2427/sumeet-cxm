@@ -11,10 +11,12 @@ use Illuminate\Support\Facades\Auth;
 class DashboardSnapshot extends Component
 {
     public $surveys = [];
+    public $campaignId = null;
     public $getTouchpoints = [];
 
-    public function mount()
+    public function mount($campaignId = null)
     {
+        $this->campaignId = $campaignId;
         $this->loadSurveys();
         // $this->globalNpsScore();
         $this->getTouchpoints = $this->getTouchpoints();

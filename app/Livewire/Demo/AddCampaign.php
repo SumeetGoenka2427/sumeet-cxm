@@ -19,7 +19,7 @@ class AddCampaign extends Component
     public $surveys = [];
     public $selectedCampaignSurveys = [];
     public $tempSelectedSurveys = [];
-
+    public $selectedFilterSurvey = null;
     public $campaign_id;
     public $surveyType;
     public $isEdit = false;
@@ -50,7 +50,10 @@ class AddCampaign extends Component
                 $q->where('type', strtolower($campaignData->type));
             });
         }
-
+        $this->selectedFilterSurvey = CampaignSurvey::where('campaign_id', $camId)
+            ->where('is_filter', 1)
+            ->value('survey_id');
+        // dd($this->selectedFilterSurvey);
         $this->surveys = $query->pluck('name', 'id')->toArray();
 
         $this->showModal = true;
@@ -135,14 +138,16 @@ class AddCampaign extends Component
     {
         try {
             CampaignSurvey::where('campaign_id', $this->campaign_id)->delete();
-            if (!empty($this->tempSelectedSurveys)) {
 
+            if (!empty($this->tempSelectedSurveys)) {
                 $insertData = [];
 
                 foreach ($this->tempSelectedSurveys as $surveyId) {
                     $insertData[] = [
                         'campaign_id' => $this->campaign_id,
                         'survey_id' => $surveyId,
+                        'is_filter' => $this->selectedFilterSurvey == $surveyId ? 1 : 0,
+
                     ];
                 }
 
@@ -228,9 +233,21 @@ class AddCampaign extends Component
         $selected = collect($this->tempSelectedSurveys ?? []);
 
         if ($selected->contains($id)) {
-            $this->tempSelectedSurveys = $selected->reject(fn($item) => $item == $id)->values()->toArray();
+            $this->tempSelectedSurveys = $selected
+                ->reject(fn($item) => $item == $id)
+                ->values()
+                ->toArray();
+
+            // ✅ reset filter if removed
+            if ($this->selectedFilterSurvey == $id) {
+                $this->selectedFilterSurvey = null;
+            }
         } else {
-            $this->tempSelectedSurveys[] = $id;
+            $this->tempSelectedSurveys = $selected
+                ->push($id)
+                ->unique()
+                ->values()
+                ->toArray();
         }
     }
     public function removeSurveyFromCampaign($campaignId, $surveyId)

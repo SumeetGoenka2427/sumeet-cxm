@@ -14,7 +14,6 @@
                 </button>
             </div> --}}
         </div>
-        @livewire('filters')
 
         <div class="row px-lg-1">
             <div class="col-lg-4 mb-3 px-lg-2">

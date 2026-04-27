@@ -14,9 +14,9 @@ class DashboardController extends Controller
 
     public function dashboardSnapshot($id)
     {
-        $id = base64_decode($id);
+        $campaignId = base64_decode($id);
 
-        return view('dashboard.snapshot', compact('id'));
+        return view('dashboard.snapshot', compact('campaignId'));
     }
 
     public function sentimentAnalysis()
