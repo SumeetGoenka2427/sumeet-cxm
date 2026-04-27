@@ -35,7 +35,7 @@ class CustomerVocs extends Component
             DB::raw('COUNT(*) as total')
         )->where('status', 1)->groupBy('category', 'sub_category')->orderBy('category')->get()->groupBy('category');
     }
-    
+
     public function filterBy($category, $subCategory) {
         $this->selectedCategory = $category;
         $this->selectedSubCategory = $subCategory;
