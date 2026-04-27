@@ -177,7 +177,8 @@
                         <div>
                             <label class="form-label text-uppercase text-muted fw-semibold mb-2"
                                 style="font-size: 0.6875rem; letter-spacing: 0.5px;">Available Surveys</label>
-                            <div class="available-surveys-container">
+                            <div class="available-surveys-container mb-3">
+
                                 @forelse ($surveys as $id => $name)
                                     @php
                                         $isSelected = in_array(
@@ -190,17 +191,34 @@
                                         class="btn rounded-pill survey-chip {{ $isSelected ? 'btn-primary text-white' : 'btn-outline-secondary' }}"
                                         wire:click="toggleSurvey({{ $id }})">
 
-                                        <i class="bi {{ $isSelected ? 'bi-check-circle' : 'bi-plus-circle' }}"
-                                            style="font-size: 0.75rem;"></i>
-
+                                        <i class="bi {{ $isSelected ? 'bi-check-circle' : 'bi-plus-circle' }}"></i>
                                         <span>{{ $name }}</span>
                                     </button>
+
                                 @empty
-                                    <p class="text-muted text-center py-4">
-                                        No surveys available
-                                    </p>
+                                    <p class="text-muted text-center py-4">No surveys available</p>
                                 @endforelse
+
                             </div>
+
+                            {{-- Filter Selection (only if surveys selected) --}}
+                            @if (!empty($tempSelectedSurveys))
+                                <div class="mt-3">
+                                    <label class="form-label small text-muted mb-2">Select Filter for Survey</label>
+
+                                    @foreach ($tempSelectedSurveys as $surveyId)
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio"
+                                                id="filter_{{ $surveyId }}" name="filterSurvey"
+                                                wire:model="selectedFilterSurvey" value="{{ $surveyId }}">
+
+                                            <label class="form-check-label" for="filter_{{ $surveyId }}">
+                                                {{ $surveys[$surveyId] ?? 'Survey ' . $surveyId }}
+                                            </label>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
                     </div>
 
