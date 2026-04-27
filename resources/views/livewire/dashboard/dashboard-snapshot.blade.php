@@ -149,110 +149,53 @@
                     <button>Top</button>
                 </div>
             </div>
-            <div class="tp-row">
-                <div class="tp-icon"><i class="bi bi-globe"></i></div>
-                <div class="w-100">
-                    <div class="d-flex align-items-end gap-3 justify-content-between">
-                        <div class="tp-name">Website Experience</div>
-                        <div class="ms-auto">
-                            <div class="tp-metric">NPS</div>
-                            <div class="tp-value">+42</div>
-                        </div>
-                        <div>
-                            <div class="tp-metric">SENTIMENT</div>
-                            <div class="tp-value">84%</div>
-                        </div>
+            @foreach ($getTouchpoints as $item)
+                <div class="tp-row">
+                    <div class="tp-icon">
+                        <i class="bi bi-bar-chart"></i>
                     </div>
-                    <div class="tp-progress">
-                        <div class="tp-bar" style="width:85%"></div>
-                    </div>
-                    <div class="d-flex align-items-center gap-3 justify-content-between">
-                        <div class="tp-feedback">1,240 feedback entries</div>
-                        <div class="tp-bottom gap-3">
-                            <span class="tp-status-positive">Positive</span>
-                            <a href="#" class="tp-link">Deep Dive ></a>
+
+                    <div class="w-100">
+                        <div class="d-flex align-items-end gap-3 justify-content-between">
+
+                            <div class="tp-name">{{ $item['name'] }}</div>
+
+                            <div class="ms-auto">
+                                <div class="tp-metric">{{ $item['type'] }}</div>
+                                <div class="tp-value">
+                                    @if ($item['type'] === 'NPS')
+                                        {{ $item['score'] > 0 ? '+' : '' }}{{ $item['score'] }}
+                                    @else
+                                        {{ $item['score'] }}
+                                    @endif
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="tp-metric">SENTIMENT</div>
+                                <div class="tp-value">
+                                    {{ $item['sentiment'] }}
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-            <div class="tp-row">
-                <div class="tp-icon"><i class="bi bi-phone"></i></div>
-                <div class="w-100">
-                    <div class="d-flex align-items-end gap-3 justify-content-between">
-                        <div class="tp-name">Mobile Application</div>
-                        <div class="ms-auto">
-                            <div class="tp-metric">NPS</div>
-                            <div class="tp-value">+43</div>
+
+                        <div class="tp-progress">
+                            <div class="tp-bar" style="width: {{ $item['progress'] }}%"></div>
                         </div>
-                        <div>
-                            <div class="tp-metric">SENTIMENT</div>
-                            <div class="tp-value">80%</div>
-                        </div>
-                    </div>
-                    <div class="tp-progress">
-                        <div class="tp-bar" style="width:80%"></div>
-                    </div>
-                    <div class="d-flex align-items-center gap-3 justify-content-between">
-                        <div class="tp-feedback">1,890 feedback entries</div>
-                        <div class="tp-bottom gap-3">
-                            <span class="tp-status-positive">Positive</span>
-                            <a href="#" class="tp-link">Deep Dive ></a>
+
+                        <div class="d-flex align-items-center gap-3 justify-content-between">
+                            {{-- <div class="tp-feedback">-- feedback entries</div> --}}
+
+                            <div class="tp-bottom gap-3">
+                                <span class="tp-status-positive">
+                                    {{ $item['sentiment'] }}
+                                </span>
+                                <a href="#" class="tp-link">Deep Dive ></a>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="tp-row">
-                <div class="tp-icon"><i class="bi bi-credit-card"></i></div>
-                <div class="w-100">
-                    <div class="d-flex align-items-end gap-3 justify-content-between">
-                        <div class="tp-name">Checkout Process</div>
-                        <div class="ms-auto">
-                            <div class="tp-metric">NPS</div>
-                            <div class="tp-value">+12</div>
-                        </div>
-                        <div>
-                            <div class="tp-metric">SENTIMENT</div>
-                            <div class="tp-value">65%</div>
-                        </div>
-                    </div>
-                    <div class="tp-progress">
-                        <div class="tp-bar" style="width:65%"></div>
-                    </div>
-                    <div class="d-flex align-items-center gap-3 justify-content-between">
-                        <div class="tp-feedback">1,890 feedback entries</div>
-                        <div class="tp-bottom gap-3">
-                            <span class="tp-status-neutral">Neutral</span>
-                            <a href="#" class="tp-link">Deep Dive ></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="tp-row">
-                <div class="tp-icon"><i class="bi bi-headphones"></i></div>
-                <div class="w-100">
-                    <div class="d-flex align-items-end gap-3 justify-content-between">
-                        <div class="tp-name">Customer Support</div>
-                        <div class="ms-auto">
-                            <div class="tp-metric">NPS</div>
-                            <div class="tp-value">+35</div>
-                        </div>
-                        <div>
-                            <div class="tp-metric">SENTIMENT</div>
-                            <div class="tp-value">78%</div>
-                        </div>
-                    </div>
-                    <div class="tp-progress">
-                        <div class="tp-bar" style="width:78%"></div>
-                    </div>
-                    <div class="d-flex align-items-center gap-3 justify-content-between">
-                        <div class="tp-feedback">1,100 feedback entries</div>
-                        <div class="tp-bottom gap-3">
-                            <span class="tp-status-improving">Improving</span>
-                            <a href="#" class="tp-link">Deep Dive ></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            @endforeach
             <button class="tp-btn">View Full Journey Analytics</button>
         </div>
         <div class="cardBox mb-3">
