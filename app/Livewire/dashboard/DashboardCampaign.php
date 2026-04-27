@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Livewire\Component;
 use Livewire\WithPagination;
+use Illuminate\Support\Facades\Auth;
+
 
 class DashboardCampaign extends Component
 {
@@ -53,12 +55,9 @@ class DashboardCampaign extends Component
 
     public function render()
     {
-        $campaigns = Campaign::where('status', '1')
-            ->with(['surveys.questions'])
-            ->paginate(5);
-
+        $userId = Auth::user()->id;
+        $campaigns = Campaign::where('status', '1')->where('client_id', $userId)->with(['surveys.questions'])->paginate(5);
         $this->calculateStats($campaigns);
-
         return view('livewire.dashboard.dashboard-campaign', compact('campaigns'));
     }
 }
