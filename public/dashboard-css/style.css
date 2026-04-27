@@ -2253,6 +2253,7 @@ img.topImg {
     text-align: center;
     padding: 0 0 30px;
     max-width: 600px;
+    width: 100%;
     margin: auto;
 }
 
@@ -2309,7 +2310,7 @@ img.topImg {
 
 .nps5Rating4 ul li .number h6 {
     color: #707070;
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 600;
     margin: 0;
 }
@@ -3212,7 +3213,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 }
 
 .iframe-mobile .nps5Rating4 ul li .number h6 {
-    font-size: 10px;
+    font-size: 8px;
 }
 
 .iframe-mobile .nps5Rating4 ul li .number {
