@@ -79,8 +79,7 @@
                         </svg><span>Home</span>
                     </a>
                 </li>
-                <li
-                    class="sidebar-dropdown {{ request()->routeIs('summary.*') || request()->routeIs('add.campaign') || request()->routeIs('survey.*') || request()->routeIs('text.*') ? 'active open' : '' }}">
+                <li class="sidebar-dropdown {{ request()->routeIs('summary.*') || request()->routeIs('add.campaign') || request()->routeIs('survey.*') || request()->routeIs('text.*') ? 'active open' : '' }}">
 
                     <!-- MAIN MENU -->
                     <a href="javascript:void(0);" class="d-flex justify-content-between align-items-center">
