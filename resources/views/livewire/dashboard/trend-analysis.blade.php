@@ -7,14 +7,14 @@
                 <h2 class="fs-5 mb-1">Trend Analysis</h2>
                 <p class="mb-0">Comparing Aug 2023 vs Sept 2023 Analysis</p>
             </div>
-            <div class="col-md-auto ms-auto d-flex gap-2 align-items-center">
+            {{-- <div class="col-md-auto ms-auto d-flex gap-2 align-items-center">
                 <button class="btn btn-outline-secondary btn-sm px-3">
                     <i class="bi bi-funnel"></i> Filter
                 </button>
                 <button class="btn btn-outline-secondary btn-sm px-3">
                     <i class="bi bi-calendar"></i> Date Range
                 </button>
-            </div>
+            </div> --}}
         </div>
 
 
