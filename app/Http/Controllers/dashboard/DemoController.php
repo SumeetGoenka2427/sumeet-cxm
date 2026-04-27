@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Http;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
 
 class DemoController extends Controller
 {
@@ -423,5 +425,29 @@ class DemoController extends Controller
             })->values();
 
         return response()->json($touchpoints);
+    }
+
+    public function makeSentimentTable()
+    {
+        for ($i = 1; $i <= 6; $i++) {
+            $tableName = "survey_sentiment_{$i}";
+
+            if (!Schema::hasTable($tableName)) {
+                Schema::create($tableName, function (Blueprint $table) {
+                    $table->id();
+                    $table->unsignedBigInteger('survey_response_id');
+                    $table->text('feedback');
+                    $table->string('category')->nullable();
+                    $table->string('sub_category')->nullable();
+                    $table->string('sentiment')->nullable();
+                    $table->string('sentiment_score')->nullable();
+                    $table->string('emotions')->nullable();
+                    $table->string('keywords')->nullable();
+                    $table->string('intent')->nullable();
+                    $table->string('priority')->nullable();
+                    $table->timestamps();
+                });
+            }
+        }
     }
 }

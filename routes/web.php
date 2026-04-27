@@ -34,6 +34,7 @@ Route::get('/react', function () {
 });
 Route::get('/testSMS', [AiController::class, 'testSMS']);
 Route::get('/getPlaceDetails', [DemoController::class, 'getPlaceDetails']);
+Route::get('/makeSentimentTable', [DemoController::class, 'makeSentimentTable']);
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::get('/makeTable', [DemoController::class, 'makeTable']);
@@ -116,7 +117,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::controller(DashboardController::class)->group(function () {
         Route::get('dashboard-campaign', 'dashboardCampaign')->name('dashboard.campaign');
-        Route::get('dashboard-snapshot', 'dashboardSnapshot')->name('dashboard.snapshot');
+        Route::get('dashboard-snapshot/{id}', 'dashboardSnapshot')->name('dashboard.snapshot');
         Route::get('sentiment-analysis', 'sentimentAnalysis')->name('dashboard.sentiment-analysis');
         Route::get('trend-analysis', 'trendAnalysis')->name('dashboard.trend-analysis');
         Route::get('customer-vocs', 'customerVocs')->name('dashboard.customer-vocs');

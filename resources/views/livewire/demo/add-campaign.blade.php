@@ -29,7 +29,7 @@
             @endif
 
             {{-- FORM CARD --}}
-            <div class="card shadow-sm border-0 mb-4">
+            <div class="card shadow-sm border-0 mb-4" wire:key="form-{{ $campaign_id ?? 'new' }}">
                 <div class="card-body">
 
                     <form wire:submit.prevent="{{ $isEdit ? 'update' : 'saveSurveys' }}">
@@ -52,8 +52,19 @@
                             <div class="col-md-2">
                                 <label class="form-label">Status</label>
                                 <select wire:model.defer="status" class="form-select">
-                                    <option value="active">Active</option>
-                                    <option value="inactive">Inactive</option>
+                                    <option value="">Select</option>
+                                    @foreach (config('constants.status') as $value => $type)
+                                        <option value="{{ $value }}">{{ $type }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Survey Type</label>
+                                <select wire:model.defer="surveyType" class="form-select">
+                                    <option value="">Select</option>
+                                    @foreach (config('constants.SURVEY_TYPE') as $type)
+                                        <option value="{{ $type }}">{{ $type }}</option>
+                                    @endforeach
                                 </select>
                             </div>
 
@@ -87,7 +98,7 @@
                                 <tr>
                                     <th>#</th>
                                     <th>Campaign</th>
-                                    {{-- <th>Survey</th> --}}
+                                    <th>Type</th>
                                     <th>Status</th>
                                     <th>Created</th>
                                     <th width="140">Action</th>
@@ -103,12 +114,12 @@
                                             {{ $camp->campaign_name }}
                                         </td>
 
-                                        {{-- <td>{{ $camp->surveys->name }}</td> --}}
+                                        <td>{{ $camp->type ?? '-' }}</td>
 
                                         <td>
                                             <span
-                                                class="badge bg-{{ $camp->status == 'active' ? 'success' : 'secondary' }}">
-                                                {{ ucfirst($camp->status) }}
+                                                class="badge bg-{{ strtoLower(config('constants.status')[$camp->status]) == 'active' ? 'success' : 'secondary' }}">
+                                                {{ config('constants.status')[$camp->status] }}
                                             </span>
                                         </td>
 

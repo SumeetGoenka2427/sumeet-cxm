@@ -77,8 +77,8 @@
             <textarea class="form-control mb-3" placeholder="Hi {name}, your product {ProductCode}" wire:model.live="message"></textarea>
 
             <h6>Variable Mapping</h6>
-
             @foreach ($variables as $var)
+                @continue($var === '{$link}')
                 @php
                     $safeVar = preg_replace('/[^a-zA-Z0-9_]/', '_', $var);
                 @endphp
