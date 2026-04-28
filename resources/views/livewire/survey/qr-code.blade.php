@@ -18,8 +18,8 @@
                         <div class="mb-3">
                             <label class="form-label">Access Link</label>
                             <div class="position-relative mb-1">
-                                <input class="form-control mb-0" value="{{ url('start-survey/' . $surveyUrlId) }}">
-                                <button class="copyBtn">
+                                <input id="surveyAccessLink" class="form-control mb-0" value="{{ url('start-survey/' . $surveyUrlId) }}" readonly>
+                                <button type="button" class="copyBtn" onclick="copyAccessLink(this)">
                                     <i class="bi bi-clipboard"></i>
                                 </button>
                             </div>
@@ -119,6 +119,19 @@
             </div>
         </div>
         <script>
+            function copyAccessLink(btn) {
+                const input = document.getElementById('surveyAccessLink');
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(input.value);
+                } else {
+                    input.select();
+                    document.execCommand('copy');
+                }
+                btn.innerHTML = '<i class="bi bi-clipboard-check"></i>';
+                toastr.success('Link copied to clipboard!');
+                setTimeout(() => btn.innerHTML = '<i class="bi bi-clipboard"></i>', 2000);
+            }
+
             function copySurveyLink(id) {
                 const input = document.getElementById('surveyLink' + id);
                 const msg = document.getElementById('copyMsg' + id);
