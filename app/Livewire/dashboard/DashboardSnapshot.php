@@ -13,12 +13,13 @@ class DashboardSnapshot extends Component
     public $surveys = [];
     public $campaignId = null;
     public $getTouchpoints = [];
+    public $globalNps = null;
 
     public function mount($campaignId = null)
     {
         $this->campaignId = $campaignId;
         $this->loadSurveys();
-        // $this->globalNpsScore();
+        $this->globalNps = $this->globalNpsScore();
         $this->getTouchpoints = $this->getTouchpoints();
     }
 
@@ -136,15 +137,16 @@ class DashboardSnapshot extends Component
                 ->where('type', 'nps')
                 ->value('slug');
 
+            $column = "`$nps_slug`";
             if (!$nps_slug) {
                 continue;
             }
 
             $data = DB::table('survey_responses_' . $surveyId)
                 ->selectRaw("
-                SUM(CASE WHEN CAST($nps_slug AS UNSIGNED) >= 9 THEN 1 ELSE 0 END) AS promoters,
-                SUM(CASE WHEN CAST($nps_slug AS UNSIGNED) BETWEEN 7 AND 8 THEN 1 ELSE 0 END) AS passives,
-                SUM(CASE WHEN CAST($nps_slug AS UNSIGNED) <= 6 THEN 1 ELSE 0 END) AS detractors,
+                SUM(CASE WHEN CAST($column AS UNSIGNED) >= 9 THEN 1 ELSE 0 END) AS promoters,
+                SUM(CASE WHEN CAST($column AS UNSIGNED) BETWEEN 7 AND 8 THEN 1 ELSE 0 END) AS passives,
+                SUM(CASE WHEN CAST($column AS UNSIGNED) <= 6 THEN 1 ELSE 0 END) AS detractors,
                 COUNT(*) AS total_responses
             ")
                 ->first();

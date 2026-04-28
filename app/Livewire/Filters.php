@@ -24,7 +24,6 @@ class Filters extends Component {
                 $values = DB::table('filter_hierarchy_'.$surveyData->survey_id)->where('level', $i)->whereNull('parent_id')->pluck('value', 'id');
                 $this->filters[$i] = ['label' => $this->meta->$filterKey, 'level' => $i, 'values' => $values ];
             }
-            
         }
     }
 
@@ -62,6 +61,6 @@ class Filters extends Component {
     }
 
     private function sortFilters() {
-        ksort($this->filters); 
+        ksort($this->filters);
     }
 }

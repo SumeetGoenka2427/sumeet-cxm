@@ -26,7 +26,7 @@
                         <span class="green-badge">+12.5%</span>
                     </div>
                     <p class="mb-0">Global NPS Score</p>
-                    <b class="border-end-0  fs-5 text-black fw-bold">71</b>
+                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $globalNps ?? '-' }}</b>
                 </div>
             </div>
             <div class="col-lg-4 mb-3 px-lg-2">
@@ -55,6 +55,7 @@
                 </div>
             </div>
         </div>
+
         <div class="cardBox mb-3">
             <div class=" mb-3">
                 <h6 class="fs-6 mb-0 fw-semibold text-capitalize">Channel Performance</h6>

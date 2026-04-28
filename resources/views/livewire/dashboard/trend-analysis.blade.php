@@ -1,11 +1,13 @@
 <div class="container">
-    @livewire('survey.survey-sidebar')
+    @livewire('dashboard.filters')
     <div class="dashboardMain mainSection ">
         @include('layouts.survey-nav-header')
         <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
             <div>
                 <h2 class="fs-5 mb-1">Trend Analysis</h2>
-                <p class="mb-0">Comparing Aug 2023 vs Sept 2023 Analysis</p>
+                <p class="mb-0">
+                    Comparing {{ $periodLabels[0] ?? '' }} vs {{ $periodLabels[1] ?? '' }}
+                </p>
             </div>
             {{-- <div class="col-md-auto ms-auto d-flex gap-2 align-items-center">
                 <button class="btn btn-outline-secondary btn-sm px-3">
@@ -20,7 +22,7 @@
 
 
         <div class="row px-md-1">
-            <div class="col-md-8 px-md-2 mb-3">
+            <div class="col-md-7 px-md-2 mb-3">
                 <div class="cardBox h-100">
                     <div class="d-flex align-items-center justify-content-between mb-3">
                         <div>
@@ -29,16 +31,12 @@
                                 Performance tracking across weekly intervals
                             </small>
                         </div>
-                        <div>
-                            <span class="perf-badge perf-blue">P1: 72.8 Avg</span>
-                            <span class="perf-badge perf-red">P2: 80.3 Avg</span>
-                        </div>
                     </div>
                     <div id="perf-trend" class="perf-chart"></div>
 
                 </div>
             </div>
-            <div class="col-md-4 px-md-2 mb-3">
+            <div class="col-md-5 px-md-2 mb-3">
                 <div class="cardBox h-100">
                     <div class="mb-3">
                         <h5 class="fs-6 fw-semibold text-capitalize mb-0">Top Attribute Delta</h5>
@@ -236,110 +234,120 @@
         </div>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highcharts/11.4.0/highcharts.js"></script>
+
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+
 <script>
-    /* ===== Line Area Chart ===== */
-    Highcharts.chart('perf-trend', {
-        chart: {
-            type: 'areaspline',
-            height: 280
-        },
+    window.chartData = {
+        trendCategories: @json($trendCategories),
+        trendSeries: @json($trendSeries),
+        categoryData: @json($categoryData),
+        periodLabels: @json($periodLabels),
+    };
 
-        title: {
-            text: ''
-        },
-        credits: {
-            enabled: false
-        },
+    console.log("INIT DATA:", window.chartData);
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        initCharts();
+    });
 
-        xAxis: {
-            categories: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6']
-        },
+    document.addEventListener('livewire:init', () => {
 
-        yAxis: {
-            title: {
-                text: ''
-            }
-        },
+        Livewire.on('updateCharts', (data) => {
+            console.log("RAW:", data);
 
-        tooltip: {
-            shared: true
-        },
+            // 🔥 FIX HERE
+            window.chartData = Array.isArray(data) ? data[0] : data;
 
-        legend: {
-            align: 'center',
-            verticalAlign: 'bottom'
-        },
+            initCharts();
+        });
 
-        plotOptions: {
-            series: {
-                marker: {
-                    enabled: true
+    });
+</script>
+<script>
+    function initCharts() {
+
+        if (!document.getElementById('perf-trend') || !document.getElementById('perf-bar')) {
+            console.warn("Chart containers not found yet");
+            return;
+        }
+
+        renderTrendChart();
+        renderBarChart();
+    }
+</script>
+<script>
+    function renderTrendChart() {
+
+        const data = window.chartData;
+
+        if (!data.trendCategories?.length) {
+            document.getElementById('perf-trend').innerHTML = "No data available";
+            return;
+        }
+
+        Highcharts.chart('perf-trend', {
+            chart: {
+                type: 'areaspline',
+                height: 280
+            },
+            accessibility: {
+                enabled: false
+            },
+            credits: {
+                enabled: false
+            },
+            exporting: {
+                enabled: false
+            },
+
+            xAxis: {
+                categories: data.trendCategories
+            },
+
+            series: data.trendSeries || []
+        });
+    }
+</script>
+<script>
+    function renderBarChart() {
+
+        const raw = window.chartData.categoryData || [];
+        const flat = raw.flatMap(s => s.categories || []);
+
+        if (!flat.length) {
+            document.getElementById('perf-bar').innerHTML = "No data available";
+            return;
+        }
+
+        Highcharts.chart('perf-bar', {
+            chart: {
+                type: 'bar',
+                height: 320
+            },
+            credits: {
+                enabled: false
+            },
+            exporting: {
+                enabled: false
+            },
+
+            xAxis: {
+                categories: flat.map(i => i.category)
+            },
+
+            series: [{
+                    name: window.chartData.periodLabels?.[0] || 'P1',
+                    data: flat.map(i => i.p1)
+                },
+                {
+                    name: window.chartData.periodLabels?.[1] || 'P2',
+                    data: flat.map(i => i.p2)
                 }
-            }
-        },
-
-        colors: ['#60a5fa', '#2563eb', '#ec4899'],
-
-        series: [{
-                name: 'Period 1 (Aug)',
-                data: [70, 72, 68, 82, 75, 90],
-                fillOpacity: 0.4
-            },
-            {
-                name: 'Period 2 (Sept)',
-                data: [72, 68, 85, 90, 88, 95],
-                dashStyle: 'ShortDot',
-                fillOpacity: 0
-            }
-        ]
-    });
-
-
-    /* ===== Horizontal Bar Chart ===== */
-    Highcharts.chart('perf-bar', {
-        chart: {
-            type: 'bar',
-            height: 280
-        },
-
-        title: {
-            text: ''
-        },
-        credits: {
-            enabled: false
-        },
-
-        xAxis: {
-            categories: ['Reliability', 'Support', 'Pricing', 'UX', 'Performance']
-        },
-
-        yAxis: {
-            visible: false
-        },
-
-        legend: {
-            enabled: false
-        },
-
-        plotOptions: {
-            series: {
-                borderRadius: 6,
-                pointPadding: 0.2,
-                groupPadding: 0.1
-            }
-        },
-
-        colors: ['#6366f1', '#ec4899'],
-
-        series: [{
-                name: 'Period 1',
-                data: [85, 75, 90, 70, 88]
-            },
-            {
-                name: 'Period 2',
-                data: [90, 82, 85, 78, 92]
-            }
-        ]
-    });
+            ]
+        });
+    }
 </script>
