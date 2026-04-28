@@ -14,7 +14,7 @@
                 </button>
             </div> --}}
         </div>
-        {{-- @livewire('filters', ['campaignId' => $campaignId]) --}}
+        @livewire('filters', ['campaignId' => $campaignId])
 
         <div class="row px-lg-1">
             <div class="col-lg-4 mb-3 px-lg-2">
@@ -26,9 +26,10 @@
                         <span class="green-badge">+12.5%</span>
                     </div>
                     <p class="mb-0">Global NPS Score</p>
-                    <b class="border-end-0  fs-5 text-black fw-bold">71</b>
+                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $globalNps }}</b>
                 </div>
             </div>
+
             <div class="col-lg-4 mb-3 px-lg-2">
                 <div class="cardBox">
                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -38,7 +39,7 @@
                         <span class="red-badge">-8.1%</span>
                     </div>
                     <p class="mb-0">Sentiment Score</p>
-                    <b class="border-end-0  fs-5 text-black fw-bold">64% Positive</b>
+                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $allSurveySentiment }}</b>
                 </div>
             </div>
             <div class="col-lg-4 mb-3 px-lg-2">
@@ -51,10 +52,11 @@
                         <span class="green-badge">+4.2%</span>
                     </div>
                     <p class="mb-0">Action Planning</p>
-                    <b class="border-end-0  fs-5 text-black fw-bold">24.8%</b>
+                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalActionPlanning }}%</b>
                 </div>
             </div>
         </div>
+
         <div class="cardBox mb-3">
             <div class=" mb-3">
                 <h6 class="fs-6 mb-0 fw-semibold text-capitalize">Channel Performance</h6>
@@ -150,7 +152,7 @@
                     <button>Top</button>
                 </div>
             </div>
-            @foreach ($getTouchpoints as $item)
+            @foreach ($this->touchpoints as $item)
                 <div class="tp-row">
                     <div class="tp-icon">
                         <i class="bi bi-bar-chart"></i>
