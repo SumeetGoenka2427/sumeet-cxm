@@ -2,59 +2,109 @@
 
 namespace App\Livewire\dashboard;
 
+use App\Models\Campaign;
 use App\Models\Question;
 use Livewire\Component;
-use App\Models\Survey;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Schema;
 
 class DashboardSnapshot extends Component
 {
     public $surveys = [];
     public $campaignId = null;
-    public $getTouchpoints = [];
+    public $campaign = null;
+    public $globalNps = null;
+    public $allSurveySentiment = null;
+    public $totalActionPlanning = null;
+    public $start_date, $end_date, $filters = [];
+
+    protected $listeners = ['filtersApplied' => 'handleFilters'];
 
     public function mount($campaignId = null)
     {
         $this->campaignId = $campaignId;
-        $this->loadSurveys();
-        // $this->globalNpsScore();
-        $this->getTouchpoints = $this->getTouchpoints();
-    }
 
-    public function loadSurveys()
-    {
-        $this->surveys = Survey::where('client_id', Auth::id())
+        $this->campaign = Campaign::with('surveys')->find($this->campaignId);
+
+        $this->surveys = $this->campaign?->surveys
             ->where('is_published', '1')
-            ->get(['id', 'name', 'type'])
-            ->toArray();
+            ->map(fn($s) => [
+                'id' => $s->id,
+                'name' => $s->name,
+                'type' => $s->type,
+            ])
+            ->values()
+            ->toArray() ?? [];
+
+        $stats = $this->getGlobalDashboardStats();
+
+        $this->globalNps = $stats['nps'];
+        $this->allSurveySentiment = $stats['sentiment_score'];
+        $this->totalActionPlanning = $stats['action_planning'];
     }
 
-    public function getSurveyScoreByType($surveyId, $type)
+    public function handleFilters($data)
     {
-        return match ($type) {
-            'nps' => $this->calculateNps($surveyId),
-            'csat' => $this->calculateCsat($surveyId),
-            default => 0,
-        };
+        $this->start_date = $data['start_date'] ?? null;
+        $this->end_date   = $data['end_date'] ?? null;
+        $this->filters    = $data['filters'] ?? [];
+
+        $stats = $this->getGlobalDashboardStats();
+
+        $this->globalNps = $stats['nps'];
+        $this->allSurveySentiment = $stats['sentiment_score'];
+        $this->totalActionPlanning = $stats['action_planning'];
+
     }
 
-    public function getTouchpoints()
+
+    public function getTouchpointsProperty()
     {
         return collect($this->surveys)->map(function ($survey) {
 
-            $score = $this->getSurveyScoreByType($survey['id'], $survey['type']);
+            $surveyId = $survey['id'];
+
+            // 🔹 Score
+            $data  = $this->getSurveyScoreByType($surveyId);
+            $score = $data['score'];
+            $type  = strtoupper($data['type']);
+
+            // 🔹 Sentiment
+            $sentimentData  = $this->calculateSentimentScore($surveyId);
+            $sentimentScore = $sentimentData['score'];
+
+            $sentiment = $sentimentScore > 0
+                ? 'Positive'
+                : ($sentimentScore < 0 ? 'Negative' : 'Neutral');
+
+            // 🔹 Progress
+            $progress = $type === 'NPS'
+                ? round(max(0, min(100, ($score + 100) / 2)))
+                : round(($sentimentScore + 100) / 2);
 
             return [
                 'name' => $survey['name'],
-                'type' => strtoupper($survey['type']),
+                'type' => $type,
                 'score' => $score,
-                'sentiment' => 'Positive',
-                'progress' => $survey['type'] === 'nps'
-                    ? max(0, min(100, $score + 100) / 2)
-                    : ($score * 20),
+                'sentiment' => $sentiment,
+                'sentiment_score' => $sentimentScore,
+                'progress' => $progress,
             ];
         });
+    }
+
+
+    public function getSurveyScoreByType($surveyId)
+    {
+        $type = Question::where('survey_id', $surveyId)
+            ->whereIn('type', ['nps', 'csat'])
+            ->value('type');
+
+        return match ($type) {
+            'nps' => ['type' => 'nps', 'score' => $this->calculateNps($surveyId)],
+            'csat' => ['type' => 'csat', 'score' => $this->calculateCsat($surveyId)],
+            default => ['type' => 'unknown', 'score' => 0],
+        };
     }
 
     public function calculateNps($surveyId)
@@ -65,16 +115,16 @@ class DashboardSnapshot extends Component
 
         if (!$slug) return 0;
 
-        $column = "`$slug`";
+        $query = $this->baseResponseQuery($surveyId);
 
-        $data = DB::table('survey_responses_' . $surveyId)
-            ->whereNotNull(DB::raw($column))
+        $column = "sr.`{$slug}`";
+
+        $data = $query->whereNotNull(DB::raw($column))
             ->selectRaw("
-            SUM(CASE WHEN CAST($column AS UNSIGNED) >= 9 THEN 1 ELSE 0 END) AS promoters,
-            SUM(CASE WHEN CAST($column AS UNSIGNED) BETWEEN 7 AND 8 THEN 1 ELSE 0 END) AS passives,
-            SUM(CASE WHEN CAST($column AS UNSIGNED) <= 6 THEN 1 ELSE 0 END) AS detractors,
-            COUNT(*) as total
-        ")
+                SUM(CASE WHEN CAST($column AS UNSIGNED) >= 9 THEN 1 ELSE 0 END) AS promoters,
+                SUM(CASE WHEN CAST($column AS UNSIGNED) <= 6 THEN 1 ELSE 0 END) AS detractors,
+                COUNT(*) as total
+            ")
             ->first();
 
         if (!$data || $data->total == 0) return 0;
@@ -85,6 +135,7 @@ class DashboardSnapshot extends Component
         );
     }
 
+ 
     public function calculateCsat($surveyId)
     {
         $slug = Question::where('survey_id', $surveyId)
@@ -93,76 +144,164 @@ class DashboardSnapshot extends Component
 
         if (!$slug) return 0;
 
-        $column = "`$slug`";
+        $query = $this->baseResponseQuery($surveyId);
 
-        $data = DB::table('survey_responses_' . $surveyId)
+        $column = "sr.`{$slug}`";
+
+        $data = $query->whereNotNull(DB::raw($column))
             ->selectRaw("
-            SUM(CASE
-                WHEN CAST($column AS UNSIGNED) BETWEEN 1 AND 5
-                THEN CAST($column AS UNSIGNED)
-                ELSE 0
-            END) as total_score,
-
-            SUM(CASE
-                WHEN CAST($column AS UNSIGNED) BETWEEN 1 AND 5
-                THEN 1
-                ELSE 0
-            END) as total_responses
-        ")
-            ->whereNotNull(DB::raw($column))
+                SUM(CASE WHEN CAST($column AS UNSIGNED) BETWEEN 1 AND 5 THEN CAST($column AS UNSIGNED) ELSE 0 END) as total_score,
+                SUM(CASE WHEN CAST($column AS UNSIGNED) BETWEEN 1 AND 5 THEN 1 ELSE 0 END) as total_responses
+            ")
             ->first();
 
-        if (!$data || $data->total_responses == 0) {
-            return 0;
-        }
+        if (!$data || $data->total_responses == 0) return 0;
 
         return round($data->total_score / $data->total_responses, 2);
     }
-
-    public function globalNpsScore()
+    public function calculateSentimentScore($surveyId)
     {
-        $surveys = collect($this->surveys)
-            ->where('type', 'nps')
-            ->pluck('id');
+        $idsQuery = $this->baseResponseQuery($surveyId)->select('sr.id');
 
+        $data = DB::table('voc_alerts')
+            ->where('survey_id', $surveyId)
+            ->whereIn('survey_res_id', $idsQuery)
+            ->selectRaw("
+                SUM(CASE WHEN sentiment = 'Positive' THEN 1 ELSE 0 END) as positive,
+                SUM(CASE WHEN sentiment = 'Neutral' THEN 1 ELSE 0 END) as neutral,
+                SUM(CASE WHEN sentiment = 'Negative' THEN 1 ELSE 0 END) as negative,
+                COUNT(*) as total
+            ")
+            ->first();
+
+        $positive = $data->positive ?? 0;
+        $negative = $data->negative ?? 0;
+        $total    = $data->total ?? 0;
+
+        $score = $total > 0
+            ? round((($positive - $negative) / $total) * 100)
+            : 0;
+
+        return [
+            'score' => $score,
+            'total' => $total
+        ];
+    }
+    public function getGlobalDashboardStats()
+    {
         $totalPromoters = 0;
-        $totalPassives = 0;
         $totalDetractors = 0;
         $totalResponses = 0;
 
-        foreach ($surveys as $surveyId) {
+        $totalPositive = 0;
+        $totalNeutral  = 0;
+        $totalNegative = 0;
 
-            $nps_slug = Question::where('survey_id', $surveyId)
-                ->where('type', 'nps')
-                ->value('slug');
+        $totalActionPlanning = 0;
+        foreach ($this->surveys as $survey) {
 
-            if (!$nps_slug) {
+            $surveyId = $survey['id'];
+
+            $table   = 'survey_responses_' . $surveyId;
+            $nrTable = 'survey_responses_nr_' . $surveyId;
+
+            if (!Schema::hasTable($table) || !Schema::hasTable($nrTable)) {
                 continue;
             }
 
-            $data = DB::table('survey_responses_' . $surveyId)
+            $idsQuery = $this->baseResponseQuery($surveyId)->select('sr.id');
+            $filteredIds = $idsQuery->get()->pluck('id')->toArray();
+            if (empty($filteredIds)) {
+                continue;
+            }
+            $slug = Question::where('survey_id', $surveyId)
+                ->where('type', 'nps')
+                ->value('slug');
+
+            if ($slug) {
+
+                $column = "`{$slug}`";
+
+                $npsData = DB::table($table)
+                    ->whereIn('id', $filteredIds)
+                    ->selectRaw("
+        SUM(CASE WHEN CAST($column AS UNSIGNED) >= 9 THEN 1 ELSE 0 END) AS promoters,
+        SUM(CASE WHEN CAST($column AS UNSIGNED) <= 6 THEN 1 ELSE 0 END) AS detractors,
+        COUNT(*) as total
+    ")
+                    ->first();
+
+                $totalPromoters += $npsData->promoters ?? 0;
+                $totalDetractors += $npsData->detractors ?? 0;
+                $totalResponses += $npsData->total ?? 0;
+            }
+
+            $voc = DB::table('voc_alerts')
+                ->where('survey_id', $surveyId)
+                ->whereIn('survey_res_id', $filteredIds)
                 ->selectRaw("
-                SUM(CASE WHEN CAST($nps_slug AS UNSIGNED) >= 9 THEN 1 ELSE 0 END) AS promoters,
-                SUM(CASE WHEN CAST($nps_slug AS UNSIGNED) BETWEEN 7 AND 8 THEN 1 ELSE 0 END) AS passives,
-                SUM(CASE WHEN CAST($nps_slug AS UNSIGNED) <= 6 THEN 1 ELSE 0 END) AS detractors,
-                COUNT(*) AS total_responses
+                SUM(CASE WHEN sentiment = 'Positive' THEN 1 ELSE 0 END) as positive,
+                SUM(CASE WHEN sentiment = 'Neutral' THEN 1 ELSE 0 END) as neutral,
+                SUM(CASE WHEN sentiment = 'Negative' THEN 1 ELSE 0 END) as negative,
+                SUM(CASE WHEN status != 0 THEN 1 ELSE 0 END) as action_count,
+                COUNT(*) as total
             ")
                 ->first();
 
-            $totalPromoters += $data->promoters ?? 0;
-            $totalPassives += $data->passives ?? 0;
-            $totalDetractors += $data->detractors ?? 0;
-            $totalResponses += $data->total_responses ?? 0;
+            $totalPositive += $voc->positive ?? 0;
+            $totalNeutral  += $voc->neutral ?? 0;
+            $totalNegative += $voc->negative ?? 0;
+
+            $totalActionPlanning += $voc->action_count ?? 0;
         }
 
-        if ($totalResponses === 0) {
-            return 0;
+
+        $nps = $totalResponses > 0
+            ? round((($totalPromoters / $totalResponses) * 100) - (($totalDetractors / $totalResponses) * 100))
+            : 0;
+
+        // total voc responses
+        $totalVoc = $totalPositive + $totalNeutral + $totalNegative;
+
+        // Sentiment Score
+        $sentimentScore = $totalVoc > 0
+            ? round((($totalPositive - $totalNegative) / $totalVoc) * 100)
+            : 0;
+
+        // Action Planning %
+        $actionPlanningPercent = $totalVoc > 0
+            ? round(($totalActionPlanning / $totalVoc) * 100)
+            : 0;
+
+        return [
+            'nps' => $nps,
+            'sentiment_score' => $sentimentScore,
+            'action_planning' => $actionPlanningPercent,
+            'total' => $totalVoc,
+        ];
+    }
+    private function baseResponseQuery($surveyId)
+    {
+        $table   = 'survey_responses_' . $surveyId;
+        $nrTable = 'survey_responses_nr_' . $surveyId;
+        $query = DB::table("$table as sr")
+            ->join("$nrTable as nr", DB::raw('nr.id'), '=', DB::raw('CAST(sr.survey_response AS UNSIGNED)'));
+
+        if ($this->start_date) {
+            $query->whereDate('sr.created_at', '>=', $this->start_date);
         }
 
-        $nps = (($totalPromoters / $totalResponses) * 100)
-            - (($totalDetractors / $totalResponses) * 100);
+        if ($this->end_date) {
+            $query->whereDate('sr.created_at', '<=', $this->end_date);
+        }
 
-        return round($nps);
+        foreach ($this->filters ?? [] as $key => $value) {
+            if (!is_numeric($key) || empty($value)) continue;
+            is_array($value)
+                ? $query->whereIn("nr.f{$key}", $value)
+                : $query->where("nr.f{$key}", $value);
+        }
+        return $query;
     }
 
     public function render()
