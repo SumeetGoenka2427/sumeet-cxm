@@ -13,15 +13,11 @@ use Carbon\Carbon;
 class TrendAnalysis extends Component
 {
     public $campaignId = null;
-
-
     public $surveys = [];
-
     public $trendCategories = [];
     public $trendSeries = [];
     public $periodLabels = [];
     public $periodAverages = [];
-
     public $selectedSurvey = null;
     public $month1;
     public $month2;
@@ -93,7 +89,6 @@ class TrendAnalysis extends Component
 
     public function loadTrendData($p1Start, $p1End, $p2Start, $p2End)
     {
-        // 👉 Fixed 4 weeks
         $this->trendCategories = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
 
         $series = [];
@@ -106,7 +101,6 @@ class TrendAnalysis extends Component
 
             $surveyId = $survey['id'];
 
-            // 👉 Split both months into weeks
             $p1Weeks = $this->splitIntoWeeks($p1Start);
             $p2Weeks = $this->splitIntoWeeks($p2Start);
 
