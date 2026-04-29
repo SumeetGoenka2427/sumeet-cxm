@@ -75,7 +75,7 @@
         </div>
 
         <div class="cardBox mb-3">
-            <div class="row">
+            <div class="row" wire:ignore>
                 {{-- <div class="col-md-4">
                     <h4 class="fs-7">Sentiments by Journey</h4>
                     <div id="touchpointChart"></div>
