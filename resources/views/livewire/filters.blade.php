@@ -3,15 +3,7 @@
     <div class="d-flex align-items-center justify-content-between mb-3">
         <h6 class="mb-0 fw-semibold">Filters</h6>
 
-        <div class="d-flex gap-2">
-            <button class="btn btn-sm btn-primary px-3" wire:click="applyFilters">
-                <i class="bi bi-check2"></i> Apply
-            </button>
 
-            <button class="btn btn-sm btn-outline-secondary px-3" wire:click="resetFilters">
-                Reset
-            </button>
-        </div>
     </div>
 
     <div class="row g-2">
@@ -26,21 +18,33 @@
             <label class="form-label small mb-1">End Date</label>
             <input type="date" class="form-control form-control-sm" wire:model="end_date">
         </div>
+    </div>
+    <div class="row g-2">
 
         {{-- Channel --}}
-        @foreach(collect($filters)->sortBy('level') as $filter)
+        @foreach (collect($filters)->sortBy('level') as $filter)
             <div class="col-md-2">
                 <label class="form-label small mb-1">{{ $filter['label'] }}</label>
 
                 <select class="form-select form-select-sm" wire:model.live="selected.{{ $filter['level'] }}">
                     <option value="">Select {{ $filter['label'] }}</option>
-                    @foreach($filter['values'] as $id => $value)
+                    @foreach ($filter['values'] as $id => $value)
                         <option value="{{ $id }}">{{ $value }}</option>
                     @endforeach
                 </select>
             </div>
         @endforeach
-        <!-- <div class="col-md-2">
+    </div>
+    <div class="d-flex gap-2 mt-4 text-end">
+        <button class="btn btn-sm btn-primary px-3" wire:click="applyFilters">
+            <i class="bi bi-check2"></i> Apply
+        </button>
+
+        <button class="btn btn-sm btn-outline-secondary px-3" wire:click="resetFilters">
+            Reset
+        </button>
+    </div>
+    <!-- <div class="col-md-2">
             <label class="form-label small mb-1">Channel</label>
             <select class="form-select form-select-sm" wire:model="channel">
                 <option value="">All</option>
@@ -50,9 +54,8 @@
             </select>
         </div> -->
 
-       
 
-    </div>
+
 
     {{-- Footer Actions --}}
     {{-- <div class="d-flex justify-content-end mt-3">
