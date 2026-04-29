@@ -23,6 +23,7 @@ class TrendAnalysis extends Component
     public $month2;
     public $selectedCategory = null;
     public $categoryData = [];
+    public $categoryTableData = [];
 
     protected $listeners = ['filtersUpdated'];
 
@@ -53,6 +54,7 @@ class TrendAnalysis extends Component
 
         $this->loadTrendData($p1Start, $p1End, $p2Start, $p2End);
         $this->loadCategoryComparison($p1Start, $p1End, $p2Start, $p2End);
+        $this->loadCategoryTableData($p1Start, $p1End, $p2Start, $p2End);
 
         $this->periodLabels = [
             $p1Start->format('M Y'),
@@ -204,6 +206,107 @@ class TrendAnalysis extends Component
         }
 
         $this->categoryData = $result;
+    }
+
+    public function loadCategoryTableData($p1Start, $p1End, $p2Start, $p2End)
+    {
+        $allCategories = collect();
+
+        foreach ($this->surveys as $survey) {
+
+            if ($this->selectedSurvey && $survey['id'] != $this->selectedSurvey) {
+                continue;
+            }
+
+            $surveyId = $survey['id'];
+
+            $slug = Question::where('survey_id', $surveyId)
+                ->where('type', 'nps')
+                ->value('slug');
+
+            if (!$slug) continue;
+
+            $query = VocAlert::whereBetween('voc_alerts.created_at', [$p1Start, $p2End])
+                ->where('voc_alerts.survey_id', $surveyId);
+
+            if ($this->selectedCategory) {
+                $query->where('voc_alerts.category', $this->selectedCategory);
+            }
+
+            $data = $query
+                ->join("survey_responses_{$surveyId}", 'voc_alerts.survey_res_id', '=', "survey_responses_{$surveyId}.id")
+                ->get([
+                    'voc_alerts.category',
+                    'voc_alerts.created_at',
+                    'voc_alerts.sentiment'
+                ]);
+
+            $categories = $data
+                ->filter(fn($i) => !empty($i->category)) // 🔥 remove null categories
+                ->groupBy('category')
+                ->map(function ($group) use ($p1Start, $p1End, $p2Start, $p2End) {
+
+                    $p1 = $group->whereBetween('created_at', [$p1Start, $p1End]);
+                    $p2 = $group->whereBetween('created_at', [$p2Start, $p2End]);
+
+                    $p1Score = $this->convertToPercent($this->calcSentimentScore($p1));
+                    $p2Score = $this->convertToPercent($this->calcSentimentScore($p2));
+
+                    return [
+                        'category' => $group->first()->category,
+                        'p1' => $p1Score,
+                        'p2' => $p2Score,
+                        'diff' => round($p2Score - $p1Score, 1),
+                        'status' => $this->getPerformanceStatus($p1Score, $p2Score),
+                    ];
+                });
+
+            $allCategories = $allCategories->merge($categories);
+        }
+
+        $this->categoryTableData = $allCategories
+            ->groupBy('category')
+            ->map(function ($items) {
+
+                $p1 = round($items->avg('p1'));
+                $p2 = round($items->avg('p2'));
+
+                return [
+                    'category' => $items->first()['category'],
+                    'p1' => $p1,
+                    'p2' => $p2,
+                    'diff' => $p2 - $p1,
+                    'status' => $this->getPerformanceStatus($p1, $p2),
+                ];
+            })
+            ->sortByDesc('diff')
+            ->take(7)
+            ->values()
+            ->toArray();
+    }
+    private function calcSentimentScore($collection)
+    {
+        if ($collection->isEmpty()) return 0;
+
+        return round(
+            $collection->map(fn($item) => match ($item->sentiment) {
+                'Positive' => 5,
+                'Neutral'  => 0,
+                'Negative' => -5,
+                default    => 0
+            })->avg(),
+            1
+        );
+    }
+    private function convertToPercent($score)
+    {
+        return round((($score + 5) / 10) * 100);
+    }
+    private function getPerformanceStatus($p1, $p2)
+    {
+        if ($p2 > $p1 + 3) return 'improved';
+        if ($p2 < $p1 - 3) return 'declined';
+        return 'stable';
     }
 
     private function calcNps($data)
