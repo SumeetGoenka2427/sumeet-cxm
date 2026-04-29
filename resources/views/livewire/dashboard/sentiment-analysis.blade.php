@@ -102,13 +102,13 @@
 
                 <div class="d-flex gap-2 align-items-center mb-3">
                     <div class="tp-toggle">
-                         <button 
+                         <button
         class="{{ $selectedSentiment == 'Positive' ? 'active' : '' }}"
         wire:click="setSentiment('Positive')">
         Positive
     </button>
 
-    <button 
+    <button
         class="{{ $selectedSentiment == 'Negative' ? 'active' : '' }}"
         wire:click="setSentiment('Negative')">
         Negative
