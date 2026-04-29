@@ -219,16 +219,16 @@
                                             @if (getAuthRole() == 'Admin')
                                                 <a class="mt-0 btn btn-sm bg-light text-black"
                                                     href="{{ route('ticket-overview', base64_encode($voc->id)) }}">
-                                                    <i class="fa-solid fa-info"></i>
+                                                    <i class="fa-solid fa-tasks"></i>
                                                 </a>
                                             @else
                                                 @php
-                                                    $icon = 'fa-solid fa-info'; // default icon
+                                                    $icon = 'fa-solid fa-tasks'; // default icon
 
                                                     if ($voc->picked_by == Auth::id() && $voc->status == 3) {
                                                         $icon = 'fa-solid fa-check';
                                                     } elseif ($voc->picked_by == Auth::id() && $voc->status == 2) {
-                                                        $icon = 'fa-solid fa-info';
+                                                        $icon = 'fa-solid fa-tasks';
                                                     }
                                                 @endphp
 
@@ -381,16 +381,16 @@
                                             @if (getAuthRole() == 'Admin')
                                                 <a class="mt-0 btn btn-sm bg-light text-black"
                                                     href="{{ route('ticket-overview', base64_encode($voc->id)) }}">
-                                                    <i class="fa-solid fa-info"></i>
+                                                    <i class="fa-solid fa-tasks"></i>
                                                 </a>
                                             @else
                                                 @php
-                                                    $icon = 'fa-solid fa-info'; // default icon
+                                                    $icon = 'fa-solid fa-tasks'; // default icon
 
                                                     if ($voc->picked_by == Auth::id() && $voc->status == 3) {
                                                         $icon = 'fa-solid fa-check';
                                                     } elseif ($voc->picked_by == Auth::id() && $voc->status == 2) {
-                                                        $icon = 'fa-solid fa-info';
+                                                        $icon = 'fa-solid fa-tasks';
                                                     }
                                                 @endphp
 
