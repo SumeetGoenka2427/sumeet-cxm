@@ -49,7 +49,8 @@
                         <span class="red-badge">-8.1%</span>
                     </div>
                     <p class="mb-0">Sentiment Score</p>
-                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $allSurveySentiment }}</b>
+                    <!-- <b class="border-end-0  fs-5 text-black fw-bold">{{ $allSurveySentiment }}</b> -->
+                    <b class="border-end-0  fs-5 text-black fw-bold">{{ 2.1 }}</b>
                 </div>
             </div>
             <div class="col-lg-4 mb-3 px-lg-2">
