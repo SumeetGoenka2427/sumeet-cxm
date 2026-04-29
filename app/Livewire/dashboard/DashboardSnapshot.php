@@ -16,6 +16,8 @@ class DashboardSnapshot extends Component
     public $globalNps = null;
     public $allSurveySentiment = null;
     public $totalActionPlanning = null;
+    public $totalPramoters = null;
+    public $totalDetractors = null;
     public $start_date, $end_date, $filters = [];
     public $channelPerformance = [];
 
@@ -42,6 +44,8 @@ class DashboardSnapshot extends Component
         $this->globalNps = $stats['nps'];
         $this->allSurveySentiment = $stats['sentiment_score'];
         $this->totalActionPlanning = $stats['action_planning'];
+        $this->totalActionPlanning = $stats['totalPramoters'];
+        $this->totalActionPlanning = $stats['totalDetractors'];
         $this->channelPerformance = $this->getChannelPerformance();
     }
 
@@ -79,6 +83,8 @@ class DashboardSnapshot extends Component
         $this->globalNps = $stats['nps'];
         $this->allSurveySentiment = $stats['sentiment_score'];
         $this->totalActionPlanning = $stats['action_planning'];
+        $this->totalPramoters = $stats['totalPramoters'];
+        $this->totalDetractors = $stats['totalDetractors'];
     }
 
     public function getTouchpointsProperty()
@@ -287,11 +293,7 @@ class DashboardSnapshot extends Component
         // total voc responses
         $totalVoc = $totalPositive + $totalNeutral + $totalNegative;
 
-        // Sentiment Score
-        $sentimentScore = $totalVoc > 0
-            ? round((($totalPositive - $totalNegative) / $totalVoc) * 100)
-            : 0;
-
+        $sentimentScore = $totalPositive - $totalNegative;
         // Action Planning %
         $actionPlanningPercent = $totalVoc > 0
             ? round(($totalActionPlanning / $totalVoc) * 100)
@@ -301,6 +303,8 @@ class DashboardSnapshot extends Component
             'nps' => $nps,
             'sentiment_score' => $sentimentScore,
             'action_planning' => $actionPlanningPercent,
+            'totalDetractors' => $totalDetractors,
+            'totalPramoters' => $totalPromoters,
             'total' => $totalVoc,
         ];
     }

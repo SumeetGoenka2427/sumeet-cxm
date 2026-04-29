@@ -25,8 +25,18 @@
                         </div>
                         <span class="green-badge">+12.5%</span>
                     </div>
-                    <p class="mb-0">Global NPS Score</p>
-                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $globalNps }}</b>
+
+                    <p class="mb-1">Org NPS Score</p>
+                    <b class="fs-5 text-black fw-bold">{{ $globalNps }}</b>
+
+                    <div class="d-flex justify-content-end gap-3 mt-2 small">
+                        <div class="text-success">
+                            Pramoters: {{ $totalPramoters }}
+                        </div>
+                        <div class="text-danger">
+                            Detractor: {{ $totalDetractors }}
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -114,18 +124,21 @@
                             <div class="cp-highlight-title text-success">
                                 <i class="bi bi-check-circle"></i> Key Positive Drivers
                             </div>
-                            <a href="#" class="cp-deep-link cp-deep-green">Deep Dive ></a>
+                            <a href="{{ route('dashboard.sentiment-analysis', ['id' => base64_encode($campaignId)]) }}"
+                                class="cp-deep-link cp-deep-green">Deep Dive ></a>
                         </div>
                         <div>
-                            <strong class="d-block">Checkout Speed & UI Clarity</strong>
-                            <p>Customers highly appreciate the updated checkout flow. "Fastest purchase experience"
-                                is a recurring positive comment.
+                            <strong class="d-block">Quick turnaround time</strong>
+                            <p>Speed and efficiency in processing applications, approvals, and disbursements with
+                                minimal delays.
                             </p>
                         </div>
                         <hr class="my-2">
                         <div>
                             <strong class="d-block">RECOMMENDATION:</strong>
-                            <p> Scale the simplified UI patterns to the product discovery pages.</p>
+                            <p> Streamline workflows using automation, reduce manual dependencies, and enable real-time
+                                status tracking for faster decision-making.
+                            </p>
                         </div>
 
                     </div>
@@ -136,17 +149,21 @@
                             <div class="cp-highlight-title text-danger">
                                 <i class="bi bi-x-circle"></i> Key Negative Drivers
                             </div>
-                            <a href="#" class="cp-deep-link cp-deep-red">Deep Dive ></a>
+                            <a href="{{ route('dashboard.sentiment-analysis', ['id' => base64_encode($campaignId)]) }}"
+                                class="cp-deep-link cp-deep-red">Deep Dive ></a>
                         </div>
                         <div>
-                            <strong class="d-block">Support Response Latency</strong>
-                            <p>Wait times for chat support exceed 15 mins. Users report "Frustrated by robotic initial
-                                responses."</p>
+                            <strong class="d-block">Lack of real-time application tracking</strong>
+                            <p>Providing customers with live visibility into their loan application status at every
+                                stage of the journey.
+                            </p>
                         </div>
                         <hr class="my-2">
                         <div>
                             <strong class="d-block">RECOMMENDATION:</strong>
-                            <p> Implement AI triage to resolve 40% of common queries instantly.</p>
+                            <p> Implement digital dashboards with automated status updates and proactive notifications
+                                via SMS/WhatsApp/app.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -155,8 +172,8 @@
         <div class="cardBox mb-3">
             <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
                 <div class="">
-                    <h6 class="fs-6 mb-0 fw-semibold text-capitalize">Touchpoint Analysis</h6>
-                    <small class="text-muted">NPS and Sentiment scores across journey touchpoints.</small>
+                    <h6 class="fs-6 mb-0 fw-semibold text-capitalize">Journey Analysis</h6>
+                    <small class="text-muted">NPS and Sentiment scores across journey.</small>
                 </div>
                 <div class="tp-toggle">
                     <button class="active">All</button>
@@ -194,7 +211,9 @@
                         </div>
 
                         <div class="tp-progress">
-                            <div class="tp-bar" style="width: {{ $item['progress'] }}%"></div>
+                            <div class="tp-bar {{ $item['progress'] < 0 ? 'bg-danger' : 'bg-primary' }}"
+                                style="width: {{ abs($item['progress']) }}%">
+                            </div>
                         </div>
 
                         <div class="d-flex align-items-center gap-3 justify-content-between">
@@ -224,7 +243,7 @@
                 </div> --}}
             </div>
 
-            <div class="mt-3">
+            <div class="mt-3" wire:ignore>
                 <div id="trendChart" height="80"></div>
             </div>
         </div>
