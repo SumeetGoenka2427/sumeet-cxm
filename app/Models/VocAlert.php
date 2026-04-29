@@ -41,4 +41,8 @@ class VocAlert extends Model
     {
         return $this->belongsTo(User::class);
     }
+    public function survey()
+{
+    return $this->belongsTo(Survey::class, 'survey_id');
+}
 }
