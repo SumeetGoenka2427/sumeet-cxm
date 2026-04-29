@@ -68,12 +68,12 @@
                             <a href="{{ route('dashboard.customer-vocs') }}"><span>Customer Vocs</span></a>
                         </li>
                     </ul> --}}
-                    <ul id="dasboardSubmenu1" class="accordion-collapse collapse ">
+                    <!-- <ul id="dasboardSubmenu1" class="accordion-collapse collapse ">
                         <li class="">
                             <a href="#"><span>Dashbaord pages</span></a>
                         </li>
 
-                    </ul>
+                    </ul> -->
                 </li>
 
                 {{-- NEW UPDATE START --}}
@@ -93,7 +93,6 @@
                         </svg><span>Campaign +</span>
                     </a>
                 </li>
-
                     @if ($campaignId != null)
                         @php
                             $CampaignMenuActive = request()->routeIs(
@@ -139,9 +138,10 @@
                                 <a href="{{ route('dashboard.customer-vocs', ['id' => base64_encode($campaignId)]) }}"><span>Customer
                                         Vocs</span></a>
                             </li>
-                            <li class="">
-                                <a href="#"><span>Extra Page</span></a>
-                            </li>
+                             <li>
+                            <a class="{{ request()->routeIs('story.loyalty') ? 'active' : '' }}"
+                                href="{{ route('story.loyalty') }}"><span>Customer Loyalty</span></a>
+                        </li>
                         </ul>
                     </li>
                     @endif
@@ -345,7 +345,7 @@
                         'story.quadrant',
                     );
                 @endphp
-                <li> <a href="#narrativesSubmenu" class="collapseBtn"data-bs-toggle="collapse"
+                <!-- <li> <a href="#narrativesSubmenu" class="collapseBtn"data-bs-toggle="collapse"
                         aria-expanded="{{ $narrativesActive ? 'true' : 'false' }}"><svg
                             xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 20 20"
                             fill="none">
@@ -378,7 +378,7 @@
                                 href="{{ route('story.quadrant') }}"><span>Quadrant Analysis</span></a>
                         </li>
                     </ul>
-                </li>
+                </li> -->
                 <li>
                     <a class="{{ request()->routeIs('ai.index') ? 'active' : '' }}"
                         href="{{ route('ai.index') }}"><svg xmlns="http://www.w3.org/2000/svg" width="15"
