@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Dashboard;
 
+use App\Models\Campaign;
 use Livewire\Component;
 use App\Models\Question;
 use App\Models\Survey;

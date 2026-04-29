@@ -80,14 +80,14 @@
                         {{-- ICON + COLOR --}}
                         <div
                             class="cardIcon
-                    @if ($channel['channel'] == 'Marketplace') icon-purple
-                    @elseif($channel['channel'] == 'Website') icon-orange
+                    @if ($channel['channel'] == 'Website') icon-purple
+                    @elseif($channel['channel'] == 'SMS') icon-orange
                     @else icon-green @endif mx-auto">
 
                             <i
                                 class="bi
-                        @if ($channel['channel'] == 'Marketplace') bi-shop
-                        @elseif($channel['channel'] == 'Website') bi-globe
+                        @if ($channel['channel'] == 'Website') bi-globe 
+                        @elseif($channel['channel'] == 'SMS') bi-shop
                         @else bi-building @endif cp-mini-icon">
                             </i>
                         </div>

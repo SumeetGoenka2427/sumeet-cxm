@@ -55,17 +55,17 @@ class DashboardSnapshot extends Component
 
         return [
             [
-                'channel' => 'Marketplace',
+                'channel' => 'Website',
                 'nps' => max(0, min(100, round($base + 4))),
                 'growth' => 2.4,
             ],
             [
-                'channel' => 'Website',
+                'channel' => 'SMS',
                 'nps' => max(0, min(100, round($base - 12))),
                 'growth' => -3.1,
             ],
             [
-                'channel' => 'Store',
+                'channel' => 'Mobile App',
                 'nps' => max(0, min(100, round($base + 3))),
                 'growth' => 5.2,
             ],

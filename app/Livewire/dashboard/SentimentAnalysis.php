@@ -23,18 +23,32 @@ class SentimentAnalysis extends Component
     public $emotionData = [];
     public $categoryData = [];
     public $categoryDataAll = [];
+    public $surveysIds = null;
     public $sentimentIndex = 0;
 
     public function mount($campaignId = null)
     {
         $this->campaignId = $campaignId;
-        $this->campaignSentimentsByTouchpoint = Survey::all();
+        $campaign = Campaign::with('surveys')->find($this->campaignId);
+
+        $surveys = $campaign?->surveys
+            ->where('is_published', '1')
+            ->map(fn($s) => [
+                'id' => $s->id,
+                'name' => $s->name,
+                'type' => $s->type,
+            ])
+            ->values()
+            ->toArray() ?? [];
+        $this->surveysIds = array_column($surveys, 'id');
+
         $this->loadSentimentData();
     }
 
     private function loadSentimentData()
     {
         $data = VocAlert::with('survey')
+            ->whereIn('survey_id', $this->surveysIds)
             ->whereNotNull('sentiment')
             ->get();
 

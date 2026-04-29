@@ -76,15 +76,15 @@
 
         <div class="cardBox mb-3">
             <div class="row">
-                <div class="col-md-4">
+                {{-- <div class="col-md-4">
                     <h4 class="fs-7">Sentiments by Journey</h4>
                     <div id="touchpointChart"></div>
-                </div>
-                <div class="col-md-4">
+                </div> --}}
+                <div class="col-md-6">
                     <h4 class="fs-7">Sentiments by Category</h4>
                     <div id="channelChart"></div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <h4 class="fs-7">Sentiments by Emotions</h4>
                     <div id="productChart"></div>
                 </div>
