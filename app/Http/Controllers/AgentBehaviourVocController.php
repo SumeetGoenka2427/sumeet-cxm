@@ -61,7 +61,7 @@ class AgentBehaviourVocController extends Controller
                 $response = Http::timeout(60)
                     ->connectTimeout(10)
                     ->retry(3, 2000)
-                    ->post('http://cxmaiapis.qdegrees.com:8000/analyze', $payload);
+                    ->post('http://192.168.15.60:5000/analyze', $payload);
 
                 if (!$response->successful()) {
                     Log::error('VOC Analyze API Failed', [
@@ -82,8 +82,8 @@ class AgentBehaviourVocController extends Controller
                             'sentiment'        => $result['sentiment'],
                             'emotions'         => $result['emotion'],
                             'confidence_score' => $result['confidence_score'],
-                            'recommendation' => $result['recommendation'],
-                            'observation' => $result['observation'],
+                            'recommendations' => $result['recommendation'],
+                            'observations' => $result['observation'],
                             'updated_at'       => now(),
                         ]);
 
