@@ -13,6 +13,7 @@ class SentimentAnalysis extends Component
     public $campaignId = null;
     public $campaignSentimentsByTouchpoint = null;
     public $campaignSentimentsByProduct = null;
+    public $selectedSentiment = 'Positive';
     public $sentimentScore = [
         'positive' => 0,
         'neutral' => 0,
@@ -128,16 +129,29 @@ class SentimentAnalysis extends Component
             ->take(3)
             ->values()
             ->toArray();
-
-        $this->categoryDataAll = $groupFormat($data, 'category')
+        if($this->selectedSentiment == 'Positive') {
+            $this->categoryDataAll = $groupFormat($data, 'category')
             ->take(5)
             ->sortByDesc('negative')
             ->values()
             ->toArray();
+        } else {
+            $this->categoryDataAll = $groupFormat($data, 'category')
+            ->take(3)
+            ->sortByDesc('negative')
+            ->values()
+            ->toArray();
+        }
+        
     }
 
     public function render()
     {
+        $this->loadSentimentData();
         return view('livewire.dashboard.sentiment-analysis');
+    }
+
+    public function setSentiment($type) {
+        $this->selectedSentiment = $type;
     }
 }
