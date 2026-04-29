@@ -183,7 +183,9 @@
                         </div>
 
                         <div class="tp-progress">
-                            <div class="tp-bar" style="width: {{ $item['progress'] }}%"></div>
+                            <div class="tp-bar {{ $item['progress'] < 0 ? 'bg-danger' : 'bg-primary' }}"
+                                style="width: {{ abs($item['progress']) }}%">
+                            </div>
                         </div>
 
                         <div class="d-flex align-items-center gap-3 justify-content-between">
