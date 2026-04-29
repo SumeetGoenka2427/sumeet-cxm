@@ -14,6 +14,7 @@ class CustomerVocs extends Component
     public $selectedSubCategory = null;
     public $campaignId = null;
     public $showModal = false;
+    public $actionType = 'task';
 
 
     public function mount($campaignId = null)
@@ -59,5 +60,9 @@ class CustomerVocs extends Component
 
     public function closeModal() {
         $this->showModal = false;
+    }
+
+    public function setAction($type) {
+        $this->actionType = $type;
     }
 }
