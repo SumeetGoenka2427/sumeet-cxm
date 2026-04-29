@@ -138,7 +138,7 @@ class CxFestController extends Controller
                     'cust_id'           => $customer->id,
                     'touchpoint'        => 'NPS Survey',
                     'response_date'     => now()->toDateString(),
-                    'nps_score'         => $data->q1_nps,
+                    'score'         => $data->q1_nps,
                     'subject'           => 'Low NPS – Delivery Feedback',
                     'customer_verbatim' => $r->delivery_text,
                 ]);
