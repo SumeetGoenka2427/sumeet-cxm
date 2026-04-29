@@ -27,7 +27,7 @@
                             <div class="accordion-item">
                                 <h2 class="accordion-header">
                                     <button class="accordion-button" data-bs-toggle="collapse"
-                                        data-bs-target="#{{ $collapseId }}">
+                                        data-bs-target="#{{ $collapseId }}"  wire:click="filterBy('{{ $key }}')">
                                         {{ $key }} <span class="thm-count">{{ $cate->sum('total') }}</span>
                                     </button>
                                 </h2>
@@ -36,13 +36,11 @@
                                     <div class="accordion-body p-0">
                                         <div class="thm-list">
                                             @foreach ($cate as $value)
-                                                <div class="thm-item     {{ $selectedCategory == $key && $selectedSubCategory == $value->sub_category ? 'active' : '' }}"
+                                                <!-- <div class="thm-item     {{ $selectedCategory == $key && $selectedSubCategory == $value->sub_category ? 'active' : '' }}"
                                                     wire:click="filterBy('{{ $key }}', '{{ $value->sub_category }}')"
                                                     style="cursor:pointer;">{{ $value->sub_category }} <span
-                                                        class="thm-num">1</span></div>
+                                                        class="thm-num">1</span></div> -->
                                             @endforeach
-                                            <!-- <div class="thm-item">Packaging <span class="thm-num">12</span></div>
-                                            <div class="thm-item">Materials <span class="thm-num">12</span></div> -->
                                         </div>
                                     </div>
                                 </div>
@@ -120,9 +118,9 @@
                                 <option value='DESC'>Newest</option>
                                 <option value='ASC'>Oldest</option>
                             </select>
-                            <select class="form-select">
+                            <!-- <select class="form-select">
                                 <option>Sentiment: All</option>
-                            </select>
+                            </select> -->
                         </div>
                     </div>
 
@@ -138,7 +136,10 @@
                                             • Durability</div>
                                     </div>
                                 </div>
-                                <div class="badge-urgent">{{ $customerVoc->sentiment }}</div>
+                                <div class=" @if($customerVoc->sentiment == 'Positive') badge-resolved
+    @elseif($customerVoc->sentiment == 'Neutral') badge-progress
+    @elseif($customerVoc->sentiment == 'Negative') badge-urgent
+    @endif">{{ $customerVoc->sentiment }}</div>
                             </div>
                             <div class="rev-text">{{ $customerVoc->customer_verbatim }}</div>
                             @php
@@ -149,7 +150,7 @@
                             @endphp
                             <div class="rev-tags"> {{ $keywords }} </div>
                             <div class="rev-footer">
-                                <a href="#" class="rev-action">Select for Action →</a>
+                                <a href="#" wire:click.prevent="openModal" class="rev-action">Select for Action →</a>
                             </div>
                         </div>
                     @endforeach
@@ -193,7 +194,85 @@
                     </div>
                 </div>
 
-                <div class="cardBox mb-3">
+                    @if($showModal)
+                        <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+                            <div class="modal-dialog modal-lg">
+                                <div class="modal-content p-3">
+
+                                    <!-- Header -->
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="mb-0">Action Panel</h5>
+                                        <button type="button" class="btn-close" wire:click="closeModal"></button>
+                                    </div>
+
+                                    <!-- Your Content START -->
+                                    <div class="cardBox mb-3">
+                                        <div class="d-sm-flex align-items-center justify-content-between">
+                                            <div class="mb-3">
+                                                <h5 class="fs-6 fw-semibold text-capitalize mb-0">Operational Action</h5>
+                                                <small class="text-muted small">
+                                                    Addressing VOC from Alex Thompson
+                                                </small>
+                                            </div>
+
+                                            <div class="tp-toggle d-flex gap-2 align-items-center mb-3">
+                                                <button type="button" class="active">
+                                                    <i class="bi bi-funnel"></i> Create Task
+                                                </button>
+                                                <button type="button">
+                                                    <i class="bi bi-calendar"></i> Send Email
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <div class="surveyForm">
+
+                                            <!-- Assignee -->
+                                            <div class="mb-3">
+                                                <label class="form-label">Internal Assignee</label>
+                                                <input type="text" class="form-control" placeholder="">
+                                            </div>
+
+                                            <!-- Row -->
+                                            <div class="row">
+                                                <div class="col-6 mb-3">
+                                                    <label class="form-label">Priority</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+
+                                                <div class="col-6 mb-3">
+                                                    <label class="form-label">Due Date</label>
+                                                    <input type="text" class="form-control" value="2024-05-20">
+                                                </div>
+                                            </div>
+
+                                            <!-- Notes -->
+                                            <div class="mb-3">
+                                                <label class="form-label">Instructions / Notes</label>
+                                                <textarea class="form-control"
+                                                    placeholder="Describe the issue and required resolution..."></textarea>
+                                            </div>
+
+                                            <div class="text-center">
+                                                <button type="button" class="btn btn-primary mb-2 d-block mx-auto px-5">
+                                                    <i class="bi bi-check-circle me-1"></i> Assign Task
+                                                </button>
+
+                                                <div class="text-muted small">
+                                                    Assignment will link back to VOC #REV-001
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <!-- Your Content END -->
+
+                                </div>
+                            </div>
+                        </div>
+                @endif
+
+                <!-- <div class="cardBox mb-3">
                     <div class="d-sm-flex align-items-center justify-content-between">
                         <div class="mb-3">
                             <h5 class="fs-6 fw-semibold text-capitalize mb-0">Operational Action</h5>
@@ -211,13 +290,11 @@
                         </div>
                     </div>
                     <div class="surveyForm">
-                        <!-- Assignee -->
                         <div class="mb-3">
                             <label class="form-label">Internal Assignee</label>
                             <input type="text" class="form-control" placeholder="">
                         </div>
 
-                        <!-- Row -->
                         <div class="row">
                             <div class="col-6 mb-3">
                                 <label class="form-label">Priority</label>
@@ -230,7 +307,6 @@
                             </div>
                         </div>
 
-                        <!-- Notes -->
                         <div class="mb-3">
                             <label class="form-label">Instructions / Notes</label>
                             <textarea class="form-control" placeholder="Describe the issue and required resolution..."></textarea>
@@ -244,8 +320,7 @@
                             </div>
                         </div>
                     </div>
-
-                </div>
+                </div> -->
             </div>
         </div>
     </div>

@@ -1,6 +1,6 @@
 <div class="container">
-    {{-- @livewire('survey.survey-sidebar', ['campaignId' => $campaignId]) --}}
-    @livewire('dashboard.filters',['campaignId' => $campaignId])
+    @livewire('survey.survey-sidebar', ['campaignId' => $campaignId])
+    {{-- @livewire('dashboard.filters',['campaignId' => $campaignId]) --}}
     <div class="dashboardMain mainSection ">
         @include('layouts.survey-nav-header')
         <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
@@ -51,9 +51,9 @@
         </div>
         <div class="cardBox mb-3">
             <div class="mb-3">
-                <h5 class="fs-6 fw-semibold text-capitalize mb-0">Segment Breakdown</h5>
+                <h5 class="fs-6 fw-semibold text-capitalize mb-0">Category Breakdown</h5>
                 <small class="text-muted small">
-                    Detailed period-over-period scoring by business segment
+                    Category-wise percentage change in positive sentiment versus the previous period
                 </small>
             </div>
             <div class="table-responsive tableDiv">
@@ -61,108 +61,78 @@
                     <thead>
                         <tr>
                             <th>Segment / Group</th>
-                            <th>Period 1 (Aug)</th>
-                            <th>Period 2 (Sept)</th>
+                            <th>{{ $periodLabels[0] }}</th>
+                            <th>{{ $periodLabels[1] }}</th>
                             <th>Performance Status</th>
                             <th class="text-center">Action</th>
                         </tr>
                     </thead>
+
                     <tbody>
-                        <tr>
-                            <td class="text-black">Enterprise - West</td>
-                            <td>82%</td>
-                            <td>89%</td>
-                            <td><span class="badge-progress">improved</span></td>
-                            <td class="text-center">
-                                <div class="dropdown actionDropdown">
-                                    <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown">
-                                        <i class="fa-solid fa-ellipsis"></i>
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                        <li>
-                                            <a href="#" class="seg-link">View Data</a>
-                                        </li>
+                        @forelse($categoryTableData as $item)
+                            <tr>
 
-                                    </ul>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-black">SMB - Central</td>
-                            <td>74%</td>
-                            <td>71%</td>
-                            <td><span class="badge-urgent">declined</span></td>
-                            <td class="text-center">
-                                <div class="dropdown actionDropdown">
-                                    <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown">
-                                        <i class="fa-solid fa-ellipsis"></i>
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                        <li>
-                                            <a href="#" class="seg-link">View Data</a>
-                                        </li>
+                                {{-- CATEGORY --}}
+                                <td class="text-black fw-semibold">
+                                    {{ $item['category'] ?? '—' }}
+                                </td>
 
-                                    </ul>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-black">Public Sector</td>
-                            <td>91%</td>
-                            <td>93%</td>
-                            <td><span class="badge-secondary">stable</span></td>
-                            <td class="text-center">
-                                <div class="dropdown actionDropdown">
-                                    <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown">
-                                        <i class="fa-solid fa-ellipsis"></i>
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                        <li>
-                                            <a href="#" class="seg-link">View Data</a>
-                                        </li>
+                                {{-- P1 --}}
+                                <td>
+                                    {{ isset($item['p1']) ? $item['p1'] . '%' : '—' }}
+                                </td>
 
-                                    </ul>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-black">Individual - Global</td>
-                            <td>65%</td>
-                            <td>78%</td>
-                            <td><span class="badge-progress">improved</span></td>
-                            <td class="text-center">
-                                <div class="dropdown actionDropdown">
-                                    <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown">
-                                        <i class="fa-solid fa-ellipsis"></i>
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                        <li>
-                                            <a href="#" class="seg-link">View Data</a>
-                                        </li>
+                                {{-- P2 --}}
+                                <td>
+                                    {{ isset($item['p2']) ? $item['p2'] . '%' : '—' }}
+                                </td>
 
-                                    </ul>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-black">Education - East</td>
-                            <td>88%</td>
-                            <td>86%</td>
-                            <td><span class="badge-secondary">stable</span></td>
-                            <td class="text-center">
-                                <div class="dropdown actionDropdown">
-                                    <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown">
-                                        <i class="fa-solid fa-ellipsis"></i>
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                        <li>
-                                            <a href="#" class="seg-link">View Data</a>
-                                        </li>
+                                {{-- STATUS --}}
+                                <td>
+                                    @php
+                                        $statusClass = match ($item['status']) {
+                                            'improved' => 'badge-progress',
+                                            'declined' => 'badge-urgent',
+                                            default => 'badge-secondary',
+                                        };
 
-                                    </ul>
-                                </div>
-                            </td>
-                        </tr>
+                                        $arrow = match ($item['status']) {
+                                            'improved' => '↑',
+                                            'declined' => '↓',
+                                            default => '→',
+                                        };
+                                    @endphp
+
+                                    <span class="{{ $statusClass }}">
+                                        {{ $arrow }} {{ ucfirst($item['status']) }}
+                                    </span>
+                                </td>
+
+                                {{-- ACTION --}}
+                                <td class="text-center">
+                                    <div class="dropdown actionDropdown">
+                                        <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown">
+                                            <i class="fa-solid fa-ellipsis"></i>
+                                        </button>
+
+                                        <ul class="dropdown-menu">
+                                            <li>
+                                                <a href="#" class="seg-link">
+                                                    View Data
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-3">
+                                    No data available
+                                </td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
@@ -171,66 +141,74 @@
             <div class="mb-3">
                 <h5 class="fs-6 fw-semibold text-capitalize mb-0">Key Comparison Insights</h5>
                 <small class="text-muted small">
-                    AI-Generated Analysis & Observation Summary
+                    Data-driven observations across business segments
                 </small>
             </div>
+
             <div class="row px-lg-1">
+
+                {{-- LEFT --}}
                 <div class="col-lg-6 px-lg-2 mb-3 mb-lg-0">
+
                     <div class="kci-item">
                         <div class="kci-bullet kci-green">
                             <i class="bi bi-arrow-up"></i>
                         </div>
                         <div>
-                            <div class="kci-head">Significant Gainer: Individual Segment</div>
+                            <div class="kci-head">Strong Improvement in Core Experience</div>
                             <div class="kci-text">
-                                Individual - Global segment showed a massive 13% improvement in Period 2.
-                                This correlates with the UI Design update launched in early September
-                                which specifically targeted non-technical users.
+                                General Experience, Payment/Billing, and Process Experience improved significantly
+                                (up to +29%), indicating better service delivery and smoother operations.
                             </div>
                         </div>
                     </div>
+
                     <div class="kci-item">
                         <div class="kci-bullet kci-blue">
                             <i class="bi bi-info-circle"></i>
                         </div>
                         <div>
-                            <div class="kci-head">Touchpoint Analysis: Mobile Dominance</div>
+                            <div class="kci-head">Customer Service Recovery</div>
                             <div class="kci-text">
-                                Mobile app feedback volume increased by 22% compared to baseline.
-                                Despite the volume surge, CSAT scores remained stable,
-                                indicating high scalability of support workflows.
+                                Customer Service and Communication saw steady gains (+20% range),
+                                reflecting improved support responsiveness and interaction quality.
                             </div>
                         </div>
                     </div>
+
                 </div>
+
+                {{-- RIGHT --}}
                 <div class="col-lg-6 px-lg-2">
+
                     <div class="kci-item">
                         <div class="kci-bullet kci-red">
                             <i class="bi bi-exclamation-circle"></i>
                         </div>
                         <div>
-                            <div class="kci-head">Area for Concern: Pricing Sentiment</div>
+                            <div class="kci-head">Decline in Fulfillment & Documentation</div>
                             <div class="kci-text">
-                                Pricing attribute scores dropped from 91% to 85%.
-                                Qualitative feedback suggests confusion regarding the new
-                                Enterprise tier bundling. Recommend a review of billing communication strategy.
+                                Turnaround Time (-7%) and Documentation (-10%) declined,
+                                suggesting delays and gaps in process clarity that need immediate attention.
                             </div>
                         </div>
                     </div>
+
                     <div class="kci-item">
                         <div class="kci-bullet kci-pink">
                             <i class="bi bi-bar-chart"></i>
                         </div>
                         <div>
-                            <div class="kci-head">Actionable Recommendation</div>
+                            <div class="kci-head">Product Expectations Rising</div>
                             <div class="kci-text kci-quote">
-                                “Focus on the SMB - Central segment for the next sprint.
-                                The 3% decline in scores, while small, is consistent across all attributes,
-                                suggesting a localized service disruption.”
+                                Product/Feature Requests dropped (-12%), indicating unmet expectations.
+                                Prioritize feature enhancements and clearer value communication.
                             </div>
                         </div>
                     </div>
+
                 </div>
+
             </div>
         </div>
     </div>
@@ -295,6 +273,9 @@
                 type: 'areaspline',
                 height: 280
             },
+            title: {
+                text: null
+            },
             accessibility: {
                 enabled: false
             },
@@ -328,6 +309,9 @@
             chart: {
                 type: 'bar',
                 height: 320
+            },
+            title: {
+                text: null
             },
             credits: {
                 enabled: false

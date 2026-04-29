@@ -36,7 +36,7 @@
                         </div>
                         <span class="red-badge">-8.1%</span>
                     </div>
-                    <p class="mb-0">Total Received</p>
+                    <p class="mb-0">Total Responses</p>
                     <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalRecived }}</b>
                 </div>
             </div>
@@ -142,7 +142,7 @@
                                         <ul class="dropdown-menu">
                                             <li>
                                                 <a href="{{ route('dashboard.snapshot', ['id' => base64_encode($camp->id)]) }}"
-                                                    class="dropdown-item">Snapshot</a>
+                                                    class="dropdown-item">Analysis</a>
                                             </li>
                                         </ul>
                                     </div>

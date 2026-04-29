@@ -31,13 +31,13 @@
                         </svg><span>AI Builder</span>
                     </a>
                 </li> --}}
-                <li class="d-flex align-items-center gap-2 navbar-vertical-divider my-2">
+                {{-- <li class="d-flex align-items-center gap-2 navbar-vertical-divider my-2">
                     <span class="fs-8 fw-medium">Dashboard</span>
                     <span class="w-100">
                         <hr class="my-0" />
                     </span>
-                </li>
-                <li>
+                </li> --}}
+                {{-- <li>
                     <a href="#dasboardSubmenu1" class="collapseBtn"data-bs-toggle="collapse">
                         <svg width="15" height="15" viewBox="0 0 88 88" fill="none"
                             xmlns="http://www.w3.org/2000/svg">
@@ -51,30 +51,13 @@
                                 d="M68.7501 0.000350563C63.6954 -0.0113684 58.9102 2.27765 55.746 6.21915C52.578 10.1645 51.3788 15.3325 52.4843 20.2622L44.4024 23.1489C42.2891 20.5005 38.4336 20.0591 35.7774 22.1606L16.4884 9.76257C17.2149 6.77037 15.6759 3.68837 12.8478 2.47347C10.0197 1.25467 6.72665 2.25863 5.05475 4.84067C3.38285 7.42657 3.81645 10.8407 6.08595 12.9227C8.35545 15.0047 11.793 15.1454 14.2266 13.2586L33.5156 25.6566H33.5116C33.1015 27.391 33.4531 29.2191 34.4804 30.6761C35.5038 32.137 37.1015 33.0863 38.871 33.2933C40.6405 33.4964 42.414 32.9378 43.746 31.7503C45.0741 30.5628 45.8358 28.8675 45.8319 27.0823L45.828 27.0628L53.8905 24.1839H53.8944C56.16 28.6839 60.3475 31.9144 65.2774 32.9691C70.2032 34.0199 75.3434 32.7777 79.2504 29.5941L83.8676 34.7269C84.6371 35.5823 85.9535 35.6527 86.809 34.8831C87.2231 34.512 87.4692 33.9964 87.4965 33.4456C87.5277 32.8909 87.3363 32.3518 86.9652 31.9417L82.1293 26.5628C84.5981 23.2425 85.7426 19.1253 85.3363 15.0078C84.934 10.8906 83.0082 7.07423 79.9418 4.30083C76.8754 1.52353 72.8864 -0.00744944 68.7501 0.000350563ZM68.7501 29.1684C64.2267 29.1644 60.0586 26.7153 57.852 22.77L62.8911 20.9692C65.02 23.8364 68.9146 24.7309 72.0787 23.0825C75.2428 21.4341 76.7428 17.7309 75.6139 14.3442C74.4889 10.9614 71.067 8.89495 67.5475 9.47305C64.0241 10.0473 61.4459 13.0981 61.4577 16.6684C61.4577 16.7973 61.4889 16.9184 61.4967 17.0473L56.4537 18.8481C55.5397 13.6723 57.9576 8.48106 62.5084 5.85606C67.0592 3.22716 72.7664 3.72716 76.7894 7.10216C80.8128 10.4811 82.2933 16.0124 80.4964 20.9502C78.6956 25.8877 74.0039 29.1684 68.7501 29.1684Z" />
                         </svg><span>Dashboard</span>
                     </a>
-                    {{-- <ul id="dasboardSubmenu1" class="accordion-collapse collapse ">
-                        <li class="{{ request()->routeIs('dashboard.campaign') ? 'current' : '' }}">
-                            <a href="{{ route('dashboard.campaign') }}"><span>Campaign</span></a>
-                        </li>
-                        <li class="{{ request()->routeIs('dashboard.snapshot') ? 'current' : '' }}">
-                            <a href="{{ route('dashboard.snapshot') }}"><span>Snapshot</span></a>
-                        </li>
-                        <li class="{{ request()->routeIs('dashboard.sentiment-analysis') ? 'current' : '' }}">
-                            <a href="{{ route('dashboard.sentiment-analysis') }}"><span>Sentiment Analysis</span></a>
-                        </li>
-                        <li class="{{ request()->routeIs('dashboard.trend-analysis') ? 'current' : '' }}">
-                            <a href="{{ route('dashboard.trend-analysis') }}"><span>Trend Analysis</span></a>
-                        </li>
-                        <li class="{{ request()->routeIs('dashboard.customer-vocs') ? 'current' : '' }}">
-                            <a href="{{ route('dashboard.customer-vocs') }}"><span>Customer Vocs</span></a>
-                        </li>
-                    </ul> --}}
                     <ul id="dasboardSubmenu1" class="accordion-collapse collapse ">
                         <li class="">
                             <a href="#"><span>Dashbaord pages</span></a>
                         </li>
 
                     </ul>
-                </li>
+                </li> --}}
 
                 {{-- NEW UPDATE START --}}
                 <li>
@@ -93,7 +76,6 @@
                         </svg><span>Campaign +</span>
                     </a>
                 </li>
-
                     @if ($campaignId != null)
                         @php
                             $CampaignMenuActive = request()->routeIs(
@@ -139,9 +121,10 @@
                                 <a href="{{ route('dashboard.customer-vocs', ['id' => base64_encode($campaignId)]) }}"><span>Customer
                                         Vocs</span></a>
                             </li>
-                            <li class="">
-                                <a href="#"><span>Extra Page</span></a>
-                            </li>
+                             <li>
+                            <a class="{{ request()->routeIs('story.loyalty') ? 'active' : '' }}"
+                                href="{{ route('story.loyalty') }}"><span>Customer Loyalty</span></a>
+                        </li>
                         </ul>
                     </li>
                     @endif
@@ -345,7 +328,7 @@
                         'story.quadrant',
                     );
                 @endphp
-                <li> <a href="#narrativesSubmenu" class="collapseBtn"data-bs-toggle="collapse"
+                <!-- <li> <a href="#narrativesSubmenu" class="collapseBtn"data-bs-toggle="collapse"
                         aria-expanded="{{ $narrativesActive ? 'true' : 'false' }}"><svg
                             xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 20 20"
                             fill="none">
@@ -378,7 +361,7 @@
                                 href="{{ route('story.quadrant') }}"><span>Quadrant Analysis</span></a>
                         </li>
                     </ul>
-                </li>
+                </li> -->
                 <li>
                     <a class="{{ request()->routeIs('ai.index') ? 'active' : '' }}"
                         href="{{ route('ai.index') }}"><svg xmlns="http://www.w3.org/2000/svg" width="15"

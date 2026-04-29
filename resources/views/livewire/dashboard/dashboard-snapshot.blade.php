@@ -68,40 +68,51 @@
         </div>
 
         <div class="cardBox mb-3">
-            <div class=" mb-3">
+            <div class="mb-3">
                 <h6 class="fs-6 mb-0 fw-semibold text-capitalize">Channel Performance</h6>
                 <small class="text-muted">Breakdown of sentiment by communication channel.</small>
             </div>
 
             <div class="cp-mini-wrapper">
-                <div class="cp-mini-card">
-                    <div class="cardIcon icon-purple mx-auto">
-                        <i class="bi bi-globe cp-mini-icon "></i>
-                    </div>
-                    <div class="cp-mini-title">Website</div>
-                    <div class="cp-mini-value">74</div>
-                    <div class="cp-mini-growth cp-green">+2.4%</div>
-                </div>
+                @foreach ($channelPerformance as $channel)
+                    <div class="cp-mini-card">
 
-                <div class="cp-mini-card">
-                    <div class="cardIcon icon-orange mx-auto">
-                        <i class="bi bi-envelope cp-mini-icon"></i>
-                    </div>
-                    <div class="cp-mini-title">SMS</div>
-                    <div class="cp-mini-value">68</div>
-                    <div class="cp-mini-growth cp-red">-1.1%</div>
-                </div>
+                        {{-- ICON + COLOR --}}
+                        <div
+                            class="cardIcon
+                    @if ($channel['channel'] == 'Marketplace') icon-purple
+                    @elseif($channel['channel'] == 'Website') icon-orange
+                    @else icon-green @endif mx-auto">
 
-                <div class="cp-mini-card">
-                    <div class="cardIcon icon-green mx-auto">
-                        <i class="bi bi-phone cp-mini-icon"></i>
+                            <i
+                                class="bi
+                        @if ($channel['channel'] == 'Marketplace') bi-shop
+                        @elseif($channel['channel'] == 'Website') bi-globe
+                        @else bi-building @endif cp-mini-icon">
+                            </i>
+                        </div>
+
+                        {{-- TITLE --}}
+                        <div class="cp-mini-title">
+                            {{ $channel['channel'] }}
+                        </div>
+
+                        {{-- NPS VALUE --}}
+                        <div class="cp-mini-value">
+                            {{ $channel['nps'] }}
+                        </div>
+
+                        {{-- GROWTH --}}
+                        <div
+                            class="cp-mini-growth
+                    {{ $channel['growth'] >= 0 ? 'cp-green' : 'cp-red' }}">
+
+                            {{ $channel['growth'] >= 0 ? '+' : '' }}{{ $channel['growth'] }}%
+                        </div>
+
                     </div>
-                    <div class="cp-mini-title">Mobile App</div>
-                    <div class="cp-mini-value">82</div>
-                    <div class="cp-mini-growth cp-green">+5.2%</div>
-                </div>
+                @endforeach
             </div>
-
         </div>
 
         <div class="cardBox mb-3">
@@ -226,10 +237,10 @@
                     <h5 class="fs-6 fw-semibold text-capitalize mb-0">Trend</h5>
                     <small class="text-muted">Comparative analysis over 30 days</small>
                 </div>
-                <div class="tp-toggle">
+                {{-- <div class="tp-toggle">
                     <button class="active">NPS Trend</button>
                     <button>CSAT Trend</button>
-                </div>
+                </div> --}}
             </div>
 
             <div class="mt-3" wire:ignore>
@@ -250,12 +261,13 @@
         title: {
             text: null
         },
+
         credits: {
             enabled: false
         },
 
         xAxis: {
-            categories: ['Oct 01', 'Oct 05', 'Oct 10', 'Oct 15', 'Oct 20', 'Oct 25', 'Oct 30'],
+            categories: ['Apr 01', 'Apr 05', 'Apr 10', 'Apr 15', 'Apr 20', 'Apr 25', 'Apr 29'],
             tickmarkPlacement: 'on',
             lineColor: '#eee'
         },
@@ -264,12 +276,14 @@
             title: {
                 text: null
             },
+            min: 0,
+            max: 100,
             gridLineColor: '#f1f1f1'
         },
 
         tooltip: {
             shared: true,
-            valueSuffix: '%'
+            valueSuffix: ''
         },
 
         legend: {
@@ -279,7 +293,7 @@
 
         plotOptions: {
             area: {
-                fillOpacity: 0.1,
+                fillOpacity: 0.08,
                 marker: {
                     radius: 3
                 }
@@ -288,12 +302,12 @@
 
         series: [{
                 name: 'NPS Score',
-                data: [65, 67, 63, 71, 73, 75, 74],
+                data: [26, 29, 27, 32, 35, 38, 40], // ends at global NPS = 40
                 color: '#4c6ef5'
             },
             {
                 name: 'CSAT %',
-                data: [82, 83, 85, 86, 84, 88, 87],
+                data: [62, 65, 67, 69, 72, 75, 74], // realistic CSAT range
                 color: '#f06595'
             }
         ]

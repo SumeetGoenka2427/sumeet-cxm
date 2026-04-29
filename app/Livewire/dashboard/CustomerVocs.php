@@ -13,6 +13,8 @@ class CustomerVocs extends Component
     public $selectedCategory = null;
     public $selectedSubCategory = null;
     public $campaignId = null;
+    public $showModal = false;
+
 
     public function mount($campaignId = null)
     {
@@ -45,9 +47,17 @@ class CustomerVocs extends Component
         )->where('status', 1)->groupBy('category', 'sub_category')->orderBy('category')->get()->groupBy('category');
     }
 
-    public function filterBy($category, $subCategory)
+    public function filterBy($category)
     {
         $this->selectedCategory = $category;
-        $this->selectedSubCategory = $subCategory;
+        // $this->selectedSubCategory = $subCategory;
+    }
+
+    public function openModal() {
+        $this->showModal = true;
+    }
+
+    public function closeModal() {
+        $this->showModal = false;
     }
 }
