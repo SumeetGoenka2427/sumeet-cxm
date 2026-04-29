@@ -155,8 +155,7 @@
                                 <div class="d-flex align-items-center justify-content-between gap-2">
                                     <div class="theme-impact-label">Sentiment Score</div>
 
-                                    <div
-                                        class="theme-percent
+                                    <div class="theme-percent
                             {{ $item['score'] >= 0 ? 'text-green' : 'text-danger' }}">
 
                                         {{ $item['score'] >= 0 ? '+' : '' }}{{ $item['score'] }}
