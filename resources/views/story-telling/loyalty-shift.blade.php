@@ -2,7 +2,7 @@
 @section('content')
     <link href="{{ asset('dashboard-css/story/loyalty-style.css') }}" rel="stylesheet">
     <div class="container">
-        @livewire('survey.survey-sidebar')
+        @livewire('survey.survey-sidebar', ['campaignId' => $campaignId])
         <div class="dashboardMain mainSection">
             @include('layouts.survey-nav-header')
             <div class="cardBox topCustomerSec mb-3">

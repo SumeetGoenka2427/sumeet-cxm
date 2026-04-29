@@ -11,7 +11,7 @@ use Livewire\WithPagination;
 class Ticket extends Component
 {
     public $activeTab = 'autoTabs';
-
+    public $campaignId = null;
     public $priority = '';
     public $status = '';
     public $category = '';

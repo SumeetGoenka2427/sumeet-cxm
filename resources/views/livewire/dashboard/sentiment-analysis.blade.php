@@ -75,7 +75,7 @@
         </div>
 
         <div class="cardBox mb-3">
-            <div class="row">
+            <div class="row" wire:ignore>
                 {{-- <div class="col-md-4">
                     <h4 class="fs-7">Sentiments by Journey</h4>
                     <div id="touchpointChart"></div>
@@ -102,9 +102,17 @@
 
                 <div class="d-flex gap-2 align-items-center mb-3">
                     <div class="tp-toggle">
+<<<<<<< HEAD
                          <button class="{{ $selectedSentiment == 'Positive' ? 'active' : '' }}" wire:click="setSentiment('Positive')"> Positive </button>
+=======
+                         <button
+        class="{{ $selectedSentiment == 'Positive' ? 'active' : '' }}"
+        wire:click="setSentiment('Positive')">
+        Positive
+    </button>
+>>>>>>> bc4b04b828063d52927d38ac52c4a51fe38e6ef2
 
-    <button 
+    <button
         class="{{ $selectedSentiment == 'Negative' ? 'active' : '' }}"
         wire:click="setSentiment('Negative')">
         Negative

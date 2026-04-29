@@ -61,33 +61,36 @@
 
                 {{-- NEW UPDATE START --}}
                 @if ($campaignId == null)
-                <li>
-                    <a href="{{ route('dashboard.campaign') }}"
-                        class="{{ Route::is('dashboard-campaign') ? 'active' : '' }}">
-                        <svg width="15" height="15" viewBox="0 0 88 88" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path
-                                d="M31.25 43.75H47.918C49.0703 43.75 50 44.9023 50 45.832V85.414C50 86.5663 49.0664 87.496 47.918 87.496H31.25C30.0977 87.496 29.168 86.3437 29.168 85.414V45.832C29.168 44.6797 30.1016 43.75 31.25 43.75Z" />
-                            <path
-                                d="M2.082 27.082H18.75C19.9023 27.082 20.832 28.2343 20.832 29.164V85.414C20.832 86.5663 19.8984 87.496 18.75 87.496H2.082C0.9297 87.496 0 86.3437 0 85.414V29.164C0 28.0117 0.93359 27.082 2.082 27.082Z" />
-                            <path
-                                d="M60.4179 37.5H77.0859C78.2382 37.5 79.1679 38.6523 79.1679 39.582V85.414C79.1679 86.5663 78.2343 87.496 77.0859 87.496H60.4179C59.2656 87.496 58.3359 86.3437 58.3359 85.414V39.582C58.3359 38.4297 59.2695 37.5 60.4179 37.5Z" />
-                            <path
-                                d="M68.7501 0.000350563C63.6954 -0.0113684 58.9102 2.27765 55.746 6.21915C52.578 10.1645 51.3788 15.3325 52.4843 20.2622L44.4024 23.1489C42.2891 20.5005 38.4336 20.0591 35.7774 22.1606L16.4884 9.76257C17.2149 6.77037 15.6759 3.68837 12.8478 2.47347C10.0197 1.25467 6.72665 2.25863 5.05475 4.84067C3.38285 7.42657 3.81645 10.8407 6.08595 12.9227C8.35545 15.0047 11.793 15.1454 14.2266 13.2586L33.5156 25.6566H33.5116C33.1015 27.391 33.4531 29.2191 34.4804 30.6761C35.5038 32.137 37.1015 33.0863 38.871 33.2933C40.6405 33.4964 42.414 32.9378 43.746 31.7503C45.0741 30.5628 45.8358 28.8675 45.8319 27.0823L45.828 27.0628L53.8905 24.1839H53.8944C56.16 28.6839 60.3475 31.9144 65.2774 32.9691C70.2032 34.0199 75.3434 32.7777 79.2504 29.5941L83.8676 34.7269C84.6371 35.5823 85.9535 35.6527 86.809 34.8831C87.2231 34.512 87.4692 33.9964 87.4965 33.4456C87.5277 32.8909 87.3363 32.3518 86.9652 31.9417L82.1293 26.5628C84.5981 23.2425 85.7426 19.1253 85.3363 15.0078C84.934 10.8906 83.0082 7.07423 79.9418 4.30083C76.8754 1.52353 72.8864 -0.00744944 68.7501 0.000350563ZM68.7501 29.1684C64.2267 29.1644 60.0586 26.7153 57.852 22.77L62.8911 20.9692C65.02 23.8364 68.9146 24.7309 72.0787 23.0825C75.2428 21.4341 76.7428 17.7309 75.6139 14.3442C74.4889 10.9614 71.067 8.89495 67.5475 9.47305C64.0241 10.0473 61.4459 13.0981 61.4577 16.6684C61.4577 16.7973 61.4889 16.9184 61.4967 17.0473L56.4537 18.8481C55.5397 13.6723 57.9576 8.48106 62.5084 5.85606C67.0592 3.22716 72.7664 3.72716 76.7894 7.10216C80.8128 10.4811 82.2933 16.0124 80.4964 20.9502C78.6956 25.8877 74.0039 29.1684 68.7501 29.1684Z" />
-                        </svg><span>Home</span>
-                    </a>
-                </li>
+                    <li>
+                        <a href="{{ route('dashboard.campaign') }}"
+                            class="{{ Route::is('dashboard-campaign') ? 'active' : '' }}">
+                            <svg width="15" height="15" viewBox="0 0 88 88" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M31.25 43.75H47.918C49.0703 43.75 50 44.9023 50 45.832V85.414C50 86.5663 49.0664 87.496 47.918 87.496H31.25C30.0977 87.496 29.168 86.3437 29.168 85.414V45.832C29.168 44.6797 30.1016 43.75 31.25 43.75Z" />
+                                <path
+                                    d="M2.082 27.082H18.75C19.9023 27.082 20.832 28.2343 20.832 29.164V85.414C20.832 86.5663 19.8984 87.496 18.75 87.496H2.082C0.9297 87.496 0 86.3437 0 85.414V29.164C0 28.0117 0.93359 27.082 2.082 27.082Z" />
+                                <path
+                                    d="M60.4179 37.5H77.0859C78.2382 37.5 79.1679 38.6523 79.1679 39.582V85.414C79.1679 86.5663 78.2343 87.496 77.0859 87.496H60.4179C59.2656 87.496 58.3359 86.3437 58.3359 85.414V39.582C58.3359 38.4297 59.2695 37.5 60.4179 37.5Z" />
+                                <path
+                                    d="M68.7501 0.000350563C63.6954 -0.0113684 58.9102 2.27765 55.746 6.21915C52.578 10.1645 51.3788 15.3325 52.4843 20.2622L44.4024 23.1489C42.2891 20.5005 38.4336 20.0591 35.7774 22.1606L16.4884 9.76257C17.2149 6.77037 15.6759 3.68837 12.8478 2.47347C10.0197 1.25467 6.72665 2.25863 5.05475 4.84067C3.38285 7.42657 3.81645 10.8407 6.08595 12.9227C8.35545 15.0047 11.793 15.1454 14.2266 13.2586L33.5156 25.6566H33.5116C33.1015 27.391 33.4531 29.2191 34.4804 30.6761C35.5038 32.137 37.1015 33.0863 38.871 33.2933C40.6405 33.4964 42.414 32.9378 43.746 31.7503C45.0741 30.5628 45.8358 28.8675 45.8319 27.0823L45.828 27.0628L53.8905 24.1839H53.8944C56.16 28.6839 60.3475 31.9144 65.2774 32.9691C70.2032 34.0199 75.3434 32.7777 79.2504 29.5941L83.8676 34.7269C84.6371 35.5823 85.9535 35.6527 86.809 34.8831C87.2231 34.512 87.4692 33.9964 87.4965 33.4456C87.5277 32.8909 87.3363 32.3518 86.9652 31.9417L82.1293 26.5628C84.5981 23.2425 85.7426 19.1253 85.3363 15.0078C84.934 10.8906 83.0082 7.07423 79.9418 4.30083C76.8754 1.52353 72.8864 -0.00744944 68.7501 0.000350563ZM68.7501 29.1684C64.2267 29.1644 60.0586 26.7153 57.852 22.77L62.8911 20.9692C65.02 23.8364 68.9146 24.7309 72.0787 23.0825C75.2428 21.4341 76.7428 17.7309 75.6139 14.3442C74.4889 10.9614 71.067 8.89495 67.5475 9.47305C64.0241 10.0473 61.4459 13.0981 61.4577 16.6684C61.4577 16.7973 61.4889 16.9184 61.4967 17.0473L56.4537 18.8481C55.5397 13.6723 57.9576 8.48106 62.5084 5.85606C67.0592 3.22716 72.7664 3.72716 76.7894 7.10216C80.8128 10.4811 82.2933 16.0124 80.4964 20.9502C78.6956 25.8877 74.0039 29.1684 68.7501 29.1684Z" />
+                            </svg><span>Home</span>
+                        </a>
+                    </li>
                 @endif
-                    @if ($campaignId != null)
-                        @php
-                            $CampaignMenuActive = request()->routeIs(
-                                'dashboard.sentiment-analysis',
-                                'dashboard.trend-analysis',
-                                'dashboard.customer-vocs',
-                                'dashboard.snapshot',
-                            );
-                        @endphp
-  <li>
+
+                @if ($campaignId != null)
+                    @php
+                        $CampaignMenuActive = request()->routeIs(
+                            'dashboard.sentiment-analysis',
+                            'dashboard.trend-analysis',
+                            'dashboard.customer-vocs',
+                            'dashboard.snapshot',
+                            'story.loyalty',
+                            'ticket-index',
+                        );
+                    @endphp
+                    <li>
                         <a href="#CampaignMenu" class="collapseBtn" data-bs-toggle="collapse"
                             aria-expanded="{{ $CampaignMenuActive ? 'true' : 'false' }}">
                             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
@@ -112,38 +115,44 @@
                         <ul id="CampaignMenu"
                             class="accordion-collapse collapse {{ $CampaignMenuActive ? 'show' : '' }}">
                             <li>
-                    <a href="{{ route('dashboard.campaign') }}"
-                        class="{{ Route::is('dashboard-campaign') ? 'active' : '' }}">
-                        <span>Campaign</span>
-                    </a>
-                </li>
-                <li class="{{ request()->routeIs('dashboard.snapshot') ? 'current' : '' }}">
-                                <a href="{{ route('dashboard.snapshot', ['id' => base64_encode($campaignId)]) }}"><span>Snapshot</span></a>
+                                <a href="{{ route('dashboard.campaign') }}"
+                                    class="{{ Route::is('dashboard-campaign') ? 'active' : '' }}">
+                                    <span>Campaign</span>
+                                </a>
+                            </li>
+                            <li class="{{ request()->routeIs('dashboard.snapshot') ? 'current' : '' }}">
+                                <a
+                                    href="{{ route('dashboard.snapshot', ['id' => base64_encode($campaignId)]) }}"><span>Snapshot</span></a>
                             </li>
                             <li class="{{ request()->routeIs('dashboard.sentiment-analysis') ? 'current' : '' }}">
-                                <a href="{{ route('dashboard.sentiment-analysis', ['id' => base64_encode($campaignId)]) }}"><span>Sentiment
+                                <a
+                                    href="{{ route('dashboard.sentiment-analysis', ['id' => base64_encode($campaignId)]) }}"><span>Sentiment
                                         Analysis</span></a>
                             </li>
                             <li class="{{ request()->routeIs('dashboard.trend-analysis') ? 'current' : '' }}">
-                                <a href="{{ route('dashboard.trend-analysis', ['id' => base64_encode($campaignId)]) }}"><span>Trend
+                                <a
+                                    href="{{ route('dashboard.trend-analysis', ['id' => base64_encode($campaignId)]) }}"><span>Trend
                                         Analysis</span></a>
                             </li>
                             <li class="{{ request()->routeIs('dashboard.customer-vocs') ? 'current' : '' }}">
-                                <a href="{{ route('dashboard.customer-vocs', ['id' => base64_encode($campaignId)]) }}"><span>VOC Deep Dive</span></a>
+                                <a href="{{ route('dashboard.customer-vocs', ['id' => base64_encode($campaignId)]) }}"><span>VOC
+                                        Deep Dive</span></a>
                             </li>
                             <li>
-                            <a class="{{ request()->routeIs('ticket-index') ? 'active' : '' }}"
-                                href="{{ route('ticket-index') }}"><span>Track Action</span>
-                            </a>
-                        </li>
-                             <li>
-                            <a class="{{ request()->routeIs('story.loyalty') ? 'active' : '' }}"
-                                href="{{ route('story.loyalty') }}"><span>Customer Loyalty</span></a>
-                        </li>
-                        
+                                <a class="{{ request()->routeIs('ticket-index') ? 'active' : '' }}"
+                                    href="{{ route('ticket-index', ['id' => base64_encode($campaignId)]) }}"><span>Track
+                                        Action</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="{{ request()->routeIs('story.loyalty') ? 'active' : '' }}"
+                                    href="{{ route('story.loyalty', ['id' => base64_encode($campaignId)]) }}"><span>Customer
+                                        Loyalty</span></a>
+                            </li>
+
                         </ul>
                     </li>
-                    @endif
+                @endif
                 {{-- NEW UPDATE END  --}}
 
 
@@ -224,7 +233,7 @@
                     </ul>
                 </li> --}}
 
-                
+
                 <li>
                     <a class="{{ request()->routeIs('ai-analysis') ? 'active' : '' }}"
                         href="{{ route('ai-analysis') }}">
@@ -235,7 +244,7 @@
                         </svg><span>Voc AI Analysis</span>
                     </a>
                 </li>
-                 <!-- <li> 
+                <!-- <li>
                     <a class="{{ request()->routeIs('cx-dashboard') ? 'active' : '' }}"
                         href="{{ route('cx-dashboard') }}">
                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 19 19"
@@ -244,7 +253,7 @@
                                 d="M10.1714 0.27815L18.7198 8.82824C19.3182 9.42675 18.8946 10.4499 18.0483 10.4499H17.0985V16.15C17.0985 16.9058 16.7983 17.6308 16.2639 18.1652C15.7295 18.6997 15.0047 19 14.249 19H13.2992V12.3499C13.2992 11.623 13.0215 10.9235 12.5229 10.3946C12.0243 9.86565 11.3425 9.5473 10.6169 9.50465L10.4497 9.4999H8.55008C7.79435 9.4999 7.06957 9.80017 6.53519 10.3347C6.00081 10.8691 5.7006 11.5941 5.7006 12.3499V19H4.75078C3.99505 19 3.27028 18.6997 2.7359 18.1652C2.20152 17.6308 1.90131 16.9058 1.90131 16.15V10.4499H0.951484C0.106141 10.4499 -0.318431 9.42675 0.279959 8.82824L8.82837 0.27815C9.00649 0.100051 9.24804 0 9.4999 0C9.75176 0 9.99331 0.100051 10.1714 0.27815ZM10.4497 11.3999C10.7016 11.3999 10.9432 11.5 11.1214 11.6782C11.2995 11.8563 11.3995 12.098 11.3995 12.3499V19H7.60025V12.3499C7.60028 12.1172 7.68569 11.8927 7.84029 11.7188C7.99488 11.5449 8.2079 11.4338 8.43895 11.4066L8.55008 11.3999H10.4497Z" />
                         </svg><span>CX Dashboard</span>
                     </a>
-                </li> 
+                </li>
                 <li>
                     <a class="{{ request()->routeIs('demo.dashboard') ? 'active' : '' }}"
                         href="{{ route('demo.dashboard') }}">
@@ -265,7 +274,7 @@
                         'wordTree',
                     );
                 @endphp
-<!-- 
+                <!--
                 <li>
                     <a href="#dasboardSubmenu" class="collapseBtn"data-bs-toggle="collapse"
                         aria-expanded="{{ $analysisActive ? 'true' : 'false' }}">
