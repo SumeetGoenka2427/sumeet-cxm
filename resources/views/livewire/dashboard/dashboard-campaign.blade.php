@@ -110,9 +110,9 @@
                             <tr>
                                 <td>
                                     <div class="text-black">{{ $camp->campaign_name }}</div>
-                                    <div class="small-text">
+                                    <!-- <div class="small-text">
                                         Last run: {{ \Carbon\Carbon::parse($camp->created_at)->format('Y-m-d') }}
-                                    </div>
+                                    </div> -->
                                 </td>
 
                                 <td>
