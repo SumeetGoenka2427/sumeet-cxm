@@ -18,7 +18,7 @@
 
         <div class="row px-lg-1">
             <div class="col-lg-4 mb-3 px-lg-2">
-                <div class="cardBox">
+                <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-purple">
                             <i class="bi bi-bar-chart"></i>
@@ -41,7 +41,7 @@
             </div>
 
             <div class="col-lg-4 mb-3 px-lg-2">
-                <div class="cardBox">
+                <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-green">
                             <i class="bi bi-pie-chart"></i>
@@ -53,7 +53,7 @@
                 </div>
             </div>
             <div class="col-lg-4 mb-3 px-lg-2">
-                <div class="cardBox">
+                <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-orange">
                             <i class="bi bi-bar-chart-line"></i>
