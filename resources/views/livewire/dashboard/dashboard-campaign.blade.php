@@ -129,7 +129,7 @@
                                         <ul class="dropdown-menu">
                                             <li>
                                                 <a href="{{ route('dashboard.snapshot', ['id' => base64_encode($camp->id)]) }}"
-                                                    class="dropdown-item">Snapshot</a>
+                                                    class="dropdown-item">Analysis</a>
                                             </li>
                                         </ul>
                                     </div>
