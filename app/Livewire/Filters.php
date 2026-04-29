@@ -17,7 +17,7 @@ class Filters extends Component
     protected $listeners = ['filtersApplied' => 'handleFilters'];
     public function mount($campaignId)
     {
-        $this->start_date = Carbon::now()->startOfMonth()->format('Y-m-d');
+        $this->start_date = Carbon::now()->startOfMonth()->format('Y-02-d');
         $this->end_date   = Carbon::now()->format('Y-m-d');
         $this->campaignId = $campaignId;
         $surveyData = DB::table('campaign_survey')->where('campaign_id', $campaignId)->where('is_filter', 1)->first();
