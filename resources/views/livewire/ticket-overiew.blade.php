@@ -24,7 +24,7 @@
 
                         <div class="d-flex align-items-center justify-content-between mb-3">
                             <h5 class="fs-6 mb-0">Ticket Overview</h5>
-                            <a href="{{ route('ticket-index') }}" class="btn btn-secondary py-2">
+                            <a href="{{ route('ticket-index', ['id' => 'MQ==']) }}" class="btn btn-secondary py-2">
                                 <i class="fas fa-arrow-left"></i> Back
                             </a>
                         </div>

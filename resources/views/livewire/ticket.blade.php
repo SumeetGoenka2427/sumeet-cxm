@@ -172,7 +172,7 @@
                                                 <div class="d-flex align-items-center border-0 gap-2">
                                                     {{-- <img class="agent-avatar rounded-circle"
                                             src="{{ asset('dashboard-img/10.jpg') }}" alt=""> --}}
-                                                    {{ !empty($names) ? implode(', ', $names) : 'Unassigned' }}</div>
+                                                    {{ !empty($names) ? implode(', ', $names) : 'System' }}</div>
                                             </td>
                                         @else
                                             <td>
@@ -334,7 +334,7 @@
                                                 <div class="d-flex align-items-center border-0 gap-2">
                                                     {{-- <img class="agent-avatar rounded-circle"
                                             src="{{ asset('dashboard-img/10.jpg') }}" alt=""> --}}
-                                                    {{ !empty($names) ? implode(', ', $names) : 'Unassigned' }}</div>
+                                                    {{ !empty($names) ? implode(', ', $names) : 'Jack' }}</div>
                                             </td>
                                         @else
                                             <td>
