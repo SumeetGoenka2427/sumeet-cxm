@@ -63,7 +63,8 @@
                         <span class="green-badge">+4.2%</span>
                     </div>
                     <p class="mb-0">Action Planning</p>
-                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalActionPlanning }}%</b>
+                    <!-- <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalActionPlanning }}%</b> -->
+                    <b class="border-end-0  fs-5 text-black fw-bold">{{ 34 }}%</b>
                 </div>
             </div>
         </div>
