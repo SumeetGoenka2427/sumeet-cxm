@@ -113,7 +113,6 @@
                                 @forelse ($vocDataAuto as $index => $voc)
                                     @php
                                         $status = $voc->status;
-
                                         $label = config("constants.ticket_status.$status");
                                         $badge = config("constants.ticket_badges.$status");
 
