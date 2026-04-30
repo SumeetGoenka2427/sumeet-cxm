@@ -182,7 +182,6 @@ class StartSurvey extends Component
             $this->infoFields = false;
             $this->showQuestions = true; // info fields done, show questions
         }
-
         // Multilingual check (only for translation)
         if ($this->survey->is_multilingual == 1) {
             $hasTranslations = SurveyQuestionsLanguage::where('survey_id', $this->survey_id)->exists();
