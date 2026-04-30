@@ -62,7 +62,7 @@
                                 color: {{ $theme['body_text_color'] ?? '#000000' }};
                                 background: url('{{ !empty($theme['bg_image'] ?? null) ? Storage::url($theme['bg_image']) : '' }}');
                                 background-size:cover;
-                                background-position:center center;
+                                background-position:center bottom;
                                 background-repeat:no-repeat;
                             ">
                         @if (!$showQuestions)
