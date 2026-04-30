@@ -223,18 +223,21 @@
                                         style="background-color: {{ $survey->surveyBehaviour->footer_color ?? '#457d58' }}">
                                         <li><a href="{{ $survey->surveyBehaviour->instagram ?? null }}" target="_blank"
                                                 rel="noreferrer noopener">
-                                                <img src="https://static.wixstatic.com/media/instagram-icon.png"
-                                                    width="30" alt="Instagram">
+                                                <!-- <img src="https://static.wixstatic.com/media/instagram-icon.png"
+                                                    width="30" alt="Instagram"> -->
+                                                    <i class="fab fa-instagram" style="font-size: 30px; color: #E1306C;"></i>
                                             </a></li>
                                         <li><a href="{{ $survey->surveyBehaviour->facebook ?? null }}" target="_blank"
                                                 rel="noreferrer noopener">
-                                                <img src="https://static.wixstatic.com/media/facebook-icon.png"
-                                                    width="30" alt="Facebook">
+                                                <!-- <img src="https://static.wixstatic.com/media/facebook-icon.png"
+                                                    width="30" alt="Facebook"> -->
+                                                    <i class="fab fa-facebook" style="font-size: 30px; color: #4267B2;"></i>
                                             </a></li>
                                         <li><a href="{{ $survey->surveyBehaviour->linkedin ?? null }}"
                                                 target="_blank" rel="noreferrer noopener">
-                                                <img src="https://static.wixstatic.com/media/linkedin-icon.png"
-                                                    width="30" alt="LinkedIn">
+                                                <!-- <img src="https://static.wixstatic.com/media/linkedin-icon.png"
+                                                    width="30" alt="LinkedIn"> -->
+                                                    <i class="fab fa-linkedin" style="font-size: 30px; color: #0077B5;"></i>
                                             </a>
                                         </li>
                                     </ul>
