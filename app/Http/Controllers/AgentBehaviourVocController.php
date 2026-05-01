@@ -244,43 +244,43 @@ class AgentBehaviourVocController extends Controller
             );
         }
     }
-    public function assginTickets()
-    {
-        DB::beginTransaction();
+    // public function assginTickets()
+    // {
+    //     DB::beginTransaction();
 
-        try {
+    //     try {
 
-            $vocs = VocAlert::where('status', 0)->where('sentiment', 'Negative')->get();
-            $categoryMap = MasterCategory::pluck('id', 'name')->toArray();
+    //         $vocs = VocAlert::where('status', 0)->where('sentiment', 'Negative')->get();
+    //         $categoryMap = MasterCategory::pluck('id', 'name')->toArray();
 
-            foreach ($vocs as $voc) {
+    //         foreach ($vocs as $voc) {
 
-                $categoryId = $categoryMap[$voc->category] ?? null;
-                if (!$categoryId) continue;
-                $rule = ActionPlanningRule::whereRaw("FIND_IN_SET(?, category_id)", [$categoryId])->where('survey_id', $voc->survey_id)
-                    ->where('status', 1)
-                    ->first();
+    //             $categoryId = $categoryMap[$voc->category] ?? null;
+    //             if (!$categoryId) continue;
+    //             $rule = ActionPlanningRule::whereRaw("FIND_IN_SET(?, category_id)", [$categoryId])->where('survey_id', $voc->survey_id)
+    //                 ->where('status', 1)
+    //                 ->first();
 
-                if (!$rule) continue;
+    //             if (!$rule) continue;
 
-                // ✅ Step 3: Process rule
-                $this->processVocWithRule($voc, $rule);
-            }
+    //             // ✅ Step 3: Process rule
+    //             $this->processVocWithRule($voc, $rule);
+    //         }
 
-            DB::commit();
-        } catch (\Exception $e) {
+    //         DB::commit();
+    //     } catch (\Exception $e) {
 
-            DB::rollBack();
+    //         DB::rollBack();
 
-            Log::error('Assign Tickets Failed', [
-                'error' => $e->getMessage(),
-                'line'  => $e->getLine(),
-                'file'  => $e->getFile()
-            ]);
+    //         Log::error('Assign Tickets Failed', [
+    //             'error' => $e->getMessage(),
+    //             'line'  => $e->getLine(),
+    //             'file'  => $e->getFile()
+    //         ]);
 
-            throw $e;
-        }
-    }
+    //         throw $e;
+    //     }
+    // }
     private function processVocWithRule($voc, $rule)
     {
         $config = $rule->config;
