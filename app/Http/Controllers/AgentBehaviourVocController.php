@@ -128,14 +128,15 @@ class AgentBehaviourVocController extends Controller
                 $npsQuestion = $npsQuestions->where('type', 'nps')->first();
                 $textQuestion = $npsQuestions->where('type', 'text')->first();
                 if ($npsQuestion && $textQuestion) {
+
                     $responses = $this->getSurveyResponses($survey, $npsQuestion->slug, $textQuestion->slug);
                     Log::info('Responses fetched', [
                         'survey_id' => $survey->id,
                         'response_count' => count($responses)
                     ]);
-                    $this->generateVocFromResponses($responses, $survey);
-                }
 
+                    $tmp = $this->generateVocFromResponses($responses, $survey);
+                }
 
                 Log::info('VOC Generated', [
                     'survey_id' => $survey->id,
@@ -161,11 +162,7 @@ class AgentBehaviourVocController extends Controller
             ]);
         }
     }
-    // private function getActionPlanningRules()
-    // {
-    //     return ActionPlanningRule::where('status', 1)
-    //         ->get();
-    // }
+
     private function getRuleSurveys()
     {
         return Survey::where('is_published', '1')
@@ -187,7 +184,7 @@ class AgentBehaviourVocController extends Controller
 
         $query = DB::table($table)
             ->where($scoreSlug, '<', 7)
-            ->select('id', $scoreSlug . ' as nps_score', 'created_at');
+            ->select('id', $scoreSlug . ' as nps_score', 'survey_response', 'created_at');
 
         if ($textSlug) {
             $query->addSelect($textSlug . ' as feedback_text');
@@ -195,9 +192,15 @@ class AgentBehaviourVocController extends Controller
 
         return $query->whereNotNull($scoreSlug)->get();
     }
+
+
     private function generateVocFromResponses($responses, $survey)
     {
         $nrTable = "survey_responses_nr_" . $survey->id;
+
+        $metaTable = DB::table('metadata_fields')
+            ->where('survey_id', $survey->id)
+            ->first();
 
         foreach ($responses as $response) {
 
@@ -207,23 +210,39 @@ class AgentBehaviourVocController extends Controller
                 continue;
             }
 
-            $token = $response->survey_response ?? null;
+            $nrId = $response->survey_response ?? null;
             $mobile = null;
             $cust_id = null;
 
-            if (Schema::hasTable($nrTable)) {
+            if (Schema::hasTable($nrTable) && $metaTable) {
+
+                // find which validation column has "phone"
+                $phoneKeyIndex = null;
+
+                for ($i = 1; $i <= 10; $i++) {
+                    $validationCol = "validation_" . $i;
+
+                    if (!empty($metaTable->$validationCol) && $metaTable->$validationCol == "phone") {
+                        $phoneKeyIndex = $i;
+                        break;
+                    }
+                }
 
                 $query = DB::table($nrTable);
 
-                if ($token) {
-                    $query->where('tokken', $token);
+                if ($nrId) {
+                    $query->where('id', $nrId); // OR where('id', $token) based on your logic
                 }
 
                 $nr = $query->first();
 
                 if ($nr) {
                     $cust_id = $nr->id ?? null;
-                    $mobile = $nr->number ?? null;
+
+                    if ($phoneKeyIndex) {
+                        $nrPhoneColumn = "key_" . $phoneKeyIndex;
+                        $mobile = $nr->$nrPhoneColumn ?? null;
+                    }
                 }
             }
 
@@ -234,6 +253,7 @@ class AgentBehaviourVocController extends Controller
                 ],
                 [
                     'cust_phone' => $mobile,
+                    'survey_id' => $survey->id,
                     'touchpoint' => $survey->name,
                     'customer_verbatim' => $response->feedback_text ?? null,
                     'response_date' => $response->created_at,
@@ -244,43 +264,7 @@ class AgentBehaviourVocController extends Controller
             );
         }
     }
-    // public function assginTickets()
-    // {
-    //     DB::beginTransaction();
 
-    //     try {
-
-    //         $vocs = VocAlert::where('status', 0)->where('sentiment', 'Negative')->get();
-    //         $categoryMap = MasterCategory::pluck('id', 'name')->toArray();
-
-    //         foreach ($vocs as $voc) {
-
-    //             $categoryId = $categoryMap[$voc->category] ?? null;
-    //             if (!$categoryId) continue;
-    //             $rule = ActionPlanningRule::whereRaw("FIND_IN_SET(?, category_id)", [$categoryId])->where('survey_id', $voc->survey_id)
-    //                 ->where('status', 1)
-    //                 ->first();
-
-    //             if (!$rule) continue;
-
-    //             // ✅ Step 3: Process rule
-    //             $this->processVocWithRule($voc, $rule);
-    //         }
-
-    //         DB::commit();
-    //     } catch (\Exception $e) {
-
-    //         DB::rollBack();
-
-    //         Log::error('Assign Tickets Failed', [
-    //             'error' => $e->getMessage(),
-    //             'line'  => $e->getLine(),
-    //             'file'  => $e->getFile()
-    //         ]);
-
-    //         throw $e;
-    //     }
-    // }
     private function processVocWithRule($voc, $rule)
     {
         $config = $rule->config;
@@ -749,7 +733,6 @@ class AgentBehaviourVocController extends Controller
 
         return array_unique(array_filter($emails));
     }
-
 
     private function notifyCustomer(string $phone, int $vocId): void
     {
