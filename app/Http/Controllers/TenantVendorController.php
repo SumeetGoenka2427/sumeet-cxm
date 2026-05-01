@@ -198,7 +198,6 @@ class TenantVendorController extends Controller
             ->where('is_triggered', 0)
             ->limit(100)
             ->get();
-
         $variables = json_decode($template->variables, true);
         if (is_string($variables)) {
             $variables = json_decode($variables, true);

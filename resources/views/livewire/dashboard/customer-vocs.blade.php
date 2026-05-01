@@ -216,10 +216,11 @@
                                             </div>
 
                                             <div class="tp-toggle d-flex gap-2 align-items-center mb-3">
-                                                <button type="button" class="active">
+                                                <button type="button" class="{{ $actionType == 'task' ? 'active' : '' }}" wire:click="setAction('task')">
                                                     <i class="bi bi-funnel"></i> Create Task
                                                 </button>
-                                                <button type="button">
+                                                <button type="button"  class="{{ $actionType == 'email' ? 'active' : '' }}"
+    wire:click="setAction('email')">
                                                     <i class="bi bi-calendar"></i> Send Email
                                                 </button>
                                             </div>
@@ -255,7 +256,7 @@
 
                                             <div class="text-center">
                                                 <button type="button" class="btn btn-primary mb-2 d-block mx-auto px-5">
-                                                    <i class="bi bi-check-circle me-1"></i> Assign Task
+                                                    <i class="bi bi-check-circle me-1"></i> Assign {{ $actionType }}
                                                 </button>
 
                                                 <div class="text-muted small">

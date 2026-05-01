@@ -102,13 +102,13 @@
 
                 <div class="d-flex gap-2 align-items-center mb-3">
                     <div class="tp-toggle">
-                         <button 
+                         <button
         class="{{ $selectedSentiment == 'Positive' ? 'active' : '' }}"
         wire:click="setSentiment('Positive')">
         Positive
     </button>
 
-    <button 
+    <button
         class="{{ $selectedSentiment == 'Negative' ? 'active' : '' }}"
         wire:click="setSentiment('Negative')">
         Negative
@@ -153,13 +153,12 @@
                             {{-- IMPACT --}}
                             <td width="250">
                                 <div class="d-flex align-items-center justify-content-between gap-2">
-                                    <div class="theme-impact-label">REL. IMPACT</div>
+                                    <div class="theme-impact-label">Sentiment Score</div>
 
-                                    <div
-                                        class="theme-percent
-                            {{ $item['score'] >= 0 ? 'text-green' : 'text-danger' }}">
+                                    <div class="theme-percent
+                            {{ $selectedSentiment == 'Negative' ? 'text-danger' : 'text-green' }}">
 
-                                        {{ $item['score'] >= 0 ? '+' : '' }}{{ $item['score'] }}
+                                        {{ $selectedSentiment == 'Negative' ? '-' : '+' }}{{ $item['score'] }}
                                     </div>
                                 </div>
 

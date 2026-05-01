@@ -25,32 +25,24 @@
 
                         <div class="suggestions d-flex flex-wrap justify-content-center gap-2 mt-3">
                             <button class="suggestion-chip">
-                                What are the top-performing branches based on response count?
+                                Show me top 5 attributes which customers liked.
                             </button>
                             <button class="suggestion-chip">
-                                What are the top 5 negative feedback comments?
+                                Show me top 5 attributes which needs to be improved.
                             </button>
                             <button class="suggestion-chip">
-                                What is the complaint trend by branch over the last 7 days?
+                                Can you share further drill down for Application Process which customers highlighted the most.
                             </button>
                             <button class="suggestion-chip">
-                                What is the NPS by region?
+                                Show me NPS as per Initial Source.
                             </button>
                             <button class="suggestion-chip">
-                                What is the NPS by city?
+                                Give me Region wise NPS score.
                             </button>
                             <button class="suggestion-chip">
-                                What are the top 10 branches by NPS?
+                                Show me ZSM wise NPS score
                             </button>
-                            <button class="suggestion-chip">
-                                What are the bottom 10 service centers by NPS?
-                            </button>
-                            <button class="suggestion-chip">
-                                What are the most common negative feedback?
-                            </button>
-                            <button class="suggestion-chip">
-                                What are the most common positive feedback?
-                            </button>
+                            
                         </div>
                     </div>
                 </div>
@@ -141,39 +133,73 @@
                         query: message,
                         _token: '{{ csrf_token() }}'
                     },
-                    success: function(response) {
-                        typingIndicator.remove();
+                   success: function(response) {
+    typingIndicator.remove();
 
-                        if (response.plot_html) {
-                            addMessage('bot', response.plot_html, true);
-                        }
+    if (response.plot_html) {
+        addMessage('bot', response.plot_html, true);
+    }
 
-                        if (response.result) {
-                            addMessage('bot', response.result, true);
-                        }
+    if (response.result) {
+        let resultHtml = '';
 
-                        if (response.answer && !response.plot_html && !response.result) {
-                            addMessage('bot', response.answer);
-                        }
+        // Add title if exists
+        if (response.result.title) {
+            resultHtml += `<h6 class="mb-2">${response.result.title}</h6>`;
+        }
 
-                        if (response.suggestions && response.suggestions.length > 0) {
-                            let suggestionsHtml =
-                                '<div class="mt-3"><p class="small text-muted">You may also ask:</p><div class="d-flex flex-wrap gap-2">';
-                            response.suggestions.forEach(suggestion => {
-                                suggestionsHtml +=
-                                    `<button class="suggestion-chip">${suggestion}</button>`;
-                            });
-                            suggestionsHtml += '</div></div>';
+        // Handle table type
+        if (response.result.type === 'table') {
+            resultHtml += '<div class="table-responsive">';
+            resultHtml += '<table class="table table-bordered table-sm">';
+            
+            // Table header
+            resultHtml += '<thead><tr>';
+            response.result.columns.forEach(col => {
+                resultHtml += `<th>${col}</th>`;
+            });
+            resultHtml += '</tr></thead>';
 
-                            addMessage('bot', suggestionsHtml, true);
+            // Table body
+            resultHtml += '<tbody>';
+            response.result.rows.forEach(row => {
+                resultHtml += '<tr>';
+                response.result.columns.forEach(col => {
+                    resultHtml += `<td>${row[col] ?? '-'}</td>`;
+                });
+                resultHtml += '</tr>';
+            });
+            resultHtml += '</tbody>';
 
-                            $('.suggestion-chip').off('click').click(function() {
-                                const text = $(this).text();
-                                $('#userMessage').val(text);
-                                $('#sendMessageBtn').click();
-                            });
-                        }
-                    },
+            resultHtml += '</table></div>';
+        }
+
+        addMessage('bot', resultHtml, true);
+    }
+
+    if (response.answer && !response.plot_html && !response.result) {
+        addMessage('bot', response.answer);
+    }
+
+    if (response.suggestions && response.suggestions.length > 0) {
+        let suggestionsHtml =
+            '<div class="mt-3"><p class="small text-muted">You may also ask:</p><div class="d-flex flex-wrap gap-2">';
+
+        response.suggestions.forEach(suggestion => {
+            suggestionsHtml += `<button class="suggestion-chip">${suggestion}</button>`;
+        });
+
+        suggestionsHtml += '</div></div>';
+
+        addMessage('bot', suggestionsHtml, true);
+
+        $('.suggestion-chip').off('click').click(function() {
+            const text = $(this).text();
+            $('#userMessage').val(text);
+            $('#sendMessageBtn').click();
+        });
+    }
+},
                     error: function(xhr, status, error) {
                         typingIndicator.remove();
                         addMessage('bot',

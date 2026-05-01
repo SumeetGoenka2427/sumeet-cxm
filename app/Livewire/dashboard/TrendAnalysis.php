@@ -121,13 +121,13 @@ class TrendAnalysis extends Component
 
             // 👉 TWO LINES (Month1 vs Month2)
             $series[] = [
-                'name' => $survey['name'] . ' - ' . $p1Start->format('M'),
+                'name' => $p1Start->format('M'),
                 'data' => $p1Data,
                 'type' => 'areaspline',
             ];
 
             $series[] = [
-                'name' => $survey['name'] . ' - ' . $p2Start->format('M'),
+                'name' => $p2Start->format('M'),
                 'data' => $p2Data,
                 'type' => 'areaspline',
             ];
