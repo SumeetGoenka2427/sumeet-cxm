@@ -172,7 +172,7 @@
                                                 <div class="d-flex align-items-center border-0 gap-2">
                                                     {{-- <img class="agent-avatar rounded-circle"
                                             src="{{ asset('dashboard-img/10.jpg') }}" alt=""> --}}
-                                                    {{ !empty($names) ? implode(', ', $names) : 'Unassigned' }}</div>
+                                                    {{ !empty($names) ? implode(', ', $names) : 'System' }}</div>
                                             </td>
                                         @else
                                             <td>
@@ -219,16 +219,16 @@
                                             @if (getAuthRole() == 'Admin')
                                                 <a class="mt-0 btn btn-sm bg-light text-black"
                                                     href="{{ route('ticket-overview', base64_encode($voc->id)) }}">
-                                                    <i class="fa-solid fa-eye"></i>
+                                                    <i class="fa-solid fa-tasks"></i>
                                                 </a>
                                             @else
                                                 @php
-                                                    $icon = 'fa-solid fa-eye'; // default icon
+                                                    $icon = 'fa-solid fa-tasks'; // default icon
 
                                                     if ($voc->picked_by == Auth::id() && $voc->status == 3) {
                                                         $icon = 'fa-solid fa-check';
                                                     } elseif ($voc->picked_by == Auth::id() && $voc->status == 2) {
-                                                        $icon = 'fa-solid fa-eye';
+                                                        $icon = 'fa-solid fa-tasks';
                                                     }
                                                 @endphp
 
@@ -334,7 +334,7 @@
                                                 <div class="d-flex align-items-center border-0 gap-2">
                                                     {{-- <img class="agent-avatar rounded-circle"
                                             src="{{ asset('dashboard-img/10.jpg') }}" alt=""> --}}
-                                                    {{ !empty($names) ? implode(', ', $names) : 'Unassigned' }}</div>
+                                                    {{ !empty($names) ? implode(', ', $names) : 'Jack' }}</div>
                                             </td>
                                         @else
                                             <td>
@@ -381,16 +381,16 @@
                                             @if (getAuthRole() == 'Admin')
                                                 <a class="mt-0 btn btn-sm bg-light text-black"
                                                     href="{{ route('ticket-overview', base64_encode($voc->id)) }}">
-                                                    <i class="fa-solid fa-eye"></i>
+                                                    <i class="fa-solid fa-tasks"></i>
                                                 </a>
                                             @else
                                                 @php
-                                                    $icon = 'fa-solid fa-eye'; // default icon
+                                                    $icon = 'fa-solid fa-tasks'; // default icon
 
                                                     if ($voc->picked_by == Auth::id() && $voc->status == 3) {
                                                         $icon = 'fa-solid fa-check';
                                                     } elseif ($voc->picked_by == Auth::id() && $voc->status == 2) {
-                                                        $icon = 'fa-solid fa-eye';
+                                                        $icon = 'fa-solid fa-tasks';
                                                     }
                                                 @endphp
 

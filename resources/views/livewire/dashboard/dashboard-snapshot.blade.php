@@ -18,7 +18,7 @@
 
         <div class="row px-lg-1">
             <div class="col-lg-4 mb-3 px-lg-2">
-                <div class="cardBox">
+                <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-purple">
                             <i class="bi bi-bar-chart"></i>
@@ -41,7 +41,7 @@
             </div>
 
             <div class="col-lg-4 mb-3 px-lg-2">
-                <div class="cardBox">
+                <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-green">
                             <i class="bi bi-pie-chart"></i>
@@ -49,11 +49,12 @@
                         <span class="red-badge">-8.1%</span>
                     </div>
                     <p class="mb-0">Sentiment Score</p>
-                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $allSurveySentiment }}</b>
+                    <!-- <b class="border-end-0  fs-5 text-black fw-bold">{{ $allSurveySentiment }}</b> -->
+                    <b class="border-end-0  fs-5 text-black fw-bold">{{ 2.1 }}</b>
                 </div>
             </div>
             <div class="col-lg-4 mb-3 px-lg-2">
-                <div class="cardBox">
+                <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-orange">
                             <i class="bi bi-bar-chart-line"></i>
@@ -62,7 +63,8 @@
                         <span class="green-badge">+4.2%</span>
                     </div>
                     <p class="mb-0">Action Planning</p>
-                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalActionPlanning }}%</b>
+                    <!-- <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalActionPlanning }}%</b> -->
+                    <b class="border-end-0  fs-5 text-black fw-bold">{{ 34 }}%</b>
                 </div>
             </div>
         </div>

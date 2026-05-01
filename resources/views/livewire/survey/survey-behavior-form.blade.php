@@ -111,8 +111,8 @@
                                     </div>
 
                                     <div class="mb-3">
-                                        <div class="cstmCheckbox form-check d-flex align-items-center gap-2">
-                                            <input class="form-check-input dedupe-checkbox" type="checkbox"
+                                        <div class="cstmCheckbox d-flex align-items-center gap-2">
+                                            <input class="form-check-input dedupe-checkbox d-none" type="checkbox"
                                                 id="dedupeToggle" wire:model.live="dedupe_enabled"
                                                 @checked($dedupe_enabled)>
 
@@ -125,6 +125,46 @@
                                                 <label class="form-label">Deduplication Period (Days)</label>
                                                 <input type="number" wire:model="dedupe_days" class="form-control"
                                                     placeholder="e.g. 30">
+                                            </div>
+                                            {{-- NEW: Deduplication Type --}}
+                                            <div class="mt-3">
+                                                <label class="form-label">Deduplication Type</label>
+
+                                                <div class="customRadioGroup mb-2">
+                                                    <input class="form-check-input d-none" type="radio"
+                                                        wire:model="dedupe_type" value="trigger_based"
+                                                        id="triggerBased">
+                                                    <label class="form-check-label fw-medium" for="triggerBased">
+                                                        Trigger Based
+                                                    </label>
+                                                </div>
+
+                                                <div class="customRadioGroup mb-2">
+                                                    <input class="form-check-input d-none" type="radio"
+                                                        wire:model="dedupe_type" value="response_based"
+                                                        id="responseBased">
+                                                    <label class="form-check-label fw-medium" for="responseBased">
+                                                        Response Based
+                                                    </label>
+                                                </div>
+
+                                                <div class="customRadioGroup mb-2">
+                                                    <input class="form-check-input d-none" type="radio"
+                                                        wire:model="dedupe_type" value="within_journey"
+                                                        id="withinJourney">
+                                                    <label class="form-check-label fw-medium" for="withinJourney">
+                                                        Within Journey
+                                                    </label>
+                                                </div>
+
+                                                <div class="customRadioGroup mb-2">
+                                                    <input class="form-check-input d-none" type="radio"
+                                                        wire:model="dedupe_type" value="across_journey"
+                                                        id="acrossJourney">
+                                                    <label class="form-check-label fw-medium" for="acrossJourney">
+                                                        Across Journey
+                                                    </label>
+                                                </div>
                                             </div>
                                         @endif
                                     </div>
