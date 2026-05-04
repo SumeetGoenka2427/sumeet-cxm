@@ -51,8 +51,8 @@ class AgentBehaviourVocController extends Controller
             $payload = [
                 'data' => $chunk->map(function ($voc) {
                     return [
-                        'id'     => $voc->id,
-                        'remark' => trim((string) $voc->customer_verbatim),
+                        'id'     => (string)$voc->id,
+                        'comments' => trim((string) $voc->customer_verbatim),
                     ];
                 })->values()->toArray(),
             ];
@@ -61,8 +61,12 @@ class AgentBehaviourVocController extends Controller
                 $response = Http::timeout(60)
                     ->connectTimeout(10)
                     ->retry(3, 2000)
-                    ->post('http://192.168.15.60:5000/analyze', $payload);
-
+                    // ->post('http://192.168.15.60:5000/analyze', $payload);
+                    // http://cxmaiapis.qdegrees.com:8000/analyze
+                    ->withHeaders([
+                        'x-api-key' => 'my_secret_123',
+                    ])
+                    ->post('http://192.168.15.52:8000/generate', $payload);
                 if (!$response->successful()) {
                     Log::error('VOC Analyze API Failed', [
                         'response' => $response->body(),
@@ -78,12 +82,13 @@ class AgentBehaviourVocController extends Controller
                         ->where('id', $result['id'])
                         ->update([
                             'category'         => $result['category'],
+                            'sub_category'         => $result['sub_category'],
                             'priority_level'   => $result['priority'],
                             'sentiment'        => $result['sentiment'],
+                            'keyword'        => $result['keywords'],
                             'emotions'         => $result['emotion'],
-                            'confidence_score' => $result['confidence_score'],
-                            'recommendations' => $result['recommendation'],
-                            'observations' => $result['observation'],
+                            'recommendations'  => $result['recommendations'],
+                            'observations'     => $result['observation'],
                             'updated_at'       => now(),
                         ]);
 
@@ -194,6 +199,63 @@ class AgentBehaviourVocController extends Controller
     }
 
 
+    // OLD LOGIC WITHOUT NUMBER FROM NR TABLE
+    // private function generateVocFromResponses($responses, $survey)
+    // {
+    //     $nrTable = "survey_responses_nr_" . $survey->id;
+    //     $metaTable = DB::table('metadata_fields')->where('survey_id', $survey->id)->first();
+
+    //     dump($metaTable);
+
+    //     foreach ($responses as $response) {
+
+    //         $score = (int) $response->nps_score;
+
+    //         if ($score > 6) {
+    //             continue;
+    //         }
+
+    //         $token = $response->survey_response ?? null;
+    //         $mobile = null;
+    //         $cust_id = null;
+
+    //         if (Schema::hasTable($nrTable)) {
+
+    //             $query = DB::table($nrTable);
+
+    //             if ($token) {
+    //                 $query->where('id', $token);
+    //             }
+
+    //             $nr = $query->first();
+
+    //             dd(                $nr);
+
+    //             if ($nr) {
+    //                 $cust_id = $nr->id ?? null;
+    //                 $mobile = $nr->number ?? null;
+    //             }
+    //         }
+
+    //         DB::table('voc_alerts')->updateOrInsert(
+    //             [
+    //                 'cust_id' => $cust_id,
+    //                 'response_date' => $response->created_at
+    //             ],
+    //             [
+    //                 'cust_phone' => $mobile,
+    //                 'touchpoint' => $survey->name,
+    //                 'customer_verbatim' => $response->feedback_text ?? null,
+    //                 'response_date' => $response->created_at,
+    //                 'score' => $score,
+    //                 'created_at' => now(),
+    //                 'updated_at' => now()
+    //             ]
+    //         );
+    //     }
+    // }
+
+    // NEW ADDED NUMBER FROM NR TABLE LOGIC
     private function generateVocFromResponses($responses, $survey)
     {
         $nrTable = "survey_responses_nr_" . $survey->id;
@@ -246,6 +308,7 @@ class AgentBehaviourVocController extends Controller
                 }
             }
 
+
             DB::table('voc_alerts')->updateOrInsert(
                 [
                     'cust_id' => $cust_id,
@@ -265,6 +328,46 @@ class AgentBehaviourVocController extends Controller
         }
     }
 
+
+
+
+    public function assginTickets()
+    {
+        DB::beginTransaction();
+
+        try {
+
+            $vocs = VocAlert::where('status', 0)->where('sentiment', 'Negative')->get();
+            $categoryMap = MasterCategory::pluck('id', 'name')->toArray();
+
+            foreach ($vocs as $voc) {
+
+                $categoryId = $categoryMap[$voc->category] ?? null;
+                if (!$categoryId) continue;
+                $rule = ActionPlanningRule::whereRaw("FIND_IN_SET(?, category_id)", [$categoryId])->where('survey_id', $voc->survey_id)
+                    ->where('status', 1)
+                    ->first();
+
+                if (!$rule) continue;
+
+                // ✅ Step 3: Process rule
+                $this->processVocWithRule($voc, $rule);
+            }
+
+            DB::commit();
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+
+            Log::error('Assign Tickets Failed', [
+                'error' => $e->getMessage(),
+                'line'  => $e->getLine(),
+                'file'  => $e->getFile()
+            ]);
+
+            throw $e;
+        }
+    }
     private function processVocWithRule($voc, $rule)
     {
         $config = $rule->config;
@@ -733,6 +836,7 @@ class AgentBehaviourVocController extends Controller
 
         return array_unique(array_filter($emails));
     }
+
 
     private function notifyCustomer(string $phone, int $vocId): void
     {

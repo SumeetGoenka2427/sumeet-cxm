@@ -149,6 +149,10 @@
                                                 <span class="badge-resolved">
                                                     <i class="fas fa-exclamation-circle"></i> Low
                                                 </span>
+                                            @elseif ($priority == 'critical')
+                                                <span class="badge-urgent">
+                                                    <i class="fas fa-exclamation-circle"></i> Critical
+                                                </span>
                                             @else
                                                 <span class="badge-secondary">
                                                     <i class="fas fa-exclamation-circle"></i> Unknown
@@ -310,6 +314,10 @@
                                             @elseif ($priority == 'Low')
                                                 <span class="badge-resolved">
                                                     <i class="fas fa-exclamation-circle"></i> Low
+                                                </span>
+                                            @elseif ($priority == 'critical')
+                                                <span class="badge-urgent">
+                                                    <i class="fas fa-exclamation-circle"></i> Critical
                                                 </span>
                                             @else
                                                 <span class="badge-secondary">

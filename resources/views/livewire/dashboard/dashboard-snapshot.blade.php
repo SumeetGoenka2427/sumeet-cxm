@@ -49,8 +49,8 @@
                         <span class="red-badge">-8.1%</span>
                     </div>
                     <p class="mb-0">Sentiment Score</p>
-                    <!-- <b class="border-end-0  fs-5 text-black fw-bold">{{ $allSurveySentiment }}</b> -->
-                    <b class="border-end-0  fs-5 text-black fw-bold">{{ 2.1 }}</b>
+                    {{-- <!-- <b class="border-end-0  fs-5 text-black fw-bold">{{ $allSurveySentiment }}</b> --> --}}
+                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $allSurveySentiment}}</b>
                 </div>
             </div>
             <div class="col-lg-4 mb-3 px-lg-2">
@@ -63,8 +63,7 @@
                         <span class="green-badge">+4.2%</span>
                     </div>
                     <p class="mb-0">Action Planning</p>
-                    <!-- <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalActionPlanning }}%</b> -->
-                    <b class="border-end-0  fs-5 text-black fw-bold">{{ 34 }}%</b>
+                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalActionPlanning }}%</b>
                 </div>
             </div>
         </div>
@@ -88,7 +87,7 @@
 
                             <i
                                 class="bi
-                        @if ($channel['channel'] == 'Website') bi-globe 
+                        @if ($channel['channel'] == 'Website') bi-globe
                         @elseif($channel['channel'] == 'SMS') bi-shop
                         @else bi-building @endif cp-mini-icon">
                             </i>
