@@ -8,6 +8,8 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\{DB, Schema, Storage};
 use Livewire\{Component, WithFileUploads};
 use Illuminate\Support\Str;
+use App\Http\Controllers\AgentBehaviourVocController;
+use App\Http\Controllers\DemoVocAlertController;
 
 class StartSurvey extends Component
 {
@@ -440,6 +442,7 @@ class StartSurvey extends Component
 
     protected function saveSingleAnswer($question)
     {
+
         $value = $this->formatResponseValue($question);
         $baseData = [
             'survey_id'       => $this->survey_id,
@@ -454,12 +457,36 @@ class StartSurvey extends Component
             'updated_at'      => now(),
         ];
 
+        $lastQuestion = $this->currentQuestions[count($this->currentQuestions) - 1] ?? null;
+
+
         $insertData = array_merge($updateData, [
             'created_at' => now(),
         ]);
         DB::table("survey_responses_{$this->survey_id}")
             ->updateOrInsert($baseData, $insertData);
+
+        // if ($lastQuestion && $lastQuestion['id'] == $question['id']) {
+        //     $agentVoc = new DemoVocAlertController();
+        //     $agentVoc->runDailyBehaviourFlow();
+        //     $agentVoc->apiForCategory();
+        // }
+
+        if ($lastQuestion && $lastQuestion['id'] == $question['id']) {
+
+            $agentVoc = new DemoVocAlertController();
+
+            // survey response table id is the inserted record id
+            $responseRow = DB::table("survey_responses_{$this->survey_id}")
+                ->where('survey_response', $this->surveyResponse)
+                ->first();
+
+            if ($responseRow) {
+                $agentVoc->runSingleBehaviourFlow($this->survey_id, $responseRow->id);
+            }
+        }
     }
+
 
 
     // protected function saveResponses()

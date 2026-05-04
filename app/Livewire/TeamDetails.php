@@ -230,7 +230,7 @@ class TeamDetails extends Component
 
     public function edit($teamId)
     {
-        $team = Team::with(['members.user', 'moderators'])->findOrFail($teamId);
+        $team = Team::with(['members.user'])->findOrFail($teamId);
 
         $this->isEditing = true;
         $this->editingTeamId = $team->id;
@@ -267,14 +267,14 @@ class TeamDetails extends Component
                 'moderator' => false  // add this
             ];
         }
-        if ($team->moderators->count()) {
+        // if ($team->moderators->count()) {
 
-            $moderator = $team->moderators->first();
+        //     $moderator = $team->moderators->first();
 
-            $this->moderatorHierarchy = $moderator->hierarchy_level;
+        //     $this->moderatorHierarchy = $moderator->hierarchy_level;
 
-            $this->autoModerator = $this->getModeratorFromHierarchy($moderator->hierarchy_level);
-        }
+        //     $this->autoModerator = $this->getModeratorFromHierarchy($moderator->hierarchy_level);
+        // }
     }
 
     public function cancelEdit()

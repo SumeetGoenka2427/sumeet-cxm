@@ -145,7 +145,7 @@ class CxFestController extends Controller
 
                 if (!$called) {
                     $called = true;
-                    app(AgentBehaviourVocController::class)->apiForCategory();
+                    app(DemoVocAlertController::class)->apiForCategory();
                 }
             }
         }
