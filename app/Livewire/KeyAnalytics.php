@@ -68,10 +68,7 @@ class KeyAnalytics extends Component
         foreach ($options as $option) {
             $responseCount = \DB::table($this->responseTable)->where($questionSlug, $option->id)->count();
             $result[] = [
-                'baseQuestion' => $logicQuestion->trigger_option,
-                'question' => $nextQuestion->question,
                 'option' => $option->option,
-                'option_id' => $option->id,
                 'response_count' => $responseCount,
                 'response_percentage' => $overAllResonseCount > 0 ? round(($responseCount / $overAllResonseCount) * 100, 2) : 0
             ];
