@@ -45,15 +45,9 @@ class SentimentAnalysis extends Component
         $this->loadSentimentData();
     }
 
-    private function loadSentimentData()
-    {
-        $data = VocAlert::with('survey')
-            ->whereIn('survey_id', $this->surveysIds)
-            ->whereNotNull('sentiment')
-            ->get();
-
+    private function loadSentimentData() {
+        $data = VocAlert::with('survey')->whereIn('survey_id', $this->surveysIds)->whereNotNull('sentiment')->get();
         $total = $data->count();
-
         $positive = $data->filter(
             fn($item) =>
             Str::contains(strtolower($item->sentiment), 'positive')
@@ -87,15 +81,10 @@ class SentimentAnalysis extends Component
 
         $groupFormat = function ($collection, $groupByField, $labelCallback = null) {
             return $collection
-                ->filter(fn($i) => !empty($i->$groupByField)) // remove nulls
-                ->groupBy($groupByField)
-                ->map(function ($items, $key) use ($labelCallback) {
-
+                ->filter(fn($i) => !empty($i->$groupByField))->groupBy($groupByField)->map(function ($items, $key) use ($labelCallback) {
                     $total = $items->count();
-
                     return [
                         'name' => $labelCallback ? $labelCallback($items, $key) : ($key ?: 'Unknown'),
-
                         'positive' => $total ? round(($items->where('sentiment', 'Positive')->count() / $total) * 100) : 0,
                         'neutral'  => $total ? round(($items->where('sentiment', 'Neutral')->count() / $total) * 100) : 0,
                         'negative' => $total ? round(($items->where('sentiment', 'Negative')->count() / $total) * 100) : 0,
@@ -120,29 +109,14 @@ class SentimentAnalysis extends Component
             return optional($items->first()->survey)->name ?? 'Unknown Survey';
         })->toArray();
 
-        $this->emotionData = $groupFormat($data, 'emotions')
-            ->take(3)
-            ->values()
-            ->toArray();
+        $this->emotionData = $groupFormat($data, 'emotions')->take(3)->values()->toArray();
 
-        $this->categoryData = $groupFormat($data, 'category')
-            ->take(3)
-            ->values()
-            ->toArray();
+        $this->categoryData = $groupFormat($data, 'category')->take(3)->values()->toArray();
         if($this->selectedSentiment == 'Positive') {
-            $this->categoryDataAll = $groupFormat($data, 'category')
-            ->take(5)
-            ->sortByDesc('negative')
-            ->values()
-            ->toArray();
+            $this->categoryDataAll = $groupFormat($data, 'category')->take(5)->sortByDesc('negative')->values()->toArray();
         } else {
-            $this->categoryDataAll = $groupFormat($data, 'category')
-            ->take(3)
-            ->sortByDesc('negative')
-            ->values()
-            ->toArray();
+            $this->categoryDataAll = $groupFormat($data, 'category')->take(3)->sortByDesc('negative')->values()->toArray();
         }
-        
     }
 
     public function render()

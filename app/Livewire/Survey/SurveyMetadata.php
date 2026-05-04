@@ -22,7 +22,7 @@ class SurveyMetadata extends Component
     ];
 
     public $filterFields = [
-        ['filter_1' => '', 'filter_2' => '', 'filter_3' => '', 'filter_4' => '', 'filter_5' => ''],
+        ['filter_1' => '', 'filter_2' => '', 'filter_3' => '', 'filter_4' => '', 'filter_5' => '', 'filter_6' => '', 'filter_7' => '', 'filter_8' => '', 'filter_9' => '', 'filter_10' => ''],
     ];
 
     public $customFields = [
@@ -74,6 +74,21 @@ class SurveyMetadata extends Component
 
                 'filter_5' => $meta->filter_5 ?? '',
                 'validation_5' => $meta->filter_validation_5 ?? '',
+
+                'filter_6' => $meta->filter_6 ?? '',
+                'validation_6' => $meta->filter_validation_6 ?? '',
+
+                'filter_7' => $meta->filter_7 ?? '',
+                'validation_7' => $meta->filter_validation_7 ?? '',
+
+                'filter_8' => $meta->filter_8 ?? '',
+                'validation_8' => $meta->filter_validation_8 ?? '',
+
+                'filter_9' => $meta->filter_9 ?? '',
+                'validation_9' => $meta->filter_validation_9 ?? '',
+
+                'filter_10' => $meta->filter_10 ?? '',
+                'validation_10' => $meta->filter_validation_10 ?? '',
             ]];
 
             $this->customFields = [];
@@ -113,6 +128,16 @@ class SurveyMetadata extends Component
                 'validation_4' => '',
                 'filter_5' => '',
                 'validation_5' => '',
+                'filter_6' => '',
+                'validation_6' => '',
+                'filter_7' => '',
+                'validation_7' => '',
+                'filter_8' => '',
+                'validation_8' => '',
+                'filter_9' => '',
+                'validation_9' => '',
+                'filter_10' => '',
+                'validation_10' => '',
             ]];
 
             $this->customFields = [['name' => '', 'validation' => '']];
@@ -186,6 +211,21 @@ class SurveyMetadata extends Component
 
             'filter_5' => $this->filterFields[0]['filter_5'] ?? '',
             'filter_validation_5' => $this->filterFields[0]['validation_5'] ?? '',
+
+            'filter_6' => $this->filterFields[0]['filter_6'] ?? '',
+            'filter_validation_6' => $this->filterFields[0]['validation_6'] ?? '',
+
+            'filter_7' => $this->filterFields[0]['filter_7'] ?? '',
+            'filter_validation_7' => $this->filterFields[0]['validation_7'] ?? '',
+
+            'filter_8' => $this->filterFields[0]['filter_8'] ?? '',
+            'filter_validation_8' => $this->filterFields[0]['validation_8'] ?? '',
+
+            'filter_9' => $this->filterFields[0]['filter_9'] ?? '',
+            'filter_validation_9' => $this->filterFields[0]['validation_9'] ?? '',
+
+            'filter_10' => $this->filterFields[0]['filter_10'] ?? '',
+            'filter_validation_10' => $this->filterFields[0]['validation_10'] ?? '',
         ];
 
         foreach (range(1, 15) as $i) {
@@ -228,7 +268,7 @@ class SurveyMetadata extends Component
                 if (!empty($this->keyFields[0]['key_field_2']))
                     $table->string('key_2')->nullable();
 
-                for ($i = 1; $i <= 5; $i++) {
+                for ($i = 1; $i <= 10; $i++) {
                     if (!empty($this->filterFields[0]["filter_$i"])) {
                         $table->integer("f$i")->nullable();
                     }

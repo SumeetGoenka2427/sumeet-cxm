@@ -68,7 +68,7 @@
 
                         <div class="row gy-4 gx-3">
                             @foreach ($filterFields as $index => $field)
-                                @for ($i = 1; $i <= 5; $i++)
+                                @for ($i = 1; $i <= 10; $i++)
                                     <div class="col-md-6 col-lg-3">
 
                                         <div class="d-flex flex-column gap-2">
