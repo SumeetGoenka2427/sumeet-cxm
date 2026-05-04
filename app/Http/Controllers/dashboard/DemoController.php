@@ -452,4 +452,8 @@ class DemoController extends Controller
             }
         }
     }
+
+    public function keyAnalytics() {
+        return view('demo.key-analytics');
+    }
 }

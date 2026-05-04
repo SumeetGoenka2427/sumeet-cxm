@@ -172,13 +172,10 @@ class TenantVendorController extends Controller
         }
 
         $surveyId = $trigger->survey_id;
-
         $meta = DB::table('metadata_fields')
             ->where('survey_id', $surveyId)
             ->first();
-
         $template = DB::table('channel_templates')->find($trigger->template_id);
-
         $setting = DB::table('channel_settings')
             ->where('user_id', $trigger->client_id)
             ->first();
@@ -237,9 +234,7 @@ class TenantVendorController extends Controller
 
             $to = null;
             $contactType = $trigger->channel_type === 'email' ? 'email' : 'phone';
-
             foreach ([1, 2] as $i) {
-
                 if ($meta->{"validation_$i"} === $contactType) {
                     $to = $row->{"key_$i"} ?? null;
                     if ($to) break;
@@ -258,7 +253,6 @@ class TenantVendorController extends Controller
                     }
                 }
             }
-
             if (!$to) {
                 Log::warning("No {$contactType} found for row {$row->id}");
                 continue;
