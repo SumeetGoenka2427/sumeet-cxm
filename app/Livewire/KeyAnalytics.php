@@ -1,11 +1,13 @@
 <?php
 
 namespace App\Livewire;
+
 use Livewire\Component;
 use App\Models\Question;
 use App\Models\SurveyQuestionLogic;
 use App\Models\Option;
 use App\Models\Survey;
+use Illuminate\Support\Facades\DB;
 
 class KeyAnalytics extends Component
 {
@@ -18,20 +20,33 @@ class KeyAnalytics extends Component
     public $selectedItems = [];
     public $optionId = '';
     public $selectedType;
+    public $campaignId;
+    public $start_date, $end_date, $filters = [];
 
-    public function mount() {
-        $this->surveyId = 8;
+    protected $listeners = ['filtersApplied' => 'handleFilters'];
+
+
+    public function mount($campaignId = 5)
+    {
+        $this->campaignId = $campaignId;
+        $surveyData = DB::table('campaign_survey')->where('campaign_id', $campaignId)->where('is_filter', 1)->first();
+        $this->surveyId = $surveyData->survey_id;
         $this->surveyName = Survey::find($this->surveyId)->name;
         $this->responseTable = 'survey_responses_' . $this->surveyId;
     }
 
-    public function render() {
+    public function render()
+    {
         $this->results = $this->getQuestionResults();
         return view('livewire.key-analytics');
     }
 
-    public function getQuestionResults() {
+    public function getQuestionResults()
+    {
+        $result = [];
         $questions = Question::where('survey_id', $this->surveyId)->with('nextJumpQuestion')->where('type', 'nps')->first();
+
+
         foreach ($questions->nextJumpQuestion as $logicQuestion) {
             $nextQuestion = $logicQuestion->nextQuestion;
             $questionSlug = $nextQuestion->slug;
@@ -39,25 +54,97 @@ class KeyAnalytics extends Component
             $options = Option::where('question_id', $nextQuestion->id)->get();
             foreach ($options as $option) {
                 $responseCount = \DB::table($this->responseTable)->where($questionSlug, $option->id)->count();
+                // if($logicQuestion->trigger_option =='Detractor(0-6)') {
+                //     dd($questionSlug, $option->id);
+                // }
                 $result[$logicQuestion->trigger_option][] = [
                     'baseQuestion' => $logicQuestion->trigger_option,
                     'question' => $nextQuestion->question,
                     'option' => $option->option,
-                    'option_id' => $nextQuestion->id.'_'.$option->id,
+                    'option_id' => $nextQuestion->id . '_' . $option->id,
                     'response_count' => $responseCount,
                     'response_percentage' => $overAllResonseCount > 0 ? round(($responseCount / $overAllResonseCount) * 100, 2) : 0
                 ];
             }
         }
+
         return $result;
     }
 
-    public function loadDetails($optionId) {
+    // public function getQuestionResults()
+    // {
+    //     $result = [];
+
+    //     $questions = Question::where('survey_id', $this->surveyId)
+    //         ->with('nextJumpQuestion.nextQuestion')
+    //         ->where('type', 'nps')
+    //         ->first();
+
+    //     if (!$questions) {
+    //         return [];
+    //     }
+
+    //     // ✅ Base query with filters
+    //     $baseQuery = DB::table($this->responseTable);
+
+    //     // ✅ Apply date range filter if exists
+    //     if ($this->start_date && $this->end_date) {
+    //         $baseQuery->whereBetween('created_at', [
+    //             $this->start_date . " 00:00:00",
+    //             $this->end_date . " 23:59:59"
+    //         ]);
+    //     }
+
+    //     // ✅ Apply dynamic filters (f1, f2, f3...)
+    //     if (!empty($this->filters)) {
+    //         foreach ($this->filters as $level => $valueId) {
+    //             $column = "f" . $level;   // f1, f2, f3...
+    //             $baseQuery->where($column, $valueId);
+    //         }
+    //     }
+
+    //     // ✅ total response count after filters
+    //     $overAllResonseCount = (clone $baseQuery)->count();
+
+    //     foreach ($questions->nextJumpQuestion as $logicQuestion) {
+
+    //         $nextQuestion = $logicQuestion->nextQuestion;
+    //         if (!$nextQuestion) continue;
+
+    //         $questionSlug = $nextQuestion->slug;
+
+    //         $options = Option::where('question_id', $nextQuestion->id)->get();
+
+    //         foreach ($options as $option) {
+
+    //             $responseCount = (clone $baseQuery)
+    //                 ->where($questionSlug, $option->id)
+    //                 ->count();
+
+    //             $result[$logicQuestion->trigger_option][] = [
+    //                 'baseQuestion' => $logicQuestion->trigger_option,
+    //                 'question' => $nextQuestion->question,
+    //                 'option' => $option->option,
+    //                 'option_id' => $nextQuestion->id . '_' . $option->id,
+    //                 'response_count' => $responseCount,
+    //                 'response_percentage' => $overAllResonseCount > 0
+    //                     ? round(($responseCount / $overAllResonseCount) * 100, 2)
+    //                     : 0
+    //             ];
+    //         }
+    //     }
+
+    //     return $result;
+    // }
+
+    public function loadDetails($optionId)
+    {
         $this->selectedItems = $this->getSubQuestionResults($optionId);
         $this->showModal = true;
     }
 
-    public function getSubQuestionResults($optionId) {
+    public function getSubQuestionResults($optionId)
+    {
         $explodeQus = explode('_', $optionId);
         $logicQuestion = SurveyQuestionLogic::where('question_id', $explodeQus[0])->where('trigger_option', $explodeQus[1])->with('nextQuestion')->first();
         $nextQuestion = $logicQuestion->nextQuestion;
@@ -76,8 +163,17 @@ class KeyAnalytics extends Component
         return $result;
     }
 
-    public function closeModal(){
+    public function closeModal()
+    {
         $this->showModal = false;
     }
 
+    public function handleFilters($data)
+    {
+        $this->start_date = $data['start_date'] ?? null;
+        $this->end_date   = $data['end_date'] ?? null;
+        $this->filters    = $data['filters'] ?? [];
+
+        $this->results = $this->getQuestionResults();
+    }
 }
