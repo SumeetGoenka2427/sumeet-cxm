@@ -31,8 +31,6 @@
 
                                 $replyOnly = ($config['reply_only'] ?? '0') == '1';
 
-                                $priorities = (array) ($config['priority'] ?? []);
-
                                 $categoryNames = DB::table('master_categories')
                                     ->whereIn('id', explode(',', $rule->category_id))
                                     ->pluck('name')
@@ -55,18 +53,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    @if (!empty($priorities))
-                                        <div class="d-flex flex-wrap gap-1">
-                                            @foreach ($priorities as $p)
-                                                <span class="{{ $priorityBadge[$p] ?? 'badge-progress' }}">
-                                                    {{ $p }}
-                                                </span>
-                                            @endforeach
-                                        </div>
-                                    @else
-                                        -
-                                    @endif
-                                </td>
+                                    {{ ucwords(str_replace('_', ' ', $rule->rule_type)) }} </td>
 
                                 <td>
                                     @if ($replyOnly)
