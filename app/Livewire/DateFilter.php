@@ -86,6 +86,11 @@ class DateFilter extends Component
         ]);
     }
 
+    public function channelPerformanceNpsSummaryExcel()
+    {
+        $this->dispatch('channelPerformanceNpsSummaryExcelEvent');
+    }
+
     public function render()
     {
         return view('livewire.date-filter');

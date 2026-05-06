@@ -7,7 +7,7 @@
                 <div class="d-flex align-items-center gap-2">
                     <span id="greeting">{{ ucfirst($surveyName) }} - NPS Summary</span>
                 </div>
-                <livewire:date-filter :filters="['branch', 'year', 'dateRange']" />
+                <livewire:date-filter :filters="['branch']" />
             </div>
             <div class="cardBox mb-3">
                 <div class="table-responsive tableDiv h-100">
@@ -22,7 +22,7 @@
                         </thead>
                         <tbody>
                             @foreach ($results as $type => $items)
-                                {{-- Skip Passive Data --}}
+                                {{-- Skip Passive --}}
                                 {{-- @if ($type == 'Passive(7-8)')
                                     @continue
                                 @endif --}}

@@ -2,6 +2,7 @@
     @livewire('survey.survey-sidebar', ['campaignId' => $campaignId])
     <div class="dashboardMain mainSection ">
         @include('layouts.survey-nav-header')
+
         <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
             <h2 class="fs-5 mb-0">Snapshot</h2>
 
@@ -49,7 +50,6 @@
                         <span class="red-badge">-8.1%</span>
                     </div>
                     <p class="mb-0">Sentiment Score</p>
-                    {{-- <!-- <b class="border-end-0  fs-5 text-black fw-bold">{{ $allSurveySentiment }}</b> --> --}}
                     <b class="border-end-0  fs-5 text-black fw-bold">{{ $allSurveySentiment }}</b>
                 </div>
             </div>

@@ -23,7 +23,7 @@ class KeyAnalytics extends Component
     public $campaignId;
     public $start_date, $end_date, $filters = [];
 
-    protected $listeners = ['filtersApplied' => 'handleFilters'];
+    protected $listeners = ['filtersApplied' => 'handleFilters', 'channelPerformanceNpsSummaryExcelEvent' => 'channelPerformanceNpsSummaryExcel'];
 
 
     public function mount($campaignId = 5)
@@ -41,101 +41,98 @@ class KeyAnalytics extends Component
         return view('livewire.key-analytics');
     }
 
-    public function getQuestionResults()
-    {
-        $result = [];
-        $questions = Question::where('survey_id', $this->surveyId)->with('nextJumpQuestion')->where('type', 'nps')->first();
-
-
-        foreach ($questions->nextJumpQuestion as $logicQuestion) {
-            $nextQuestion = $logicQuestion->nextQuestion;
-            $questionSlug = $nextQuestion->slug;
-            $overAllResonseCount = \DB::table($this->responseTable)->count();
-            $options = Option::where('question_id', $nextQuestion->id)->get();
-            foreach ($options as $option) {
-                $responseCount = \DB::table($this->responseTable)->where($questionSlug, $option->id)->count();
-                // if($logicQuestion->trigger_option =='Detractor(0-6)') {
-                //     dd($questionSlug, $option->id);
-                // }
-                $result[$logicQuestion->trigger_option][] = [
-                    'baseQuestion' => $logicQuestion->trigger_option,
-                    'question' => $nextQuestion->question,
-                    'option' => $option->option,
-                    'option_id' => $nextQuestion->id . '_' . $option->id,
-                    'response_count' => $responseCount,
-                    'response_percentage' => $overAllResonseCount > 0 ? round(($responseCount / $overAllResonseCount) * 100, 2) : 0
-                ];
-            }
-        }
-
-        return $result;
-    }
-
     // public function getQuestionResults()
     // {
-    //     $result = [];
-
-    //     $questions = Question::where('survey_id', $this->surveyId)
-    //         ->with('nextJumpQuestion.nextQuestion')
-    //         ->where('type', 'nps')
-    //         ->first();
-
-    //     if (!$questions) {
-    //         return [];
-    //     }
-
-    //     // ✅ Base query with filters
-    //     $baseQuery = DB::table($this->responseTable);
-
-    //     // ✅ Apply date range filter if exists
-    //     if ($this->start_date && $this->end_date) {
-    //         $baseQuery->whereBetween('created_at', [
-    //             $this->start_date . " 00:00:00",
-    //             $this->end_date . " 23:59:59"
-    //         ]);
-    //     }
-
-    //     // ✅ Apply dynamic filters (f1, f2, f3...)
-    //     if (!empty($this->filters)) {
-    //         foreach ($this->filters as $level => $valueId) {
-    //             $column = "f" . $level;   // f1, f2, f3...
-    //             $baseQuery->where($column, $valueId);
-    //         }
-    //     }
-
-    //     // ✅ total response count after filters
-    //     $overAllResonseCount = (clone $baseQuery)->count();
+    //     $questions = Question::where('survey_id', $this->surveyId)->with('nextJumpQuestion')->where('type', 'nps')->first();
 
     //     foreach ($questions->nextJumpQuestion as $logicQuestion) {
-
     //         $nextQuestion = $logicQuestion->nextQuestion;
-    //         if (!$nextQuestion) continue;
-
     //         $questionSlug = $nextQuestion->slug;
-
+    //         $overAllResonseCount = \DB::table($this->responseTable)->count();
     //         $options = Option::where('question_id', $nextQuestion->id)->get();
-
     //         foreach ($options as $option) {
-
-    //             $responseCount = (clone $baseQuery)
-    //                 ->where($questionSlug, $option->id)
-    //                 ->count();
-
+    //             $responseCount = \DB::table($this->responseTable)->where($questionSlug, $option->id)->count();
     //             $result[$logicQuestion->trigger_option][] = [
     //                 'baseQuestion' => $logicQuestion->trigger_option,
     //                 'question' => $nextQuestion->question,
     //                 'option' => $option->option,
     //                 'option_id' => $nextQuestion->id . '_' . $option->id,
     //                 'response_count' => $responseCount,
-    //                 'response_percentage' => $overAllResonseCount > 0
-    //                     ? round(($responseCount / $overAllResonseCount) * 100, 2)
-    //                     : 0
+    //                 'response_percentage' => $overAllResonseCount > 0 ? round(($responseCount / $overAllResonseCount) * 100, 2) : 0
     //             ];
     //         }
     //     }
-
     //     return $result;
     // }
+
+    public function getQuestionResults()
+    {
+        $result = [];
+        $questions = Question::where('survey_id', $this->surveyId)
+            ->with('nextJumpQuestion.nextQuestion')
+            ->where('type', 'nps')
+            ->first();
+
+        if (!$questions) {
+            return [];
+        }
+
+        //  Base query with filters
+        $baseQuery = DB::table($this->responseTable);
+
+        //  Apply date range filter if exists
+        if ($this->start_date && $this->end_date) {
+            $baseQuery->whereBetween("{$this->responseTable}.created_at", [
+                $this->start_date . " 00:00:00",
+                $this->end_date . " 23:59:59"
+            ]);
+        }
+
+        // Apply dynamic filters (Zone/State/City etc. stored in NR table as f1,f2,f3)
+        if (!empty($this->filters)) {
+
+            $nrTable = "survey_responses_nr_" . $this->surveyId;
+
+            $baseQuery->join("$nrTable as nr", "nr.id", "=", "{$this->responseTable}.survey_response");
+
+            foreach ($this->filters as $level => $valueId) {
+                $column = "nr.f" . $level; // f1,f2,f3..
+                $baseQuery->where($column, $valueId);
+            }
+        }
+
+        // total response count after filters
+        $overAllResonseCount = (clone $baseQuery)->count();
+
+        foreach ($questions->nextJumpQuestion as $logicQuestion) {
+
+            $nextQuestion = $logicQuestion->nextQuestion;
+            if (!$nextQuestion) continue;
+
+            $questionSlug = $nextQuestion->slug;
+
+            $options = Option::where('question_id', $nextQuestion->id)->get();
+
+            foreach ($options as $option) {
+
+                $responseCount = (clone $baseQuery)
+                    ->where($questionSlug, $option->id)
+                    ->count();
+
+                $result[$logicQuestion->trigger_option][] = [
+                    'baseQuestion' => $logicQuestion->trigger_option,
+                    'question' => $nextQuestion->question,
+                    'option' => $option->option,
+                    'option_id' => $nextQuestion->id . '_' . $option->id,
+                    'response_count' => $responseCount,
+                    'response_percentage' => $overAllResonseCount > 0
+                        ? round(($responseCount / $overAllResonseCount) * 100, 2)
+                        : 0
+                ];
+            }
+        }
+        return $result;
+    }
 
     public function loadDetails($optionId)
     {
@@ -175,5 +172,12 @@ class KeyAnalytics extends Component
         $this->filters    = $data['filters'] ?? [];
 
         $this->results = $this->getQuestionResults();
+        session()->flash('success', 'Filters applied successfully!');
+    }
+
+    public function channelPerformanceNpsSummaryExcel()
+    {
+        $data = $this->getQuestionResults();
+        dd('working : excel data design not pending', $data);
     }
 }
