@@ -28,7 +28,7 @@
                         @forelse ($teams as $team)
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
-                                <td>{{ $team->team_name }}</td>
+                                <td class="text-black">{{ $team->team_name }}</td>
                                 {{-- <td>{{ $team->survey?->name ?? 'N/A' }}</td> --}}
                                 <td>{{ $team->category_names }}</td>
                                 <td>{{ $team->members->count() }}</td>

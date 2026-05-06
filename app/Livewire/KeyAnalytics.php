@@ -142,7 +142,6 @@ class KeyAnalytics extends Component
                 ];
             }
         }
-
         return $result;
     }
 

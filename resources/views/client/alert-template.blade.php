@@ -13,7 +13,7 @@
 
                 <div class="templatefilters d-flex align-items-center gap-2">
 
-                    <button type="button" class="btn orangeBtn" onclick="openCreate()">
+                    <button type="button" class="btn orangeBtn justify-content-center" onclick="openCreate()">
                         Create
                     </button>
 

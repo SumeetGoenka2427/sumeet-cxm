@@ -1,4 +1,4 @@
-<div class="cardBox p-3 mb-3">
+<div class="cardBox p-3 mb-3 surveyForm ">
 
     <div class="d-flex align-items-center justify-content-between mb-3">
         <h6 class="mb-0 fw-semibold">Filters</h6>
@@ -17,12 +17,10 @@
             <label class="form-label small mb-1">End Date</label>
             <input type="date" class="form-control form-control-sm" wire:model="end_date">
         </div>
-    </div>
-    <div class="row g-2">
 
         {{-- Channel --}}
         @foreach (collect($filters)->sortBy('level') as $filter)
-            <div class="col-md-2">
+            <div class="col-md-3">
                 <label class="form-label small mb-1">{{ $filter['label'] }}</label>
 
                 <select class="form-select form-select-sm" wire:model.live="selected.{{ $filter['level'] }}">
