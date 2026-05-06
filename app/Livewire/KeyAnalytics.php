@@ -68,6 +68,7 @@ class KeyAnalytics extends Component
     public function getQuestionResults()
     {
         $result = [];
+
         $questions = Question::where('survey_id', $this->surveyId)
             ->with('nextJumpQuestion.nextQuestion')
             ->where('type', 'nps')
@@ -77,10 +78,8 @@ class KeyAnalytics extends Component
             return [];
         }
 
-        //  Base query with filters
         $baseQuery = DB::table($this->responseTable);
 
-        //  Apply date range filter if exists
         if ($this->start_date && $this->end_date) {
             $baseQuery->whereBetween("{$this->responseTable}.created_at", [
                 $this->start_date . " 00:00:00",
@@ -88,21 +87,22 @@ class KeyAnalytics extends Component
             ]);
         }
 
-        // Apply dynamic filters (Zone/State/City etc. stored in NR table as f1,f2,f3)
         if (!empty($this->filters)) {
-
             $nrTable = "survey_responses_nr_" . $this->surveyId;
 
             $baseQuery->join("$nrTable as nr", "nr.id", "=", "{$this->responseTable}.survey_response");
 
             foreach ($this->filters as $level => $valueId) {
-                $column = "nr.f" . $level; // f1,f2,f3..
-                $baseQuery->where($column, $valueId);
+                $baseQuery->where("nr.f{$level}", $valueId);
             }
         }
 
-        // total response count after filters
-        $overAllResonseCount = (clone $baseQuery)->count();
+        $npsSlug = $questions->slug;
+
+        $overAllResonseCount = (clone $baseQuery)
+            ->whereNotNull("{$this->responseTable}.{$npsSlug}")
+            ->where("{$this->responseTable}.{$npsSlug}", '!=', '')
+            ->count();
 
         foreach ($questions->nextJumpQuestion as $logicQuestion) {
 
@@ -115,9 +115,20 @@ class KeyAnalytics extends Component
 
             foreach ($options as $option) {
 
-                $responseCount = (clone $baseQuery)
-                    ->where($questionSlug, $option->id)
-                    ->count();
+                $responseQuery = (clone $baseQuery)
+                    ->whereNotNull("{$this->responseTable}.{$npsSlug}")
+                    ->where("{$this->responseTable}.{$npsSlug}", '!=', '')
+                    ->where("{$this->responseTable}.{$questionSlug}", $option->id);
+
+                if ($logicQuestion->trigger_option == 'Promoter(9-10)') {
+                    $responseQuery->whereBetween(DB::raw("CAST(`{$npsSlug}` AS SIGNED)"), [9, 10]);
+                } elseif ($logicQuestion->trigger_option == 'Passive(7-8)') {
+                    $responseQuery->whereBetween(DB::raw("CAST(`{$npsSlug}` AS SIGNED)"), [7, 8]);
+                } elseif ($logicQuestion->trigger_option == 'Detractor(0-6)') {
+                    $responseQuery->whereBetween(DB::raw("CAST(`{$npsSlug}` AS SIGNED)"), [0, 6]);
+                }
+
+                $responseCount = $responseQuery->count();
 
                 $result[$logicQuestion->trigger_option][] = [
                     'baseQuestion' => $logicQuestion->trigger_option,
@@ -131,7 +142,7 @@ class KeyAnalytics extends Component
                 ];
             }
         }
-        dd($result);
+
         return $result;
     }
 
