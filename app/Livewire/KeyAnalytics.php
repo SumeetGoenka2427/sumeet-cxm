@@ -52,6 +52,54 @@ class KeyAnalytics extends Component
         return $result;
     }
 
+//     public function getQuestionResults() {
+//     $questions = Question::where('survey_id', $this->surveyId)
+//         ->with('nextJumpQuestion')
+//         ->where('type', 'nps')
+//         ->first();
+
+//     $npsSlug = $questions->slug;
+
+//     foreach ($questions->nextJumpQuestion as $logicQuestion) {
+//         $nextQuestion = $logicQuestion->nextQuestion;
+//         $questionSlug = $nextQuestion->slug;
+
+//         // 👉 Apply NPS filter here
+//         $query = \DB::table($this->responseTable);
+
+//         if ($logicQuestion->trigger_option == 'detractor') {
+//             $query->whereBetween($npsSlug, [0, 6]);
+//         } elseif ($logicQuestion->trigger_option == 'passive') {
+//             $query->whereBetween($npsSlug, [7, 8]);
+//         } elseif ($logicQuestion->trigger_option == 'promoter') {
+//             $query->whereBetween($npsSlug, [9, 10]);
+//         }
+
+//         $overAllResonseCount = $query->count();
+
+//         $options = Option::where('question_id', $nextQuestion->id)->get();
+
+//         foreach ($options as $option) {
+//             $responseCount = (clone $query)
+//                 ->where($questionSlug, $option->id)
+//                 ->count();
+
+//             $result[$logicQuestion->trigger_option][] = [
+//                 'baseQuestion' => $logicQuestion->trigger_option,
+//                 'question' => $nextQuestion->question,
+//                 'option' => $option->option,
+//                 'option_id' => $nextQuestion->id . '_' . $option->id,
+//                 'response_count' => $responseCount,
+//                 'response_percentage' => $overAllResonseCount > 0
+//                     ? round(($responseCount / $overAllResonseCount) * 100, 2)
+//                     : 0
+//             ];
+//         }
+//     }
+
+//     return $result ?? [];
+// }
+
     public function loadDetails($optionId) {
         $this->selectedItems = $this->getSubQuestionResults($optionId);
         $this->showModal = true;
