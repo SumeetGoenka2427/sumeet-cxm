@@ -131,6 +131,7 @@ class KeyAnalytics extends Component
                 ];
             }
         }
+        dd($result);
         return $result;
     }
 
