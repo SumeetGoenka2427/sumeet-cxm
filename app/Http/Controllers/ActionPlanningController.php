@@ -11,9 +11,10 @@ class ActionPlanningController extends Controller
     {
         return view('client.settings');
     }
-    public function ticketIndex()
+    public function ticketIndex($id)
     {
-        return view('client.ticket');
+        $campaignId = base64_decode($id);
+        return view('client.ticket',compact('campaignId'));
     }
     public function ticketOverview($id)
     {

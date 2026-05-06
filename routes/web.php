@@ -96,7 +96,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('trigger-survey-excel', [TriggerSurveyController::class, 'triggerSurveyExcel'])->name('trigger-survey-excel');
 
     Route::get('client-settings', [ActionPlanningController::class, 'index'])->name('client-settings');
-    Route::get('ticket', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');
+    Route::get('ticket/{id?}', [ActionPlanningController::class, 'ticketIndex'])->name('ticket-index');
     Route::get('ticket-overview/{id}', [ActionPlanningController::class, 'ticketOverview'])->name('ticket-overview');
 
     Route::get('alert-template', [ActionPlanningController::class, 'alertTemplate'])->name('alert-template');
@@ -118,17 +118,18 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(DashboardController::class)->group(function () {
         Route::get('dashboard-campaign', 'dashboardCampaign')->name('dashboard.campaign');
         Route::get('dashboard-snapshot/{id}', 'dashboardSnapshot')->name('dashboard.snapshot');
-        Route::get('sentiment-analysis', 'sentimentAnalysis')->name('dashboard.sentiment-analysis');
-        Route::get('trend-analysis', 'trendAnalysis')->name('dashboard.trend-analysis');
-        Route::get('customer-vocs', 'customerVocs')->name('dashboard.customer-vocs');
+        Route::get('sentiment-analysis/{id}', 'sentimentAnalysis')->name('dashboard.sentiment-analysis');
+        Route::get('trend-analysis/{id}', 'trendAnalysis')->name('dashboard.trend-analysis');
+        Route::get('customer-vocs/{id}', 'customerVocs')->name('dashboard.customer-vocs');
     });
 
+    Route::get('keyAnalytics', [DemoController::class, 'keyAnalytics'])->name('summary.analytics');
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
     Route::get('add-campaign', [DemoController::class, 'addCampaign'])->name('add.campaign');
     Route::get('summary-campaign', [DemoController::class, 'summaryCampaign'])->name('summary.campaign');
     Route::get('survey-analytics', [DemoController::class, 'surveyAnalytics'])->name('survey.analytics');
     Route::get('text-analytics', [DemoController::class, 'textAnalytics'])->name('text.analytics');
-    Route::get('geographical-drilldown', [DemoController::class, 'index']);
+    Route::get('geographical-drilldown', [DemoController::class, 'index'])->name('geographical.drilldown');
     Route::get('state-wise-analysis', [DemoController::class, 'index'])->name('demo.dashboard');
     Route::get('getZones', [DemoController::class, 'getZones']);
     Route::get('ai-popup', [DemoController::class, 'aiPopup']);
@@ -151,7 +152,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('tree', [DemoController::class, 'tree'])->name('story.tree');
     Route::get('house', [DemoController::class, 'house'])->name('story.house');
-    Route::get('customer-loyalty', [DemoController::class, 'loyalty'])->name('story.loyalty');
+    Route::get('customer-loyalty/{id?}', [DemoController::class, 'loyalty'])->name('story.loyalty');
     Route::get('360-view', [DemoController::class, 'story_360'])->name('story.360');
     Route::get('quadrant', [DemoController::class, 'quadrant'])->name('story.quadrant');
 

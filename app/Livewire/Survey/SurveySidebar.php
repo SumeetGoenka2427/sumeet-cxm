@@ -13,6 +13,7 @@ class SurveySidebar extends Component
     public string|null $questionTypeToAdd = null;
 
     public $surveyId;
+    public $campaignId;
     public $firstPageQuestion = false;
     public $allPages;
     public $title;
@@ -21,9 +22,10 @@ class SurveySidebar extends Component
     public $surveyIdForModal;
     public $selectedPageNumber;
 
-    public function mount($surveyId = null)
+    public function mount($surveyId = null,$campaignId = null)
     {
         $this->surveyId = $surveyId;
+        $this->campaignId = $campaignId;
         $this->loadSurveyPages();
     }
 

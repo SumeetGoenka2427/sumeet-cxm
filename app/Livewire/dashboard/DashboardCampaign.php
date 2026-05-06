@@ -33,7 +33,7 @@ class DashboardCampaign extends Component
                     $triggerCount = DB::table($nrTable)->where('is_triggered', 1)->count();
                     $campaign->total_triggered += $triggerCount;
                 }
-                
+
                 $table = 'survey_responses_' . $survey->id;
 
                 if (Schema::hasTable($table)) {

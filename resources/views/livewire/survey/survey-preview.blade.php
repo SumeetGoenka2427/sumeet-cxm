@@ -115,7 +115,7 @@
                                 <lottie-player src="{{ asset('dashboard-img/thank-you.json') }}" loop autoplay
                                     style="width: 200px;height: 200px; margin: auto">
                                 </lottie-player>
-                                <p class="fw-semibold mt-3" style="color: {{ $theme['header_color'] ?? '#000' }}">
+                              <p class="fw-semibold mt-3" style="color: {{ $theme['header_text_color'] ?? '#000' }}">
                                     {{ $theme['thankyou_screen_text'] ?? 'Thank you for completing the survey!' }}
                                 </p>
                             </div>

@@ -16,7 +16,7 @@
         </div>
 
         <div class="row px-lg-1">
-            <div class="col-lg-4 mb-3 px-lg-2">
+            <div class="col-lg-3 mb-3 px-lg-2">
                 <div class="cardBox">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-purple">
@@ -28,7 +28,7 @@
                     <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalTriggerd }}</b>
                 </div>
             </div>
-            <div class="col-lg-4 mb-3 px-lg-2">
+            <div class="col-lg-3 mb-3 px-lg-2">
                 <div class="cardBox">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-green">
@@ -36,11 +36,11 @@
                         </div>
                         <span class="red-badge">-8.1%</span>
                     </div>
-                    <p class="mb-0">Total Received</p>
+                    <p class="mb-0">Total Responses</p>
                     <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalRecived }}</b>
                 </div>
             </div>
-            <div class="col-lg-4 mb-3 px-lg-2">
+            <div class="col-lg-3 mb-3 px-lg-2">
                 <div class="cardBox">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-orange">
@@ -53,12 +53,25 @@
                     </b>
                 </div>
             </div>
+            <div class="col-lg-3 mb-3 px-lg-2">
+                <div class="cardBox">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="cardIcon icon-orange">
+                            <i class="bi bi-activity"></i>
+                        </div>
+                        <span class="green-badge">+4.2%</span>
+                    </div>
+                    <p class="mb-0">Org NPS Score</p>
+                    <b class="border-end-0  fs-5 text-black fw-bold">44
+                    </b>
+                </div>
+            </div>
         </div>
 
         <!-- TABS -->
         <div class="cardBox mb-3">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5 class="fs-6 fw-semibold text-capitalize mb-0">Active Campaigns</h5>
+                <h5 class="fs-6 fw-semibold text-capitalize mb-0">Customer Journey List</h5>
                 {{-- <button class="btn btn-sm btn-light border fs-8">
                     <i class="fa fa-download"></i> Export CSV
                 </button> --}}
@@ -97,9 +110,9 @@
                             <tr>
                                 <td>
                                     <div class="text-black">{{ $camp->campaign_name }}</div>
-                                    <div class="small-text">
+                                    <!-- <div class="small-text">
                                         Last run: {{ \Carbon\Carbon::parse($camp->created_at)->format('Y-m-d') }}
-                                    </div>
+                                    </div> -->
                                 </td>
 
                                 <td>
@@ -129,7 +142,7 @@
                                         <ul class="dropdown-menu">
                                             <li>
                                                 <a href="{{ route('dashboard.snapshot', ['id' => base64_encode($camp->id)]) }}"
-                                                    class="dropdown-item">Snapshot</a>
+                                                    class="dropdown-item">Analysis</a>
                                             </li>
                                         </ul>
                                     </div>

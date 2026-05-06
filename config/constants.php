@@ -63,15 +63,15 @@ return [
     ],
 
     'ticket_status' => [
-        'OPEN' => 'Open',
-        'IN_PROGRESS' => 'In Progress',
-        'CLOSED' => 'Closed',
+        '1' => 'Open',
+        '2' => 'In Progress',
+        '3' => 'Closed',
     ],
 
     'ticket_badges' => [
-        'OPEN' => 'badge-progress',
-        'IN_PROGRESS' => 'badge-progress',
-        'CLOSED' => 'badge-resolved',
+        '1' => 'badge-progress',
+        '2' => 'badge-progress',
+        '3' => 'badge-resolved',
     ],
     'status' => [
         1 => 'Active',
@@ -99,6 +99,11 @@ return [
             'label' => 'Low Priority',
             'class' => 'badge-resolved',
             'desc' => 'General feedback and minor issues'
+        ],
+        'Critical' => [
+            'label' => 'Critical Priority',
+            'class' => 'badge-urgent',
+            'desc' => 'Critical issues requiring immediate attention'
         ],
     ],
 ];

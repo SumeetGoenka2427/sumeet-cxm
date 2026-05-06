@@ -1,7 +1,8 @@
 <div class="container">
-    @livewire('survey.survey-sidebar')
+    @livewire('survey.survey-sidebar', ['campaignId' => $campaignId])
     <div class="dashboardMain mainSection ">
         @include('layouts.survey-nav-header')
+
         <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
             <h2 class="fs-5 mb-0">Snapshot</h2>
 
@@ -18,19 +19,30 @@
 
         <div class="row px-lg-1">
             <div class="col-lg-4 mb-3 px-lg-2">
-                <div class="cardBox">
+                <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-purple">
                             <i class="bi bi-bar-chart"></i>
                         </div>
                         <span class="green-badge">+12.5%</span>
                     </div>
-                    <p class="mb-0">Global NPS Score</p>
-                    <b class="border-end-0  fs-5 text-black fw-bold">71</b>
+
+                    <p class="mb-1">Org NPS Score</p>
+                    <b class="fs-5 text-black fw-bold">{{ $globalNps }}</b>
+
+                    <div class="d-flex justify-content-end gap-3 mt-2 small">
+                        <div class="text-success">
+                            Pramoters: {{ $totalPramoters }}
+                        </div>
+                        <div class="text-danger">
+                            Detractor: {{ $totalDetractors }}
+                        </div>
+                    </div>
                 </div>
             </div>
+
             <div class="col-lg-4 mb-3 px-lg-2">
-                <div class="cardBox">
+                <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-green">
                             <i class="bi bi-pie-chart"></i>
@@ -38,11 +50,11 @@
                         <span class="red-badge">-8.1%</span>
                     </div>
                     <p class="mb-0">Sentiment Score</p>
-                    <b class="border-end-0  fs-5 text-black fw-bold">64% Positive</b>
+                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $allSurveySentiment }}</b>
                 </div>
             </div>
             <div class="col-lg-4 mb-3 px-lg-2">
-                <div class="cardBox">
+                <div class="cardBox h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="cardIcon icon-orange">
                             <i class="bi bi-bar-chart-line"></i>
@@ -51,45 +63,64 @@
                         <span class="green-badge">+4.2%</span>
                     </div>
                     <p class="mb-0">Action Planning</p>
-                    <b class="border-end-0  fs-5 text-black fw-bold">24.8%</b>
+                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalActionPlanning }}%</b>
                 </div>
             </div>
         </div>
+
         <div class="cardBox mb-3">
-            <div class=" mb-3">
+            <div class="mb-3">
                 <h6 class="fs-6 mb-0 fw-semibold text-capitalize">Channel Performance</h6>
                 <small class="text-muted">Breakdown of sentiment by communication channel.</small>
             </div>
 
-            <div class="cp-mini-wrapper">
-                <div class="cp-mini-card">
-                    <div class="cardIcon icon-purple mx-auto">
-                        <i class="bi bi-globe cp-mini-icon "></i>
-                    </div>
-                    <div class="cp-mini-title">Web Store</div>
-                    <div class="cp-mini-value">74</div>
-                    <div class="cp-mini-growth cp-green">+2.4%</div>
-                </div>
 
-                <div class="cp-mini-card">
-                    <div class="cardIcon icon-orange mx-auto">
-                        <i class="bi bi-envelope cp-mini-icon"></i>
-                    </div>
-                    <div class="cp-mini-title">Email Surveys</div>
-                    <div class="cp-mini-value">68</div>
-                    <div class="cp-mini-growth cp-red">-1.1%</div>
-                </div>
-
-                <div class="cp-mini-card">
-                    <div class="cardIcon icon-green mx-auto">
-                        <i class="bi bi-phone cp-mini-icon"></i>
-                    </div>
-                    <div class="cp-mini-title">Mobile App</div>
-                    <div class="cp-mini-value">82</div>
-                    <div class="cp-mini-growth cp-green">+5.2%</div>
-                </div>
+            <div class="">
+                @livewire('key-analytics', ['campaignId' => $campaignId])
             </div>
 
+
+            {{-- <div class="cp-mini-wrapper">
+
+                @foreach ($channelPerformance as $channel)
+                    <div class="cp-mini-card">
+
+
+                        <div
+                            class="cardIcon
+                    @if ($channel['channel'] == 'Website') icon-purple
+                    @elseif($channel['channel'] == 'SMS') icon-orange
+                    @else icon-green @endif mx-auto">
+
+                            <i
+                                class="bi
+                        @if ($channel['channel'] == 'Website') bi-globe
+                        @elseif($channel['channel'] == 'SMS') bi-shop
+                        @else bi-building @endif cp-mini-icon">
+                            </i>
+                        </div>
+
+
+                        <div class="cp-mini-title">
+                            {{ $channel['channel'] }}
+                        </div>
+
+
+                        <div class="cp-mini-value">
+                            {{ $channel['nps'] }}
+                        </div>
+
+
+                        <div
+                            class="cp-mini-growth
+                    {{ $channel['growth'] >= 0 ? 'cp-green' : 'cp-red' }}">
+
+                            {{ $channel['growth'] >= 0 ? '+' : '' }}{{ $channel['growth'] }}%
+                        </div>
+
+                    </div>
+                @endforeach
+            </div> --}}
         </div>
 
         <div class="cardBox mb-3">
@@ -101,18 +132,21 @@
                             <div class="cp-highlight-title text-success">
                                 <i class="bi bi-check-circle"></i> Key Positive Drivers
                             </div>
-                            <a href="#" class="cp-deep-link cp-deep-green">Deep Dive ></a>
+                            <a href="{{ route('dashboard.sentiment-analysis', ['id' => base64_encode($campaignId)]) }}"
+                                class="cp-deep-link cp-deep-green">Deep Dive ></a>
                         </div>
                         <div>
-                            <strong class="d-block">Checkout Speed & UI Clarity</strong>
-                            <p>Customers highly appreciate the updated checkout flow. "Fastest purchase experience"
-                                is a recurring positive comment.
+                            <strong class="d-block">Quick turnaround time</strong>
+                            <p>Speed and efficiency in processing applications, approvals, and disbursements with
+                                minimal delays.
                             </p>
                         </div>
                         <hr class="my-2">
                         <div>
                             <strong class="d-block">RECOMMENDATION:</strong>
-                            <p> Scale the simplified UI patterns to the product discovery pages.</p>
+                            <p> Streamline workflows using automation, reduce manual dependencies, and enable real-time
+                                status tracking for faster decision-making.
+                            </p>
                         </div>
 
                     </div>
@@ -123,17 +157,21 @@
                             <div class="cp-highlight-title text-danger">
                                 <i class="bi bi-x-circle"></i> Key Negative Drivers
                             </div>
-                            <a href="#" class="cp-deep-link cp-deep-red">Deep Dive ></a>
+                            <a href="{{ route('dashboard.sentiment-analysis', ['id' => base64_encode($campaignId)]) }}"
+                                class="cp-deep-link cp-deep-red">Deep Dive ></a>
                         </div>
                         <div>
-                            <strong class="d-block">Support Response Latency</strong>
-                            <p>Wait times for chat support exceed 15 mins. Users report "Frustrated by robotic initial
-                                responses."</p>
+                            <strong class="d-block">Lack of real-time application tracking</strong>
+                            <p>Providing customers with live visibility into their loan application status at every
+                                stage of the journey.
+                            </p>
                         </div>
                         <hr class="my-2">
                         <div>
                             <strong class="d-block">RECOMMENDATION:</strong>
-                            <p> Implement AI triage to resolve 40% of common queries instantly.</p>
+                            <p> Implement digital dashboards with automated status updates and proactive notifications
+                                via SMS/WhatsApp/app.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -142,15 +180,15 @@
         <div class="cardBox mb-3">
             <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
                 <div class="">
-                    <h6 class="fs-6 mb-0 fw-semibold text-capitalize">Touchpoint Analysis</h6>
-                    <small class="text-muted">NPS and Sentiment scores across journey touchpoints.</small>
+                    <h6 class="fs-6 mb-0 fw-semibold text-capitalize">Journey Analysis</h6>
+                    <small class="text-muted">NPS and Sentiment scores across journey.</small>
                 </div>
                 <div class="tp-toggle">
                     <button class="active">All</button>
                     <button>Top</button>
                 </div>
             </div>
-            @foreach ($getTouchpoints as $item)
+            @foreach ($this->touchpoints as $item)
                 <div class="tp-row">
                     <div class="tp-icon">
                         <i class="bi bi-bar-chart"></i>
@@ -181,7 +219,9 @@
                         </div>
 
                         <div class="tp-progress">
-                            <div class="tp-bar" style="width: {{ $item['progress'] }}%"></div>
+                            <div class="tp-bar {{ $item['progress'] < 0 ? 'bg-danger' : 'bg-primary' }}"
+                                style="width: {{ abs($item['progress']) }}%">
+                            </div>
                         </div>
 
                         <div class="d-flex align-items-center gap-3 justify-content-between">
@@ -205,13 +245,13 @@
                     <h5 class="fs-6 fw-semibold text-capitalize mb-0">Trend</h5>
                     <small class="text-muted">Comparative analysis over 30 days</small>
                 </div>
-                <div class="tp-toggle">
+                {{-- <div class="tp-toggle">
                     <button class="active">NPS Trend</button>
                     <button>CSAT Trend</button>
-                </div>
+                </div> --}}
             </div>
 
-            <div class="mt-3">
+            <div class="mt-3" wire:ignore>
                 <div id="trendChart" height="80"></div>
             </div>
         </div>
@@ -229,12 +269,13 @@
         title: {
             text: null
         },
+
         credits: {
             enabled: false
         },
 
         xAxis: {
-            categories: ['Oct 01', 'Oct 05', 'Oct 10', 'Oct 15', 'Oct 20', 'Oct 25', 'Oct 30'],
+            categories: ['Apr 01', 'Apr 05', 'Apr 10', 'Apr 15', 'Apr 20', 'Apr 25', 'Apr 29'],
             tickmarkPlacement: 'on',
             lineColor: '#eee'
         },
@@ -243,12 +284,14 @@
             title: {
                 text: null
             },
+            min: 0,
+            max: 100,
             gridLineColor: '#f1f1f1'
         },
 
         tooltip: {
             shared: true,
-            valueSuffix: '%'
+            valueSuffix: ''
         },
 
         legend: {
@@ -258,7 +301,7 @@
 
         plotOptions: {
             area: {
-                fillOpacity: 0.1,
+                fillOpacity: 0.08,
                 marker: {
                     radius: 3
                 }
@@ -267,12 +310,12 @@
 
         series: [{
                 name: 'NPS Score',
-                data: [65, 67, 63, 71, 73, 75, 74],
+                data: [26, 29, 27, 32, 35, 38, 40], // ends at global NPS = 40
                 color: '#4c6ef5'
             },
             {
                 name: 'CSAT %',
-                data: [82, 83, 85, 86, 84, 88, 87],
+                data: [62, 65, 67, 69, 72, 75, 74], // realistic CSAT range
                 color: '#f06595'
             }
         ]

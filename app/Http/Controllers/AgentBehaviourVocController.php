@@ -51,8 +51,8 @@ class AgentBehaviourVocController extends Controller
             $payload = [
                 'data' => $chunk->map(function ($voc) {
                     return [
-                        'id'     => $voc->id,
-                        'remark' => trim((string) $voc->customer_verbatim),
+                        'id'     => (string)$voc->id,
+                        'comments' => trim((string) $voc->customer_verbatim),
                     ];
                 })->values()->toArray(),
             ];
@@ -61,8 +61,12 @@ class AgentBehaviourVocController extends Controller
                 $response = Http::timeout(60)
                     ->connectTimeout(10)
                     ->retry(3, 2000)
-                    ->post('http://cxmaiapis.qdegrees.com:8000/analyze', $payload);
-
+                    // ->post('http://192.168.15.60:5000/analyze', $payload);
+                    // http://cxmaiapis.qdegrees.com:8000/analyze
+                    ->withHeaders([
+                        'x-api-key' => 'my_secret_123',
+                    ])
+                    ->post('http://192.168.15.52:8000/generate', $payload);
                 if (!$response->successful()) {
                     Log::error('VOC Analyze API Failed', [
                         'response' => $response->body(),
@@ -78,12 +82,13 @@ class AgentBehaviourVocController extends Controller
                         ->where('id', $result['id'])
                         ->update([
                             'category'         => $result['category'],
+                            'sub_category'         => $result['sub_category'],
                             'priority_level'   => $result['priority'],
                             'sentiment'        => $result['sentiment'],
+                            'keyword'        => $result['keywords'],
                             'emotions'         => $result['emotion'],
-                            'confidence_score' => $result['confidence_score'],
-                            'recommendation' => $result['recommendation'],
-                            'observation' => $result['observation'],
+                            'recommendations'  => $result['recommendations'],
+                            'observations'     => $result['observation'],
                             'updated_at'       => now(),
                         ]);
 
@@ -128,14 +133,15 @@ class AgentBehaviourVocController extends Controller
                 $npsQuestion = $npsQuestions->where('type', 'nps')->first();
                 $textQuestion = $npsQuestions->where('type', 'text')->first();
                 if ($npsQuestion && $textQuestion) {
+
                     $responses = $this->getSurveyResponses($survey, $npsQuestion->slug, $textQuestion->slug);
                     Log::info('Responses fetched', [
                         'survey_id' => $survey->id,
                         'response_count' => count($responses)
                     ]);
-                    $this->generateVocFromResponses($responses, $survey);
-                }
 
+                    $tmp = $this->generateVocFromResponses($responses, $survey);
+                }
 
                 Log::info('VOC Generated', [
                     'survey_id' => $survey->id,
@@ -161,11 +167,7 @@ class AgentBehaviourVocController extends Controller
             ]);
         }
     }
-    // private function getActionPlanningRules()
-    // {
-    //     return ActionPlanningRule::where('status', 1)
-    //         ->get();
-    // }
+
     private function getRuleSurveys()
     {
         return Survey::where('is_published', '1')
@@ -187,7 +189,7 @@ class AgentBehaviourVocController extends Controller
 
         $query = DB::table($table)
             ->where($scoreSlug, '<', 7)
-            ->select('id', $scoreSlug . ' as nps_score', 'created_at');
+            ->select('id', $scoreSlug . ' as nps_score', 'survey_response', 'created_at');
 
         if ($textSlug) {
             $query->addSelect($textSlug . ' as feedback_text');
@@ -195,9 +197,72 @@ class AgentBehaviourVocController extends Controller
 
         return $query->whereNotNull($scoreSlug)->get();
     }
+
+
+    // OLD LOGIC WITHOUT NUMBER FROM NR TABLE
+    // private function generateVocFromResponses($responses, $survey)
+    // {
+    //     $nrTable = "survey_responses_nr_" . $survey->id;
+    //     $metaTable = DB::table('metadata_fields')->where('survey_id', $survey->id)->first();
+
+    //     dump($metaTable);
+
+    //     foreach ($responses as $response) {
+
+    //         $score = (int) $response->nps_score;
+
+    //         if ($score > 6) {
+    //             continue;
+    //         }
+
+    //         $token = $response->survey_response ?? null;
+    //         $mobile = null;
+    //         $cust_id = null;
+
+    //         if (Schema::hasTable($nrTable)) {
+
+    //             $query = DB::table($nrTable);
+
+    //             if ($token) {
+    //                 $query->where('id', $token);
+    //             }
+
+    //             $nr = $query->first();
+
+    //             dd(                $nr);
+
+    //             if ($nr) {
+    //                 $cust_id = $nr->id ?? null;
+    //                 $mobile = $nr->number ?? null;
+    //             }
+    //         }
+
+    //         DB::table('voc_alerts')->updateOrInsert(
+    //             [
+    //                 'cust_id' => $cust_id,
+    //                 'response_date' => $response->created_at
+    //             ],
+    //             [
+    //                 'cust_phone' => $mobile,
+    //                 'touchpoint' => $survey->name,
+    //                 'customer_verbatim' => $response->feedback_text ?? null,
+    //                 'response_date' => $response->created_at,
+    //                 'score' => $score,
+    //                 'created_at' => now(),
+    //                 'updated_at' => now()
+    //             ]
+    //         );
+    //     }
+    // }
+
+    // NEW ADDED NUMBER FROM NR TABLE LOGIC
     private function generateVocFromResponses($responses, $survey)
     {
         $nrTable = "survey_responses_nr_" . $survey->id;
+
+        $metaTable = DB::table('metadata_fields')
+            ->where('survey_id', $survey->id)
+            ->first();
 
         foreach ($responses as $response) {
 
@@ -207,25 +272,42 @@ class AgentBehaviourVocController extends Controller
                 continue;
             }
 
-            $token = $response->survey_response ?? null;
+            $nrId = $response->survey_response ?? null;
             $mobile = null;
             $cust_id = null;
 
-            if (Schema::hasTable($nrTable)) {
+            if (Schema::hasTable($nrTable) && $metaTable) {
+
+                // find which validation column has "phone"
+                $phoneKeyIndex = null;
+
+                for ($i = 1; $i <= 10; $i++) {
+                    $validationCol = "validation_" . $i;
+
+                    if (!empty($metaTable->$validationCol) && $metaTable->$validationCol == "phone") {
+                        $phoneKeyIndex = $i;
+                        break;
+                    }
+                }
 
                 $query = DB::table($nrTable);
 
-                if ($token) {
-                    $query->where('tokken', $token);
+                if ($nrId) {
+                    $query->where('id', $nrId); // OR where('id', $token) based on your logic
                 }
 
                 $nr = $query->first();
 
                 if ($nr) {
                     $cust_id = $nr->id ?? null;
-                    $mobile = $nr->number ?? null;
+
+                    if ($phoneKeyIndex) {
+                        $nrPhoneColumn = "key_" . $phoneKeyIndex;
+                        $mobile = $nr->$nrPhoneColumn ?? null;
+                    }
                 }
             }
+
 
             DB::table('voc_alerts')->updateOrInsert(
                 [
@@ -234,6 +316,7 @@ class AgentBehaviourVocController extends Controller
                 ],
                 [
                     'cust_phone' => $mobile,
+                    'survey_id' => $survey->id,
                     'touchpoint' => $survey->name,
                     'customer_verbatim' => $response->feedback_text ?? null,
                     'response_date' => $response->created_at,
@@ -244,6 +327,10 @@ class AgentBehaviourVocController extends Controller
             );
         }
     }
+
+
+
+
     public function assginTickets()
     {
         DB::beginTransaction();

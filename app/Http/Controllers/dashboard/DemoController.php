@@ -100,10 +100,12 @@ class DemoController extends Controller
         return view('story-telling.360view');
     }
 
-    public function loyalty()
+    public function loyalty($id)
     {
-        return view('story-telling.loyalty-shift');
+        $campaignId = base64_decode($id);
+        return view('story-telling.loyalty-shift', compact('campaignId'));
     }
+
     public function quadrant()
     {
         return view('demo.quadrant');
@@ -449,5 +451,9 @@ class DemoController extends Controller
                 });
             }
         }
+    }
+
+    public function keyAnalytics() {
+        return view('demo.key-analytics');
     }
 }
