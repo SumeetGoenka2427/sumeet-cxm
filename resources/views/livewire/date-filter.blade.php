@@ -49,13 +49,8 @@
     @endif
 
     <div>
-        {{-- <a href="{{ asset('excel/demo-data.xlsx') }}"
-            class="btn btn-success d-flex align-items-center justify-content-center" download
-            title="Download Responses">
-            <i class="fas fa-arrow-down" style="color: white;"></i>
-        </a> --}}
         <button type="button" wire:click="channelPerformanceNpsSummaryExcel"
-            class="btn btn-success d-flex align-items-center justify-content-center">
+            class="btn btn-success d-flex align-items-center justify-content-center fs-6 py-2">
             <i class="fas fa-arrow-down" style="color: white;"></i>
         </button>
     </div>

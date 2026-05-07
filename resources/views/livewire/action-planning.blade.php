@@ -124,19 +124,21 @@
         {{-- ===================== TICKET CREATION RULE ===================== --}}
         <div class="cardBox mb-3">
             <h5 class="fs-6 mb-3">Ticket Creation Rule</h5>
-            <ul class="customRadioGroup actionRadioGroup">
+            <ul class=" actionRadioGroup">
 
                 {{-- Priority Based --}}
                 <li class="mb-3 rounded-3 p-3 border {{ $rule_type === 'priority' ? 'border-primary' : '' }}">
-                    <input type="radio" id="ticketCreation1" name="ticketCreation" class="d-none"
-                        wire:model.live="rule_type" value="priority">
-                    <label class="pt-0 fw-normal text-black" for="ticketCreation1">
-                        Priority Based
-                        <span class="d-block fs-8 text-muted">Create tickets based on feedback priority level</span>
-                    </label>
+                    <div class="customRadioGroup">
+                        <input type="radio" id="ticketCreation1" name="ticketCreation" class="d-none"
+                            wire:model.live="rule_type" value="priority">
+                        <label class="pt-0 fw-normal text-black" for="ticketCreation1">
+                            Priority Based
+                            <span class="d-block fs-8 text-muted">Create tickets based on feedback priority level</span>
+                        </label>
+                    </div>
 
                     @if ($rule_type === 'priority')
-                        <ul class="cstmCheckbox mt-4">
+                        <ul class="cstmCheckbox my-4">
                             @foreach (config('constants.PRIORITY_TYPE') as $key => $priority)
                                 <li class="form-check mb-3">
                                     <input class="d-none" id="priorityCheck{{ $loop->index }}" type="checkbox"
@@ -156,21 +158,21 @@
 
                 {{-- Incident Count Based --}}
                 <li class="mb-3 rounded-3 p-3 border {{ $rule_type === 'incident_count' ? 'border-primary' : '' }}">
-                    <input type="radio" id="ticketCreation2" name="ticketCreation" class="d-none"
-                        wire:model.live="rule_type" value="incident_count">
-                    <label class="pt-0 fw-normal text-black" for="ticketCreation2">
-                        Incident Count Based
-                        <span class="d-block fs-8 text-muted">Create tickets when incident count reaches
-                            threshold</span>
-                    </label>
+                    <div class="customRadioGroup">
+                        <input type="radio" id="ticketCreation2" name="ticketCreation" class="d-none"
+                            wire:model.live="rule_type" value="incident_count">
+                        <label class="pt-0 fw-normal text-black" for="ticketCreation2">
+                            Incident Count Based
+                            <span class="d-block fs-8 text-muted">Create tickets when incident count reaches
+                                threshold</span>
+                        </label>
+                    </div>
 
                     @if ($rule_type === 'incident_count')
-                        <div class="mt-4 d-flex align-items-center gap-2 incidentCount">
+                        <div class="my-3 d-flex align-items-center gap-2 incidentCount">
                             <strong class="fs-8 fw-medium text-black">Threshold Count:</strong>
-
                             <input type="number" class="form-control" wire:model="incident_count" min="1"
                                 style="width:100px">
-
                             <span class="fs-8 text-muted">
                                 incidents within the selected grouping
                             </span>
@@ -181,7 +183,7 @@
                         @enderror
 
 
-                        <div class="row no-pseudo-label">
+                        <div class="row no-pseudo-label surveyForm">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Period</label>
 
@@ -241,9 +243,9 @@
                 </div>
 
                 <div class="form-check form-switch">
-                    <input class="form-check-input" type="checkbox" role="switch" id="auto_close"
+                    <input class="form-check-input d-none" type="checkbox" role="switch" id="auto_close"
                         wire:model="auto_close">
-                    <label class="form-check-label" for="auto_close"></label>
+                    <label class="toggleSwitch" for="auto_close"></label>
                 </div>
             </div>
         </div>
@@ -258,15 +260,21 @@
                 <div class="col-md-6">
                     <label class="form-label">Send a Reply Only?</label>
 
-                    <div class="d-flex gap-3">
-                        <label>
-                            <input type="radio" name="reply_only" wire:model.live="reply_only" value="1">
-                            Yes
-                        </label>
-                        <label>
-                            <input type="radio" name="reply_only" wire:model.live="reply_only" value="0">
-                            No
-                        </label>
+                    <div class="d-flex customRadioGroup gap-3">
+                        <div>
+                            <input type="radio" id="yesradioLabel" name="reply_only" wire:model.live="reply_only"
+                                value="1" class="d-none">
+                            <label for="yesradioLabel">
+                                Yes
+                            </label>
+                        </div>
+                        <div>
+                            <input type="radio" id="noradioLabel" name="reply_only" wire:model.live="reply_only"
+                                value="0" class="d-none">
+                            <label for="noradioLabel">
+                                No
+                            </label>
+                        </div>
                     </div>
 
                     <div class="fs-8 text-muted mt-1">
@@ -281,103 +289,106 @@
             <h5 class="fs-6 mb-3">Notifications Configuration</h5>
 
             @if (!$reply_only)
-                <div class="row notify-card p-3">
+                <div class="notify-card surveyForm p-3">
+                    <div class="row">
 
-                    <div class="col-md-6 mb-3">
-                        <h6 class="fw-semibold fs-7 mb-3">Notification to Support Team</h6>
+                        <div class="col-md-6 mb-3">
+                            <h6 class="fw-semibold fs-7 mb-3">Notification to Support Team</h6>
 
-                        {{-- Initiation --}}
-                        <div class="border rounded p-2 mb-2">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <input type="checkbox" id="support_initiation_check" class="form-check-input m-0"
-                                    wire:model.live="notifications.support_initiation">
-                                <label for="support_initiation_check" class="fw-medium fs-8 mb-0">On
-                                    Initiation</label>
+                            {{-- Initiation --}}
+                            <div class="border rounded p-2 mb-2">
+                                <div class="cstmCheckbox">
+                                    <input type="checkbox" id="support_initiation_check" class="form-check-input m-0"
+                                        wire:model.live="notifications.support_initiation">
+                                    <label for="support_initiation_check" class="fw-medium fs-8 mb-0">On
+                                        Initiation</label>
+                                </div>
+                                @if ($notifications['support_initiation'])
+                                    <select class="form-select mt-3"
+                                        wire:model="notifications.support_initiation_template">
+                                        <option value="">Select email template</option>
+                                        @foreach ($emailTemplate as $template)
+                                            <option value="{{ $template->id }}">{{ $template->name }}</option>
+                                        @endforeach
+                                    </select>
+                                @endif
                             </div>
-                            @if ($notifications['support_initiation'])
-                                <select class="form-select form-select-sm"
-                                    wire:model="notifications.support_initiation_template">
-                                    <option value="">Select email template</option>
-                                    @foreach ($emailTemplate as $template)
-                                        <option value="{{ $template->id }}">{{ $template->name }}</option>
-                                    @endforeach
-                                </select>
-                            @endif
-                        </div>
 
-                        {{-- Closure --}}
-                        <div class="border rounded p-2">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <input type="checkbox" id="support_closure_check" class="form-check-input m-0"
-                                    wire:model.live="notifications.support_closure">
-                                <label for="support_closure_check" class="fw-medium fs-8 mb-0">On Closure</label>
+                            {{-- Closure --}}
+                            <div class="border rounded p-2">
+                                <div class="cstmCheckbox">
+                                    <input type="checkbox" id="support_closure_check" class="form-check-input m-0"
+                                        wire:model.live="notifications.support_closure">
+                                    <label for="support_closure_check" class="fw-medium fs-8 mb-0">On Closure</label>
+                                </div>
+                                @if ($notifications['support_closure'])
+                                    <select class="form-select mt-3"
+                                        wire:model="notifications.support_closure_template">
+                                        <option value="">Select email template</option>
+                                        @foreach ($emailTemplate as $template)
+                                            <option value="{{ $template->id }}">{{ $template->name }}</option>
+                                        @endforeach
+                                    </select>
+                                @endif
                             </div>
-                            @if ($notifications['support_closure'])
-                                <select class="form-select form-select-sm"
-                                    wire:model="notifications.support_closure_template">
-                                    <option value="">Select email template</option>
-                                    @foreach ($emailTemplate as $template)
-                                        <option value="{{ $template->id }}">{{ $template->name }}</option>
-                                    @endforeach
-                                </select>
-                            @endif
+
+                            <div class="fs-8 text-muted mt-2">
+                                Defines when the support team receives notification.
+                            </div>
                         </div>
 
-                        <div class="fs-8 text-muted mt-2">
-                            Defines when the support team receives notification.
+                        <div class="col-md-6 mb-3">
+                            <h6 class="fw-semibold fs-7 mb-3">Notification to Customer</h6>
+
+                            {{-- Initiation --}}
+                            <div class="border rounded p-2 mb-2">
+                                <div class="cstmCheckbox">
+                                    <input type="checkbox" id="customer_initiation_check"
+                                        class="form-check-input m-0"
+                                        wire:model.live="notifications.customer_initiation">
+                                    <label for="customer_initiation_check" class="fw-medium fs-8 mb-0">On
+                                        Initiation</label>
+                                </div>
+                                @if ($notifications['customer_initiation'])
+                                    <select class="form-select mt-3"
+                                        wire:model="notifications.customer_initiation_template">
+                                        <option value="">Select email template</option>
+                                        @foreach ($emailTemplate as $template)
+                                            <option value="{{ $template->id }}">{{ $template->name }}</option>
+                                        @endforeach
+                                    </select>
+                                @endif
+                            </div>
+
+                            {{-- Closure --}}
+                            <div class="border rounded p-2">
+                                <div class="cstmCheckbox">
+                                    <input type="checkbox" id="customer_closure_check" class="form-check-input m-0"
+                                        wire:model.live="notifications.customer_closure">
+                                    <label for="customer_closure_check" class="fw-medium fs-8 mb-0">On Closure</label>
+                                </div>
+                                @if ($notifications['customer_closure'])
+                                    <select class="form-select mt-3"
+                                        wire:model="notifications.customer_closure_template">
+                                        <option value="">Select email template</option>
+                                        @foreach ($emailTemplate as $template)
+                                            <option value="{{ $template->id }}">{{ $template->name }}</option>
+                                        @endforeach
+                                    </select>
+                                @endif
+                            </div>
+
+                            <div class="fs-8 text-muted mt-2">
+                                Defines when the customer receives notification.
+                            </div>
                         </div>
+
                     </div>
-
-                    <div class="col-md-6 mb-3">
-                        <h6 class="fw-semibold fs-7 mb-3">Notification to Customer</h6>
-
-                        {{-- Initiation --}}
-                        <div class="border rounded p-2 mb-2">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <input type="checkbox" id="customer_initiation_check" class="form-check-input m-0"
-                                    wire:model.live="notifications.customer_initiation">
-                                <label for="customer_initiation_check" class="fw-medium fs-8 mb-0">On
-                                    Initiation</label>
-                            </div>
-                            @if ($notifications['customer_initiation'])
-                                <select class="form-select form-select-sm"
-                                    wire:model="notifications.customer_initiation_template">
-                                    <option value="">Select email template</option>
-                                    @foreach ($emailTemplate as $template)
-                                        <option value="{{ $template->id }}">{{ $template->name }}</option>
-                                    @endforeach
-                                </select>
-                            @endif
-                        </div>
-
-                        {{-- Closure --}}
-                        <div class="border rounded p-2">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <input type="checkbox" id="customer_closure_check" class="form-check-input m-0"
-                                    wire:model.live="notifications.customer_closure">
-                                <label for="customer_closure_check" class="fw-medium fs-8 mb-0">On Closure</label>
-                            </div>
-                            @if ($notifications['customer_closure'])
-                                <select class="form-select form-select-sm"
-                                    wire:model="notifications.customer_closure_template">
-                                    <option value="">Select email template</option>
-                                    @foreach ($emailTemplate as $template)
-                                        <option value="{{ $template->id }}">{{ $template->name }}</option>
-                                    @endforeach
-                                </select>
-                            @endif
-                        </div>
-
-                        <div class="fs-8 text-muted mt-2">
-                            Defines when the customer receives notification.
-                        </div>
-                    </div>
-
                 </div>
             @endif
 
             @if ($reply_only)
-                <div class="notify-card p-3">
+                <div class="notify-card surveyForm p-3">
                     <h6 class="fw-semibold fs-7 mb-3">Notification to Customer</h6>
 
                     <ul class="cstmCheckbox">

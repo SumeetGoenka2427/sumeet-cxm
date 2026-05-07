@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Schema;
 class DashboardSnapshot extends Component
 {
     public $surveys = [];
+    public $surveyId = null;
     public $campaignId = null;
     public $campaign = null;
     public $globalNps = null;
@@ -20,6 +21,7 @@ class DashboardSnapshot extends Component
     public $totalDetractors = null;
     public $start_date, $end_date, $filters = [];
     public $channelPerformance = [];
+    public $graphData = [];
 
     protected $listeners = ['filtersApplied' => 'handleFilters'];
 
@@ -38,7 +40,7 @@ class DashboardSnapshot extends Component
             ])
             ->values()
             ->toArray() ?? [];
-
+        $this->surveyId = $this->surveys[0]['id'] ?? null;
         $stats = $this->getGlobalDashboardStats();
 
         $this->globalNps = $stats['nps'];
@@ -47,7 +49,10 @@ class DashboardSnapshot extends Component
         $this->totalActionPlanning = $stats['totalPramoters'];
         $this->totalActionPlanning = $stats['totalDetractors'];
         $this->channelPerformance = $this->getChannelPerformance();
+
+        $this->graphData = $this->calcNpsAndCsatScoreForGraph();
     }
+
 
     private function getChannelPerformance()
     {
@@ -79,12 +84,15 @@ class DashboardSnapshot extends Component
         $this->filters    = $data['filters'] ?? [];
 
         $stats = $this->getGlobalDashboardStats();
-
         $this->globalNps = $stats['nps'];
         $this->allSurveySentiment = $stats['sentiment_score'];
         $this->totalActionPlanning = $stats['action_planning'];
         $this->totalPramoters = $stats['totalPramoters'];
         $this->totalDetractors = $stats['totalDetractors'];
+
+        $this->graphData = $this->calcNpsAndCsatScoreForGraph();
+        // Trigger frontend chart update
+        $this->dispatch('updateTrendChart', graphData: $this->graphData);
     }
 
     public function getTouchpointsProperty()
@@ -93,12 +101,12 @@ class DashboardSnapshot extends Component
 
             $surveyId = $survey['id'];
 
-            // 🔹 Score
+            // Score
             $data  = $this->getSurveyScoreByType($surveyId);
             $score = $data['score'];
             $type  = strtoupper($data['type']);
 
-            // 🔹 Sentiment
+            // Sentiment
             $sentimentData  = $this->calculateSentimentScore($surveyId);
             $sentimentScore = $sentimentData['score'];
 
@@ -106,7 +114,7 @@ class DashboardSnapshot extends Component
                 ? 'Positive'
                 : ($sentimentScore < 0 ? 'Negative' : 'Neutral');
 
-            // 🔹 Progress
+            // Progress
             $progress = $type === 'NPS'
                 ? round(max(0, min(100, ($score + 100) / 2)))
                 : round(($sentimentScore + 100) / 2);
@@ -244,6 +252,7 @@ class DashboardSnapshot extends Component
             if (empty($filteredIds)) {
                 continue;
             }
+
             $slug = Question::where('survey_id', $surveyId)
                 ->where('type', 'nps')
                 ->value('slug');
@@ -330,6 +339,211 @@ class DashboardSnapshot extends Component
                 : $query->where("nr.f{$key}", $value);
         }
         return $query;
+    }
+
+    public function calcNpsAndCsatScoreForGraph()
+    {
+        $npsGraph  = $this->calculateNpsGraph($this->surveyId, $this->start_date, $this->end_date, $this->filters);
+        $csatGraph = $this->calculateCsatGraph($this->surveyId, $this->start_date, $this->end_date, $this->filters);
+        $cesGraph  = $this->calculateCesGraph($this->surveyId, $this->start_date, $this->end_date, $this->filters);
+        // dump($npsGraph, $csatGraph, $cesGraph);
+        return [
+            'nps'  => $npsGraph,
+            'csat' => $csatGraph,
+            'ces'  => $cesGraph,
+        ];
+    }
+
+    public function calculateNpsGraph($surveyId, $startDate = null, $endDate = null, $filters = [])
+    {
+        $resTable = "survey_responses_" . $surveyId;
+        $nrTable  = "survey_responses_nr_" . $surveyId;
+
+        $npsQuestion = DB::table('questions')
+            ->where('survey_id', $surveyId)
+            ->where('type', 'nps')
+            ->orderBy('id', 'asc')
+            ->first();
+
+        if (!$npsQuestion) {
+            return [];
+        }
+
+        $slug = $npsQuestion->slug;
+
+        $query = DB::table("$resTable as res");
+
+        // APPLY DATE FILTER
+        if ($startDate && $endDate) {
+            $query->whereBetween("res.created_at", [
+                $startDate . " 00:00:00",
+                $endDate . " 23:59:59"
+            ]);
+        }
+
+        // APPLY NR FILTERS (f1,f2,f3...)
+        if (!empty($filters)) {
+            $query->join("$nrTable as nr", "nr.id", "=", "res.survey_response");
+
+            foreach ($filters as $level => $valueId) {
+                $query->where("nr.f{$level}", $valueId);
+            }
+        }
+
+        $rows = $query
+            ->selectRaw("
+            DATE(res.created_at) as date,
+            SUM(CASE WHEN CAST(`res`.`$slug` AS SIGNED) BETWEEN 9 AND 10 THEN 1 ELSE 0 END) as promoters,
+            SUM(CASE WHEN CAST(`res`.`$slug` AS SIGNED) BETWEEN 0 AND 6 THEN 1 ELSE 0 END) as detractors,
+            COUNT(*) as total
+        ")
+            ->whereNotNull("res.$slug")
+            ->where("res.$slug", '!=', '')
+            ->groupBy(DB::raw("DATE(res.created_at)"))
+            ->orderBy('date', 'asc')
+            ->get();
+
+        $result = [];
+
+        foreach ($rows as $row) {
+            $total = (int) $row->total;
+
+            $nps = $total > 0
+                ? round(($row->promoters / $total) * 100) - round(($row->detractors / $total) * 100)
+                : 0;
+
+            $result[] = [
+                'date' => $row->date,
+                'nps'  => $nps,
+                'total_responses' => $total
+            ];
+        }
+
+        return $result;
+    }
+
+
+    public function calculateCsatGraph($surveyId, $startDate = null, $endDate = null, $filters = [])
+    {
+        $resTable = "survey_responses_" . $surveyId;
+        $nrTable  = "survey_responses_nr_" . $surveyId;
+
+        $csatQuestion = DB::table('questions')
+            ->where('survey_id', $surveyId)
+            ->where('type', 'csat')
+            ->orderBy('id', 'asc')
+            ->first();
+
+        if (!$csatQuestion) {
+            return [];
+        }
+
+        $slug = $csatQuestion->slug;
+
+        $query = DB::table("$resTable as res");
+
+        // DATE FILTER
+        if ($startDate && $endDate) {
+            $query->whereBetween("res.created_at", [
+                $startDate . " 00:00:00",
+                $endDate . " 23:59:59"
+            ]);
+        }
+
+        // NR FILTERS
+        if (!empty($filters)) {
+            $query->join("$nrTable as nr", "nr.id", "=", "res.survey_response");
+
+            foreach ($filters as $level => $valueId) {
+                $query->where("nr.f{$level}", $valueId);
+            }
+        }
+
+        $rows = $query
+            ->selectRaw("
+            DATE(res.created_at) as date,
+            AVG(CAST(`res`.`$slug` AS DECIMAL(10,2))) as csat,
+            COUNT(*) as total
+        ")
+            ->whereNotNull("res.$slug")
+            ->where("res.$slug", '!=', '')
+            ->groupBy(DB::raw("DATE(res.created_at)"))
+            ->orderBy('date', 'asc')
+            ->get();
+
+        $result = [];
+
+        foreach ($rows as $row) {
+            $result[] = [
+                'date' => $row->date,
+                'csat' => round((float) $row->csat, 2),
+                'total_responses' => (int) $row->total
+            ];
+        }
+
+        return $result;
+    }
+
+
+    public function calculateCesGraph($surveyId, $startDate = null, $endDate = null, $filters = [])
+    {
+        $resTable = "survey_responses_" . $surveyId;
+        $nrTable  = "survey_responses_nr_" . $surveyId;
+
+        $cesQuestion = DB::table('questions')
+            ->where('survey_id', $surveyId)
+            ->where('type', 'ces')
+            ->orderBy('id', 'asc')
+            ->first();
+
+        if (!$cesQuestion) {
+            return [];
+        }
+
+        $slug = $cesQuestion->slug;
+
+        $query = DB::table("$resTable as res");
+
+        // DATE FILTER
+        if ($startDate && $endDate) {
+            $query->whereBetween("res.created_at", [
+                $startDate . " 00:00:00",
+                $endDate . " 23:59:59"
+            ]);
+        }
+
+        // NR FILTERS
+        if (!empty($filters)) {
+            $query->join("$nrTable as nr", "nr.id", "=", "res.survey_response");
+
+            foreach ($filters as $level => $valueId) {
+                $query->where("nr.f{$level}", $valueId);
+            }
+        }
+
+        $rows = $query
+            ->selectRaw("
+            DATE(res.created_at) as date,
+            AVG(CAST(`res`.`$slug` AS DECIMAL(10,2))) as ces,
+            COUNT(*) as total
+        ")
+            ->whereNotNull("res.$slug")
+            ->where("res.$slug", '!=', '')
+            ->groupBy(DB::raw("DATE(res.created_at)"))
+            ->orderBy('date', 'asc')
+            ->get();
+
+        $result = [];
+
+        foreach ($rows as $row) {
+            $result[] = [
+                'date' => $row->date,
+                'ces'  => round((float) $row->ces, 2),
+                'total_responses' => (int) $row->total
+            ];
+        }
+
+        return $result;
     }
 
     public function render()
