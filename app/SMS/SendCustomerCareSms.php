@@ -2,6 +2,7 @@
 
 namespace App\SMS;
 
+use App\Models\AlertTemplate;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -43,28 +44,68 @@ class SendCustomerCareSms
     /**
      * Select SMS template from constants
      */
+    // public function template($templateKey, array $variables = [])
+    // {
+    //     $templates =AlertTemplate::find($templateKey);
+
+    //     if (!isset($templates[$templateKey])) {
+    //         throw new \Exception('Invalid SMS template key', 500);
+    //     }
+
+    //     $message = $templates[$templateKey];
+
+    //     /**
+    //      * 1. Detect placeholders like {#alphanumeric#}
+    //      */
+    //     preg_match_all('/{#(.*?)#}/', $message, $matches);
+    //     $placeholders = $matches[1]; // ['alphanumeric']
+
+    //     /**
+    //      * 2. If template has placeholders but variables are missing → FAIL
+    //      */
+    //     if (!empty($placeholders)) {
+    //         foreach ($placeholders as $placeholder) {
+    //             if (!array_key_exists($placeholder, $variables)) {
+    //                 throw new \Exception(
+    //                     "Missing SMS variable: {$placeholder}",
+    //                     500
+    //                 );
+    //             }
+    //         }
+    //     }
+
+    //     /**
+    //      * 3. Replace placeholders (if any)
+    //      */
+    //     foreach ($variables as $key => $value) {
+    //         $message = str_replace('{#' . $key . '#}', $value, $message);
+    //     }
+
+    //     $this->template = $message;
+
+    //     return $this;
+    // }
+
     public function template($templateKey, array $variables = [])
     {
-        $templates = config('constants.SMS_TEMPLATES');
+        $template = AlertTemplate::find($templateKey);
 
-        if (!isset($templates[$templateKey])) {
+        if (!$template) {
             throw new \Exception('Invalid SMS template key', 500);
         }
 
-        $message = $templates[$templateKey];
+        $message = strip_tags($template->content);
 
-        /**
-         * 1. Detect placeholders like {#alphanumeric#}
-         */
         preg_match_all('/{#(.*?)#}/', $message, $matches);
-        $placeholders = $matches[1]; // ['alphanumeric']
 
-        /**
-         * 2. If template has placeholders but variables are missing → FAIL
-         */
+        $placeholders = $matches[1];
+
         if (!empty($placeholders)) {
+
             foreach ($placeholders as $placeholder) {
+
                 if (!array_key_exists($placeholder, $variables)) {
+
                     throw new \Exception(
                         "Missing SMS variable: {$placeholder}",
                         500
@@ -73,19 +114,18 @@ class SendCustomerCareSms
             }
         }
 
-        /**
-         * 3. Replace placeholders (if any)
-         */
         foreach ($variables as $key => $value) {
-            $message = str_replace('{#' . $key . '#}', $value, $message);
+
+            $message = str_replace(
+                '{#' . $key . '#}',
+                $value,
+                $message
+            );
         }
 
         $this->template = $message;
-
         return $this;
     }
-
-
 
     /**
      * Send SMS
