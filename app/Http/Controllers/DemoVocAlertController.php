@@ -639,7 +639,9 @@ class DemoVocAlertController extends Controller
 
             $templateId = $notifications['support_initiation_template'] ?? null;
             if (!$templateId) return;
-
+            if ($isIncident && empty($agentEmail)) {
+                $agentEmail = $this->getCustomerEmail($ticket);
+            }
             $template = AlertTemplate::find($templateId);
             if (!$template) return;
 
@@ -647,18 +649,15 @@ class DemoVocAlertController extends Controller
 
             $content = $template->content;
 
-            $content = str_replace('[Name]', $user->name, $content);
-            $content = str_replace('[TicketID]', $ticket->id, $content);
-            $content = str_replace('[Category]', $ticket->category, $content);
-            $content = str_replace('[Priority]', $ticket->priority_level, $content);
+            $content = str_replace('[Agent Name]', $agentEmail, $content);
+            $content = str_replace('[Your Name]', 'Qdegrees', $content);
+
 
             // ✅ SAME SUBJECT
-            $subject = $template->name . " - Ticket #" . $ticket->id;
+            $subject = $template->name;
 
             // ✅ incident case me hi customer email nikalo
-            if ($isIncident && empty($agentEmail)) {
-                $agentEmail = $this->getCustomerEmail($ticket);
-            }
+
 
             Mail::html($content, function ($mail) use ($user, $subject, $agentEmail) {
 

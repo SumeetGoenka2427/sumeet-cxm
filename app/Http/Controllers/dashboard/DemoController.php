@@ -457,7 +457,9 @@ class DemoController extends Controller
         return view('demo.key-analytics');
     }
 
-    public function filterSummary() {
-        return view('demo.filter-summary');
+    public function filterSummary($id)
+    {
+        $campaignId = base64_decode($id);
+        return view('demo.filter-summary',compact('campaignId'));
     }
 }

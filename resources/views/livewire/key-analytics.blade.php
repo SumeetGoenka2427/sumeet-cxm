@@ -1,15 +1,5 @@
 <div>
     {{-- @livewire('survey.survey-sidebar') --}}
-    <style>
-        .tableDiv .table tbody tr td {
-            padding: 7px;
-        }
-
-        .btn-group-sm>.btn,
-        .btn-sm {
-            --bs-btn-padding-y: 0.15rem;
-        }
-    </style>
     <div class="dashboardMainTest">
         {{-- @include('layouts.survey-nav-header') --}}
         <div class="profileHeader position-sticky mb-3">
