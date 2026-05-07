@@ -165,8 +165,8 @@ class TenantVendorController extends Controller
 
     public function runTrigger($triggerId)
     {
-        $trigger = DB::table('survey_triggers')->find($triggerId);
 
+        $trigger = DB::table('survey_triggers')->find($triggerId);
         if (!$trigger) {
             throw new \Exception("Trigger not found");
         }
@@ -175,7 +175,9 @@ class TenantVendorController extends Controller
         $meta = DB::table('metadata_fields')
             ->where('survey_id', $surveyId)
             ->first();
+
         $template = DB::table('channel_templates')->find($trigger->template_id);
+
         $setting = DB::table('channel_settings')
             ->where('user_id', $trigger->client_id)
             ->first();
