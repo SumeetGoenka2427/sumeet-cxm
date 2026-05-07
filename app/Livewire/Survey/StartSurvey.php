@@ -480,7 +480,8 @@ class StartSurvey extends Component
                 ->value('id');
 
             if ($responseId) {
-                ProcessVocBehaviour::dispatch($this->survey_id, $responseId)->afterCommit();
+                $agentVoc = new DemoVocAlertController();
+                $agentVoc->runSingleBehaviourFlow($this->survey_id, $responseId);
             }
         }
     }
