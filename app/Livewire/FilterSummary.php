@@ -21,6 +21,7 @@ class FilterSummary extends Component
     public $selected = [];
     public $childFilters = [];
     public $hiddenLevels = [];
+    public $start_date, $end_date;
 
 
     public function mount($campaignId)
@@ -115,7 +116,8 @@ class FilterSummary extends Component
 
     public function updatedGroupFilter($value)
     {
-dd($value);
+        // dd($value);
+        //  $this->start_date = $data['start_date'] ?? null;
 
         $this->tableResults = [];
         $this->hiddenLevels = [];
