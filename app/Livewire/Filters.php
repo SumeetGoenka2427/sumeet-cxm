@@ -15,8 +15,10 @@ class Filters extends Component
     public $selected = [];
     public $meta;
     protected $listeners = ['filtersApplied' => 'handleFilters'];
+
     public function mount($campaignId)
     {
+
         $this->start_date = Carbon::now()->startOfMonth()->format('Y-02-d');
         $this->end_date   = Carbon::now()->format('Y-m-d');
         $this->campaignId = $campaignId;
