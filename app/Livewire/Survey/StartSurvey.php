@@ -481,7 +481,7 @@ class StartSurvey extends Component
 
             if ($responseId) {
                 $agentVoc = new DemoVocAlertController();
-                $agentVoc->runSingleBehaviourFlow($this->survey_id, $this->responseId);
+                $agentVoc->runSingleBehaviourFlow($this->survey_id, $responseId);
             }
         }
     }
