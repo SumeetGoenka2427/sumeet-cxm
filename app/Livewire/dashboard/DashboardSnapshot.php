@@ -298,7 +298,6 @@ class DashboardSnapshot extends Component
         $actionPlanningPercent = $totalVoc > 0
             ? round(($totalActionPlanning / $totalVoc) * 100)
             : 0;
-
         return [
             'nps' => $nps,
             'sentiment_score' => $sentimentScore,

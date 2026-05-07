@@ -110,6 +110,7 @@
                                 </tr>
                             </thead>
                             <tbody>
+
                                 @forelse ($vocDataAuto as $index => $voc)
                                     @php
                                         $status = $voc->status;
@@ -134,20 +135,24 @@
 
                                         <td class="text-start">
                                             @php
-                                                $priority = $voc->priority_level ?? 'Unknown';
+                                                $priority = strtolower($voc->priority_level) ?? 'Unknown';
                                             @endphp
 
-                                            @if ($priority == 'High')
+                                            @if ($priority == 'high')
                                                 <span class="badge-urgent">
                                                     <i class="fas fa-exclamation-circle"></i> High
                                                 </span>
-                                            @elseif ($priority == 'Medium')
+                                            @elseif ($priority == 'medium')
                                                 <span class="badge-progress">
                                                     <i class="fas fa-exclamation-circle"></i> Medium
                                                 </span>
-                                            @elseif ($priority == 'Low')
+                                            @elseif ($priority == 'low')
                                                 <span class="badge-resolved">
                                                     <i class="fas fa-exclamation-circle"></i> Low
+                                                </span>
+                                            @elseif ($priority == 'critical')
+                                                <span class="badge-urgent">
+                                                    <i class="fas fa-exclamation-circle"></i> Critical
                                                 </span>
                                             @else
                                                 <span class="badge-secondary">
@@ -296,20 +301,24 @@
 
                                         <td class="text-start">
                                             @php
-                                                $priority = $voc->priority_level ?? 'Unknown';
+                                                $priority = strtolower($voc->priority_level) ?? 'Unknown';
                                             @endphp
 
-                                            @if ($priority == 'High')
+                                            @if ($priority == 'high')
                                                 <span class="badge-urgent">
                                                     <i class="fas fa-exclamation-circle"></i> High
                                                 </span>
-                                            @elseif ($priority == 'Medium')
+                                            @elseif ($priority == 'medium')
                                                 <span class="badge-progress">
                                                     <i class="fas fa-exclamation-circle"></i> Medium
                                                 </span>
-                                            @elseif ($priority == 'Low')
+                                            @elseif ($priority == 'low')
                                                 <span class="badge-resolved">
                                                     <i class="fas fa-exclamation-circle"></i> Low
+                                                </span>
+                                            @elseif ($priority == 'critical')
+                                                <span class="badge-urgent">
+                                                    <i class="fas fa-exclamation-circle"></i> Critical
                                                 </span>
                                             @else
                                                 <span class="badge-secondary">

@@ -1,13 +1,13 @@
 <div>
     <div class="container">
-        @livewire('survey.survey-sidebar')
-        <div class="dashboardMain mainSection">
-            @include('layouts.survey-nav-header')
+        {{-- @livewire('survey.survey-sidebar') --}}
+        <div class="dashboardMainTest">
+            {{-- @include('layouts.survey-nav-header') --}}
             <div class="profileHeader position-sticky mb-3">
                 <div class="d-flex align-items-center gap-2">
-                    <span id="greeting">{{ucfirst($surveyName)}}</span>
+                    <span id="greeting">{{ ucfirst($surveyName) }} - NPS Summary</span>
                 </div>
-                <livewire:date-filter :filters="['branch', 'year', 'dateRange']" />
+                <livewire:date-filter :filters="['branch']" />
             </div>
             <div class="cardBox mb-3">
                 <div class="table-responsive tableDiv h-100">
@@ -21,7 +21,12 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach($results as $type => $items)
+                            @foreach ($results as $type => $items)
+                                {{-- Skip Passive --}}
+                                {{-- @if ($type == 'Passive(7-8)')
+                                    @continue
+                                @endif --}}
+
                                 @php
                                     $totalCount = collect($items)->sum('response_count');
                                     $totalPercentage = collect($items)->sum('response_percentage');
@@ -33,12 +38,14 @@
                                     <td class="text-center fw-bold">{{ round($totalPercentage, 2) }}%</td>
                                     <td class="text-center"></td>
                                 </tr>
-                                @foreach($sortedItems as $item)
+                                @foreach ($sortedItems as $item)
                                     <tr>
                                         <td class="text-start">{{ $item['option'] }}</td>
                                         <td class="text-center">{{ $item['response_count'] }}</td>
                                         <td class="text-center">{{ $item['response_percentage'] }}%</td>
-                                        <td class="text-center"> <button class="btn btn-sm btn-outline-primary" wire:click="loadDetails('{{$item['option_id']}}')"> View Details </button> </td>
+                                        <td class="text-center"> <button class="btn btn-sm btn-outline-primary"
+                                                wire:click="loadDetails('{{ $item['option_id'] }}')"> View Details
+                                            </button> </td>
                                     </tr>
                                 @endforeach
                             @endforeach
@@ -48,7 +55,7 @@
             </div>
         </div>
     </div>
-    @if($showModal)
+    @if ($showModal)
         <div class="modal d-block" style="background: rgba(0,0,0,0.5);">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
@@ -70,7 +77,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach($selectedItems as $item)
+                                @foreach ($selectedItems as $item)
                                     <tr>
                                         <td>{{ $item['option'] }}</td>
                                         <td>{{ $item['response_count'] }}</td>
@@ -86,4 +93,3 @@
         </div>
     @endif
 </div>
-

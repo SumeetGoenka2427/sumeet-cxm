@@ -2,6 +2,7 @@
     @livewire('survey.survey-sidebar', ['campaignId' => $campaignId])
     <div class="dashboardMain mainSection ">
         @include('layouts.survey-nav-header')
+
         <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
             <h2 class="fs-5 mb-0">Snapshot</h2>
 
@@ -49,8 +50,7 @@
                         <span class="red-badge">-8.1%</span>
                     </div>
                     <p class="mb-0">Sentiment Score</p>
-                    <!-- <b class="border-end-0  fs-5 text-black fw-bold">{{ $allSurveySentiment }}</b> -->
-                    <b class="border-end-0  fs-5 text-black fw-bold">{{ 2.1 }}</b>
+                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $allSurveySentiment }}</b>
                 </div>
             </div>
             <div class="col-lg-4 mb-3 px-lg-2">
@@ -63,8 +63,7 @@
                         <span class="green-badge">+4.2%</span>
                     </div>
                     <p class="mb-0">Action Planning</p>
-                    <!-- <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalActionPlanning }}%</b> -->
-                    <b class="border-end-0  fs-5 text-black fw-bold">{{ 34 }}%</b>
+                    <b class="border-end-0  fs-5 text-black fw-bold">{{ $totalActionPlanning }}%</b>
                 </div>
             </div>
         </div>
@@ -75,11 +74,18 @@
                 <small class="text-muted">Breakdown of sentiment by communication channel.</small>
             </div>
 
-            <div class="cp-mini-wrapper">
+
+            <div class="">
+                @livewire('key-analytics', ['campaignId' => $campaignId])
+            </div>
+
+
+            {{-- <div class="cp-mini-wrapper">
+
                 @foreach ($channelPerformance as $channel)
                     <div class="cp-mini-card">
 
-                        {{-- ICON + COLOR --}}
+
                         <div
                             class="cardIcon
                     @if ($channel['channel'] == 'Website') icon-purple
@@ -88,23 +94,23 @@
 
                             <i
                                 class="bi
-                        @if ($channel['channel'] == 'Website') bi-globe 
+                        @if ($channel['channel'] == 'Website') bi-globe
                         @elseif($channel['channel'] == 'SMS') bi-shop
                         @else bi-building @endif cp-mini-icon">
                             </i>
                         </div>
 
-                        {{-- TITLE --}}
+
                         <div class="cp-mini-title">
                             {{ $channel['channel'] }}
                         </div>
 
-                        {{-- NPS VALUE --}}
+
                         <div class="cp-mini-value">
                             {{ $channel['nps'] }}
                         </div>
 
-                        {{-- GROWTH --}}
+
                         <div
                             class="cp-mini-growth
                     {{ $channel['growth'] >= 0 ? 'cp-green' : 'cp-red' }}">
@@ -114,7 +120,7 @@
 
                     </div>
                 @endforeach
-            </div>
+            </div> --}}
         </div>
 
         <div class="cardBox mb-3">

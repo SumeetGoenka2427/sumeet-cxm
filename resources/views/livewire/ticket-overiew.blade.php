@@ -115,12 +115,38 @@
                             </div>
                         @endif
 
-                        <div class="col-md-4">
+                        {{-- <div class="col-md-4">
                             <div class="label-small mb-2">CATEGORY</div>
                             <div class="d-flex gap-2 flex-wrap">
                                 <span
                                     class="badge badge-soft-primary px-3 py-2 rounded-pill">{{ $vocTracker->category ?? 'Uncategorized' }}</span>
-                                {{-- <span class="badge badge-soft-purple px-3 py-2 rounded-pill">Billing</span> --}}
+                            </div>
+                        </div> --}}
+                        <div class="col-md-4">
+                            <div class="label-small mb-2">CATEGORY</div>
+
+                            <div class="w-100">
+                                <span class="badge badge-soft-primary px-3 py-2 rounded-pill text-wrap"
+                                    style="white-space: normal; display: inline-block; max-width: 100%;">
+                                    {{ $vocTracker->category ?? 'Uncategorized' }}
+                                </span>
+                            </div>
+                        </div>
+                        {{-- <div class="col-md-4">
+                            <div class="label-small mb-2">SUB_CATEGORY</div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <span
+                                    class="badge badge-soft-primary px-3 py-2 rounded-pill">{{ $vocTracker->sub_category ?? 'Uncategorized' }}</span>
+                            </div>
+                        </div> --}}
+                        <div class="col-md-4">
+                            <div class="label-small mb-2">SUB-CATEGORY</div>
+
+                            <div class="w-100">
+                                <span class="badge badge-soft-primary px-3 py-2 rounded-pill text-wrap"
+                                    style="white-space: normal; display: inline-block; max-width: 100%;">
+                                    {{ $vocTracker->sub_category ?? 'Uncategorized' }}
+                                </span>
                             </div>
                         </div>
 
@@ -133,7 +159,7 @@
                         <div class="col-md-4">
                             <div class="label-small mb-1">PRIORITY</div>
                             <div class="badge-urgent d-flex align-items-center justify-content-center select-box gap-2">
-                                <strong>{{ $vocTracker->priority_level ?? '-' }}</strong>
+                                <strong>{{ ucfirst($vocTracker->priority_level ?? '-') }}</strong>
                             </div>
                         </div>
                     </div>

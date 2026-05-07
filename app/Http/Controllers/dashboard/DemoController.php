@@ -456,4 +456,8 @@ class DemoController extends Controller
     public function keyAnalytics() {
         return view('demo.key-analytics');
     }
+
+    public function filterSummary() {
+        return view('demo.filter-summary');
+    }
 }

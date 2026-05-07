@@ -100,5 +100,10 @@ return [
             'class' => 'badge-resolved',
             'desc' => 'General feedback and minor issues'
         ],
+        'Critical' => [
+            'label' => 'Critical Priority',
+            'class' => 'badge-urgent',
+            'desc' => 'Critical issues requiring immediate attention'
+        ],
     ],
 ];

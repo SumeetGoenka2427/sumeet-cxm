@@ -52,7 +52,7 @@ class CreateSurveyController extends Controller
     public function startSurvey(Request $request, $surveyId)
     {
         $surveyId = base64_decode($surveyId);
-        $surveyResponse = $request->token;
+        $surveyResponse = base64_decode($request->nrId);
         return view('survey.start-survey', compact('surveyId', 'surveyResponse'));
     }
     public function addLogic($surveyId)

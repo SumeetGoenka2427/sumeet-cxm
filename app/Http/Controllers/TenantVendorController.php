@@ -220,8 +220,10 @@ class TenantVendorController extends Controller
                     $value = $varData['value'];
                 } elseif ($varData['type'] === 'dynamic' && $varData['value'] === 'survey_link') {
 
-                    $encodedId = base64_encode($surveyId);
-                    $surveyLink = url('start-survey/' . $encodedId);
+                    $encodedSurveyId = base64_encode($surveyId);
+                    $nrId = base64_encode($row->id);
+
+                    $surveyLink = url('start-survey/' . $encodedSurveyId) . '?nrId=' . $nrId;
 
                     $shortUrlConverter = new ShortUrlConverter();
                     $value = $shortUrlConverter->convertUrl($surveyLink);

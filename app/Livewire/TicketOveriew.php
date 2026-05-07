@@ -239,7 +239,6 @@ class TicketOveriew extends Component
             $this->js("toastr.success('Ticket assigned successfully')");
             $this->dispatch('closeAssignModal');
         } catch (\Exception $e) {
-
             DB::rollBack();
 
             $this->js("toastr.error('Failed to assign ticket')");
