@@ -29,18 +29,23 @@
     </div>
     <div class="row g-2">
 
-        {{-- Channel --}}
-        @foreach (collect($filters)->sortBy('level') as $filter)
-            <div class="col-md-2">
-                <label class="form-label small mb-1">{{ $filter['label'] }}</label>
+        
 
-                <select class="form-select form-select-sm" wire:model.live="selected.{{ $filter['level'] }}">
-                    <option value="">Select {{ $filter['label'] }}</option>
-                    @foreach ($filter['values'] as $id => $value)
-                        <option value="{{ $id }}">{{ $value }}</option>
-                    @endforeach
-                </select>
-            </div>
+        @foreach (collect($filters)->sortBy('level') as $filter)
+            @php
+                $selectedGroupLevel = str_replace('filter_', '', $groupFilter);
+            @endphp
+            @if(!in_array($filter['level'], $hiddenLevels))
+                <div class="col-md-2">
+                    <label class="form-label small mb-1"> {{ $filter['label'] }} </label>
+                    <select class="form-select form-select-sm" wire:model.live="selected.{{ $filter['level'] }}">
+                        <option value=""> Select {{ $filter['label'] }} </option>
+                        @foreach ($filter['values'] as $id => $value)
+                            <option value="{{ $id }}"> {{ $value }} </option>
+                        @endforeach
+                    </select>
+                </div>
+            @endif
         @endforeach
     </div>
     <div class="d-flex gap-2 mt-4 text-end">
