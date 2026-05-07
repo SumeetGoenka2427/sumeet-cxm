@@ -83,7 +83,6 @@ class KeyAnalytics extends Component
             ->count();
 
         foreach ($questions->nextJumpQuestion as $logicQuestion) {
-
             $nextQuestion = $logicQuestion->nextQuestion;
             if (!$nextQuestion) continue;
 
