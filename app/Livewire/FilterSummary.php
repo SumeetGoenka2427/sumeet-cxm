@@ -23,7 +23,8 @@ class FilterSummary extends Component
     public $hiddenLevels = [];
 
 
-    public function mount($campaignId = 4) {
+    public function mount($campaignId)
+    {
         $this->campaignId = $campaignId;
         $surveyData = DB::table('campaign_survey')->where('campaign_id', $campaignId)->where('is_filter', 1)->first();
         $this->surveyId = $surveyData->survey_id;
@@ -39,20 +40,19 @@ class FilterSummary extends Component
         }
     }
 
-    public function render() {
-        return view('livewire.filter-summary');
-    }
 
-    public function getParentFilters() {
+
+    public function getParentFilters()
+    {
         $filterLevels = DB::table('filter_hierarchy_' . $this->surveyId)->whereNull('parent_id')->groupBy('level')->pluck('level')->toArray();
         $filterData = MetadataField::where('survey_id', $this->surveyId)->first()->toArray();
         $this->filterData = collect($filterData)->filter(function ($value, $key) use ($filterLevels) {
             if (str_starts_with($key, 'filter_') && !str_contains($key, 'validation') && !is_null($value) && $value !== '') {
-                    $level = (int) str_replace('filter_', '', $key);
-                    return in_array($level, $filterLevels);
-                }
-                return false;
-            }) ->toArray();
+                $level = (int) str_replace('filter_', '', $key);
+                return in_array($level, $filterLevels);
+            }
+            return false;
+        })->toArray();
         return $this->filterData;
     }
 
@@ -113,7 +113,10 @@ class FilterSummary extends Component
     //     }
     // }
 
-    public function updatedGroupFilter($value) {
+    public function updatedGroupFilter($value)
+    {
+dd($value);
+
         $this->tableResults = [];
         $this->hiddenLevels = [];
         $selectedLevel = (int) str_replace('filter_', '', $value);
@@ -148,7 +151,8 @@ class FilterSummary extends Component
         }
     }
 
-    public function getChildLevels($parentIds, &$hiddenLevels = []) {
+    public function getChildLevels($parentIds, &$hiddenLevels = [])
+    {
         $children = DB::table('filter_hierarchy_' . $this->surveyId)->whereIn('parent_id', (array) $parentIds)->get();
         foreach ($children as $child) {
             $hiddenLevels[] = $child->level;
@@ -157,14 +161,17 @@ class FilterSummary extends Component
         return array_unique($hiddenLevels);
     }
 
-    public function applyFilters() {
+    public function applyFilters()
+    {
         $this->updatedGroupFilter($this->groupFilter);
     }
 
-    public function resetFilters(){
+    public function resetFilters()
+    {
         $this->reset(['groupFilter', 'selected', 'tableResults']);
     }
-
-
-
+    public function render()
+    {
+        return view('livewire.filter-summary');
+    }
 }
