@@ -30,6 +30,7 @@ class Filters extends Component
                 $this->filters[$i] = ['label' => $this->meta->$filterKey, 'level' => $i, 'values' => $values];
             }
         }
+
         $this->applyFilters();
     }
 
@@ -54,7 +55,8 @@ class Filters extends Component
         $this->dispatch('filtersApplied', [
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
-            'filters' => $this->selected
+            'filters' => $this->selected,
+            'all_filters' => $this->filters
         ]);
     }
 

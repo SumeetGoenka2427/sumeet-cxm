@@ -171,12 +171,12 @@
                         <div class="tab-content">
                             <div class="tab-pane fade show active" id="userTab">
 
-                                <ul class="memberList my-md-4">
+                                <ul class="memberList my-md-4 surveyForm">
 
                                     @foreach ($members as $index => $member)
                                         <li wire:key="member-{{ $index }}">
                                             <div class="memberBox d-flex gap-2">
-                                                <select class="form-select"
+                                                <select class="form-select mb-0"
                                                     wire:model.live="members.{{ $index }}.role_id">
                                                     <option value="">Select Role</option>
                                                     @foreach ($roles as $roleId => $roleName)
@@ -185,7 +185,7 @@
                                                     @endforeach
                                                 </select>
 
-                                                <select class="form-select"
+                                                <select class="form-select mb-0"
                                                     wire:model="members.{{ $index }}.user_id">
                                                     <option value="">Select Member</option>
                                                     @if (isset($users[$index]))
@@ -197,15 +197,15 @@
                                                 </select>
 
                                                 <!-- Moderator checkbox -->
-                                                <div class="d-flex align-items-center gap-1">
-                                                    <input type="checkbox" class="form-check-input"
+                                                <div class="cstmCheckbox d-flex align-items-center gap-1">
+                                                    <input type="checkbox" class="d-none"
                                                         wire:model="members.{{ $index }}.moderator"
                                                         id="moderator_{{ $index }}">
                                                     <label class="form-check-label"
                                                         for="moderator_{{ $index }}">Moderator</label>
                                                 </div>
 
-                                                <div class="remove" wire:click="removeMember({{ $index }})">×
+                                                <div class="remove ms-5 btn btn-danger text-white text-nowrap fs-8" wire:click="removeMember({{ $index }})">× Remove
                                                 </div>
                                             </div>
                                         </li>

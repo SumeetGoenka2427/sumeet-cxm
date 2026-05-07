@@ -65,36 +65,44 @@
             <div class="cardBox mb-3">
                 <h3 class="fs-6 mb-3 fw-semibold text-capitalize">{{ $id ? 'Edit' : 'Add' }} User</h3>
                 <form method="post" class="surveyForm">
-                    <div class="form-group">
-                        <label class="form-label" for="name">Name</label>*
-                        <input type="text" wire:model.blur='name' class="form-control" id="name"
-                            placeholder="Enter Name">
-                        @error('name')
-                            <p class="alert alert-danger">{{ $message }} </p>
-                        @enderror
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="password">Password</label>*
-                        <input type="password" wire:model.blur='password' class="form-control" id="password"
-                            placeholder="Enter Password (Type for change password)">
-                        @error('password')
-                            <p class="alert alert-danger">{{ $message }} </p>
-                        @enderror
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="role">Role</label>*
-                        <select wire:model.blur='role' class="form-select" id="role" placeholder="Please choose role">
-                            <option selected disabled>Please choose a role</option>
-                            @foreach ($roles as $id => $role)
-                                <option value="{{ $id }}">{{ $role }}</option>
-                            @endforeach
-                        </select>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label" for="name">Name</label>*
+                                <input type="text" wire:model.blur='name' class="form-control" id="name"
+                                    placeholder="Enter Name">
+                                @error('name')
+                                    <p class="alert alert-danger">{{ $message }} </p>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label" for="password">Password</label>*
+                                <input type="password" wire:model.blur='password' class="form-control" id="password"
+                                    placeholder="Enter Password (Type for change password)">
+                                @error('password')
+                                    <p class="alert alert-danger">{{ $message }} </p>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label" for="role">Role</label>*
+                                <select wire:model.blur='role' class="form-select" id="role"
+                                    placeholder="Please choose role">
+                                    <option selected disabled>Please choose a role</option>
+                                    @foreach ($roles as $id => $role)
+                                        <option value="{{ $id }}">{{ $role }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
                     </div>
                     @error('role')
                         <p class="alert alert-danger">{{ $message }} </p>
                     @enderror
-                    <div class="d-flex align-items-center gap-2 mt-3">
+                    <div class="d-flex align-items-center gap-2 mt-3 justify-content-center">
                         <button wire:click.prevent="resetForm" class="btn btn-secondary">Cancel</button>
                         <button type="submit" wire:click.prevent="saveUpdateUser" class="orangeBtn">Save</button>
                     </div>
@@ -112,17 +120,17 @@
                     </div>
                     <div class="table-responsive tableDiv2">
                         <table class="table ">
-                            <thead> 
-                            <tr>
-                                <th><input type="checkbox" class="globalCheck"></th>
-                                <th>Main Menu</th>
-                                <th>Menu</th>
-                                <th>All</th>
-                                <th>Add</th>
-                                <th>Edit</th>
-                                <th>View</th>
-                                <th>Delete</th>
-                            </tr> 
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" class="globalCheck"></th>
+                                    <th>Main Menu</th>
+                                    <th>Menu</th>
+                                    <th>All</th>
+                                    <th>Add</th>
+                                    <th>Edit</th>
+                                    <th>View</th>
+                                    <th>Delete</th>
+                                </tr>
                             </thead>
                             <tbody>
                                 <tr class="section-head">

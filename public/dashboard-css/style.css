@@ -6626,3 +6626,14 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     }
 
 }
+
+.npsSummaryAccordion .accordion-item{
+    border-radius:0px !important ;
+}
+.npsSummaryAccordion .accordion-item .accordion-button{
+    font-size: 14px;
+    border-radius: 8px;
+    font-weight: 500;
+    box-shadow: none !important;
+    outline: none !important;
+}
