@@ -130,7 +130,6 @@ class KeyAnalytics extends Component
                 $orderedResult[$key] = $result[$key];
             }
         }
-
         return $orderedResult;
     }
 

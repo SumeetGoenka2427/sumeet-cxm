@@ -224,7 +224,7 @@
         <div class="cardBox mb-3">
             <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
                 <div class="">
-                    <h5 class="fs-6 fw-semibold text-capitalize mb-0">Trend</h5>
+                    <h5 class="fs-6 fw-semibold text-capitalize mb-0">Trend Analysis</h5>
                     <small class="text-muted">Comparative analysis over date filter</small>
                 </div>
             </div>
