@@ -10,9 +10,8 @@
 
     <style>
         body {
-            background: #232e3c;
-            color: #fff;
-            font-family: Arial, sans-serif;
+            background: #edf2f9;
+            color: #5e6e82;
             height: 100vh;
             display: flex;
             align-items: center;
@@ -28,14 +27,14 @@
 
         .logo img {
             height: 55px;
-            margin-bottom: 25px;
+            margin-bottom: 15px;
         }
 
         .error-code {
             font-size: 90px;
             font-weight: 800;
             letter-spacing: 2px;
-            color: #ff4d4f;
+            color:#f47321 !important;
             margin-bottom: 10px;
         }
 
@@ -43,30 +42,32 @@
             font-size: 22px;
             font-weight: 700;
             margin-bottom: 12px;
+            color: #000
         }
 
         .error-text {
             font-size: 15px;
-            color: rgba(255, 255, 255, 0.7);
             margin-bottom: 25px;
         }
 
         .error-details {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 12px;
+            padding:0 0 15px;
             border-radius: 10px;
-            font-size: 13px;
-            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
             margin-top: 15px;
         }
 
         .btn-home {
-            background: #0d6efd;
+            font-size: 14px;
+            color: #fff;
+            min-width: 90px;
+            background: #004182 !important;
+            border-radius: 4px;
             border: none;
-            padding: 10px 22px;
-            border-radius: 10px;
-            font-weight: 600;
+            font-size: 13px;
+            padding: 10px 15px;
         }
 
         .btn-home:hover {
@@ -81,7 +82,7 @@
 
         <!-- Logo -->
         <div class="logo">
-            <img src="https://surevycxm-main.dev/dashboard-img/logo-old.svg" alt="Logo">
+            <img src="{{ asset('dashboard-img/logo-old.svg') }}" alt="Logo" width="150">
         </div>
 
         <!-- Error Code -->
@@ -96,14 +97,14 @@
         </p>
 
         <!-- Exception Message -->
-        @if(!empty($exception->getMessage()))
+        @if (!empty($exception->getMessage()))
             <div class="error-details">
                 {{ $exception->getMessage() }}
             </div>
         @endif
 
         <!-- Button -->
-        <a href="{{ url('/') }}" class="btn btn-sm justify-content-center ms-2 mt-2 btn-light">
+        <a href="{{ url('/') }}" class="btn btn-sm justify-content-center ms-2 mt-2 btn-home">
             Go Back Home
         </a>
 

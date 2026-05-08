@@ -66,6 +66,9 @@ img {
 .text-orange {
     color: #f47321 !important;
 }
+.text-purple {
+    color:#a78bfa !important
+}
 
 .fs-7 {
     font-size: 14px !important;
@@ -4005,6 +4008,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     border-radius: 999px;
     padding: 4px 12px;
     font-size: 11px;
+        font-weight: 500;
     display: inline-block;
     min-width: 88px;
     text-align: center;
@@ -6687,4 +6691,23 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     font-weight: 500;
     box-shadow: none !important;
     outline: none !important;
+}
+.summaryMainAccordion .accordion-item{
+    border-radius:8px !important ;
+    border: 1px solid #dee2e6 !important;
+    overflow: hidden;
+}
+.summaryMainAccordion .accordion-item .accordion-button{
+    font-size: 14px;
+    border-radius: 8px;
+    font-weight: 500;
+    box-shadow: none !important;
+    outline: none !important;
+}
+.summaryMainAccordion .accordion-item .accordion-button[aria-expanded="true"]{
+    background: #edf2f9;
+    border-bottom: 1px solid #dee2e6 !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+
 }
