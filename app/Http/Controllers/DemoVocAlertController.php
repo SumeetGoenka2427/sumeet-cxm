@@ -336,14 +336,13 @@ class DemoVocAlertController extends Controller
 
     public function assginTickets($ovcId, $surveyId)
     {
-        DB::beginTransaction();
+        // DB::beginTransaction();
 
         try {
             $voc = VocAlert::where('id', $ovcId)
                 ->where('status', 0)
                 ->whereRaw('LOWER(sentiment) = LOWER(?)', ['negative'])
                 ->first();
-
             if (!$voc) {
                 Log::warning("No voc alert records found", [
                     'survey_id' => $ovcId,
@@ -354,7 +353,6 @@ class DemoVocAlertController extends Controller
             $categoryMap = MasterCategory::pluck('id', 'name')->toArray();
 
             $categoryId = $categoryMap[$voc->category] ?? null;
-
             if (!$categoryId) {
                 return;
             }
@@ -382,9 +380,9 @@ class DemoVocAlertController extends Controller
             }
 
 
-            DB::commit();
+            // DB::commit();
         } catch (\Exception $e) {
-            DB::rollBack();
+            // DB::rollBack();
 
             Log::error('Assign Tickets Failed', [
                 'error' => $e->getMessage(),
@@ -444,21 +442,6 @@ class DemoVocAlertController extends Controller
         $total = 0;
         $monthYear = Carbon::now()->format('Y-m');
 
-        if ($groupByAgent) {
-
-            $total = DB::table('emp_voc_behaviour_tracker')
-                ->where('emp_id', $voc->emp_id)
-                ->where('month_year', $monthYear)
-                ->count() + 1;
-        } else {
-
-            $total = DB::table('emp_voc_behaviour_tracker')
-                ->where('category', $voc->category)
-                ->where('month_year', $monthYear)
-                ->count() + 1;
-        }
-
-
         $exists = DB::table('emp_voc_behaviour_tracker')
             ->where('voc_id', $voc->id)
             ->exists();
@@ -480,6 +463,23 @@ class DemoVocAlertController extends Controller
                 'updated_at' => now(),
             ]);
         }
+
+        if ($groupByAgent) {
+
+            $total = DB::table('emp_voc_behaviour_tracker')
+                ->where('emp_id', $voc->emp_id)
+                ->where('month_year', $monthYear)
+                ->count();
+        } else {
+
+            $total = DB::table('emp_voc_behaviour_tracker')
+                ->where('category', $voc->category)
+                ->where('month_year', $monthYear)
+                ->count();
+        }
+
+
+
         $isIncidentTriggered = ($total == (int) $incidentCount);
         if (!$isIncidentTriggered) {
 
