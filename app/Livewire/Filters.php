@@ -5,6 +5,7 @@ namespace App\Livewire;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
+use App\Services\CampaignSurveyService;
 
 class Filters extends Component
 {
@@ -15,14 +16,19 @@ class Filters extends Component
     public $selected = [];
     public $meta;
     protected $listeners = ['filtersApplied' => 'handleFilters'];
+
     public function mount($campaignId)
     {
-        $this->start_date = Carbon::now()->startOfMonth()->format('Y-02-d');
+        // $this->start_date = Carbon::now()->startOfMonth()->format('Y-m-d');
+        $this->start_date = Carbon::now()->startOfMonth()->format('Y-01-d');
         $this->end_date   = Carbon::now()->format('Y-m-d');
         $this->campaignId = $campaignId;
-        $surveyData = DB::table('campaign_survey')->where('campaign_id', $campaignId)->where('is_filter', 1)->first();
-        $this->meta = DB::table('metadata_fields')->where('survey_id', $surveyData->survey_id)->first();
-        if (!$this->meta) return;
+
+        $data = CampaignSurveyService::getSurveyDataOrFail($campaignId);
+
+        $surveyData = $data['surveyData'];
+        $this->meta = $data['meta'];
+
         for ($i = 1; $i <= 10; $i++) {
             $filterKey = "filter_$i";
             if (!empty($this->meta->$filterKey)) {

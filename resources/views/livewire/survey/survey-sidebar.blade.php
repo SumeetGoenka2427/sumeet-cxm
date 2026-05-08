@@ -150,6 +150,11 @@
                                         Loyalty</span></a>
                             </li>
 
+                              <li>
+                                <a class="{{ request()->routeIs('filter.summary') ? 'active' : '' }}"
+                                    href="{{ route('filter.summary', ['id' => base64_encode($campaignId)]) }}"><span>Deep Dive Analysis</span></a>
+                            </li>
+
                         </ul>
                     </li>
                 @endif

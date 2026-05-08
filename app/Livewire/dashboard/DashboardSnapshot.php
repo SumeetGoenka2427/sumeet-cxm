@@ -7,10 +7,14 @@ use App\Models\Question;
 use Livewire\Component;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use App\Traits\SurveyGraphTrait;
 
 class DashboardSnapshot extends Component
 {
+    use SurveyGraphTrait;
+
     public $surveys = [];
+    public $surveyId = null;
     public $campaignId = null;
     public $campaign = null;
     public $globalNps = null;
@@ -20,6 +24,7 @@ class DashboardSnapshot extends Component
     public $totalDetractors = null;
     public $start_date, $end_date, $filters = [];
     public $channelPerformance = [];
+    public $graphData = [];
 
     protected $listeners = ['filtersApplied' => 'handleFilters'];
 
@@ -38,7 +43,7 @@ class DashboardSnapshot extends Component
             ])
             ->values()
             ->toArray() ?? [];
-
+        $this->surveyId = $this->surveys[0]['id'] ?? null;
         $stats = $this->getGlobalDashboardStats();
 
         $this->globalNps = $stats['nps'];
@@ -47,7 +52,10 @@ class DashboardSnapshot extends Component
         $this->totalActionPlanning = $stats['totalPramoters'];
         $this->totalActionPlanning = $stats['totalDetractors'];
         $this->channelPerformance = $this->getChannelPerformance();
+
+        $this->graphData = $this->calcNpsAndCsatScoreForGraph();
     }
+
 
     private function getChannelPerformance()
     {
@@ -79,12 +87,15 @@ class DashboardSnapshot extends Component
         $this->filters    = $data['filters'] ?? [];
 
         $stats = $this->getGlobalDashboardStats();
-
         $this->globalNps = $stats['nps'];
         $this->allSurveySentiment = $stats['sentiment_score'];
         $this->totalActionPlanning = $stats['action_planning'];
         $this->totalPramoters = $stats['totalPramoters'];
         $this->totalDetractors = $stats['totalDetractors'];
+
+        $this->graphData = $this->calcNpsAndCsatScoreForGraph();
+        // Trigger frontend chart update
+        $this->dispatch('updateTrendChart', graphData: $this->graphData);
     }
 
     public function getTouchpointsProperty()
@@ -93,12 +104,12 @@ class DashboardSnapshot extends Component
 
             $surveyId = $survey['id'];
 
-            // 🔹 Score
+            // Score
             $data  = $this->getSurveyScoreByType($surveyId);
             $score = $data['score'];
             $type  = strtoupper($data['type']);
 
-            // 🔹 Sentiment
+            // Sentiment
             $sentimentData  = $this->calculateSentimentScore($surveyId);
             $sentimentScore = $sentimentData['score'];
 
@@ -106,7 +117,7 @@ class DashboardSnapshot extends Component
                 ? 'Positive'
                 : ($sentimentScore < 0 ? 'Negative' : 'Neutral');
 
-            // 🔹 Progress
+            // Progress
             $progress = $type === 'NPS'
                 ? round(max(0, min(100, ($score + 100) / 2)))
                 : round(($sentimentScore + 100) / 2);
@@ -244,6 +255,7 @@ class DashboardSnapshot extends Component
             if (empty($filteredIds)) {
                 continue;
             }
+
             $slug = Question::where('survey_id', $surveyId)
                 ->where('type', 'nps')
                 ->value('slug');
@@ -330,6 +342,48 @@ class DashboardSnapshot extends Component
                 : $query->where("nr.f{$key}", $value);
         }
         return $query;
+    }
+
+    public function calcNpsAndCsatScoreForGraph()
+    {
+        $npsGraph  = $this->calculateNpsGraph($this->surveyId, $this->start_date, $this->end_date, $this->filters);
+        $csatGraph = $this->calculateCsatGraph($this->surveyId, $this->start_date, $this->end_date, $this->filters);
+        $cesGraph  = $this->calculateCesGraph($this->surveyId, $this->start_date, $this->end_date, $this->filters);
+        // ✅ If all graphs empty then return default graph data
+        if (empty($npsGraph) && empty($csatGraph) && empty($cesGraph)) {
+
+            $defaultDate = now()->format('Y-m-d');
+
+            $npsGraph = [
+                [
+                    'date' => $defaultDate,
+                    'nps' => 0,
+                    'total_responses' => 0
+                ]
+            ];
+
+            $csatGraph = [
+                [
+                    'date' => $defaultDate,
+                    'csat' => 0,
+                    'total_responses' => 0
+                ]
+            ];
+
+            $cesGraph = [
+                [
+                    'date' => $defaultDate,
+                    'ces' => 0,
+                    'total_responses' => 0
+                ]
+            ];
+        }
+
+        return [
+            'nps'  => $npsGraph,
+            'csat' => $csatGraph,
+            'ces'  => $cesGraph,
+        ];
     }
 
     public function render()

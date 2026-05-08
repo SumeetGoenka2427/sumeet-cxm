@@ -124,6 +124,7 @@ Route::middleware(['auth'])->group(function () {
     });
 
     Route::get('keyAnalytics', [DemoController::class, 'keyAnalytics'])->name('summary.analytics');
+    Route::get('filter-summary/{id}', [DemoController::class, 'filterSummary'])->name('filter.summary');
     Route::get('dashboard-summary', [DemoController::class, 'summaryDashboard'])->name('summary.dashboard');
     Route::get('add-campaign', [DemoController::class, 'addCampaign'])->name('add.campaign');
     Route::get('summary-campaign', [DemoController::class, 'summaryCampaign'])->name('summary.campaign');

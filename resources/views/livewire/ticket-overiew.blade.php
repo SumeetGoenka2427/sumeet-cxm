@@ -419,15 +419,7 @@
 
                     </div>
                 </div>
-                <div class="cardBox mb-3">
-                    <h5 class="fs-6 fw-semibold text-dark mb-2">Recommendations</h5>
 
-                    <div class="p-2 rounded" style="background:#f8f9fa;">
-                        <div class="fs-10 text-dark" style="line-height:1.5;">
-                            {{ $vocTracker->recommendations ?? '-' }}
-                        </div>
-                    </div>
-                </div>
 
                 <div class="cardBox mb-3">
                     <h5 class="fs-6 fw-semibold text-dark mb-2">Observations</h5>
@@ -435,6 +427,15 @@
                     <div class="p-2 rounded" style="background:#f8f9fa;">
                         <div class="fs-10 text-dark" style="line-height:1.5;">
                             {{ $vocTracker->observations ?? '-' }}
+                        </div>
+                    </div>
+                </div>
+                <div class="cardBox mb-3">
+                    <h5 class="fs-6 fw-semibold text-dark mb-2">Recommendations</h5>
+
+                    <div class="p-2 rounded" style="background:#f8f9fa;">
+                        <div class="fs-10 text-dark" style="line-height:1.5;">
+                            {{ $vocTracker->recommendations ?? '-' }}
                         </div>
                     </div>
                 </div>

@@ -10,6 +10,7 @@ use Livewire\{Component, WithFileUploads};
 use Illuminate\Support\Str;
 use App\Http\Controllers\AgentBehaviourVocController;
 use App\Http\Controllers\DemoVocAlertController;
+use App\Jobs\ProcessVocBehaviour;
 
 class StartSurvey extends Component
 {
@@ -474,15 +475,13 @@ class StartSurvey extends Component
 
         if ($lastQuestion && $lastQuestion['id'] == $question['id']) {
 
-            $agentVoc = new DemoVocAlertController();
-
-            // survey response table id is the inserted record id
-            $responseRow = DB::table("survey_responses_{$this->survey_id}")
+            $responseId = DB::table("survey_responses_{$this->survey_id}")
                 ->where('survey_response', $this->surveyResponse)
-                ->first();
+                ->value('id');
 
-            if ($responseRow) {
-                $agentVoc->runSingleBehaviourFlow($this->survey_id, $responseRow->id);
+            if ($responseId) {
+                $agentVoc = new DemoVocAlertController();
+                $agentVoc->runSingleBehaviourFlow($this->survey_id, $responseId);
             }
         }
     }

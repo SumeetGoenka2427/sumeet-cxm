@@ -456,4 +456,10 @@ class DemoController extends Controller
     public function keyAnalytics() {
         return view('demo.key-analytics');
     }
+
+    public function filterSummary($id)
+    {
+        $campaignId = base64_decode($id);
+        return view('demo.filter-summary',compact('campaignId'));
+    }
 }

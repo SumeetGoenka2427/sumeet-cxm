@@ -187,7 +187,6 @@ class SurveyMetadata extends Component
             $this->js("toastr.error('Metadata is locked and cannot be changed after an access token was generated.')");
             return;
         }
-
         $metaData = [
             'survey_id'  => $this->surveyId,
 
@@ -232,7 +231,6 @@ class SurveyMetadata extends Component
             $metaData["meta_$i"] = $this->customFields[$i - 1]['name'] ?? null;
             $metaData["meta_validation_$i"] = $this->customFields[$i - 1]['validation'] ?? null;
         }
-
         MetadataField::updateOrCreate(
             ['survey_id' => $this->surveyId],
             $metaData
