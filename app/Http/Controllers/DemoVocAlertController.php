@@ -336,14 +336,13 @@ class DemoVocAlertController extends Controller
 
     public function assginTickets($ovcId, $surveyId)
     {
-        DB::beginTransaction();
+        // DB::beginTransaction();
 
         try {
             $voc = VocAlert::where('id', $ovcId)
                 ->where('status', 0)
                 ->whereRaw('LOWER(sentiment) = LOWER(?)', ['negative'])
                 ->first();
-
             if (!$voc) {
                 Log::warning("No voc alert records found", [
                     'survey_id' => $ovcId,
@@ -354,7 +353,6 @@ class DemoVocAlertController extends Controller
             $categoryMap = MasterCategory::pluck('id', 'name')->toArray();
 
             $categoryId = $categoryMap[$voc->category] ?? null;
-
             if (!$categoryId) {
                 return;
             }
@@ -382,9 +380,9 @@ class DemoVocAlertController extends Controller
             }
 
 
-            DB::commit();
+            // DB::commit();
         } catch (\Exception $e) {
-            DB::rollBack();
+            // DB::rollBack();
 
             Log::error('Assign Tickets Failed', [
                 'error' => $e->getMessage(),
@@ -444,6 +442,28 @@ class DemoVocAlertController extends Controller
         $total = 0;
         $monthYear = Carbon::now()->format('Y-m');
 
+        $exists = DB::table('emp_voc_behaviour_tracker')
+            ->where('voc_id', $voc->id)
+            ->exists();
+
+        if (!$exists) {
+
+            DB::table('emp_voc_behaviour_tracker')->insert([
+                'survey_id' => $surveyId,
+                'action_planning_rule_id' => $rule->id,
+                'emp_id' => $voc->emp_id,
+                'voc_id' => $voc->id,
+                'category' => $voc->category,
+                'instance_count' => $total,
+                'action_level' => 'FEEDBACK',
+                'action_status' => $autoClose ? 'CLOSED' : 'OPEN',
+                'status' => $autoClose ? 'COMPLETED' : 'PENDING',
+                'month_year' => $monthYear,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+
         if ($groupByAgent) {
 
             $total = DB::table('emp_voc_behaviour_tracker')
@@ -459,38 +479,20 @@ class DemoVocAlertController extends Controller
         }
 
 
-        $exists = DB::table('emp_voc_behaviour_tracker')
-            ->where('voc_id', $voc->id)
-            ->exists();
 
-        if (!$exists) {
-
-            DB::table('emp_voc_behaviour_tracker')->insert([
-                'survey_id' => $surveyId,
-                'action_planning_rule_id' => $rule->id,
-                'emp_id' => $voc->emp_id,
-                'voc_id' => $voc->id,
-                'category' => $voc->category,
-                'instance_count' => $total + 1,
-                'action_level' => 'FEEDBACK',
-                'action_status' => $autoClose ? 'CLOSED' : 'OPEN',
-                'status' => $autoClose ? 'COMPLETED' : 'PENDING',
-                'month_year' => $monthYear,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-        }
         $isIncidentTriggered = ($total == (int) $incidentCount);
         if (!$isIncidentTriggered) {
 
             Log::info('Incident not triggered', [
                 'rule_id' => $rule->id,
                 'total' => $total,
-                'incident_count' => $incidentCount
+                'incident_count' => $incidentCount,
+                'details'   => [$total, $incidentCount, $isIncidentTriggered]
             ]);
 
             return;
         }
+
         $escalationData = $this->handleEscalation($voc, $total, $surveyId, $rule);
 
         if ($escalationData) {
@@ -526,33 +528,33 @@ class DemoVocAlertController extends Controller
         $tempEscalatedUserId = null,
         $tempCustomerEmail = null
     ) {
-        // handle auto reply only scenario
-        if ($replyOnly) {
+        // // handle auto reply only scenario
+        // if ($replyOnly) {
 
-            if ((bool) ($notifications['customer_auto_reply'] ?? false) && !empty($voc->cust_phone)) {
-                $this->notifyCustomer($voc->cust_phone, $voc->id, $rule);
-            }
+        //     if ((bool) ($notifications['customer_auto_reply'] ?? false) && !empty($voc->cust_phone)) {
+        //         $this->notifyCustomer($voc->cust_phone, $voc->id, $rule);
+        //     }
 
-            if ($autoClose) {
+        if ($autoClose) {
 
-                DB::table('voc_alerts')
-                    ->where('id', $voc->id)
-                    ->update([
-                        'status' => 3,
-                        'is_auto' => 1,
-                        'updated_at' => now(),
-                    ]);
-            } else {
-                DB::table('voc_alerts')
-                    ->where('id', $voc->id)
-                    ->update([
-                        'status' => 1,
-                        'updated_at' => now(),
-                    ]);
-            }
-
-            return;
+            DB::table('voc_alerts')
+                ->where('id', $voc->id)
+                ->update([
+                    'is_auto' => 1,
+                    'updated_at' => now(),
+                ]);
         }
+        //else {
+        //     DB::table('voc_alerts')
+        //         ->where('id', $voc->id)
+        //         ->update([
+        //             'status' => 1,
+        //             'updated_at' => now(),
+        //         ]);
+        // }
+
+        //     return;
+        // }
 
         // handle already assigned tickets
         if (
@@ -570,7 +572,7 @@ class DemoVocAlertController extends Controller
 
         if (!$team || $team->members->isEmpty()) return;
 
-        $systemUser = User::find(2);
+        $systemUser = User::find(1);
         $insertData = [];
 
         foreach ($team->members as $member) {
@@ -591,18 +593,18 @@ class DemoVocAlertController extends Controller
                 'created_at' => now()
             ];
 
-            // ✅ log
-            VocTicketConversation::create([
-                'ticket_id' => $voc->id,
-                'sender_type' => 'SYSTEM',
-                'message_type' => 'SYSTEM',
-                'sender_id' => $systemUser?->id,
-                'sender_name' => $systemUser?->name,
-                'message' => "Ticket assigned to {$assignee->name}",
-                'is_internal' => 0,
-                'is_customer_visible' => 1,
-            ]);
-
+            if (!$autoClose) {
+                VocTicketConversation::create([
+                    'ticket_id' => $voc->id,
+                    'sender_type' => 'SYSTEM',
+                    'message_type' => 'SYSTEM',
+                    'sender_id' => $systemUser?->id,
+                    'sender_name' => $systemUser?->name,
+                    'message' => "Ticket assigned to {$assignee->name}",
+                    'is_internal' => 0,
+                    'is_customer_visible' => 1,
+                ]);
+            }
             $this->sendAssignmentNotification(
                 $rule,
                 $assignee,
@@ -623,7 +625,7 @@ class DemoVocAlertController extends Controller
 
         TicketAssignment::insertOrIgnore($insertData);
         $voc->update([
-            'status' => 1
+            'status' => $autoClose ? 3 : 1
         ]);
     }
 
@@ -637,7 +639,9 @@ class DemoVocAlertController extends Controller
 
             $templateId = $notifications['support_initiation_template'] ?? null;
             if (!$templateId) return;
-
+            if ($isIncident && empty($agentEmail)) {
+                $agentEmail = $this->getCustomerEmail($ticket);
+            }
             $template = AlertTemplate::find($templateId);
             if (!$template) return;
 
@@ -645,18 +649,15 @@ class DemoVocAlertController extends Controller
 
             $content = $template->content;
 
-            $content = str_replace('[Name]', $user->name, $content);
-            $content = str_replace('[TicketID]', $ticket->id, $content);
-            $content = str_replace('[Category]', $ticket->category, $content);
-            $content = str_replace('[Priority]', $ticket->priority_level, $content);
+            $content = str_replace('[Agent Name]', $agentEmail, $content);
+            $content = str_replace('[Your Name]', 'Qdegrees', $content);
+
 
             // ✅ SAME SUBJECT
-            $subject = $template->name . " - Ticket #" . $ticket->id;
+            $subject = $template->name;
 
             // ✅ incident case me hi customer email nikalo
-            if ($isIncident && empty($agentEmail)) {
-                $agentEmail = $this->getCustomerEmail($ticket);
-            }
+
 
             Mail::html($content, function ($mail) use ($user, $subject, $agentEmail) {
 
@@ -766,9 +767,8 @@ class DemoVocAlertController extends Controller
         $cfColumn = "cf$columnIndex";
 
         $user = DB::table($custTable)
-            ->where('id', $voc->cust_id)
+            ->where($cfColumn, $voc->emp_id)
             ->first();
-
         return $user->$cfColumn ?? null;
     }
 
@@ -797,7 +797,8 @@ class DemoVocAlertController extends Controller
             'voc_id' => $vocId,
             'rule_id' => $rule->id,
             'template_id' => $templateId,
-            'response' => $response]);
+            'response' => $response
+        ]);
     }
     // private function sendActionMail(int $empId, $triggerVoc, $vocs, array $config, int $count)
     // {
