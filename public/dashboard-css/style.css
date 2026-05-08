@@ -3069,7 +3069,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     background: #0e0e0e;
 }
 
-/* 
+/*
 .iframe-mobile:before {
     content: "";
     position: absolute;
@@ -3110,7 +3110,7 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     width: 100%;
     height: 100%;
     background-size: contain;
-    background-repeat: no-repeat;   
+    background-repeat: no-repeat;
     background-image: url(../dashboard-img/mobile.svg);
     pointer-events: none;
 } */
@@ -4002,6 +4002,57 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     background: #8b5cf61a !important;
     color: #a78bfa !important;
     border: 1px solid #8b5cf633 !important;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 11px;
+    display: inline-block;
+    min-width: 88px;
+    text-align: center;
+    white-space: nowrap;
+}
+.badge-green {
+    background: #22c55e34 !important;
+    color: #4ade80 !important;
+    border: 1px solid #22c55e33 !important;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 11px;
+    display: inline-block;
+    min-width: 88px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.badge-yellow {
+    background: #facc1534 !important;
+    color: #facc15 !important;
+    border: 1px solid #facc1533 !important;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 11px;
+    display: inline-block;
+    min-width: 88px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.badge-red {
+    background: #ef44442f !important;
+    color: #f87171 !important;
+    border: 1px solid #ef444433 !important;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 11px;
+    display: inline-block;
+    min-width: 88px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.badge-blue {
+    background: #3b83f636 !important;
+    color: #60a5fa !important;
+    border: 1px solid #3b82f633 !important;
     border-radius: 999px;
     padding: 4px 12px;
     font-size: 11px;

@@ -10,6 +10,7 @@ use App\Models\Survey;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\NpsSummaryExport;
+use App\Services\CampaignSurveyService;
 
 class KeyAnalytics extends Component
 {
@@ -30,11 +31,18 @@ class KeyAnalytics extends Component
 
     public function mount($campaignId = 5)
     {
-        $this->campaignId = $campaignId;
-        $surveyData = DB::table('campaign_survey')->where('campaign_id', $campaignId)->where('is_filter', 1)->first();
-        $this->surveyId = $surveyData->survey_id;
-        $this->surveyName = Survey::find($this->surveyId)->name;
-        $this->responseTable = 'survey_responses_' . $this->surveyId;
+        try {
+            $this->campaignId = $campaignId;
+            $data = CampaignSurveyService::getSurveyDataOrFail($campaignId);
+            $surveyData = $data['surveyData'];
+
+            $this->surveyId = $surveyData->survey_id;
+            $this->surveyName = Survey::find($this->surveyId)->name;
+            $this->responseTable = 'survey_responses_' . $this->surveyId;
+        } catch (\Throwable $e) {
+            $this->errorMessage = $e->getMessage();
+            return;
+        }
     }
 
     public function render()
