@@ -31,7 +31,7 @@
 
                 <!-- Channel -->
                 <div class="col-md-3 mb-3">
-                    <label class="form-label fw-semibold">Channel</label>
+                    <label class="form-label fw-semibold">Sub Category</label>
                     <select class="form-select w-100" wire:model.defer="subCategory">
                         <option value="">Select</option>
                         @foreach ($subCategories as $id => $name)
@@ -39,49 +39,51 @@
                         @endforeach
                     </select>
                 </div>
+                <div class="row">
 
-                <!-- Start Date -->
-                <div class="col-md-3 mb-3">
-                    <label class="form-label fw-semibold">Start Date</label>
-                    <input type="date" class="form-control" wire:model.live="startDate">
-                </div>
+                    <!-- Start Date -->
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-semibold">Start Date</label>
+                        <input type="date" class="form-control" wire:model.live="startDate">
+                    </div>
 
-                <!-- End Date -->
-                <div class="col-md-3 mb-3">
-                    <label class="form-label fw-semibold">End Date</label>
-                    <input type="date" class="form-control" wire:model.live="endDate">
-                </div>
+                    <!-- End Date -->
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-semibold">End Date</label>
+                        <input type="date" class="form-control" wire:model.live="endDate">
+                    </div>
 
-                <!-- Buttons -->
-                <div class="col-md-6 mb-3 d-flex align-items-end gap-2">
+                    <!-- Buttons -->
+                    <div class="col-md-6 mb-3 d-flex align-items-end gap-2">
 
-                    <button type="button" class="btn orangeBtn w-100" wire:click="applyFilters"
-                        wire:loading.attr="disabled" wire:target="applyFilters">
+                        <button type="button" class="btn orangeBtn w-100" wire:click="applyFilters"
+                            wire:loading.attr="disabled" wire:target="applyFilters">
 
-                        <span wire:loading.remove wire:target="applyFilters">
-                            Apply Filters
-                        </span>
+                            <span wire:loading.remove wire:target="applyFilters">
+                                Apply Filters
+                            </span>
 
-                        <span wire:loading wire:target="applyFilters">
-                            <span class="spinner-border spinner-border-sm me-1"></span>
-                            Loading...
-                        </span>
+                            <span wire:loading wire:target="applyFilters">
+                                <span class="spinner-border spinner-border-sm me-1"></span>
+                                Loading...
+                            </span>
 
-                    </button>
+                        </button>
 
-                    <button type="button" class="btn btn-secondary w-100" wire:click="resetFilters"
-                        wire:loading.attr="disabled" wire:target="resetFilters">
+                        <button type="button" class="btn btn-secondary w-100" wire:click="resetFilters"
+                            wire:loading.attr="disabled" wire:target="resetFilters">
 
-                        <span wire:loading.remove wire:target="resetFilters">
-                            Reset
-                        </span>
+                            <span wire:loading.remove wire:target="resetFilters">
+                                Reset
+                            </span>
 
-                        <span wire:loading wire:target="resetFilters">
-                            <span class="spinner-border spinner-border-sm me-1"></span>
-                            Resetting...
-                        </span>
+                            <span wire:loading wire:target="resetFilters">
+                                <span class="spinner-border spinner-border-sm me-1"></span>
+                                Resetting...
+                            </span>
 
-                    </button>
+                        </button>
+                    </div>
 
                 </div>
 
