@@ -13,12 +13,6 @@
             </div>
             <div class="filter-card">
                 <div class=" surveyForm">
-                    @if ($errorMessage)
-                        <div class="alert alert-danger py-2">
-                            {{ $errorMessage }}
-                        </div>
-                    @endif
-
                     <div class="row">
                         <div class="col-md-3">
                             <label class="form-label">Start Date</label>
