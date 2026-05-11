@@ -93,3 +93,26 @@
 [2026-05-11 03:54:50] local.ERROR: Script error. null 0 0 null {"url":"https://surevycxm-main.dev/dashboard-snapshot/NA==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-05-11T03:54:48.020Z"} 
 [2026-05-11 03:54:57] local.ERROR: Script error. null 0 0 null {"url":"https://surevycxm-main.dev/dashboard-snapshot/NA==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-05-11T03:54:57.081Z"} 
 [2026-05-11 03:54:57] local.ERROR: Script error. null 0 0 null {"url":"https://surevycxm-main.dev/dashboard-snapshot/NA==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-05-11T03:54:57.081Z"} 
+[2026-05-11 04:01:16] local.ERROR: Script error. null 0 0 null {"url":"https://surevycxm-main.dev/dashboard-snapshot/NA==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-05-11T04:01:16.371Z"} 
+[2026-05-11 04:01:16] local.ERROR: Script error. null 0 0 null {"url":"https://surevycxm-main.dev/dashboard-snapshot/NA==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-05-11T04:01:16.371Z"} 
+[2026-05-11 04:02:12] local.WARNING: Highcharts warning: Consider including the "accessibility.js" module to make your chart more usable for people with disabilities. Set the "accessibility.enabled" option to false to remove this warning. See https://www.highcharts.com/docs/accessibility/accessibility-module. {"url":"https://surevycxm-main.dev/dashboard-snapshot/NA==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-05-11T04:02:11.410Z"} 
+[2026-05-11 04:02:47] local.WARNING: Highcharts warning: Consider including the "accessibility.js" module to make your chart more usable for people with disabilities. Set the "accessibility.enabled" option to false to remove this warning. See https://www.highcharts.com/docs/accessibility/accessibility-module. {"url":"https://surevycxm-main.dev/dashboard-snapshot/NA==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-05-11T04:02:47.101Z"} 
+[2026-05-11 04:25:25] local.ERROR: Unhandled Promise Rejection SyntaxError Unexpected token '<', "
+<!DOCTYPE "... is not valid JSON SyntaxError: Unexpected token '<', "
+<!DOCTYPE "... is not valid JSON
+    at JSON.parse (<anonymous>)
+    at sendRequest (https://surevycxm-main.dev/livewire/livewire.js?id=6d832aed:4471:52)
+    at async RequestPool.send (https://surevycxm-main.dev/livewire/livewire.js?id=6d832aed:4180:7) {"url":"https://surevycxm-main.dev/filter-summary/NA==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-05-11T04:25:25.068Z"} 
+[2026-05-11 04:33:09] local.WARNING: Highcharts warning: Consider including the "accessibility.js" module to make your chart more usable for people with disabilities. Set the "accessibility.enabled" option to false to remove this warning. See https://www.highcharts.com/docs/accessibility/accessibility-module. {"url":"https://surevycxm-main.dev/dashboard-snapshot/NA==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-05-11T04:33:08.545Z"} 
+[2026-05-11 04:33:25] local.ERROR: Unhandled Promise Rejection SyntaxError Unexpected token '<', "
+<!DOCTYPE "... is not valid JSON SyntaxError: Unexpected token '<', "
+<!DOCTYPE "... is not valid JSON
+    at JSON.parse (<anonymous>)
+    at sendRequest (https://surevycxm-main.dev/livewire/livewire.js?id=6d832aed:4471:52)
+    at async RequestPool.send (https://surevycxm-main.dev/livewire/livewire.js?id=6d832aed:4180:7) {"url":"https://surevycxm-main.dev/filter-summary/NA==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-05-11T04:33:25.173Z"} 
+[2026-05-11 04:33:49] local.ERROR: Unhandled Promise Rejection SyntaxError Unexpected token '<', "
+<!DOCTYPE "... is not valid JSON SyntaxError: Unexpected token '<', "
+<!DOCTYPE "... is not valid JSON
+    at JSON.parse (<anonymous>)
+    at sendRequest (https://surevycxm-main.dev/livewire/livewire.js?id=6d832aed:4471:52)
+    at async RequestPool.send (https://surevycxm-main.dev/livewire/livewire.js?id=6d832aed:4180:7) {"url":"https://surevycxm-main.dev/filter-summary/NA==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36","timestamp":"2026-05-11T04:33:49.107Z"} 

@@ -243,18 +243,18 @@
                 </div>
             </div>
 
-            <div class="mt-3" wire:ignore>
-                <div id="trendChart" style="height: 300px;"></div>
-            </div>
             {{-- <div class="mt-3" wire:ignore>
                 <div id="trendChart" style="height: 300px;"></div>
             </div> --}}
+            <div class="mt-3" wire:ignore>
+                <div id="trendChart" style="height: 300px;"></div>
+            </div>
         </div>
 
     </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highcharts/11.4.0/highcharts.js"></script>
-<script>
+{{-- <script>
     document.addEventListener("livewire:init", function() {
 
         function renderChart(graphData) {
@@ -308,7 +308,6 @@
             if (graphData.nps && graphData.nps.length > 0) {
                 seriesData.push({
                     name: 'NPS Score',
-                    type: 'NPS',
                     data: graphData.nps.map(item => {
                         let npsValue = parseFloat(item.nps);
 
@@ -333,7 +332,6 @@
             if (graphData.csat && graphData.csat.length > 0) {
                 seriesData.push({
                     name: 'CSAT Score',
-                    type: 'CSAT',
                     data: graphData.csat.map(item => ({
                         y: parseFloat(item.csat),
                         total: item.total_responses
@@ -346,7 +344,6 @@
             if (graphData.ces && graphData.ces.length > 0) {
                 seriesData.push({
                     name: 'CES Score',
-                    type: 'CES',
                     data: graphData.ces.map(item => ({
                         y: parseFloat(item.ces),
                         total: item.total_responses
@@ -389,7 +386,7 @@
                         let tooltipHtml = `<b>Date : ${this.x}</b><br/>`;
                         this.points.forEach(point => {
                             tooltipHtml +=
-                                `${point.series.name} : <b>${point.y}</b><br/> ${point.series.type} Total Response : <b>${point.point.total}</b><br/>`;
+                                `${point.series.name} : <b>${point.y}</b><br/> Total Response : <b>${point.point.total}</b><br/>`;
                         });
 
                         return tooltipHtml;
@@ -423,8 +420,8 @@
         });
 
     });
-</script>
-{{-- <script>
+</script> --}}
+<script>
     Highcharts.chart('trendChart', {
         chart: {
             type: 'area',
@@ -485,4 +482,4 @@
             }
         ]
     });
-</script> --}}
+</script>
