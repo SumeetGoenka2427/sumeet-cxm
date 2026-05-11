@@ -25,6 +25,10 @@ class VocAlert extends Model
         return $this->hasMany(VocTicketConversation::class, 'ticket_id', 'id')
             ->orderBy('created_at')->with('members');
     }
+    public function notificationLogs()
+    {
+        return $this->hasMany(VocNotificationLog::class, 'voc_id');
+    }
     public function customer()
     {
         return $this->hasOne(Customer::class, 'id', 'cust_id');
@@ -42,7 +46,7 @@ class VocAlert extends Model
         return $this->belongsTo(User::class);
     }
     public function survey()
-{
-    return $this->belongsTo(Survey::class, 'survey_id');
-}
+    {
+        return $this->belongsTo(Survey::class, 'survey_id');
+    }
 }
