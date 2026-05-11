@@ -66,8 +66,9 @@ img {
 .text-orange {
     color: #f47321 !important;
 }
+
 .text-purple {
-    color:#a78bfa !important
+    color: #a78bfa !important
 }
 
 .fs-7 {
@@ -4008,12 +4009,13 @@ textarea.bg-secondary-subtle:-moz-placeholder {
     border-radius: 999px;
     padding: 4px 12px;
     font-size: 11px;
-        font-weight: 500;
+    font-weight: 500;
     display: inline-block;
     min-width: 88px;
     text-align: center;
     white-space: nowrap;
 }
+
 .badge-green {
     background: #22c55e34 !important;
     color: #4ade80 !important;
@@ -6682,30 +6684,47 @@ textarea.bg-secondary-subtle:-moz-placeholder {
 
 }
 
-.npsSummaryAccordion .accordion-item{
-    border-radius:0px !important ;
+.npsSummaryAccordion .accordion-item {
+    border-radius: 0px !important;
 }
-.npsSummaryAccordion .accordion-item .accordion-button{
+
+.npsSummaryAccordion .accordion-item .accordion-button {
     font-size: 14px;
     border-radius: 8px;
     font-weight: 500;
     box-shadow: none !important;
     outline: none !important;
 }
-.summaryMainAccordion .accordion-item{
-    border-radius:8px !important ;
+
+.summaryMainAccordion .accordion-item {
+    border-radius: 8px !important;
     border: 1px solid #dee2e6 !important;
     overflow: hidden;
+    background: #f5f5f5;
 }
-.summaryMainAccordion .accordion-item .accordion-button{
+
+.summaryMainAccordion .accordion-item .accordion-button {
     font-size: 14px;
     border-radius: 8px;
     font-weight: 500;
     box-shadow: none !important;
     outline: none !important;
+    background: none;
+    padding-right: 60px;
+    color: #000;
+
 }
-.summaryMainAccordion .accordion-item .accordion-button[aria-expanded="true"]{
-    background: #edf2f9;
+
+.summaryMainAccordion .accordion-item .accordion-button:after {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 50px;
+    height: 49px;
+    background-position: center;
+    border-radius: 3px;
+}
+.summaryMainAccordion .accordion-item .accordion-button[aria-expanded="true"] {
     border-bottom: 1px solid #dee2e6 !important;
     border-bottom-left-radius: 0 !important;
     border-bottom-right-radius: 0 !important;

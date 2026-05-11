@@ -40,32 +40,32 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="row">
-                            @foreach (collect($filters)->sortBy('level') as $filter)
-                                @php
-                                    $selectedGroupLevel = str_replace('filter_', '', $groupFilter);
-                                @endphp
+                    </div>
+                    <hr>
+                    <div class="row">
+                        @foreach (collect($filters)->sortBy('level') as $filter)
+                            @php
+                                $selectedGroupLevel = str_replace('filter_', '', $groupFilter);
+                            @endphp
 
-                                @if (!in_array($filter['level'], $hiddenLevels))
-                                    <div class="col-md-3">
-                                        <label class="form-label">{{ $filter['label'] }}</label>
-                                        <select class="form-select form-select-sm"
-                                            wire:model.live="selected.{{ $filter['level'] }}"
-                                            wire:change="applyFilters">
-                                            <option value="">Select </option>
-                                            @foreach ($filter['values'] as $id => $value)
-                                                <option value="{{ $id }}">{{ $value }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                @endif
-                            @endforeach
-                        </div>
+                            @if (!in_array($filter['level'], $hiddenLevels))
+                                <div class="col-md-3">
+                                    <label class="form-label">{{ $filter['label'] }}</label>
+                                    <select class="form-select form-select-sm"
+                                        wire:model.live="selected.{{ $filter['level'] }}" wire:change="applyFilters">
+                                        <option value="">Select </option>
+                                        @foreach ($filter['values'] as $id => $value)
+                                            <option value="{{ $id }}">{{ $value }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            @endif
+                        @endforeach
                     </div>
                 </div>
 
                 {{-- Buttons Section --}}
-                <div class="d-flex gap-2 justify-content-center mt-2">
+                <div class="d-flex gap-2 justify-content-end mt-2 pt-3 border-top">
                     <button class="btn btn-sm btn-primary px-3" wire:click="applyFilters" wire:loading.attr="disabled"
                         wire:target="applyFilters">
 
@@ -116,23 +116,26 @@
                                     data-bs-toggle="collapse" data-bs-target="#collapse-{{ $parentId }}"
                                     aria-expanded="false" aria-controls="collapse-{{ $parentId }}">
 
-                                    <span class="text-decoration-underline text-primary"> {{ $parent['value'] }} </span>
+                                    <span class="fw-semibold"> {{ $parent['value'] }} </span>
 
                                     <span class="ms-auto small d-flex gap-2 align-items-center flex-wrap">
-                                        <span class="badge-resolved">
+                                        <span class="badge-resolved d-flex align-items-center gap-1">
+                                            <img src="{{ asset('survey-images/great-img6.svg') }}" alt=""
+                                                width="15">
                                             Promoter: {{ $parent['promoterCount'] }}
                                         </span>
-
-                                        <span class="badge-progress">
+                                        <span class="badge-progress d-flex align-items-center gap-1">
+                                            <img src="{{ asset('survey-images/okay-img6.svg') }}" alt=""
+                                                width="15">
                                             Passive: {{ $parent['passiveCount'] }}
                                         </span>
-
-                                        <span class="badge-urgent">
+                                        <span class="badge-urgent d-flex align-items-center gap-1">
+                                            <img src="{{ asset('survey-images/terrible-img6.svg') }}" alt=""
+                                                width="15">
                                             Detractor: {{ $parent['dectratorCount'] }}
                                         </span>
-
-                                        <span class="badge-purple">
-                                            NPS: {{ $parent['npsScore'] }}
+                                        <span class="fs-6 fw-bold text-purple ms-2">
+                                            <b class=" fw-medium fs-7 text-muted">NPS:</b> {{ $parent['npsScore'] }}
                                         </span>
                                     </span>
 
@@ -141,7 +144,7 @@
                                 <div id="collapse-{{ $parentId }}" class="accordion-collapse collapse"
                                     aria-labelledby="heading-{{ $parentId }}" data-bs-parent="#mainAccordion">
 
-                                    <div class="accordion-body p-2">
+                                    <div class="accordion-body p-2 bg-white">
 
                                         {{-- CHILD TABLE (STATES) --}}
                                         <div class="table-responsive tableDiv">
@@ -153,30 +156,32 @@
                                                         @endphp
 
                                                         <tr class="table-primary">
-                                                            <td colspan="5" class="p-0">
+                                                            <td colspan="5" class="p-0 border-0">
                                                                 <button
-                                                                    class="btn w-100 text-start fw-medium px-3 py-3 fs-7"
+                                                                    class="btn w-100 text-start fw-medium px-3 py-3 fs-7 mb-2"
                                                                     data-bs-toggle="collapse"
                                                                     data-bs-target="#collapse-{{ $childId }}"
                                                                     aria-expanded="false"
-                                                                    style="background:#f8fafc; border:none;">
+                                                                    style="background:#f6f8f9; border:none;">
 
-                                                                    <span
-                                                                        class="text-decoration-underline text-primary">
+                                                                    <span class="fs-7">
                                                                         {{ $child['value'] }}</span>
 
-                                                                    <span class="float-end small text-muted">
-                                                                        Promoter: <b
-                                                                            class="text-success fw-semibold">{{ $child['promoterCount'] }}</b>
+                                                                    <span
+                                                                        class="float-end d-flex align-items-center gap-2 small text-muted">
+                                                                        <span> Promoter: <b
+                                                                                class="text-success fw-semibold">{{ $child['promoterCount'] }}</b></span>
                                                                         |
-                                                                        Passive: <b
-                                                                            class="text-warning fw-semibold">{{ $child['passiveCount'] }}</b>
+                                                                        <span>Passive: <b
+                                                                                class="text-warning fw-semibold">{{ $child['passiveCount'] }}</b></span>
                                                                         |
-                                                                        Dettractor: <b
-                                                                            class="text-danger fw-semibold">{{ $child['dectratorCount'] }}</b>
+                                                                        <span>Dettractor: <b
+                                                                                class="text-danger fw-semibold">{{ $child['dectratorCount'] }}</b></span>
                                                                         |
-                                                                        NPS: <b
-                                                                            class="text-purple fw-semibold">{{ $child['npsScore'] }}</b>
+                                                                        <span>
+                                                                            NPS: <b
+                                                                                class="text-purple fw-semibold fs-6">{{ $child['npsScore'] }}</b>
+                                                                        </span>
                                                                     </span>
                                                                 </button>
 
@@ -188,7 +193,8 @@
                                                                                 <thead>
                                                                                     <tr>
                                                                                         <th>City</th>
-                                                                                        <th class="text-center">Promoter
+                                                                                        <th class="text-center">
+                                                                                            Promoter
                                                                                         </th>
                                                                                         <th class="text-center">Passive
                                                                                         </th>
@@ -216,7 +222,7 @@
                                                                                             </td>
                                                                                             <td class="text-center">
                                                                                                 <span
-                                                                                                    class="badge bg-success">
+                                                                                                    class="badge-resolved">
                                                                                                     {{ $city['npsScore'] }}
                                                                                                 </span>
                                                                                             </td>
