@@ -349,7 +349,7 @@ class DashboardSnapshot extends Component
         $npsGraph  = $this->calculateNpsGraph($this->surveyId, $this->start_date, $this->end_date, $this->filters);
         $csatGraph = $this->calculateCsatGraph($this->surveyId, $this->start_date, $this->end_date, $this->filters);
         $cesGraph  = $this->calculateCesGraph($this->surveyId, $this->start_date, $this->end_date, $this->filters);
-        // ✅ If all graphs empty then return default graph data
+        // If all graphs empty then return default graph data
         if (empty($npsGraph) && empty($csatGraph) && empty($cesGraph)) {
 
             $defaultDate = now()->format('Y-m-d');

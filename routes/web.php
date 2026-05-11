@@ -157,7 +157,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('360-view', [DemoController::class, 'story_360'])->name('story.360');
     Route::get('quadrant', [DemoController::class, 'quadrant'])->name('story.quadrant');
 
-
     Route::get('user-list', [UserController::class, 'userList'])->name('user.list');
     Route::post('/user/store', [UserController::class, 'storeUser'])->name('user.store');
 
