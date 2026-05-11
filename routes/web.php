@@ -111,7 +111,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('action-planning/{id?}', [ActionPlanningController::class, 'actionPlanning'])->name('action-planning');
     Route::get('action-planning-listing', [ActionPlanningController::class, 'actionPlanningListing'])->name('action-planning-listing');
     Route::get('support-team', [ActionPlanningController::class, 'teamSupport'])->name('team-support');
+    Route::get('view-category', [ActionPlanningController::class, 'viewCategory'])->name('view-category');
+    Route::get('category.create', [ActionPlanningController::class, 'createCategory'])->name('category.create');
     Route::get('/team-details/{id?}', [ActionPlanningController::class, 'teamDetails'])->name('team-details');
+    Route::get('/sub-category/{id?}', [ActionPlanningController::class, 'subCategory'])->name('sub-category');
     Route::get('/escalation-matrix/{teamId?}/{id?}', [ActionPlanningController::class, 'escalationMatrix'])
         ->name('escalation-matrix');
 

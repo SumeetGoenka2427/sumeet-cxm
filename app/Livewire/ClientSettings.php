@@ -2,7 +2,11 @@
 
 namespace App\Livewire;
 
+use App\Models\MasterCategory;
+use App\Models\ModelCategory;
+use App\Models\Survey;
 use App\Models\VocAlert;
+use Carbon\Carbon;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -15,17 +19,38 @@ class ClientSettings extends Component
     public $showModal = false;
     public $selectedVoc = null;
     public $surveyType;
+    public $surveys = [];
+    public $categories = [];
+    public $subCategories = [];
     public $category;
-    public $channel;
-    public $dateRange;
-    public $customerId;
-    public $agentName;
+    public $subCategory;
+    public $startDate;
+    public $endDate;
+    public $activeTab = 'customer';
 
     public function selectVoc($id)
     {
-        $this->selectedVoc = VocAlert::with(['tracker', 'customer', 'employees'])->find($id);
+        $this->selectedVoc = VocAlert::with([
+            'tracker',
+            'customer',
+            'employees',
+            'notificationLogs' => function ($q) {
+                $q->latest();
+            }
+        ])->findOrFail($id);
+
         $this->showModal = true;
     }
+    public function updatedStartDate()
+    {
+        $this->filterDate();
+    }
+
+    public function updatedEndDate()
+    {
+        $this->filterDate();
+    }
+
 
     public function closeModal()
     {
@@ -37,55 +62,84 @@ class ClientSettings extends Component
     {
         $this->resetPage();
     }
+    public function mount()
+    {
+        $this->surveys = Survey::where('is_published', '1')
+            ->pluck('name', 'id')
+            ->toArray();
 
+        $this->categories = MasterCategory::where('is_active', 1)
+            ->pluck('name', 'id')
+            ->toArray();
 
+        $this->startDate = now()->startOfMonth()->format('Y-m-d');
+
+        $this->endDate = now()->format('Y-m-d');
+    }
+    public function updatedCategory($value)
+    {
+        $this->subCategories = ModelCategory::where('parent_id', $value)
+            ->where('is_active', 1)
+            ->pluck('name', 'id')
+            ->toArray();
+    }
     public function resetFilters()
     {
         $this->reset([
             'surveyType',
             'category',
-            'channel',
-            'dateRange',
-            'customerId',
-            'agentName',
+            'subCategory',
         ]);
+
+        $this->startDate = now()->startOfMonth()->format('Y-m-d');
+
+        $this->endDate = now()->format('Y-m-d');
+
+        $this->subCategories = [];
 
         $this->resetPage();
     }
-
     public function render()
     {
-        $vocData = VocAlert::with(['tracker', 'customer', 'employees'])->where('category', 'Agent Behaviour')
-            // ->whereHas('tracker', function ($q) {
-            //     $q->where('category', 'Agent Behaviour');
+        $category = MasterCategory::with('subCategories')->find($this->category);
+        $subCategory = $category?->subCategories()->find($this->subCategory);
 
-            //     if ($this->surveyType) {
-            //         $q->where('touchpoint', $this->surveyType);
-            //     }
+        $vocData = VocAlert::with([
+            'tracker',
+            'customer',
+            'employees',
+            'notificationLogs'
+        ])
 
-            //     if ($this->category) {
-            //         $q->where('category', $this->category);
-            //     }
+            ->where('category', 'Agent Behaviour')
 
-            //     // if ($this->channel) {
-            //     //     $q->where('channel', $this->channel);
-            //     // }
-            // })
-            ->when($this->customerId, function ($q) {
-                $q->whereHas('customer', function ($c) {
-                    $c->where('cust_acc_no', 'like', '%' . $this->customerId . '%');
-                });
+            ->when($this->surveyType, function ($q) {
+                $q->where('survey_id', $this->surveyType);
             })
-            ->when($this->agentName, function ($q) {
-                $q->whereHas('employees', function ($e) {
-                    $e->where('emp_name', 'like', '%' . $this->agentName . '%');
-                });
+
+            ->when($category, function ($q) use ($category) {
+                $q->where('category', $category->name);
             })
-            ->when($this->dateRange, function ($q) {
-                [$start, $end] = explode(' - ', $this->dateRange);
+
+            ->when($this->subCategory, function ($q) use ($subCategory) {
+                $q->where('sub_category', $subCategory->name);
+            })
+
+            ->when($this->startDate && $this->endDate, function ($q) {
+
+                $start = Carbon::parse($this->startDate)->startOfDay();
+
+                $end = Carbon::parse($this->endDate)->endOfDay();
+
                 $q->whereBetween('created_at', [$start, $end]);
             })
+
+            ->whereHas('notificationLogs', function ($q) {
+                $q->where('recipient_type', $this->activeTab);
+            })
+
             ->latest()
+
             ->paginate(10);
 
         return view('livewire.client-settings', compact('vocData'));
