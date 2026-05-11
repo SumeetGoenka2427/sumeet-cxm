@@ -1,9 +1,13 @@
 <div class="surveyForm cardBox mb-3">
 
     <!-- HEADER -->
-    {{-- <div class="filter-header">
-            <h6>Filters</h6>
-        </div> --}}
+    <div class="row">
+        <div class="col-12">
+            <div class="filter-header">
+                <h6>Apply Filters</h6>
+            </div>
+        </div>
+    </div>
 
     <!-- GRID -->
     <div class="row">
@@ -42,7 +46,7 @@
     </div>
 
     <!-- ACTIONS -->
-    <div class="d-flex gap-2  justify-content-center">
+    <div class="d-flex gap-2  justify-content-end pt-3 border-top">
 
         <!-- APPLY -->
         <button class="btn btn-sm btn-primary px-3" wire:click="applyFilters" wire:loading.attr="disabled"

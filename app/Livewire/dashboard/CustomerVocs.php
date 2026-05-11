@@ -3,6 +3,7 @@
 namespace App\Livewire\Dashboard;
 
 use Livewire\Component;
+use App\Models\VocAlert;
 use Illuminate\Support\Facades\DB;
 
 class CustomerVocs extends Component
@@ -25,7 +26,7 @@ class CustomerVocs extends Component
     public function render()
     {
         $this->getThemesProperty();
-        $this->customerVocs = DB::table('voc_alerts')->join('customers', 'voc_alerts.cust_id', '=', 'customers.id')->where('voc_alerts.status', 1)->when($this->selectedCategory, function ($q) {
+        $this->customerVocs = VocAlert::with('customer')->when($this->selectedCategory, function ($q) {
             $q->where('voc_alerts.category', $this->selectedCategory);
         })->when($this->selectedSubCategory, function ($q) {
             $q->where('voc_alerts.sub_category', $this->selectedSubCategory);
@@ -45,7 +46,7 @@ class CustomerVocs extends Component
             'category',
             'sub_category',
             DB::raw('COUNT(*) as total')
-        )->where('status', 1)->groupBy('category', 'sub_category')->orderBy('category')->get()->groupBy('category');
+        )->groupBy('category', 'sub_category')->orderBy('category')->get()->groupBy('category');
     }
 
     public function filterBy($category)

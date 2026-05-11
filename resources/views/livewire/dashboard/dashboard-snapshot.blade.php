@@ -3,10 +3,22 @@
     <div class="dashboardMain mainSection ">
         @include('layouts.survey-nav-header')
 
-        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-            <h2 class="fs-5 mb-0">Snapshot</h2>
+    
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="fs-5 mb-0">Snapshot Dashboard</h2>
+
+            <button class="btn btn-outline-secondary btn-sm px-3" type="button" data-bs-toggle="collapse"
+                data-bs-target="#filterCollapse" aria-expanded="false" aria-controls="filterCollapse">
+                <i class="bi bi-funnel"></i> Filters
+            </button>
+
         </div>
-        @livewire('filters', ['campaignId' => $campaignId])
+
+        <div class="collapse" id="filterCollapse" wire:ignore.self>
+            @livewire('filters', ['campaignId' => $campaignId])
+        </div>
+
 
         <div class="row px-lg-1">
             <div class="col-lg-4 mb-3 px-lg-2">
@@ -370,10 +382,9 @@
                     formatter: function() {
 
                         let tooltipHtml = `<b>Date : ${this.x}</b><br/>`;
-
                         this.points.forEach(point => {
                             tooltipHtml +=
-                                `${point.series.name} : <b>${point.y}</b><br/>Total Response : <b>${point.point.total}</b><br/>`;
+                                `${point.series.name} : <b>${point.y}</b><br/> Total Response : <b>${point.point.total}</b><br/>`;
                         });
 
                         return tooltipHtml;

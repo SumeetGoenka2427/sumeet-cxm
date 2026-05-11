@@ -111,7 +111,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('action-planning/{id?}', [ActionPlanningController::class, 'actionPlanning'])->name('action-planning');
     Route::get('action-planning-listing', [ActionPlanningController::class, 'actionPlanningListing'])->name('action-planning-listing');
     Route::get('support-team', [ActionPlanningController::class, 'teamSupport'])->name('team-support');
+    Route::get('view-category', [ActionPlanningController::class, 'viewCategory'])->name('view-category');
+    Route::get('category.create', [ActionPlanningController::class, 'createCategory'])->name('category.create');
     Route::get('/team-details/{id?}', [ActionPlanningController::class, 'teamDetails'])->name('team-details');
+    Route::get('/sub-category/{id?}', [ActionPlanningController::class, 'subCategory'])->name('sub-category');
     Route::get('/escalation-matrix/{teamId?}/{id?}', [ActionPlanningController::class, 'escalationMatrix'])
         ->name('escalation-matrix');
 
@@ -156,7 +159,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('customer-loyalty/{id?}', [DemoController::class, 'loyalty'])->name('story.loyalty');
     Route::get('360-view', [DemoController::class, 'story_360'])->name('story.360');
     Route::get('quadrant', [DemoController::class, 'quadrant'])->name('story.quadrant');
-
 
     Route::get('user-list', [UserController::class, 'userList'])->name('user.list');
     Route::post('/user/store', [UserController::class, 'storeUser'])->name('user.store');
