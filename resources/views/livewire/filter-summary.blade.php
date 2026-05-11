@@ -106,7 +106,7 @@
 
                         {{-- Normal State --}}
                         <span wire:loading.remove wire:target="downloadDeepDiveNpsSummaryExcel">
-                           Export Excel
+                            Export Excel
                         </span>
 
                         {{-- Loading State --}}

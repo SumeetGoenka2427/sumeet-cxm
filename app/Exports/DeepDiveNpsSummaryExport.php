@@ -28,6 +28,7 @@ class DeepDiveNpsSummaryExport implements FromCollection, WithHeadings, WithMapp
         $filters = $this->data['applied_filters'] ?? [];
 
         if (!empty($filters)) {
+
             $rows[] = [
                 'parent' => 'Applied Filters',
                 'child' => '',
@@ -74,10 +75,10 @@ class DeepDiveNpsSummaryExport implements FromCollection, WithHeadings, WithMapp
                 'parent' => $parent['value'] ?? '',
                 'child' => '',
                 'city' => '',
-                'promoter' => $parent['promoterCount'] ?? 0,
-                'passive' => $parent['passiveCount'] ?? 0,
-                'detractor' => $parent['dectratorCount'] ?? 0,
-                'nps' => $parent['npsScore'] ?? 0,
+                'promoter' => isset($parent['promoterCount']) ? (string) $parent['promoterCount'] : "0",
+                'passive' => isset($parent['passiveCount']) ? (string) $parent['passiveCount'] : "0",
+                'detractor' => isset($parent['dectratorCount']) ? (string) $parent['dectratorCount'] : "0",
+                'nps' => isset($parent['npsScore']) ? (string) $parent['npsScore'] : "0",
             ];
 
             // Child rows
@@ -87,22 +88,23 @@ class DeepDiveNpsSummaryExport implements FromCollection, WithHeadings, WithMapp
                     'parent' => '',
                     'child' => $child['value'] ?? '',
                     'city' => '',
-                    'promoter' => $child['promoterCount'] ?? 0,
-                    'passive' => $child['passiveCount'] ?? 0,
-                    'detractor' => $child['dectratorCount'] ?? 0,
-                    'nps' => $child['npsScore'] ?? 0,
+                    'promoter' => isset($child['promoterCount']) ? (string) $child['promoterCount'] : "0",
+                    'passive' => isset($child['passiveCount']) ? (string) $child['passiveCount'] : "0",
+                    'detractor' => isset($child['dectratorCount']) ? (string) $child['dectratorCount'] : "0",
+                    'nps' => isset($child['npsScore']) ? (string) $child['npsScore'] : "0",
                 ];
 
                 // City rows
                 foreach ($child['childDataSummary'] ?? [] as $city) {
+
                     $rows[] = [
                         'parent' => '',
                         'child' => '',
                         'city' => $city['value'] ?? '',
-                        'promoter' => $city['promoterCount'] ?? 0,
-                        'passive' => $city['passiveCount'] ?? 0,
-                        'detractor' => $city['dectratorCount'] ?? 0,
-                        'nps' => $city['npsScore'] ?? 0,
+                        'promoter' => isset($city['promoterCount']) ? (string) $city['promoterCount'] : "0",
+                        'passive' => isset($city['passiveCount']) ? (string) $city['passiveCount'] : "0",
+                        'detractor' => isset($city['dectratorCount']) ? (string) $city['dectratorCount'] : "0",
+                        'nps' => isset($city['npsScore']) ? (string) $city['npsScore'] : "0",
                     ];
                 }
             }
@@ -151,7 +153,7 @@ class DeepDiveNpsSummaryExport implements FromCollection, WithHeadings, WithMapp
     public function styles(Worksheet $sheet)
     {
         return [
-            1 => ['font' => ['bold' => true]], // heading row bold
+            1 => ['font' => ['bold' => true]],
         ];
     }
 }
