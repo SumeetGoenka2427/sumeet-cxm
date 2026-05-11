@@ -3,12 +3,10 @@
     <div class="dashboardMain mainSection ">
         @include('layouts.survey-nav-header')
 
-        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-            <h2 class="fs-5 mb-0">Snapshot Dashboard</h2>
-        </div>
+    
 
-        <div class="d-flex justify-content-between align-items-center mb-2">
-            <h6 class="mb-0 fw-semibold"></h6>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="fs-5 mb-0">Snapshot Dashboard</h2>
 
             <button class="btn btn-outline-secondary btn-sm px-3" type="button" data-bs-toggle="collapse"
                 data-bs-target="#filterCollapse" aria-expanded="false" aria-controls="filterCollapse">

@@ -46,7 +46,7 @@
     </div>
 
     <!-- ACTIONS -->
-    <div class="d-flex gap-2  justify-content-center">
+    <div class="d-flex gap-2  justify-content-end pt-3 border-top">
 
         <!-- APPLY -->
         <button class="btn btn-sm btn-primary px-3" wire:click="applyFilters" wire:loading.attr="disabled"
