@@ -187,10 +187,17 @@
                                                                 {{ $child['value'] }}
 
                                                                 <span class="float-end small text-muted">
-                                                                    Promoter: <b class="text-success fw-semibold">{{ $child['promoterCount'] }}</b> |
-                                                                    Passive: <b class="text-warning fw-semibold">{{ $child['passiveCount'] }}</b> |
-                                                                    Dettractor: <b class="text-danger fw-semibold">{{ $child['dectratorCount'] }}</b> |
-                                                                    NPS: <b class="text-purple fw-semibold">{{ $child['npsScore'] }}</b>
+                                                                    Promoter: <b
+                                                                        class="text-success fw-semibold">{{ $child['promoterCount'] }}</b>
+                                                                    |
+                                                                    Passive: <b
+                                                                        class="text-warning fw-semibold">{{ $child['passiveCount'] }}</b>
+                                                                    |
+                                                                    Dettractor: <b
+                                                                        class="text-danger fw-semibold">{{ $child['dectratorCount'] }}</b>
+                                                                    |
+                                                                    NPS: <b
+                                                                        class="text-purple fw-semibold">{{ $child['npsScore'] }}</b>
                                                                 </span>
                                                             </button>
 
