@@ -180,59 +180,12 @@
                                                                     </span>
                                                                 </button>
 
-<<<<<<< HEAD
-                                                    <tr class="table-primary">
-                                                        <td colspan="5" class="p-0">
-                                                            <button
-                                                                class="btn w-100 text-start fw-medium px-3 py-3 fs-7"
-                                                                data-bs-toggle="collapse"
-                                                                data-bs-target="#collapse-{{ $childId }}"
-                                                                aria-expanded="false"
-                                                                style="background:#f8fafc; border:none;">
-
-                                                                {{ $child['value'] }}
-
-                                                                <span class="float-end small text-muted">
-                                                                    Promoter: <b
-                                                                        class="text-success fw-semibold">{{ $child['promoterCount'] }}</b>
-                                                                    |
-                                                                    Passive: <b
-                                                                        class="text-warning fw-semibold">{{ $child['passiveCount'] }}</b>
-                                                                    |
-                                                                    Dettractor: <b
-                                                                        class="text-danger fw-semibold">{{ $child['dectratorCount'] }}</b>
-                                                                    |
-                                                                    NPS: <b
-                                                                        class="text-purple fw-semibold">{{ $child['npsScore'] }}</b>
-                                                                </span>
-                                                            </button>
-
-                                                            <div id="collapse-{{ $childId }}" class="collapse">
-                                                                <div class="p-2">
-                                                                    <div class="table-responsive tableDiv">
-                                                                        <table class="table align-middle mb-0">
-                                                                            <thead>
-                                                                                <tr>
-                                                                                    <th>City</th>
-                                                                                    <th class="text-center">Promoter
-                                                                                    </th>
-                                                                                    <th class="text-center">Passive</th>
-                                                                                    <th class="text-center">Detractor
-                                                                                    </th>
-                                                                                    <th class="text-center">NPS</th>
-                                                                                </tr>
-                                                                            </thead>
-
-                                                                            <tbody>
-                                                                                @foreach ($child['childDataSummary'] ?? [] as $city)
-=======
                                                                 <div id="collapse-{{ $childId }}"
                                                                     class="collapse">
                                                                     <div class="p-2">
                                                                         <div class="table-responsive tableDiv">
                                                                             <table class="table align-middle mb-0">
                                                                                 <thead>
->>>>>>> b415b3692fab8bed3b2d30a071c52e62beaa768a
                                                                                     <tr>
                                                                                         <th>City</th>
                                                                                         <th class="text-center">Promoter
