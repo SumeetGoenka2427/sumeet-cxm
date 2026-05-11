@@ -13,12 +13,11 @@
             </div>
             <div class="filter-card">
                 <div class=" surveyForm">
-                    @if ($errorMessage)
-                        <div class="alert alert-danger py-2">
+                    @if (!empty($errorMessage))
+                        <span class="text-danger small">
                             {{ $errorMessage }}
-                        </div>
+                        </span>
                     @endif
-
                     <div class="row">
                         <div class="col-md-3">
                             <label class="form-label">Start Date</label>
@@ -31,7 +30,7 @@
                         </div>
 
                         <div class="col-md-3">
-                            <label class="form-label">Group Filter</label>
+                            <label class="form-label">Group By Filters</label>
                             <select class="form-select form-select-sm" wire:model="groupFilter"
                                 wire:change="applyFilters">
                                 <option value="">Select Group Filter</option>
@@ -100,21 +99,42 @@
 
             <div class="d-flex align-items-center justify-content-between mb-3">
                 <h6 class="mb-0 fw-semibold">NPS Summary</h6>
+                @if ($isFilterSelected)
+                    <button class="btn btn-sm btn-success" wire:click="downloadDeepDiveNpsSummaryExcel"
+                        wire:loading.attr="disabled" wire:target="downloadDeepDiveNpsSummaryExcel"
+                        style="padding: 5px 12px">
+
+                        {{-- Normal State --}}
+                        <span wire:loading.remove wire:target="downloadDeepDiveNpsSummaryExcel">
+                            Export Excel
+                        </span>
+
+                        {{-- Loading State --}}
+                        <span wire:loading wire:target="downloadDeepDiveNpsSummaryExcel">
+                            <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                            Exporting...
+                        </span>
+                    </button>
+                @endif
             </div>
 
             <div class="table-responsive tableDiv">
 
                 @if ($isFilterSelected)
                     <div class="accordion summaryMainAccordion" id="mainAccordion">
+
                         @foreach ($tableResults as $pIndex => $parent)
                             @php
                                 $parentId = 'parent-' . $pIndex;
                             @endphp
 
                             <div class="accordion-item mb-2">
+
+                                {{-- PARENT BUTTON --}}
                                 <button class="accordion-button collapsed fw-bold" type="button"
                                     data-bs-toggle="collapse" data-bs-target="#collapse-{{ $parentId }}"
-                                    aria-expanded="false" aria-controls="collapse-{{ $parentId }}">
+                                    aria-expanded="false" aria-controls="collapse-{{ $parentId }}"
+                                    wire:click="loadChildData({{ $parent['id'] }}, {{ $pIndex }})">
 
                                     <span class="fw-semibold"> {{ $parent['value'] }} </span>
 
@@ -124,147 +144,185 @@
                                                 width="15">
                                             Promoter: {{ $parent['promoterCount'] }}
                                         </span>
+
                                         <span class="badge-progress d-flex align-items-center gap-1">
                                             <img src="{{ asset('survey-images/okay-img6.svg') }}" alt=""
                                                 width="15">
                                             Passive: {{ $parent['passiveCount'] }}
                                         </span>
+
                                         <span class="badge-urgent d-flex align-items-center gap-1">
                                             <img src="{{ asset('survey-images/terrible-img6.svg') }}" alt=""
                                                 width="15">
                                             Detractor: {{ $parent['dectratorCount'] }}
                                         </span>
+
                                         <span class="fs-6 fw-bold text-purple ms-2">
-                                            <b class=" fw-medium fs-7 text-muted">NPS:</b> {{ $parent['npsScore'] }}
+                                            <b class="fw-medium fs-7 text-muted">NPS:</b> {{ $parent['npsScore'] }}
                                         </span>
                                     </span>
 
                                 </button>
 
+                                {{-- COLLAPSE BODY --}}
                                 <div id="collapse-{{ $parentId }}" class="accordion-collapse collapse"
-                                    aria-labelledby="heading-{{ $parentId }}" data-bs-parent="#mainAccordion">
+                                    aria-labelledby="heading-{{ $parentId }}" data-bs-parent="#mainAccordion"
+                                    wire:ignore.self>
 
                                     <div class="accordion-body p-2 bg-white">
 
-                                        {{-- CHILD TABLE (STATES) --}}
-                                        <div class="table-responsive tableDiv">
-                                            <table class="table align-middle mb-0">
-                                                <tbody>
-                                                    @foreach ($parent['childDataSummary'] ?? [] as $cIndex => $child)
-                                                        @php
-                                                            $childId = 'child-' . $pIndex . '-' . $cIndex;
-                                                        @endphp
+                                        {{-- LOADER WHEN CHILD IS LOADING --}}
+                                        @if (!$parent['childLoaded'])
+                                            <div class="text-center py-4 text-muted">
+                                                <span class="spinner-border spinner-border-sm me-2"
+                                                    role="status"></span>
+                                                Loading child data...
+                                            </div>
+                                        @endif
 
-                                                        <tr class="table-primary">
-                                                            <td colspan="5" class="p-0 border-0">
-                                                                <button
-                                                                    class="btn w-100 text-start fw-medium px-3 py-3 fs-7 mb-2"
-                                                                    data-bs-toggle="collapse"
-                                                                    data-bs-target="#collapse-{{ $childId }}"
-                                                                    aria-expanded="false"
-                                                                    style="background:#f6f8f9; border:none;">
+                                        {{-- CHILD TABLE --}}
+                                        @if (!empty($parent['childDataSummary']))
+                                            <div class="table-responsive tableDiv">
+                                                <table class="table align-middle mb-0">
+                                                    <tbody>
 
-                                                                    <span class="fs-7">
-                                                                        {{ $child['value'] }}</span>
+                                                        @foreach ($parent['childDataSummary'] ?? [] as $cIndex => $child)
+                                                            @php
+                                                                $childId = 'child-' . $pIndex . '-' . $cIndex;
+                                                            @endphp
 
-                                                                    <span
-                                                                        class="float-end d-flex align-items-center gap-2 small text-muted">
-                                                                        <span> Promoter: <b
-                                                                                class="text-success fw-semibold">{{ $child['promoterCount'] }}</b></span>
-                                                                        |
-                                                                        <span>Passive: <b
-                                                                                class="text-warning fw-semibold">{{ $child['passiveCount'] }}</b></span>
-                                                                        |
-                                                                        <span>Dettractor: <b
-                                                                                class="text-danger fw-semibold">{{ $child['dectratorCount'] }}</b></span>
-                                                                        |
-                                                                        <span>
-                                                                            NPS: <b
-                                                                                class="text-purple fw-semibold fs-6">{{ $child['npsScore'] }}</b>
+                                                            <tr class="table-primary">
+                                                                <td colspan="5" class="p-0 border-0">
+
+                                                                    {{-- CHILD BUTTON --}}
+                                                                    <button
+                                                                        class="btn w-100 text-start fw-medium px-3 py-3 fs-7 mb-2"
+                                                                        data-bs-toggle="collapse"
+                                                                        data-bs-target="#collapse-{{ $childId }}"
+                                                                        aria-expanded="false"
+                                                                        style="background:#f6f8f9; border:none;">
+
+                                                                        <span
+                                                                            class="fs-7">{{ $child['value'] }}</span>
+
+                                                                        <span
+                                                                            class="float-end d-flex align-items-center gap-2 small text-muted">
+                                                                            <span>
+                                                                                Promoter:
+                                                                                <b
+                                                                                    class="text-success fw-semibold">{{ $child['promoterCount'] }}</b>
+                                                                            </span>
+                                                                            |
+                                                                            <span>
+                                                                                Passive:
+                                                                                <b
+                                                                                    class="text-warning fw-semibold">{{ $child['passiveCount'] }}</b>
+                                                                            </span>
+                                                                            |
+                                                                            <span>
+                                                                                Dettractor:
+                                                                                <b
+                                                                                    class="text-danger fw-semibold">{{ $child['dectratorCount'] }}</b>
+                                                                            </span>
+                                                                            |
+                                                                            <span>
+                                                                                NPS:
+                                                                                <b
+                                                                                    class="text-purple fw-semibold fs-6">{{ $child['npsScore'] }}</b>
+                                                                            </span>
                                                                         </span>
-                                                                    </span>
-                                                                </button>
 
-                                                                <div id="collapse-{{ $childId }}"
-                                                                    class="collapse">
-                                                                    <div class="p-2">
-                                                                        <div class="table-responsive tableDiv">
-                                                                            <table class="table align-middle mb-0">
-                                                                                <thead>
-                                                                                    <tr>
-                                                                                        <th>City</th>
-                                                                                        <th class="text-center">
-                                                                                            Promoter
-                                                                                        </th>
-                                                                                        <th class="text-center">Passive
-                                                                                        </th>
-                                                                                        <th class="text-center">
-                                                                                            Detractor
-                                                                                        </th>
-                                                                                        <th class="text-center">NPS
-                                                                                        </th>
-                                                                                    </tr>
-                                                                                </thead>
+                                                                    </button>
 
-                                                                                <tbody>
-                                                                                    @foreach ($child['childDataSummary'] ?? [] as $city)
+                                                                    {{-- CHILD COLLAPSE --}}
+                                                                    <div id="collapse-{{ $childId }}"
+                                                                        class="collapse" wire:ignore.self>
+                                                                        <div class="p-2">
+                                                                            <div class="table-responsive tableDiv">
+                                                                                <table class="table align-middle mb-0">
+                                                                                    <thead>
                                                                                         <tr>
-                                                                                            <td>{{ $city['value'] }}
-                                                                                            </td>
-                                                                                            <td class="text-center">
-                                                                                                {{ $city['promoterCount'] }}
-                                                                                            </td>
-                                                                                            <td class="text-center">
-                                                                                                {{ $city['passiveCount'] }}
-                                                                                            </td>
-                                                                                            <td class="text-center">
-                                                                                                {{ $city['dectratorCount'] }}
-                                                                                            </td>
-                                                                                            <td class="text-center">
-                                                                                                <span
-                                                                                                    class="badge-resolved">
-                                                                                                    {{ $city['npsScore'] }}
-                                                                                                </span>
-                                                                                            </td>
+                                                                                            <th>City</th>
+                                                                                            <th class="text-center">
+                                                                                                Promoter</th>
+                                                                                            <th class="text-center">
+                                                                                                Passive</th>
+                                                                                            <th class="text-center">
+                                                                                                Detractor</th>
+                                                                                            <th class="text-center">NPS
+                                                                                            </th>
                                                                                         </tr>
-                                                                                    @endforeach
+                                                                                    </thead>
 
-                                                                                    @if (empty($child['childDataSummary']))
-                                                                                        <tr>
-                                                                                            <td colspan="5"
-                                                                                                class="text-center text-muted">
-                                                                                                No city data available
-                                                                                            </td>
-                                                                                        </tr>
-                                                                                    @endif
-                                                                                </tbody>
-                                                                            </table>
+                                                                                    <tbody>
+                                                                                        @foreach ($child['childDataSummary'] ?? [] as $city)
+                                                                                            <tr>
+                                                                                                <td>{{ $city['value'] }}
+                                                                                                </td>
+                                                                                                <td
+                                                                                                    class="text-center">
+                                                                                                    {{ $city['promoterCount'] }}
+                                                                                                </td>
+                                                                                                <td
+                                                                                                    class="text-center">
+                                                                                                    {{ $city['passiveCount'] }}
+                                                                                                </td>
+                                                                                                <td
+                                                                                                    class="text-center">
+                                                                                                    {{ $city['dectratorCount'] }}
+                                                                                                </td>
+                                                                                                <td
+                                                                                                    class="text-center">
+                                                                                                    <span
+                                                                                                        class="badge-resolved">
+                                                                                                        {{ $city['npsScore'] }}
+                                                                                                    </span>
+                                                                                                </td>
+                                                                                            </tr>
+                                                                                        @endforeach
+
+                                                                                        @if (empty($child['childDataSummary']))
+                                                                                            <tr>
+                                                                                                <td colspan="5"
+                                                                                                    class="text-center text-muted">
+                                                                                                    No city data
+                                                                                                    available
+                                                                                                </td>
+                                                                                            </tr>
+                                                                                        @endif
+                                                                                    </tbody>
+                                                                                </table>
+                                                                            </div>
                                                                         </div>
                                                                     </div>
-                                                                </div>
 
-                                                            </td>
-                                                        </tr>
-                                                    @endforeach
+                                                                </td>
+                                                            </tr>
+                                                        @endforeach
 
-                                                    @if (empty($parent['childDataSummary']))
-                                                        <tr>
-                                                            <td colspan="5" class="text-center text-muted">
-                                                                No child data available
-                                                            </td>
-                                                        </tr>
-                                                    @endif
-                                                </tbody>
-                                            </table>
-                                        </div>
+                                                        @if (empty($parent['childDataSummary']))
+                                                            <tr>
+                                                                <td colspan="5" class="text-center text-muted">
+                                                                    No child data available
+                                                                </td>
+                                                            </tr>
+                                                        @endif
+
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        @endif
+
                                     </div>
                                 </div>
+
                             </div>
                         @endforeach
                     </div>
                 @else
                     <h6 class="text-center"> No Data Found - Please Select Filters </h6>
                 @endif
+
             </div>
         </div>
     </div>
