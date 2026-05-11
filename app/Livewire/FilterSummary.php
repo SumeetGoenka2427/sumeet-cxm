@@ -348,6 +348,7 @@ class FilterSummary extends Component
                 $this->tableResults[$key]['childDataSummary'] = $stateSummary;
             }
         }
+
     }
 
     public function updatedSelected()
@@ -410,7 +411,7 @@ class FilterSummary extends Component
         $this->reset(['groupFilter', 'selected', 'tableResults']);
         $this->hiddenLevels = [];
         $this->errorMessage = null;
-         $this->isFilterSelected = 0;
+        $this->isFilterSelected = 0;
     }
     public function render()
     {
