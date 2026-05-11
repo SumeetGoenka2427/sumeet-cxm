@@ -40,10 +40,12 @@ class FilterSummary extends Component
         for ($i = 1; $i <= 10; $i++) {
             $filterKey = "filter_$i";
             if (!empty($this->meta->$filterKey)) {
-                $values = DB::table('filter_hierarchy_' . $surveyData->survey_id)->where('level', $i)->whereNull('parent_id')->pluck('value', 'id');
+                $values = DB::table('filter_hierarchy_' . $surveyData->survey_id)->where('level', $i)->pluck('value', 'id');
                 $this->filters[$i] = ['label' => $this->meta->$filterKey, 'level' => $i, 'values' => $values];
             }
         }
+
+        // dump($this->filters);
     }
 
     public function getParentFilters()
