@@ -131,15 +131,16 @@
                                 <div class="rev-user">
                                     <img src="https://i.pravatar.cc/40?img=1" class="rev-avatar">
                                     <div>
-                                        <div class="rev-name">{{ $customerVoc->cust_name }}</div>
-                                        <div class="rev-meta">{{ date('Y-m-d', strtotime($customerVoc->created_at)) }}
+                                        <div class="rev-name">{{ $customerVoc->cust_name ?? 'Jack' }}</div>
+                                        <div class="rev-meta">{{ date('Y-m-d', strtotime($customerVoc->created_at)) ?? '2026-01-01' }}
                                             • Durability</div>
                                     </div>
                                 </div>
                                 <div class=" @if($customerVoc->sentiment == 'Positive') badge-resolved
-    @elseif($customerVoc->sentiment == 'Neutral') badge-progress
-    @elseif($customerVoc->sentiment == 'Negative') badge-urgent
-    @endif">{{ $customerVoc->sentiment }}</div>
+                                    @elseif($customerVoc->sentiment == 'Neutral') badge-progress
+                                    @elseif($customerVoc->sentiment == 'Negative') badge-urgent
+                                    @endif">{{ $customerVoc->sentiment }}
+                                </div>
                             </div>
                             <div class="rev-text">{{ $customerVoc->customer_verbatim }}</div>
                             @php

@@ -384,10 +384,9 @@
                     formatter: function() {
 
                         let tooltipHtml = `<b>Date : ${this.x}</b><br/>`;
-
                         this.points.forEach(point => {
                             tooltipHtml +=
-                                `${point.series.name} : <b>${point.y}</b><br/>Total Response : <b>${point.point.total}</b><br/>`;
+                                `${point.series.name} : <b>${point.y}</b><br/> Total Response : <b>${point.point.total}</b><br/>`;
                         });
 
                         return tooltipHtml;
