@@ -7,6 +7,8 @@ use App\Models\MetadataField;
 use Illuminate\Support\Facades\DB;
 use Livewire\WithPagination;
 use Carbon\Carbon;
+use App\Exports\DeepDiveNpsSummaryExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class FilterSummary extends Component
 {
@@ -78,169 +80,228 @@ class FilterSummary extends Component
         if (empty($value) || $value == "" || $value == null) {
             $this->isFilterSelected = 0;
             $this->resetFilters();
-        } else {
-            $this->isFilterSelected = 1;
-            $this->tableResults = [];
-            $this->hiddenLevels = [];
+            return;
+        }
 
-            $selectedLevel = (int) str_replace('filter_', '', $value);
-            $this->hiddenLevels[] = $selectedLevel;
+        $this->isFilterSelected = 1;
+        $this->tableResults = [];
+        $this->hiddenLevels = [];
 
-            $parentIds = DB::table('filter_hierarchy_' . $this->surveyId)
-                ->where('level', $selectedLevel)
-                ->pluck('id')
-                ->toArray();
+        // Selected group level (example: filter_1 => 1)
+        $selectedLevel = (int) str_replace('filter_', '', $value);
+        $this->hiddenLevels[] = $selectedLevel;
 
-            $childLevels = $this->getChildLevels($parentIds);
-            $this->hiddenLevels = array_unique(array_merge($this->hiddenLevels, $childLevels));
+        // Get parent ids (top level)
+        $parentIds = DB::table('filter_hierarchy_' . $this->surveyId)
+            ->where('level', $selectedLevel)
+            ->pluck('id')
+            ->toArray();
 
-            $exploded = explode('_', $value);
+        // Get all child levels
+        $childLevels = $this->getChildLevels($parentIds);
+        $this->hiddenLevels = array_unique(array_merge($this->hiddenLevels, $childLevels));
 
-            $hierarchyTable = DB::table('filter_hierarchy_' . $this->surveyId)
-                ->where('level', $exploded[1])
-                ->pluck('id')
-                ->toArray();
+        $exploded = explode('_', $value);
 
-            $npsQuestion = DB::table('questions')
-                ->where('survey_id', $this->surveyId)
-                ->where('type', 'nps')
-                ->select('slug')
-                ->first();
+        // Get all ids of selected group level
+        $hierarchyTable = DB::table('filter_hierarchy_' . $this->surveyId)
+            ->where('level', $exploded[1])
+            ->pluck('id')
+            ->toArray();
 
-            $npsSlug = $npsQuestion->slug;
+        // Get NPS question slug
+        $npsQuestion = DB::table('questions')
+            ->where('survey_id', $this->surveyId)
+            ->where('type', 'nps')
+            ->select('slug')
+            ->first();
 
-            $applyCommonFilters = function ($query) {
-                if (!empty($this->start_date) && !empty($this->end_date)) {
-                    $query->whereBetween("sr.created_at", [
-                        $this->start_date . " 00:00:00",
-                        $this->end_date . " 23:59:59"
-                    ]);
-                }
+        $npsSlug = $npsQuestion->slug;
 
-                foreach ($this->selected as $level => $selectedValue) {
-                    if (!empty($selectedValue)) {
-                        $query->where('nr.f' . $level, $selectedValue);
-                    }
-                }
-
-                return $query;
-            };
-
-            $calculateCounts = function ($query) use ($npsSlug) {
-
-                $promoterCount  = (clone $query)->where("sr.$npsSlug", '>=', 9)->count();
-                $passiveCount   = (clone $query)->whereBetween("sr.$npsSlug", [7, 8])->count();
-                $dectratorCount = (clone $query)->where("sr.$npsSlug", '<=', 6)->count();
-
-                $totalResponses = $promoterCount + $passiveCount + $dectratorCount;
-
-                $npsScore = $totalResponses > 0
-                    ? round((($promoterCount - $dectratorCount) / $totalResponses) * 100)
-                    : 0;
-
-                return [
-                    'promoterCount'  => $promoterCount,
-                    'passiveCount'   => $passiveCount,
-                    'dectratorCount' => $dectratorCount,
-                    'npsScore'       => $npsScore
-                ];
-            };
-
-            foreach ($hierarchyTable as $key => $parentId) {
-
-                $parentQuery = DB::table('survey_responses_nr_' . $this->surveyId . ' as nr')
-                    ->join('survey_responses_' . $this->surveyId . ' as sr', 'sr.survey_response', '=', 'nr.id')
-                    ->where('nr.f' . $exploded[1], $parentId);
-
-                $parentQuery = $applyCommonFilters($parentQuery);
-
-                $parentCounts = $calculateCounts($parentQuery);
-
-                $this->tableResults[$key] = [
-                    'id' => $parentId,
-                    'value' => DB::table('filter_hierarchy_' . $this->surveyId)
-                        ->where('id', $parentId)
-                        ->value('value'),
-
-                    'promoterCount' => $parentCounts['promoterCount'],
-                    'passiveCount' => $parentCounts['passiveCount'],
-                    'dectratorCount' => $parentCounts['dectratorCount'],
-                    'npsScore' => $parentCounts['npsScore']
-                ];
-
-                $stateRecords = DB::table('filter_hierarchy_' . $this->surveyId)
-                    ->where('parent_id', $parentId)
-                    ->select('id', 'value', 'level')
-                    ->get();
-
-                $stateSummary = [];
-
-                foreach ($stateRecords as $state) {
-
-                    $stateQuery = DB::table('survey_responses_nr_' . $this->surveyId . ' as nr')
-                        ->join('survey_responses_' . $this->surveyId . ' as sr', 'sr.survey_response', '=', 'nr.id')
-                        ->where('nr.f' . $state->level, $state->id);
-
-                    $stateQuery = $applyCommonFilters($stateQuery);
-
-                    $stateCounts = $calculateCounts($stateQuery);
-
-                    $cityRecords = DB::table('filter_hierarchy_' . $this->surveyId)
-                        ->where('parent_id', $state->id)
-                        ->select('id', 'value', 'level')
-                        ->get();
-
-                    $citySummary = [];
-
-                    foreach ($cityRecords as $city) {
-
-                        $cityQuery = DB::table('survey_responses_nr_' . $this->surveyId . ' as nr')
-                            ->join('survey_responses_' . $this->surveyId . ' as sr', 'sr.survey_response', '=', 'nr.id')
-                            ->where('nr.f' . $city->level, $city->id);
-
-                        $cityQuery = $applyCommonFilters($cityQuery);
-
-                        $cityCounts = $calculateCounts($cityQuery);
-
-                        $citySummary[] = [
-                            'id' => $city->id,
-                            'value' => $city->value,
-                            'promoterCount' => $cityCounts['promoterCount'],
-                            'passiveCount' => $cityCounts['passiveCount'],
-                            'dectratorCount' => $cityCounts['dectratorCount'],
-                            'npsScore' => $cityCounts['npsScore']
-                        ];
-                    }
-
-                    $stateSummary[] = [
-                        'id' => $state->id,
-                        'value' => $state->value,
-                        'promoterCount' => $stateCounts['promoterCount'],
-                        'passiveCount' => $stateCounts['passiveCount'],
-                        'dectratorCount' => $stateCounts['dectratorCount'],
-                        'npsScore' => $stateCounts['npsScore'],
-                        'childDataSummary' => $citySummary
-                    ];
-                }
-
-                $this->tableResults[$key]['childDataSummary'] = $stateSummary;
+        // Apply common filters
+        $applyCommonFilters = function ($query) {
+            // Date filter
+            if (!empty($this->start_date) && !empty($this->end_date)) {
+                $query->whereBetween("sr.created_at", [
+                    $this->start_date . " 00:00:00",
+                    $this->end_date . " 23:59:59"
+                ]);
             }
+
+            // Extra filters
+            foreach ($this->selected as $level => $selectedValue) {
+                if (!empty($selectedValue)) {
+                    $query->where('nr.f' . $level, $selectedValue);
+                }
+            }
+
+            return $query;
+        };
+
+        // Calculate counts
+        $calculateCounts = function ($query) use ($npsSlug) {
+
+            $promoterCount  = (clone $query)->where("sr.$npsSlug", '>=', 9)->count();
+            $passiveCount   = (clone $query)->whereBetween("sr.$npsSlug", [7, 8])->count();
+            $dectratorCount = (clone $query)->where("sr.$npsSlug", '<=', 6)->count();
+
+            $totalResponses = $promoterCount + $passiveCount + $dectratorCount;
+
+            $npsScore = $totalResponses > 0
+                ? round((($promoterCount - $dectratorCount) / $totalResponses) * 100)
+                : 0;
+
+            return [
+                'promoterCount'  => $promoterCount,
+                'passiveCount'   => $passiveCount,
+                'dectratorCount' => $dectratorCount,
+                'npsScore'       => $npsScore
+            ];
+        };
+
+        // MAIN LOOP (only parent data)
+        foreach ($hierarchyTable as $key => $parentId) {
+
+            $parentQuery = DB::table('survey_responses_nr_' . $this->surveyId . ' as nr')
+                ->join('survey_responses_' . $this->surveyId . ' as sr', 'sr.survey_response', '=', 'nr.id')
+                ->where('nr.f' . $exploded[1], $parentId);
+
+            $parentQuery = $applyCommonFilters($parentQuery);
+
+            $parentCounts = $calculateCounts($parentQuery);
+
+            $this->tableResults[$key] = [
+                'id' => $parentId,
+                'value' => DB::table('filter_hierarchy_' . $this->surveyId)
+                    ->where('id', $parentId)
+                    ->value('value'),
+
+                'promoterCount' => $parentCounts['promoterCount'],
+                'passiveCount' => $parentCounts['passiveCount'],
+                'dectratorCount' => $parentCounts['dectratorCount'],
+                'npsScore' => $parentCounts['npsScore'],
+
+                // ✅ lazy loading fields
+                'childDataSummary' => null,
+                'childLoaded' => false
+            ];
         }
     }
 
-    // public function updatedSelected()
-    // {
-    //     if (!empty($this->start_date) && !empty($this->end_date)) {
-    //         $this->applyFilters();
-    //     }
-    // }
+    public function loadChildData($parentId, $index)
+    {
+        if (!isset($this->tableResults[$index])) return;
+
+        // if already loaded then skip
+        if ($this->tableResults[$index]['childLoaded'] === true) {
+            return;
+        }
+
+        $npsSlug = DB::table('questions')
+            ->where('survey_id', $this->surveyId)
+            ->where('type', 'nps')
+            ->value('slug');
+
+        $applyCommonFilters = function ($query) {
+            if (!empty($this->start_date) && !empty($this->end_date)) {
+                $query->whereBetween("sr.created_at", [
+                    $this->start_date . " 00:00:00",
+                    $this->end_date . " 23:59:59"
+                ]);
+            }
+
+            foreach ($this->selected as $level => $selectedValue) {
+                if (!empty($selectedValue)) {
+                    $query->where('nr.f' . $level, $selectedValue);
+                }
+            }
+
+            return $query;
+        };
+
+        $calculateCounts = function ($query) use ($npsSlug) {
+            $promoterCount  = (clone $query)->where("sr.$npsSlug", '>=', 9)->count();
+            $passiveCount   = (clone $query)->whereBetween("sr.$npsSlug", [7, 8])->count();
+            $dectratorCount = (clone $query)->where("sr.$npsSlug", '<=', 6)->count();
+
+            $totalResponses = $promoterCount + $passiveCount + $dectratorCount;
+
+            $npsScore = $totalResponses > 0
+                ? round((($promoterCount - $dectratorCount) / $totalResponses) * 100)
+                : 0;
+
+            return [
+                'promoterCount' => $promoterCount,
+                'passiveCount' => $passiveCount,
+                'dectratorCount' => $dectratorCount,
+                'npsScore' => $npsScore
+            ];
+        };
+
+        // fetch states under parent
+        $stateRecords = DB::table('filter_hierarchy_' . $this->surveyId)
+            ->where('parent_id', $parentId)
+            ->select('id', 'value', 'level')
+            ->get();
+
+        $stateSummary = [];
+
+        foreach ($stateRecords as $state) {
+
+            $stateQuery = DB::table('survey_responses_nr_' . $this->surveyId . ' as nr')
+                ->join('survey_responses_' . $this->surveyId . ' as sr', 'sr.survey_response', '=', 'nr.id')
+                ->where('nr.f' . $state->level, $state->id);
+
+            $stateQuery = $applyCommonFilters($stateQuery);
+
+            $stateCounts = $calculateCounts($stateQuery);
+
+            // fetch cities under state
+            $cityRecords = DB::table('filter_hierarchy_' . $this->surveyId)
+                ->where('parent_id', $state->id)
+                ->select('id', 'value', 'level')
+                ->get();
+
+            $citySummary = [];
+
+            foreach ($cityRecords as $city) {
+
+                $cityQuery = DB::table('survey_responses_nr_' . $this->surveyId . ' as nr')
+                    ->join('survey_responses_' . $this->surveyId . ' as sr', 'sr.survey_response', '=', 'nr.id')
+                    ->where('nr.f' . $city->level, $city->id);
+
+                $cityQuery = $applyCommonFilters($cityQuery);
+
+                $cityCounts = $calculateCounts($cityQuery);
+
+                $citySummary[] = [
+                    'id' => $city->id,
+                    'value' => $city->value,
+                    'promoterCount' => $cityCounts['promoterCount'],
+                    'passiveCount' => $cityCounts['passiveCount'],
+                    'dectratorCount' => $cityCounts['dectratorCount'],
+                    'npsScore' => $cityCounts['npsScore']
+                ];
+            }
+
+            $stateSummary[] = [
+                'id' => $state->id,
+                'value' => $state->value,
+                'promoterCount' => $stateCounts['promoterCount'],
+                'passiveCount' => $stateCounts['passiveCount'],
+                'dectratorCount' => $stateCounts['dectratorCount'],
+                'npsScore' => $stateCounts['npsScore'],
+                'childDataSummary' => $citySummary
+            ];
+        }
+
+        // attach child data
+        $this->tableResults[$index]['childDataSummary'] = $stateSummary;
+        $this->tableResults[$index]['childLoaded'] = true;
+    }
 
     public function updatedSelected($value, $key)
     {
-        // if (!empty($this->start_date) && !empty($this->end_date)) {
-        //     $this->applyFilters();
-        // }
-
         // $key = level number (like 2,3,4)
         $currentLevel = (int) $key;
 
@@ -342,6 +403,7 @@ class FilterSummary extends Component
     public function resetFilters()
     {
         $this->reset(['groupFilter', 'selected', 'tableResults']);
+        $this->reloadAllFilters();
         $this->hiddenLevels = [];
         $this->errorMessage = null;
         $this->isFilterSelected = 0;
@@ -389,6 +451,348 @@ class FilterSummary extends Component
         }
 
         return array_unique($hiddenLevels);
+    }
+
+    public function downloadDeepDiveNpsSummaryExcel()
+    {
+        if (!$this->isFilterSelected) {
+            $this->errorMessage = "Please apply filters first.";
+            return;
+        }
+
+        // Load full summary (parent -> child -> city)
+        $fullSummary = $this->getFullDeepDiveSummaryData();
+
+        $fileName = "Deep_Dive_NPS_Summary_" . now()->format('Y-m-d_H-i-s') . ".xlsx";
+
+        return Excel::download(new DeepDiveNpsSummaryExport($fullSummary), $fileName);
+    }
+
+    // private function getFullDeepDiveSummaryData()
+    // {
+    //     $value = $this->groupFilter;
+
+    //     if (empty($value)) {
+    //         return [];
+    //     }
+
+    //     $selectedLevel = (int) str_replace('filter_', '', $value);
+
+    //     $exploded = explode('_', $value);
+
+    //     $hierarchyTable = DB::table('filter_hierarchy_' . $this->surveyId)
+    //         ->where('level', $exploded[1])
+    //         ->pluck('id')
+    //         ->toArray();
+
+    //     $npsSlug = DB::table('questions')
+    //         ->where('survey_id', $this->surveyId)
+    //         ->where('type', 'nps')
+    //         ->value('slug');
+
+    //     $applyCommonFilters = function ($query) {
+    //         if (!empty($this->start_date) && !empty($this->end_date)) {
+    //             $query->whereBetween("sr.created_at", [
+    //                 $this->start_date . " 00:00:00",
+    //                 $this->end_date . " 23:59:59"
+    //             ]);
+    //         }
+
+    //         foreach ($this->selected as $level => $selectedValue) {
+    //             if (!empty($selectedValue)) {
+    //                 $query->where('nr.f' . $level, $selectedValue);
+    //             }
+    //         }
+
+    //         return $query;
+    //     };
+
+    //     $calculateCounts = function ($query) use ($npsSlug) {
+
+    //         $promoterCount  = (clone $query)->where("sr.$npsSlug", '>=', 9)->count();
+    //         $passiveCount   = (clone $query)->whereBetween("sr.$npsSlug", [7, 8])->count();
+    //         $dectratorCount = (clone $query)->where("sr.$npsSlug", '<=', 6)->count();
+
+    //         $totalResponses = $promoterCount + $passiveCount + $dectratorCount;
+
+    //         $npsScore = $totalResponses > 0
+    //             ? round((($promoterCount - $dectratorCount) / $totalResponses) * 100)
+    //             : 0;
+
+    //         return [
+    //             'promoterCount'  => $promoterCount,
+    //             'passiveCount'   => $passiveCount,
+    //             'dectratorCount' => $dectratorCount,
+    //             'npsScore'       => $npsScore
+    //         ];
+    //     };
+
+    //     $tableResults = [];
+
+    //     foreach ($hierarchyTable as $key => $parentId) {
+
+    //         // Parent Query
+    //         $parentQuery = DB::table('survey_responses_nr_' . $this->surveyId . ' as nr')
+    //             ->join('survey_responses_' . $this->surveyId . ' as sr', 'sr.survey_response', '=', 'nr.id')
+    //             ->where('nr.f' . $exploded[1], $parentId);
+
+    //         $parentQuery = $applyCommonFilters($parentQuery);
+    //         $parentCounts = $calculateCounts($parentQuery);
+
+    //         $parentValue = DB::table('filter_hierarchy_' . $this->surveyId)
+    //             ->where('id', $parentId)
+    //             ->value('value');
+
+    //         $stateRecords = DB::table('filter_hierarchy_' . $this->surveyId)
+    //             ->where('parent_id', $parentId)
+    //             ->select('id', 'value', 'level')
+    //             ->get();
+
+    //         $stateSummary = [];
+
+    //         foreach ($stateRecords as $state) {
+
+    //             $stateQuery = DB::table('survey_responses_nr_' . $this->surveyId . ' as nr')
+    //                 ->join('survey_responses_' . $this->surveyId . ' as sr', 'sr.survey_response', '=', 'nr.id')
+    //                 ->where('nr.f' . $state->level, $state->id);
+
+    //             $stateQuery = $applyCommonFilters($stateQuery);
+    //             $stateCounts = $calculateCounts($stateQuery);
+
+    //             $cityRecords = DB::table('filter_hierarchy_' . $this->surveyId)
+    //                 ->where('parent_id', $state->id)
+    //                 ->select('id', 'value', 'level')
+    //                 ->get();
+
+    //             $citySummary = [];
+
+    //             foreach ($cityRecords as $city) {
+
+    //                 $cityQuery = DB::table('survey_responses_nr_' . $this->surveyId . ' as nr')
+    //                     ->join('survey_responses_' . $this->surveyId . ' as sr', 'sr.survey_response', '=', 'nr.id')
+    //                     ->where('nr.f' . $city->level, $city->id);
+
+    //                 $cityQuery = $applyCommonFilters($cityQuery);
+    //                 $cityCounts = $calculateCounts($cityQuery);
+
+    //                 $citySummary[] = [
+    //                     'id' => $city->id,
+    //                     'value' => $city->value,
+    //                     'promoterCount' => $cityCounts['promoterCount'],
+    //                     'passiveCount' => $cityCounts['passiveCount'],
+    //                     'dectratorCount' => $cityCounts['dectratorCount'],
+    //                     'npsScore' => $cityCounts['npsScore']
+    //                 ];
+    //             }
+
+    //             $stateSummary[] = [
+    //                 'id' => $state->id,
+    //                 'value' => $state->value,
+    //                 'promoterCount' => $stateCounts['promoterCount'],
+    //                 'passiveCount' => $stateCounts['passiveCount'],
+    //                 'dectratorCount' => $stateCounts['dectratorCount'],
+    //                 'npsScore' => $stateCounts['npsScore'],
+    //                 'childDataSummary' => $citySummary
+    //             ];
+    //         }
+
+    //         $tableResults[] = [
+    //             'id' => $parentId,
+    //             'value' => $parentValue,
+    //             'promoterCount' => $parentCounts['promoterCount'],
+    //             'passiveCount' => $parentCounts['passiveCount'],
+    //             'dectratorCount' => $parentCounts['dectratorCount'],
+    //             'npsScore' => $parentCounts['npsScore'],
+    //             'childDataSummary' => $stateSummary
+    //         ];
+    //     }
+
+    //     return $tableResults;
+    // }
+
+    private function getFullDeepDiveSummaryData()
+    {
+        $value = $this->groupFilter;
+
+        if (empty($value)) {
+            return [
+                'applied_filters' => [],
+                'summary' => []
+            ];
+        }
+
+        $exploded = explode('_', $value);
+
+        $groupByLevel = (int) $exploded[1];
+
+        // ✅ Build Applied Filters Text
+        $appliedFilters = [];
+
+        $appliedFilters[] = [
+            'label' => 'Start Date',
+            'value' => $this->start_date
+        ];
+
+        $appliedFilters[] = [
+            'label' => 'End Date',
+            'value' => $this->end_date
+        ];
+
+        $appliedFilters[] = [
+            'label' => 'Group By',
+            'value' => $this->filters[$groupByLevel]['label'] ?? ('Filter ' . $groupByLevel)
+        ];
+
+        // ✅ Selected child filters show in excel
+        foreach ($this->selected as $level => $selectedId) {
+            if (!empty($selectedId)) {
+
+                $filterLabel = $this->filters[$level]['label'] ?? ('Filter ' . $level);
+
+                $selectedValue = DB::table('filter_hierarchy_' . $this->surveyId)
+                    ->where('id', $selectedId)
+                    ->value('value');
+
+                $appliedFilters[] = [
+                    'label' => $filterLabel,
+                    'value' => $selectedValue
+                ];
+            }
+        }
+
+        // ----------------------------
+        // SUMMARY DATA SAME AS BEFORE
+        // ----------------------------
+        $hierarchyTable = DB::table('filter_hierarchy_' . $this->surveyId)
+            ->where('level', $groupByLevel)
+            ->pluck('id')
+            ->toArray();
+
+        $npsSlug = DB::table('questions')
+            ->where('survey_id', $this->surveyId)
+            ->where('type', 'nps')
+            ->value('slug');
+
+        $applyCommonFilters = function ($query) {
+            if (!empty($this->start_date) && !empty($this->end_date)) {
+                $query->whereBetween("sr.created_at", [
+                    $this->start_date . " 00:00:00",
+                    $this->end_date . " 23:59:59"
+                ]);
+            }
+
+            foreach ($this->selected as $level => $selectedValue) {
+                if (!empty($selectedValue)) {
+                    $query->where('nr.f' . $level, $selectedValue);
+                }
+            }
+
+            return $query;
+        };
+
+        $calculateCounts = function ($query) use ($npsSlug) {
+
+            $promoterCount  = (clone $query)->where("sr.$npsSlug", '>=', 9)->count();
+            $passiveCount   = (clone $query)->whereBetween("sr.$npsSlug", [7, 8])->count();
+            $dectratorCount = (clone $query)->where("sr.$npsSlug", '<=', 6)->count();
+
+            $totalResponses = $promoterCount + $passiveCount + $dectratorCount;
+
+            $npsScore = $totalResponses > 0
+                ? round((($promoterCount - $dectratorCount) / $totalResponses) * 100)
+                : 0;
+
+            return [
+                'promoterCount'  => $promoterCount,
+                'passiveCount'   => $passiveCount,
+                'dectratorCount' => $dectratorCount,
+                'npsScore'       => $npsScore
+            ];
+        };
+
+        $tableResults = [];
+
+        foreach ($hierarchyTable as $key => $parentId) {
+
+            $parentQuery = DB::table('survey_responses_nr_' . $this->surveyId . ' as nr')
+                ->join('survey_responses_' . $this->surveyId . ' as sr', 'sr.survey_response', '=', 'nr.id')
+                ->where('nr.f' . $groupByLevel, $parentId);
+
+            $parentQuery = $applyCommonFilters($parentQuery);
+            $parentCounts = $calculateCounts($parentQuery);
+
+            $parentValue = DB::table('filter_hierarchy_' . $this->surveyId)
+                ->where('id', $parentId)
+                ->value('value');
+
+            $stateRecords = DB::table('filter_hierarchy_' . $this->surveyId)
+                ->where('parent_id', $parentId)
+                ->select('id', 'value', 'level')
+                ->get();
+
+            $stateSummary = [];
+
+            foreach ($stateRecords as $state) {
+
+                $stateQuery = DB::table('survey_responses_nr_' . $this->surveyId . ' as nr')
+                    ->join('survey_responses_' . $this->surveyId . ' as sr', 'sr.survey_response', '=', 'nr.id')
+                    ->where('nr.f' . $state->level, $state->id);
+
+                $stateQuery = $applyCommonFilters($stateQuery);
+                $stateCounts = $calculateCounts($stateQuery);
+
+                $cityRecords = DB::table('filter_hierarchy_' . $this->surveyId)
+                    ->where('parent_id', $state->id)
+                    ->select('id', 'value', 'level')
+                    ->get();
+
+                $citySummary = [];
+
+                foreach ($cityRecords as $city) {
+
+                    $cityQuery = DB::table('survey_responses_nr_' . $this->surveyId . ' as nr')
+                        ->join('survey_responses_' . $this->surveyId . ' as sr', 'sr.survey_response', '=', 'nr.id')
+                        ->where('nr.f' . $city->level, $city->id);
+
+                    $cityQuery = $applyCommonFilters($cityQuery);
+                    $cityCounts = $calculateCounts($cityQuery);
+
+                    $citySummary[] = [
+                        'id' => $city->id,
+                        'value' => $city->value,
+                        'promoterCount' => $cityCounts['promoterCount'],
+                        'passiveCount' => $cityCounts['passiveCount'],
+                        'dectratorCount' => $cityCounts['dectratorCount'],
+                        'npsScore' => $cityCounts['npsScore']
+                    ];
+                }
+
+                $stateSummary[] = [
+                    'id' => $state->id,
+                    'value' => $state->value,
+                    'promoterCount' => $stateCounts['promoterCount'],
+                    'passiveCount' => $stateCounts['passiveCount'],
+                    'dectratorCount' => $stateCounts['dectratorCount'],
+                    'npsScore' => $stateCounts['npsScore'],
+                    'childDataSummary' => $citySummary
+                ];
+            }
+
+            $tableResults[] = [
+                'id' => $parentId,
+                'value' => $parentValue,
+                'promoterCount' => $parentCounts['promoterCount'],
+                'passiveCount' => $parentCounts['passiveCount'],
+                'dectratorCount' => $parentCounts['dectratorCount'],
+                'npsScore' => $parentCounts['npsScore'],
+                'childDataSummary' => $stateSummary
+            ];
+        }
+
+        return [
+            'applied_filters' => $appliedFilters,
+            'summary' => $tableResults
+        ];
     }
 
 
