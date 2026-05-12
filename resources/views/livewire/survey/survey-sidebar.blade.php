@@ -150,9 +150,10 @@
                                         Loyalty</span></a>
                             </li>
 
-                              <li>
+                            <li>
                                 <a class="{{ request()->routeIs('filter.summary') ? 'active' : '' }}"
-                                    href="{{ route('filter.summary', ['id' => base64_encode($campaignId)]) }}"><span>Deep Dive Analysis</span></a>
+                                    href="{{ route('filter.summary', ['id' => base64_encode($campaignId)]) }}"><span>Deep
+                                        Dive Analysis</span></a>
                             </li>
 
                         </ul>
@@ -580,7 +581,7 @@
                         </svg><span>Response Analysis</span>
                     </a>
                 </li>
-                
+
                 <!-- <li>
                     <a class="{{ request()->routeIs('ticket-index') ? 'active' : '' }}"
                         href="{{ route('ticket-index') }}"><svg width="15" height="15" aria-hidden="true"
@@ -592,8 +593,8 @@
                         </svg><span>AI Alerts</span>
                     </a>
                 </li> -->
-                
-                
+
+
 
                 {{-- <li>
                     <a class="{{ request()->routeIs('geographical.drilldown') ? 'active' : '' }}"
@@ -609,7 +610,7 @@
                 </li> --}}
 
 
-                
+
                 <li class="d-flex align-items-center gap-2 navbar-vertical-divider my-2">
                     <span class="fs-8 fw-medium">Access Management</span>
                     <span class="w-100">
@@ -654,7 +655,7 @@
                     </a>
                 </li>
 
-<li>
+                <li>
                     <a class="{{ request()->routeIs('alert-template') ? 'active' : '' }}"
                         href="{{ route('alert-template') }}">
                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 19 21"

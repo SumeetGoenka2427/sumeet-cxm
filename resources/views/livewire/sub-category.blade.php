@@ -6,11 +6,7 @@
         <div class="cardBox mb-3">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h5 class="fs-6 mb-0">{{ $category_name }}</h5>
-                <button
-                    type="button"
-                    class="btn orangeBtn"
-                    wire:click="resetForm"
-                    data-bs-toggle="modal"
+                <button type="button" class="btn orangeBtn" wire:click="resetForm" data-bs-toggle="modal"
                     data-bs-target="#addCategoryModal">
                     Add New
                 </button>
@@ -30,30 +26,32 @@
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
                                 <td class="text-black">{{ $category->name }}</td>
-                                <td> <span class="badge {{ $category->is_active ? 'bg-success' : 'bg-secondary' }}">{{ $category->is_active ? 'Active' : 'Inactive' }} </span> </td>
-                                <td> <div class="dropdown actionDropdown">
-                                        <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <td> <span
+                                        class="badge {{ $category->is_active ? 'bg-success' : 'bg-secondary' }}">{{ $category->is_active ? 'Active' : 'Inactive' }}
+                                    </span> </td>
+                                <td>
+                                    <div class="dropdown actionDropdown">
+                                        <button class="dropdownToggleBtn" type="button" data-bs-toggle="dropdown"
+                                            aria-expanded="false">
                                             <i class="fa-solid fa-ellipsis"></i>
                                         </button>
                                         <ul class="dropdown-menu">
 
-    <li>
-        <button
-            class="dropdown-item"
-            wire:click="editCategory({{ $category->id }})">
+                                            <li>
+                                                <button class="dropdown-item"
+                                                    wire:click="editCategory({{ $category->id }})">
 
-            Edit
-        </button>
-    </li>
-<li>
-            <button
-                class="dropdown-item"
-                wire:click="toggleStatus({{ $category->id }})">
+                                                    Edit
+                                                </button>
+                                            </li>
+                                            <li>
+                                                <button class="dropdown-item"
+                                                    wire:click="toggleStatus({{ $category->id }})">
 
-                {{ $category->is_active ? 'Mark Inactive' : 'Mark Active' }}
-            </button>
-        </li>
-</ul>
+                                                    {{ $category->is_active ? 'Mark Inactive' : 'Mark Active' }}
+                                                </button>
+                                            </li>
+                                        </ul>
                                     </div>
                                 </td>
                             </tr>
@@ -66,86 +64,91 @@
                 </table>
             </div>
             <div class="mt-3">
-                
+
             </div>
         </div>
     </div>
 
     <!-- Add Category Modal -->
-<div wire:ignore.self class="modal fade" id="addCategoryModal" tabindex="-1" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
+    <div wire:ignore.self class="modal fade" id="addCategoryModal" tabindex="-1"
+        aria-labelledby="addCategoryModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
 
-            <form wire:submit.prevent="saveCategory">
+                <form wire:submit.prevent="saveCategory">
 
-                <div class="modal-header">
-                    <h5 class="modal-title" id="addCategoryModalLabel">{{ $modal_title }}</h5>
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addCategoryModalLabel">{{ $modal_title }}</h5>
 
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-
-                <div class="modal-body">
-
-                    <div class="mb-3">
-                        <label class="form-label">Sub Category Name</label>
-
-                        <input
-                            type="text"
-                            class="form-control"
-                            wire:model.defer="sub_category_name"
-                            placeholder="Enter Sub Category Name">
-
-                        @error('sub_category_name')
-                            <span class="text-danger small">{{ $message }}</span>
-                        @enderror
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
 
-                </div>
+                    <div class="modal-body">
 
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        Close
-                    </button>
+                        <div class="mb-3">
+                            <label class="form-label">Sub Category Name</label>
 
-                    <button type="submit" class="btn orangeBtn">
-                        Save Category
-                    </button>
-                </div>
+                            <input type="text" class="form-control" wire:model.defer="sub_category_name"
+                                placeholder="Enter Sub Category Name">
 
-            </form>
+                            @error('sub_category_name')
+                                <span class="text-danger small">{{ $message }}</span>
+                            @enderror
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Keywords</label>
 
+                            <textarea class="form-control" wire:model.defer="keywords" placeholder="Enter Keywords"></textarea>
+
+                            @error('keywords')
+                                <span class="text-danger small">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Close
+                        </button>
+
+                        <button type="submit" class="btn orangeBtn">
+                            Save Category
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
         </div>
     </div>
-</div>
-<script>
-    document.addEventListener('livewire:init', () => {
+    <script>
+        document.addEventListener('livewire:init', () => {
 
-        Livewire.on('close-modal', () => {
+            Livewire.on('close-modal', () => {
 
-            let modalEl = document.getElementById('addCategoryModal');
+                let modalEl = document.getElementById('addCategoryModal');
 
-            let modal = bootstrap.Modal.getInstance(modalEl);
+                let modal = bootstrap.Modal.getInstance(modalEl);
 
-            modal.hide();
+                modal.hide();
 
-            document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+                document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
 
-            document.body.classList.remove('modal-open');
+                document.body.classList.remove('modal-open');
 
-            document.body.style = '';
+                document.body.style = '';
+            });
+
+            Livewire.on('open-modal', () => {
+
+                let modal = new bootstrap.Modal(
+                    document.getElementById('addCategoryModal')
+                );
+
+                modal.show();
+            });
+
         });
-
-        Livewire.on('open-modal', () => {
-
-            let modal = new bootstrap.Modal(
-                document.getElementById('addCategoryModal')
-            );
-
-            modal.show();
-        });
-
-    });
-</script>
+    </script>
 </div>
-
-
