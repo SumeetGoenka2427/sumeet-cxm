@@ -181,7 +181,7 @@ class FilterSummary extends Component
                 'dectratorCount' => $parentCounts['dectratorCount'],
                 'npsScore' => $parentCounts['npsScore'],
 
-                // ✅ lazy loading fields
+                // lazy loading fields
                 'childDataSummary' => null,
                 'childLoaded' => false
             ];

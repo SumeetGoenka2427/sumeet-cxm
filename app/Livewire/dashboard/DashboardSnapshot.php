@@ -30,6 +30,7 @@ class DashboardSnapshot extends Component
 
     public function mount($campaignId = null)
     {
+
         $this->campaignId = $campaignId;
 
         $this->campaign = Campaign::with('surveys')->find($this->campaignId);
@@ -43,8 +44,10 @@ class DashboardSnapshot extends Component
             ])
             ->values()
             ->toArray() ?? [];
+
         $this->surveyId = $this->surveys[0]['id'] ?? null;
         $stats = $this->getGlobalDashboardStats();
+
 
         $this->globalNps = $stats['nps'];
         $this->allSurveySentiment = $stats['sentiment_score'];
@@ -54,6 +57,8 @@ class DashboardSnapshot extends Component
         $this->channelPerformance = $this->getChannelPerformance();
 
         $this->graphData = $this->calcNpsAndCsatScoreForGraph();
+
+
     }
 
 
@@ -388,6 +393,7 @@ class DashboardSnapshot extends Component
 
     public function render()
     {
+
         return view('livewire.dashboard.dashboard-snapshot');
     }
 }

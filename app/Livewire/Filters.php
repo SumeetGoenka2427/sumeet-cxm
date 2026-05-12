@@ -5,10 +5,12 @@ namespace App\Livewire;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
-use App\Services\CampaignSurveyService;
+use App\Traits\CampaignSurveyService;
 
 class Filters extends Component
 {
+    use CampaignSurveyService;
+
     public $start_date;
     public $end_date;
     public $campaignId;

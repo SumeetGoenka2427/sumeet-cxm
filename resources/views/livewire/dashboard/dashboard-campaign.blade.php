@@ -82,6 +82,7 @@
                         <tr>
                             <th>Campaign Name</th>
                             <th>Type</th>
+                            <th>Score</th>
                             <th>Total Triggered</th>
                             <th>Total Response</th>
                             <th>Response Rate</th>
@@ -91,7 +92,7 @@
                     <tbody>
                         @forelse($campaigns as $camp)
                             @php
-                                // 🎯 Type based badge color
+                                // Type based badge color
                                 $type = strtoupper($camp->type);
 
                                 $badgeClass = match ($type) {
@@ -117,6 +118,10 @@
 
                                 <td>
                                     <span class="{{ $badgeClass }}">{{ $type }}</span>
+                                </td>
+
+                                <td>
+                                    <span>{{ $camp->score }}</span>
                                 </td>
 
                                 <td>{{ number_format($triggered) }}</td>
