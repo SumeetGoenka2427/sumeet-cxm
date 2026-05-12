@@ -10,10 +10,11 @@ use App\Models\Survey;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\NpsSummaryExport;
-use App\Services\CampaignSurveyService;
+use App\Traits\CampaignSurveyService;
 
 class KeyAnalytics extends Component
 {
+    use CampaignSurveyService;
     public $surveyId;
     public $question;
     public $responseTable = '';
