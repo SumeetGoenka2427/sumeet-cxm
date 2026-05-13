@@ -101,8 +101,8 @@
                                 <label class="form-label small mb-1">Sort By</label>
                                 <select class="form-select form-select-sm w-auto"
                                     wire:change="sortChanged($event.target.value)">
-                                    <option value="ASC">Oldest</option>
-                                    <option value="DESC">Newest</option>
+                                    <option value="DESC" @selected($sort === 'DESC')>Newest</option>
+                                    <option value="ASC" @selected($sort === 'ASC')>Oldest</option>
                                 </select>
                             </div>
                             <div>

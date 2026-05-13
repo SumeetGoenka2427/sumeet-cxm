@@ -10,11 +10,11 @@ use App\Models\Survey;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\NpsSummaryExport;
-use App\Traits\CampaignSurveyService;
+use App\Traits\CampaignSurveyTrait;
 
 class KeyAnalytics extends Component
 {
-    use CampaignSurveyService;
+    use CampaignSurveyTrait;
     public $surveyId;
     public $question;
     public $responseTable = '';
@@ -34,7 +34,7 @@ class KeyAnalytics extends Component
     {
         try {
             $this->campaignId = $campaignId;
-            $data = CampaignSurveyService::getSurveyDataOrFail($campaignId);
+            $data = CampaignSurveyTrait::getSurveyDataOrFail($campaignId);
             $surveyData = $data['surveyData'];
 
             $this->surveyId = $surveyData->survey_id;

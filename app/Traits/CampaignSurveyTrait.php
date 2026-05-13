@@ -4,7 +4,7 @@ namespace App\Traits;
 
 use Illuminate\Support\Facades\DB;
 
-trait CampaignSurveyService
+trait CampaignSurveyTrait
 {
     public static function getSurveyDataOrFail($campaignId)
     {
