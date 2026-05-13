@@ -4,10 +4,16 @@ namespace App\Livewire;
 
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
+use Illuminate\Support\Facades\DB;
+use App\Models\Benchmark;
+use App\Models\BenchmarkParameter;
+use App\Models\BenchmarkCompany;
+use App\Models\BenchmarkCompanyUrl;
 
 class Benchmarking extends Component
 {
     public $clientId = 0;
+    public $isShowBenchmarkDashboard = 0;
 
     public $mainCompany = [
         'name' => '',
@@ -21,10 +27,14 @@ class Benchmarking extends Component
         ]
     ];
 
+    public $benchmarks = [];
+
+
     public function mount()
     {
         $this->clientId = Auth::id();
     }
+
 
     // Main Company Parameter Add/Remove
     public function addParameter()
@@ -84,13 +94,88 @@ class Benchmarking extends Component
             'compareCompanies.*.urls.*' => 'required|url',
         ]);
 
-        // Here you can save into DB later
-        // For now just success message
-        session()->flash('success', 'Benchmark configuration saved successfully!');
+        DB::beginTransaction();
+
+        try {
+
+            // Insert Benchmark
+            $benchmark = Benchmark::create([
+                'client_id' => $this->clientId,
+                'main_company_name' => $this->mainCompany['name'],
+            ]);
+
+            // Insert Parameters
+            foreach ($this->mainCompany['parameters'] as $param) {
+                BenchmarkParameter::create([
+                    'benchmark_id' => $benchmark->id,
+                    'parameter_name' => $param,
+                ]);
+            }
+
+            // Insert Companies + URLs
+            foreach ($this->compareCompanies as $company) {
+
+                $benchmarkCompany = BenchmarkCompany::create([
+                    'benchmark_id' => $benchmark->id,
+                    'company_name' => $company['name'],
+                ]);
+
+                foreach ($company['urls'] as $url) {
+                    BenchmarkCompanyUrl::create([
+                        'benchmark_company_id' => $benchmarkCompany->id,
+                        'url' => $url,
+                    ]);
+                }
+            }
+
+            DB::commit();
+
+            session()->flash('success', 'Benchmark configuration saved successfully!');
+            $this->resetForm();
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+
+            session()->flash('error', 'Something went wrong: ' . $e->getMessage());
+        }
+    }
+
+    public function resetForm()
+    {
+        $this->mainCompany = [
+            'name' => '',
+            'parameters' => ['']
+        ];
+
+        $this->compareCompanies = [
+            [
+                'name' => '',
+                'urls' => ['']
+            ]
+        ];
+    }
+
+    public function showCreateDashboard()
+    {
+        $this->isShowBenchmarkDashboard = 0;
+    }
+
+    public function showBenchmarkDashboard()
+    {
+        $this->isShowBenchmarkDashboard = 1;
+    }
+
+    public function getBenchmarkData()
+    {
+        $this->benchmarks = Benchmark::with(['parameters', 'companies.urls'])
+            ->where('client_id', $this->clientId)
+            ->latest()
+            ->get();
     }
 
     public function render()
     {
+        $this->getBenchmarkData();
         return view('livewire.benchmarking');
     }
 }
