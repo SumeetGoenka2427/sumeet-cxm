@@ -1,0 +1,12 @@
+[2026-05-14 05:59:27] local.WARNING: Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype. {"url":"http://surveycxm.test/trigger-survey","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36","timestamp":"2026-05-14T05:59:26.571Z"} 
+[2026-05-14 06:32:50] local.WARNING: Highcharts warning: Consider including the "accessibility.js" module to make your chart more usable for people with disabilities. Set the "accessibility.enabled" option to false to remove this warning. See https://www.highcharts.com/docs/accessibility/accessibility-module. {"url":"http://surveycxm.test/dashboard-snapshot/NA==","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36","timestamp":"2026-05-14T06:32:50.070Z"} 
+[2026-05-14 06:54:17] local.ERROR: Uncaught TypeError: $(...).modal is not a function http://surveycxm.test/view-category 1298 36 TypeError $(...).modal is not a function TypeError: $(...).modal is not a function
+    at HTMLDocument.<anonymous> (http://surveycxm.test/view-category:1298:36)
+    at dispatch (http://surveycxm.test/livewire/livewire.js?id=6d832aed:340:12)
+    at Object.start2 [as start] (http://surveycxm.test/livewire/livewire.js?id=6d832aed:9689:5)
+    at HTMLDocument.<anonymous> (http://surveycxm.test/livewire/livewire.js?id=6d832aed:11152:17) {"url":"http://surveycxm.test/view-category","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36","timestamp":"2026-05-14T06:54:16.818Z"} 
+[2026-05-14 06:54:17] local.ERROR: Uncaught TypeError: $(...).modal is not a function http://surveycxm.test/view-category 1298 36 TypeError $(...).modal is not a function TypeError: $(...).modal is not a function
+    at HTMLDocument.<anonymous> (http://surveycxm.test/view-category:1298:36)
+    at dispatch (http://surveycxm.test/livewire/livewire.js?id=6d832aed:340:12)
+    at Object.start2 [as start] (http://surveycxm.test/livewire/livewire.js?id=6d832aed:9689:5)
+    at HTMLDocument.<anonymous> (http://surveycxm.test/livewire/livewire.js?id=6d832aed:11152:17) {"url":"http://surveycxm.test/view-category","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36","timestamp":"2026-05-14T06:54:16.819Z"} 

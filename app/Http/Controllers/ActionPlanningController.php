@@ -14,7 +14,7 @@ class ActionPlanningController extends Controller
     public function ticketIndex($id)
     {
         $campaignId = base64_decode($id);
-        return view('client.ticket',compact('campaignId'));
+        return view('client.ticket', compact('campaignId'));
     }
     public function ticketOverview($id)
     {
@@ -35,6 +35,18 @@ class ActionPlanningController extends Controller
             'status' => $request->status,
             'channels' => $request->channels
         ]);
+
+        preg_match_all('/{{(.*?)}}/', $request->content, $matches);
+
+        if (!empty($matches[1])) {
+
+            foreach ($matches[1] as $variable) {
+
+                $template->variables()->create([
+                    'variable_name' => trim($variable)
+                ]);
+            }
+        }
 
         return response()->json([
             'status' => true,
@@ -60,6 +72,20 @@ class ActionPlanningController extends Controller
             'status' => $request->status,
             'channels' => $request->channels
         ]);
+
+        $template->variables()->delete();
+
+        preg_match_all('/{{(.*?)}}/', $request->content, $matches);
+
+        if (!empty($matches[1])) {
+
+            foreach ($matches[1] as $variable) {
+
+                $template->variables()->create([
+                    'variable_name' => trim($variable)
+                ]);
+            }
+        }
 
         return response()->json([
             'status' => true,
@@ -119,17 +145,20 @@ class ActionPlanningController extends Controller
             'escId' => $decodedId,
         ]);
     }
-   
-    public function viewCategory() {
+
+    public function viewCategory()
+    {
         return view('client.view-category');
     }
 
-    public function createCategory() {
+    public function createCategory()
+    {
         return view('client.create-category');
     }
 
-    public function subCategory($id = null) {
+    public function subCategory($id = null)
+    {
         $decodedId = base64_decode($id);
-        return view('client.sub-category', [ 'categoryId' => $decodedId ]);
+        return view('client.sub-category', ['categoryId' => $decodedId]);
     }
 }

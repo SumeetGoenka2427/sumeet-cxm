@@ -10,4 +10,9 @@ class AlertTemplate extends Model
     protected $casts = [
         'channels' => 'array',
     ];
+
+    public function variables()
+    {
+        return $this->hasMany(AlertTemplateVariable::class);
+    }
 }

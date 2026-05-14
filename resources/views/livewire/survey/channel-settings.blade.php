@@ -24,6 +24,11 @@
                 wire:click="$set('activeTab','email')">
                 Email
             </button>
+            <button
+                class="btn btn-sm justify-content-center ms-2 {{ $activeTab == 'whatsapp' ? 'btn-primary' : 'btn-light' }}"
+                wire:click="$set('activeTab','whatsapp')">
+                WhatsApp
+            </button>
         </div>
 
         <div class="row px-lg-1">
@@ -135,6 +140,64 @@
                             <div class="mb-3">
                                 <label class="form-label">AWS Region</label>
                                 <input type="text" class="form-control" wire:model="region" placeholder="ap-south-1">
+                            </div>
+                        </div>
+
+                    </div>
+                @endif
+                @if ($activeTab === 'whatsapp')
+                    <div>
+
+                        <div class="cardBox mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="fs-6 fw-semibold text-capitalize mb-0">WhatsApp Provider Configuration</h5>
+
+                                <a href="{{ route('template-configurations') }}" class="btn btn-sm btn-primary">
+                                    Manage Templates
+                                </a>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">WhatsApp Provider</label>
+
+                                <select class="form-select" wire:model.live="whatsapp_provider">
+                                    <option value="">Select Provider</option>
+
+                                    @foreach ($whatsappProviders as $key => $name)
+                                        <option value="{{ $key }}">{{ $name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            @foreach ($this->getWhatsAppFields() as $field)
+                                <div class="mb-2">
+                                    <label class="form-label text-capitalize">
+                                        {{ str_replace('_', ' ', $field) }}
+                                    </label>
+
+                                    <input type="text" class="form-control"
+                                        wire:model="whatsapp_credentials.{{ $field }}">
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <div class="cardBox mb-3">
+                            <h5 class="fs-6 fw-semibold text-capitalize mb-3">WhatsApp Identity</h5>
+
+                            <div class="mb-3">
+                                <label class="form-label">From WhatsApp</label>
+                                <input type="email" class="form-control" wire:model="from_email">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">From Name</label>
+                                <input type="text" class="form-control" wire:model="from_name">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">AWS Region</label>
+                                <input type="text" class="form-control" wire:model="region"
+                                    placeholder="ap-south-1">
                             </div>
                         </div>
 
