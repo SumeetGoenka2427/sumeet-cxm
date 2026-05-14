@@ -441,7 +441,11 @@ class DemoVocAlertController extends Controller
         $tempCustomerEmail = null;
         $total = 0;
         $monthYear = Carbon::now()->format('Y-m');
-
+        $trackCount =
+            DB::table('emp_voc_behaviour_tracker')
+            ->where('emp_id', $voc->emp_id)
+            ->where('month_year', $monthYear)
+            ->count();
         $exists = DB::table('emp_voc_behaviour_tracker')
             ->where('voc_id', $voc->id)
             ->exists();
@@ -454,7 +458,7 @@ class DemoVocAlertController extends Controller
                 'emp_id' => $voc->emp_id,
                 'voc_id' => $voc->id,
                 'category' => $voc->category,
-                'instance_count' => $total,
+                'instance_count' => $trackCount + 1,
                 'action_level' => 'FEEDBACK',
                 'action_status' => $autoClose ? 'CLOSED' : 'OPEN',
                 'status' => $autoClose ? 'COMPLETED' : 'PENDING',
@@ -649,7 +653,13 @@ class DemoVocAlertController extends Controller
 
             $content = $template->content;
 
-            $content = str_replace('[Agent Name]', $agentEmail, $content);
+            $agentName = explode('@', $agentEmail)[0];
+
+            $agentName = str_replace(['.', '_', '-'], ' ', $agentName);
+
+            $agentName = ucwords($agentName);
+
+            $content = str_replace('[Agent Name]', $agentName, $content);
             $content = str_replace('[Your Name]', 'Qdegrees', $content);
 
 
@@ -670,6 +680,21 @@ class DemoVocAlertController extends Controller
 
                 $mail->subject($subject);
             });
+            $this->saveNotificationLog(
+                $ticket,
+                $rule,
+                'email',
+                "support",
+                $template->id,
+                $template->name,
+                $user->name,
+                $user->email,
+                $agentEmail,
+                null,
+                $subject,
+                $content,
+                'sent'
+            );
         } catch (\Exception $e) {
             Log::error('Assignment notification failed', [
                 'error' => $e->getMessage()
@@ -779,6 +804,8 @@ class DemoVocAlertController extends Controller
             return;
         }
 
+        $voc = VocAlert::find($vocId);
+        $template = AlertTemplate::find($templateId);
 
         $response = (new SendCustomerCareSms())
             ->to([$phone])
@@ -792,12 +819,80 @@ class DemoVocAlertController extends Controller
                 'customer_notified' => 1,
                 'updated_at' => now(),
             ]);
-
+        $this->saveNotificationLog(
+            $voc,
+            $rule,
+            'sms',
+            'customer',
+            $templateId,
+            $template?->name,
+            null,
+            null,
+            null,
+            $phone,
+            null,
+            $template?->content,
+            'sent',
+            $response
+        );
         Log::info('CUSTOMER NOTIFIED', [
             'voc_id' => $vocId,
             'rule_id' => $rule->id,
             'template_id' => $templateId,
             'response' => $response
+        ]);
+    }
+    private function saveNotificationLog(
+        $voc,
+        $rule,
+        $type,
+        $recipientType,
+        $templateId = null,
+        $templateName = null,
+        $recipientName = null,
+        $recipientEmail = null,
+        $ccMail = null,
+        $recipientPhone = null,
+        $subject = null,
+        $message = null,
+        $status = 'sent',
+        $responseData = null,
+        $errorMessage = null
+    ) {
+        DB::table('voc_notification_logs')->insert([
+            'survey_id' => $voc->survey_id,
+            'voc_id' => $voc->id,
+            'action_planning_rule_id' => $rule->id ?? null,
+
+            'notification_type' => $type,
+            'recipient_type' => $recipientType,
+
+            'template_id' => $templateId,
+            'template_name' => $templateName,
+
+            'channel' => strtoupper($type),
+
+            'recipient_name' => $recipientName,
+            'recipient_email' => $recipientEmail,
+            'cc_mail' => $ccMail,
+            'recipient_phone' => $recipientPhone,
+
+            'subject' => $subject,
+            'message' => $message,
+
+            'status' => $status,
+
+            'response_data' => $responseData
+                ? json_encode($responseData)
+                : null,
+
+            'error_message' => $errorMessage,
+
+            'sent_by' => Auth::id(),
+
+            'sent_at' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
     }
     // private function sendActionMail(int $empId, $triggerVoc, $vocs, array $config, int $count)

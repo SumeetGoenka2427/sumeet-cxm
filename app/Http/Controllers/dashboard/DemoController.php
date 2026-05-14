@@ -453,13 +453,19 @@ class DemoController extends Controller
         }
     }
 
-    public function keyAnalytics() {
+    public function keyAnalytics()
+    {
         return view('demo.key-analytics');
     }
 
     public function filterSummary($id)
     {
         $campaignId = base64_decode($id);
-        return view('demo.filter-summary',compact('campaignId'));
+        return view('demo.filter-summary', compact('campaignId'));
+    }
+
+    public function benchmarking()
+    {
+        return view('demo.benchmarking');
     }
 }

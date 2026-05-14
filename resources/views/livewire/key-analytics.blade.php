@@ -6,20 +6,27 @@
             <div class="d-flex align-items-center gap-2">
                 <span class="fs-6 fw-semibold" id="greeting"> NPS Summary</span>
             </div>
-            {{-- <livewire:date-filter :filters="['branch']" /> --}}
-            <button class="btn btn-sm btn-success" wire:click="downloadNpsSummaryExcel" style="padding: 5px 12px">
-                <i class="fas fa-download"></i> <i class="fas fa-file-excel text-white"></i>
-            </button>
+
+            @if (!empty($results))
+                <button class="btn btn-sm btn-success" wire:click="downloadNpsSummaryExcel" wire:loading.attr="disabled"
+                    wire:target="downloadNpsSummaryExcel" style="padding: 5px 12px">
+
+                    <span wire:loading.remove wire:target="downloadNpsSummaryExcel" class="text-white fs-7 fw-light">
+                        Export Excel
+                    </span>
+
+                    <span wire:loading wire:target="downloadNpsSummaryExcel">
+                        <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                        Exporting...
+                    </span>
+                </button>
+            @endif
         </div>
         <div class="table-responsive tableDiv h-100">
 
             <div class="accordion npsSummaryAccordion" id="npsSummaryAccordion">
 
                 @foreach ($results as $type => $items)
-                    {{-- Skip Passive --}}
-                    {{-- @if ($type == 'Passive(7-8)')
-                                    @continue
-                                @endif --}}
                     @php
                         $totalCount = collect($items)->sum('response_count');
                         $totalPercentage = collect($items)->sum('response_percentage');

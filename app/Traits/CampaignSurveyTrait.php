@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Services;
+namespace App\Traits;
 
 use Illuminate\Support\Facades\DB;
 
-class CampaignSurveyService
+trait CampaignSurveyTrait
 {
     public static function getSurveyDataOrFail($campaignId)
     {

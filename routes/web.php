@@ -111,7 +111,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('action-planning/{id?}', [ActionPlanningController::class, 'actionPlanning'])->name('action-planning');
     Route::get('action-planning-listing', [ActionPlanningController::class, 'actionPlanningListing'])->name('action-planning-listing');
     Route::get('support-team', [ActionPlanningController::class, 'teamSupport'])->name('team-support');
+    Route::get('view-category', [ActionPlanningController::class, 'viewCategory'])->name('view-category');
+    Route::get('category.create', [ActionPlanningController::class, 'createCategory'])->name('category.create');
     Route::get('/team-details/{id?}', [ActionPlanningController::class, 'teamDetails'])->name('team-details');
+    Route::get('/sub-category/{id?}', [ActionPlanningController::class, 'subCategory'])->name('sub-category');
     Route::get('/escalation-matrix/{teamId?}/{id?}', [ActionPlanningController::class, 'escalationMatrix'])
         ->name('escalation-matrix');
 
@@ -142,6 +145,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('response-analysis', [DemoController::class, 'responseAnalysis'])->name('demo.response.analysis');
     Route::get('social-media-tabs', [DemoController::class, 'socialMediaTabs'])->name('demo.social.media.tabs');
     Route::get('quadrant-analysis', [DemoController::class, 'quadrant'])->name('demo.quadrant');
+    Route::get('benchmarking', [DemoController::class, 'benchmarking'])->name('demo.benchmarking');
     Route::get('state-nps', [NewDashboardController::class, 'regionNps'])->name('regionNps');
     Route::get('crosstab-analysis', [DemoController::class, 'crosstab'])->name('demo.crosstab');
     Route::get('social-media-tabs', [DemoController::class, 'socialMediaTabs'])->name('demo.social.media.tabs');
