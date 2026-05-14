@@ -105,10 +105,12 @@
                                                         placeholder="Satisfied with service, Customer Support, etc..."
                                                         wire:model.defer="mainCompany.parameters.{{ $index }}">
 
-                                                    <button type="button" class="btn btn-outline-danger"
-                                                        wire:click="removeParameter({{ $index }})">
-                                                        <i class="bi bi-trash"></i>
-                                                    </button>
+                                                    @if ($index)
+                                                        <button type="button" class="btn btn-outline-danger"
+                                                            wire:click="removeParameter({{ $index }})">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    @endif
                                                 </div>
 
                                                 @error("mainCompany.parameters.$index")
@@ -149,10 +151,12 @@
                                                             Company {{ $companyIndex + 1 }}
                                                         </h6>
 
-                                                        <button type="button" class="btn btn-sm btn-outline-danger"
-                                                            wire:click="removeCompany({{ $companyIndex }})">
-                                                            <i class="bi bi-x-circle"></i>
-                                                        </button>
+                                                        @if ($companyIndex)
+                                                            <button type="button" class="btn btn-sm btn-outline-danger"
+                                                                wire:click="removeCompany({{ $companyIndex }})">
+                                                                <i class="bi bi-x-circle"></i>
+                                                            </button>
+                                                        @endif
                                                     </div>
 
                                                     <div class="mb-3">

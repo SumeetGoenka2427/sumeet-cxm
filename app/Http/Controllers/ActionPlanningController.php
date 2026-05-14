@@ -119,7 +119,7 @@ class ActionPlanningController extends Controller
             'escId' => $decodedId,
         ]);
     }
-   
+
     public function viewCategory() {
         return view('client.view-category');
     }
