@@ -162,6 +162,12 @@
                                 <strong>{{ ucfirst($vocTracker->priority_level ?? '-') }}</strong>
                             </div>
                         </div>
+                        <div class="col-md-4">
+                            <div class="label-small mb-1">Score</div>
+                            <div class="badge-urgent d-flex align-items-center justify-content-center select-box gap-2">
+                                <strong>{{ $vocTracker->score ?? '-' }}</strong>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="cardBox mb-3">
