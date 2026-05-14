@@ -173,10 +173,10 @@
 
                                         {{-- LOADER WHEN CHILD IS LOADING --}}
                                         @if (!$parent['childLoaded'])
-                                            <div class="text-center py-4 text-muted">
+                                            <div class="text-center text-success fw-semibold">
                                                 <span class="spinner-border spinner-border-sm me-2"
                                                     role="status"></span>
-                                                Loading child data...
+                                                Please wait while data loading ...
                                             </div>
                                         @endif
 
@@ -311,7 +311,13 @@
                                                     </tbody>
                                                 </table>
                                             </div>
+                                        @elseif($parent['childLoaded'])
+                                            <div class="text-center text-danger fw-semibold">
+                                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                                No Data Available !!
+                                            </div>
                                         @endif
+
 
                                     </div>
                                 </div>
@@ -320,7 +326,11 @@
                         @endforeach
                     </div>
                 @else
-                    <h6 class="text-center"> No Data Found - Please Select Filters </h6>
+                    <div class="text-center text-muted ">
+                        <i class="bi bi-info-circle fs-3 d-block mb-2"></i>
+                        <h6 class="mb-0">No data found</h6>
+                        <small>Please select filters to view the summary.</small>
+                    </div>
                 @endif
 
             </div>

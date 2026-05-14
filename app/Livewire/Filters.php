@@ -5,10 +5,12 @@ namespace App\Livewire;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
-use App\Services\CampaignSurveyService;
+use App\Traits\CampaignSurveyTrait;
 
 class Filters extends Component
 {
+    use CampaignSurveyTrait;
+
     public $start_date;
     public $end_date;
     public $campaignId;
@@ -24,7 +26,7 @@ class Filters extends Component
         $this->end_date   = Carbon::now()->format('Y-m-d');
         $this->campaignId = $campaignId;
 
-        $data = CampaignSurveyService::getSurveyDataOrFail($campaignId);
+        $data = CampaignSurveyTrait::getSurveyDataOrFail($campaignId);
 
         $surveyData = $data['surveyData'];
         $this->meta = $data['meta'];

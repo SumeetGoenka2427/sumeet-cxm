@@ -30,6 +30,7 @@ class DashboardSnapshot extends Component
 
     public function mount($campaignId = null)
     {
+
         $this->campaignId = $campaignId;
 
         $this->campaign = Campaign::with('surveys')->find($this->campaignId);
@@ -43,8 +44,10 @@ class DashboardSnapshot extends Component
             ])
             ->values()
             ->toArray() ?? [];
+
         $this->surveyId = $this->surveys[0]['id'] ?? null;
         $stats = $this->getGlobalDashboardStats();
+
 
         $this->globalNps = $stats['nps'];
         $this->allSurveySentiment = $stats['sentiment_score'];
@@ -267,35 +270,35 @@ class DashboardSnapshot extends Component
                 $npsData = DB::table($table)
                     ->whereIn('id', $filteredIds)
                     ->selectRaw("
-        SUM(CASE WHEN CAST($column AS UNSIGNED) >= 9 THEN 1 ELSE 0 END) AS promoters,
-        SUM(CASE WHEN CAST($column AS UNSIGNED) <= 6 THEN 1 ELSE 0 END) AS detractors,
-        COUNT(*) as total
-    ")
+                        SUM(CASE WHEN CAST($column AS UNSIGNED) >= 9 THEN 1 ELSE 0 END) AS promoters,
+                        SUM(CASE WHEN CAST($column AS UNSIGNED) <= 6 THEN 1 ELSE 0 END) AS detractors,
+                        COUNT(*) as total
+                    ")
                     ->first();
 
                 $totalPromoters += $npsData->promoters ?? 0;
                 $totalDetractors += $npsData->detractors ?? 0;
                 $totalResponses += $npsData->total ?? 0;
-            }
+                    }
 
-            $voc = DB::table('voc_alerts')
-                ->where('survey_id', $surveyId)
-                ->whereIn('survey_res_id', $filteredIds)
-                ->selectRaw("
-                SUM(CASE WHEN sentiment = 'Positive' THEN 1 ELSE 0 END) as positive,
-                SUM(CASE WHEN sentiment = 'Neutral' THEN 1 ELSE 0 END) as neutral,
-                SUM(CASE WHEN sentiment = 'Negative' THEN 1 ELSE 0 END) as negative,
-                SUM(CASE WHEN status != 0 THEN 1 ELSE 0 END) as action_count,
-                COUNT(*) as total
-            ")
+                    $voc = DB::table('voc_alerts')
+                        ->where('survey_id', $surveyId)
+                        ->whereIn('survey_res_id', $filteredIds)
+                        ->selectRaw("
+                        SUM(CASE WHEN sentiment = 'Positive' THEN 1 ELSE 0 END) as positive,
+                        SUM(CASE WHEN sentiment = 'Neutral' THEN 1 ELSE 0 END) as neutral,
+                        SUM(CASE WHEN sentiment = 'Negative' THEN 1 ELSE 0 END) as negative,
+                        SUM(CASE WHEN status != 0 THEN 1 ELSE 0 END) as action_count,
+                        COUNT(*) as total
+                    ")
                 ->first();
 
-            $totalPositive += $voc->positive ?? 0;
-            $totalNeutral  += $voc->neutral ?? 0;
-            $totalNegative += $voc->negative ?? 0;
+                $totalPositive += $voc->positive ?? 0;
+                $totalNeutral  += $voc->neutral ?? 0;
+                $totalNegative += $voc->negative ?? 0;
 
-            $totalActionPlanning += $voc->action_count ?? 0;
-        }
+                $totalActionPlanning += $voc->action_count ?? 0;
+            }
 
 
         $nps = $totalResponses > 0
@@ -388,6 +391,7 @@ class DashboardSnapshot extends Component
 
     public function render()
     {
+
         return view('livewire.dashboard.dashboard-snapshot');
     }
 }

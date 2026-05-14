@@ -22,9 +22,9 @@ class DeepDiveNpsSummaryExport implements FromCollection, WithHeadings, WithMapp
     {
         $rows = [];
 
-        // =========================
+
         // Applied Filters Section
-        // =========================
+
         $filters = $this->data['applied_filters'] ?? [];
 
         if (!empty($filters)) {
@@ -63,9 +63,9 @@ class DeepDiveNpsSummaryExport implements FromCollection, WithHeadings, WithMapp
             ];
         }
 
-        // =========================
+
         // Summary Data Section
-        // =========================
+
         $summaryData = $this->data['summary'] ?? [];
 
         foreach ($summaryData as $parent) {

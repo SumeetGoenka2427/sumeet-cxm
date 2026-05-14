@@ -6,18 +6,21 @@
             <div class="d-flex align-items-center gap-2">
                 <span class="fs-6 fw-semibold" id="greeting"> NPS Summary</span>
             </div>
-            <button class="btn btn-sm btn-success" wire:click="downloadNpsSummaryExcel" wire:loading.attr="disabled"
-                wire:target="downloadNpsSummaryExcel" style="padding: 5px 12px">
 
-                <span wire:loading.remove wire:target="downloadNpsSummaryExcel" class="text-white">
-                    Export Excel
-                </span>
+            @if (!empty($results))
+                <button class="btn btn-sm btn-success" wire:click="downloadNpsSummaryExcel" wire:loading.attr="disabled"
+                    wire:target="downloadNpsSummaryExcel" style="padding: 5px 12px">
 
-                <span wire:loading wire:target="downloadNpsSummaryExcel">
-                    <span class="spinner-border spinner-border-sm me-1" role="status"></span>
-                    Exporting...
-                </span>
-            </button>
+                    <span wire:loading.remove wire:target="downloadNpsSummaryExcel" class="text-white fs-7 fw-light">
+                        Export Excel
+                    </span>
+
+                    <span wire:loading wire:target="downloadNpsSummaryExcel">
+                        <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                        Exporting...
+                    </span>
+                </button>
+            @endif
         </div>
         <div class="table-responsive tableDiv h-100">
 

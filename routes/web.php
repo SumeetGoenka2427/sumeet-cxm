@@ -145,6 +145,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('response-analysis', [DemoController::class, 'responseAnalysis'])->name('demo.response.analysis');
     Route::get('social-media-tabs', [DemoController::class, 'socialMediaTabs'])->name('demo.social.media.tabs');
     Route::get('quadrant-analysis', [DemoController::class, 'quadrant'])->name('demo.quadrant');
+    Route::get('benchmarking', [DemoController::class, 'benchmarking'])->name('demo.benchmarking');
     Route::get('state-nps', [NewDashboardController::class, 'regionNps'])->name('regionNps');
     Route::get('crosstab-analysis', [DemoController::class, 'crosstab'])->name('demo.crosstab');
     Route::get('social-media-tabs', [DemoController::class, 'socialMediaTabs'])->name('demo.social.media.tabs');
