@@ -4,6 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Benchmark;
+use App\Models\BenchmarkParameter;
+use App\Models\BenchmarkCompany;
+use App\Models\User;
 
 class BenchmarkScrapData extends Model
 {
@@ -23,6 +27,8 @@ class BenchmarkScrapData extends Model
         'scraped_at',
         'customer_segments',
         'sentiment',
+        'keywords',
+        'key_insights',
     ];
 
     protected $casts = [
@@ -31,7 +37,7 @@ class BenchmarkScrapData extends Model
         'rating'      => 'float',
     ];
 
-    public function benchmark()
+    public function benchmarkData()
     {
         return $this->belongsTo(Benchmark::class, 'benchmark_id');
     }
