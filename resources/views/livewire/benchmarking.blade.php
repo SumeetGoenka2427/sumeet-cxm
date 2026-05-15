@@ -223,10 +223,6 @@
                 </div>
             @else
                 <!-- SUMMARY -->
-
-
-
-
                 @foreach ($benchmarkData as $benchmarkId => $benchmark)
                     <div class="cardBox mb-3">
                         @php
@@ -236,10 +232,9 @@
                             $companyNames = $benchmark['companyNames'];
                         @endphp
 
-
                         {{-- COMPANY SUMMARY --}}
                         @if (!empty($companySummary))
-                            <h5 class="mb-3 fs-6 fw-bold text-capitalize mb-3">
+                            <h5 class="mb-3 fs-4 fw-bold text-capitalize mb-3">
                                 {{ $benchmarkId }}
                             </h5>
                             <div class="mb-5">
@@ -361,11 +356,20 @@
                                                         <div class="d-flex flex-wrap gap-1">
 
                                                             @forelse($sentiments['positive'] as $kw => $count)
-                                                                <span
-                                                                    class="badge-resolved">
+                                                                {{-- <span class="badge-resolved">
 
                                                                     {{ $kw }}
                                                                     ({{ $count }})
+                                                                </span> --}}
+                                                                <span class="badge-resolved" style="cursor:pointer;"
+                                                                    wire:click="showKeywordReviews(
+        '{{ $benchmarkId }}',
+        '{{ addslashes($company) }}',
+        '{{ 'positive' }}',
+        '{{ addslashes($kw) }}'
+    )">
+
+                                                                    {{ $kw }} ({{ $count }})
                                                                 </span>
 
                                                             @empty
@@ -383,11 +387,21 @@
                                                         <div class="d-flex flex-wrap gap-1">
 
                                                             @forelse($sentiments['negative'] as $kw => $count)
-                                                                <span
-                                                                    class="badge-urgent">
+                                                                {{-- <span class="badge-urgent">
 
                                                                     {{ $kw }}
                                                                     ({{ $count }})
+                                                                </span> --}}
+
+                                                                <span class="badge-urgent" style="cursor:pointer;"
+                                                                    wire:click="showKeywordReviews(
+        '{{ $benchmarkId }}',
+        '{{ addslashes($company) }}',
+        'negative',
+        '{{ addslashes($kw) }}'
+    )">
+
+                                                                    {{ $kw }} ({{ $count }})
                                                                 </span>
 
                                                             @empty
@@ -527,23 +541,104 @@
                 @endforeach
 
 
-                {{-- <div class="score-key sentiment-stats text d-flex justify-content-end gap-3">
-                    <span>
-                        <span class="dot dot-green"></span>
-                        Positive
-                    </span>
-                    <span>
-                        <span class="dot dot-yellow"></span>
-                        Neutral
-                    </span>
-                    <span>
-                        <span class="dot dot-red"></span>
-                        Negative
-                    </span>
-                </div> --}}
-
-
             @endif
+
+            <!-- Keyword Reviews  Modal -->
+            <div wire:ignore.self class="modal fade" id="keywordReviewsModal" tabindex="-1"
+                aria-labelledby="keywordReviewsModalLabel" aria-hidden="true">
+
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="keywordReviewsModalLabel">
+                                Keyword Reviews
+                            </h5>
+
+                            <button type="button" class="btn-close" data-bs-dismiss="modal">
+                            </button>
+                        </div>
+
+                        <div class="modal-body">
+
+                            <table class="table align-middle">
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Company</th>
+                                        <th>Review</th>
+                                        <th>Date</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    @forelse($keywordReviews as $review)
+                                        <tr>
+
+                                            <td>
+                                                {{ $review['company_name'] }}
+                                            </td>
+
+                                            <td style="max-width:500px">
+                                                {{ $review['review_text'] }}
+                                            </td>
+                                            <td>
+                                                {{ $review['review_date'] }}
+                                            </td>
+
+                                        </tr>
+
+                                    @empty
+
+                                        <tr>
+                                            <td colspan="4" class="text-center text-muted">
+                                                No reviews found
+                                            </td>
+                                        </tr>
+                                    @endforelse
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <button type="button" class="btn btn-secondary" wire:click="closeKeywordReviews">
+
+                                Close
+
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
         </main>
     </div>
 </div>
+
+<script>
+    document.addEventListener('livewire:init', () => {
+
+        const modalElement =
+            document.getElementById('keywordReviewsModal');
+
+        const modal =
+            new bootstrap.Modal(modalElement);
+
+        Livewire.on('open-keyword-reviews-modal', () => {
+            modal.show();
+        });
+
+        Livewire.on('close-keyword-reviews-modal', () => {
+            modal.hide();
+        });
+
+    });
+</script>

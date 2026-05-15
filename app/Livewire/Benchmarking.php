@@ -37,7 +37,7 @@ class Benchmarking extends Component
     public $companyKeywordsSummary = [];
     public $companyNames = [];
     public $parameters = [];
-
+    public $keywordReviews = [];
 
 
     public function mount()
@@ -675,6 +675,58 @@ class Benchmarking extends Component
         $this->benchmarkData = $finalData;
 
         // dd($this->benchmarkData);
+    }
+
+    public function showKeywordReviews($benchmarkCompany, $comparisonWithCompany, $sentiment, $keyword)
+    {
+        // get benchmark id from main company
+        $benchmarkId = Benchmark::where(
+            'main_company_name',
+            $benchmarkCompany
+        )->value('id');
+
+        if (!$benchmarkId) {
+
+            $this->keywordReviews = [];
+
+            $this->dispatch('open-keyword-reviews-modal');
+
+            return;
+        }
+
+        // fetch matching reviews
+        $this->keywordReviews = BenchmarkScrapData::where(
+            'benchmark_id',
+            $benchmarkId
+        )
+            ->where('company_name', $comparisonWithCompany)
+            ->where('sentiment', $sentiment)
+            ->where('keywords', 'LIKE', "%{$keyword}%")
+            ->select([
+                'company_name',
+                'review_text',
+                'review_date'
+            ])
+            ->latest()
+            ->get()
+            ->map(function ($item) {
+
+                return [
+                    'company_name' => $item->company_name,
+                    'review_text' => $item->review_text,
+                    'review_date' => $item->review_date
+                        ? $item->review_date->format('d M Y')
+                        : '-',
+                ];
+            })
+            ->toArray();
+
+        $this->dispatch('open-keyword-reviews-modal');
+    }
+
+    public function closeKeywordReviews()
+    {
+        $this->dispatch('close-keyword-reviews-modal');
     }
 
     public function render()
