@@ -222,358 +222,327 @@
                     </form>
                 </div>
             @else
-                <div class="">
-
-                    <!-- SUMMARY -->
-                    <div class="cardBox  mb-3">
-                        <h5 class="fs-6 fw-semibold text-capitalize mb-3">
-                            Benchmark Comparison Summary
-                        </h5>
-
-                        <div class="table-responsive tableDiv">
-
-                            @foreach ($benchmarkData as $benchmarkId => $benchmark)
-                                @php
-                                    $companySummary = $benchmark['companySummary'];
-                                    $companyKeywordsSummary = $benchmark['companyKeywordsSummary'];
-                                    $benchmarkSummary = $benchmark['benchmarkSummary'];
-                                    $companyNames = $benchmark['companyNames'];
-                                @endphp
+                <!-- SUMMARY -->
 
 
-                                {{-- COMPANY SUMMARY --}}
-                                @if (!empty($companySummary))
-                                    <div class="mb-3">
 
-                                        <div class="fw-bold fs-5 mb-2">
-                                            {{ $benchmarkId }}
-                                        </div>
 
-                                        <div class="card shadow-sm border-0">
-                                            <div>
-                                                <div>
-                                                    <div class="fw-bold text-dark">
-                                                        Company Wise Sentiment Score
-                                                    </div>
+                @foreach ($benchmarkData as $benchmarkId => $benchmark)
+                    <div class="cardBox mb-3">
+                        @php
+                            $companySummary = $benchmark['companySummary'];
+                            $companyKeywordsSummary = $benchmark['companyKeywordsSummary'];
+                            $benchmarkSummary = $benchmark['benchmarkSummary'];
+                            $companyNames = $benchmark['companyNames'];
+                        @endphp
 
-                                                </div>
-                                            </div>
 
-                                            <div class="card-body p-0">
-                                                <table class="table align-middle mb-0">
+                        {{-- COMPANY SUMMARY --}}
+                        @if (!empty($companySummary))
+                            <h5 class="mb-3 fs-6 fw-bold text-capitalize mb-3">
+                                {{ $benchmarkId }}
+                            </h5>
+                            <div class="mb-5">
+                                <h5 class="mb-3 fs-7 fw-semibold text-capitalize">
+                                    Company Wise Sentiment Score
+                                </h5>
 
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Company</th>
-                                                            <th>Total Reviews</th>
-                                                            <th>Positive %</th>
-                                                            <th>Negative %</th>
-                                                            <th>Sentiment Score</th>
-                                                        </tr>
-                                                    </thead>
 
-                                                    <tbody>
+                                <div class="table-responsive tableDiv">
+                                    <table class="table align-middle mb-0">
 
-                                                        @foreach ($companySummary as $company => $data)
-                                                            <tr>
+                                        <thead>
+                                            <tr>
+                                                <th>Company</th>
+                                                <th>Total Reviews</th>
+                                                <th>Positive %</th>
+                                                <th>Negative %</th>
+                                                <th>Sentiment Score</th>
+                                            </tr>
+                                        </thead>
 
-                                                                <td class="fw-semibold">
+                                        <tbody>
 
-                                                                    {{ $company }}
+                                            @foreach ($companySummary as $company => $data)
+                                                <tr>
 
-                                                                    @if (isset($mainCompany) && $mainCompany == $company)
-                                                                        <span class="badge bg-primary ms-2">
-                                                                            Main
-                                                                        </span>
-                                                                    @endif
+                                                    <td class="text-black">
 
-                                                                </td>
+                                                        {{ $company }}
 
-                                                                <td>
-                                                                    {{ $data['total'] }}
-                                                                </td>
+                                                        @if (isset($mainCompany) && $mainCompany == $company)
+                                                            <span class="badge bg-primary ms-2">
+                                                                Main
+                                                            </span>
+                                                        @endif
 
-                                                                <td>
-                                                                    <span class="text-success">
-                                                                        {{ $data['positive_percent'] }}%
-                                                                    </span>
-                                                                </td>
+                                                    </td>
 
-                                                                <td>
-                                                                    <span class="text-danger">
-                                                                        {{ $data['negative_percent'] }}%
-                                                                    </span>
-                                                                </td>
+                                                    <td>
+                                                        {{ $data['total'] }}
+                                                    </td>
 
-                                                                <td>
+                                                    <td>
+                                                        <span class="text-success">
+                                                            {{ $data['positive_percent'] }}%
+                                                        </span>
+                                                    </td>
 
-                                                                    <span
-                                                                        class="fw-bold
+                                                    <td>
+                                                        <span class="text-danger">
+                                                            {{ $data['negative_percent'] }}%
+                                                        </span>
+                                                    </td>
+
+                                                    <td>
+
+                                                        <span
+                                                            class="fw-bold
                                                 @if ($data['sentiment_score'] > 0) text-success
                                                 @elseif($data['sentiment_score'] < 0)
                                                     text-danger
                                                 @else
                                                     text-secondary @endif">
 
-                                                                        {{ $data['sentiment_score'] }}
+                                                            {{ $data['sentiment_score'] }}
 
-                                                                    </span>
+                                                        </span>
 
-                                                                </td>
+                                                    </td>
 
-                                                            </tr>
-                                                        @endforeach
-
-                                                    </tbody>
-
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endif
-
-                                {{-- COMPANY KEYWORDS --}}
-                                @if (!empty($companyKeywordsSummary))
-                                    <div class="mt-5">
-
-                                        <div class="card shadow-sm border-0">
-
-                                            <div>
-                                                <div class="fw-bold text-dark">
-                                                    Company Wise Keywords Summary
-                                                </div>
-
-
-                                            </div>
-
-                                            <div class="card-body p-0">
-
-                                                <table class="table table-bordered align-middle mb-0">
-
-                                                    <thead class="table-light">
-
-                                                        <tr>
-                                                            <th>Company</th>
-                                                            <th>Positive Keywords</th>
-                                                            <th>Negative Keywords</th>
-                                                        </tr>
-
-                                                    </thead>
-
-                                                    <tbody>
-
-                                                        @foreach ($companyKeywordsSummary as $company => $sentiments)
-                                                            <tr>
-
-                                                                <td class="fw-semibold">
-
-                                                                    {{ $company }}
-
-                                                                    @if (isset($mainCompany) && $mainCompany == $company)
-                                                                        <span class="badge bg-primary ms-2">
-                                                                            Main
-                                                                        </span>
-                                                                    @endif
-
-                                                                </td>
-
-                                                                <td>
-                                                                    <div class="d-flex flex-wrap gap-1">
-
-                                                                        @forelse($sentiments['positive'] as $kw => $count)
-                                                                            <span
-                                                                                class="badge bg-success-subtle text-success border">
-
-                                                                                {{ $kw }}
-                                                                                ({{ $count }})
-                                                                            </span>
-
-                                                                        @empty
-
-                                                                            <small class="text-muted">
-                                                                                No data
-                                                                            </small>
-                                                                        @endforelse
-
-                                                                    </div>
-                                                                </td>
-
-
-                                                                <td>
-                                                                    <div class="d-flex flex-wrap gap-1">
-
-                                                                        @forelse($sentiments['negative'] as $kw => $count)
-                                                                            <span
-                                                                                class="badge bg-danger-subtle text-danger border">
-
-                                                                                {{ $kw }}
-                                                                                ({{ $count }})
-                                                                            </span>
-
-                                                                        @empty
-
-                                                                            <small class="text-muted">
-                                                                                No data
-                                                                            </small>
-                                                                        @endforelse
-
-                                                                    </div>
-                                                                </td>
-
-                                                            </tr>
-                                                        @endforeach
-
-                                                    </tbody>
-
-                                                </table>
-
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-                                @endif
-
-                                {{-- PARAMETER TABLE --}}
-                                <div
-                                    class="card-header bg-white d-flex justify-content-between align-items-center mt-5">
-
-                                    <div>
-
-                                        <div class="fw-bold text-dark">
-                                            Company Wise Sentiment Score
-                                        </div>
-
-                                        <small class="text-muted">
-                                            Overall performance comparison across companies
-                                        </small>
-
-                                    </div>
-
-                                </div>
-                                <table class="table align-middle">
-
-                                    <thead>
-
-                                        <tr>
-
-                                            <th>
-                                                Benchmark Parameters
-                                            </th>
-
-                                            @foreach ($companyNames as $company)
-                                                <th>
-                                                    {{ $company }}
-                                                </th>
+                                                </tr>
                                             @endforeach
 
-                                        </tr>
+                                        </tbody>
 
-                                    </thead>
+                                    </table>
+                                </div>
+                            </div>
+                        @endif
 
+                        {{-- COMPANY KEYWORDS --}}
+                        @if (!empty($companyKeywordsSummary))
+                            <div class=" mb-5">
+                                <h5 class="mb-3 fs-7 fw-semibold text-capitalize">
+                                    Company Wise Keywords Summary
+                                </h5>
+                                <div class="table-responsive tableDiv">
 
-                                    <tbody>
+                                    <table class="table align-middle mb-0">
 
-                                        @foreach ($benchmarkSummary as $parameter => $companies)
+                                        <thead class="table-light">
+
                                             <tr>
+                                                <th>Company</th>
+                                                <th>Positive Keywords</th>
+                                                <th>Negative Keywords</th>
+                                            </tr>
 
-                                                <td class="parameter-name">
-                                                    {{ $parameter }}
-                                                </td>
+                                        </thead>
 
+                                        <tbody>
 
-                                                @foreach ($companyNames as $company)
-                                                    @php
+                                            @foreach ($companyKeywordsSummary as $company => $sentiments)
+                                                <tr>
 
-                                                        $stats = $companies[$company] ?? [
-                                                            'total' => 0,
-                                                            'positive' => 0,
-                                                            'neutral' => 0,
-                                                            'negative' => 0,
-                                                        ];
+                                                    <td class="text-black">
 
-                                                    @endphp
+                                                        {{ $company }}
+
+                                                        @if (isset($mainCompany) && $mainCompany == $company)
+                                                            <span class="badge bg-primary ms-2">
+                                                                Main
+                                                            </span>
+                                                        @endif
+
+                                                    </td>
+
+                                                    <td>
+                                                        <div class="d-flex flex-wrap gap-1">
+
+                                                            @forelse($sentiments['positive'] as $kw => $count)
+                                                                <span
+                                                                    class="badge-resolved">
+
+                                                                    {{ $kw }}
+                                                                    ({{ $count }})
+                                                                </span>
+
+                                                            @empty
+
+                                                                <small class="text-muted">
+                                                                    No data
+                                                                </small>
+                                                            @endforelse
+
+                                                        </div>
+                                                    </td>
 
 
                                                     <td>
+                                                        <div class="d-flex flex-wrap gap-1">
 
-                                                        <div class="review-text">
-                                                            {{ $stats['total'] }}
-                                                            total reviews
-                                                        </div>
+                                                            @forelse($sentiments['negative'] as $kw => $count)
+                                                                <span
+                                                                    class="badge-urgent">
 
-                                                        <div class="sentiment-bar">
+                                                                    {{ $kw }}
+                                                                    ({{ $count }})
+                                                                </span>
 
-                                                            <div class="sentiment-positive"
-                                                                style="width:{{ $stats['positive_percent'] }}%"
-                                                                title="Positive Reviews: {{ $stats['positive_count'] }}">
-                                                            </div>
+                                                            @empty
 
-                                                            <div class="sentiment-neutral"
-                                                                style="width:{{ $stats['neutral_percent'] }}%"
-                                                                title="Neutral Reviews: {{ $stats['neutral_count'] }}">
-                                                            </div>
-
-                                                            <div class="sentiment-negative"
-                                                                style="width:{{ $stats['negative_percent'] }}%"
-                                                                title="Negative Reviews: {{ $stats['negative_count'] }}">
-                                                            </div>
+                                                                <small class="text-muted">
+                                                                    No data
+                                                                </small>
+                                                            @endforelse
 
                                                         </div>
-
-
-                                                        <div class="sentiment-stats">
-
-                                                            <span>
-                                                                <span class="dot dot-green"></span>
-                                                                {{ $stats['positive_percent'] }}%
-                                                            </span>
-
-                                                            <span>
-                                                                <span class="dot dot-yellow"></span>
-                                                                {{ $stats['neutral_percent'] }}%
-                                                            </span>
-
-                                                            <span>
-                                                                <span class="dot dot-red"></span>
-                                                                {{ $stats['negative_percent'] }}%
-                                                            </span>
-
-                                                        </div>
-
                                                     </td>
-                                                @endforeach
 
-                                            </tr>
+                                                </tr>
+                                            @endforeach
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+                            </div>
+                        @endif
+
+                        {{-- PARAMETER TABLE --}}
+
+                        <div class="mb-3">
+                            <h5 class="mb-0 fs-7 fw-semibold text-capitalize">
+                                Company Wise Sentiment Score
+                            </h5>
+                            <small class="text-muted">
+                                Overall performance comparison across companies
+                            </small>
+                        </div>
+
+                        <div class="table-responsive tableDiv">
+                            <table class="table align-middle">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>
+                                            Benchmark Parameters
+                                        </th>
+
+                                        @foreach ($companyNames as $company)
+                                            <th>
+                                                {{ $company }}
+                                            </th>
                                         @endforeach
 
-                                    </tbody>
+                                    </tr>
 
-                                </table>
+                                </thead>
 
 
-                            @endforeach
+                                <tbody>
 
+                                    @foreach ($benchmarkSummary as $parameter => $companies)
+                                        <tr>
+
+                                            <td class="parameter-name text-black">
+                                                {{ $parameter }}
+                                            </td>
+
+
+                                            @foreach ($companyNames as $company)
+                                                @php
+
+                                                    $stats = $companies[$company] ?? [
+                                                        'total' => 0,
+                                                        'positive' => 0,
+                                                        'neutral' => 0,
+                                                        'negative' => 0,
+                                                    ];
+
+                                                @endphp
+
+
+                                                <td>
+
+                                                    <div class="review-text">
+                                                        {{ $stats['total'] }}
+                                                        total reviews
+                                                    </div>
+
+                                                    <div class="sentiment-bar">
+
+                                                        <div class="sentiment-positive"
+                                                            style="width:{{ $stats['positive_percent'] }}%"
+                                                            title="Positive Reviews: {{ $stats['positive_count'] }}">
+                                                        </div>
+
+                                                        <div class="sentiment-neutral"
+                                                            style="width:{{ $stats['neutral_percent'] }}%"
+                                                            title="Neutral Reviews: {{ $stats['neutral_count'] }}">
+                                                        </div>
+
+                                                        <div class="sentiment-negative"
+                                                            style="width:{{ $stats['negative_percent'] }}%"
+                                                            title="Negative Reviews: {{ $stats['negative_count'] }}">
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    <div class="sentiment-stats">
+
+                                                        <span>
+                                                            <span class="dot dot-green"></span>
+                                                            {{ $stats['positive_percent'] }}%
+                                                        </span>
+
+                                                        <span>
+                                                            <span class="dot dot-yellow"></span>
+                                                            {{ $stats['neutral_percent'] }}%
+                                                        </span>
+
+                                                        <span>
+                                                            <span class="dot dot-red"></span>
+                                                            {{ $stats['negative_percent'] }}%
+                                                        </span>
+
+                                                    </div>
+
+                                                </td>
+                                            @endforeach
+
+                                        </tr>
+                                    @endforeach
+
+                                </tbody>
+
+                            </table>
                         </div>
-
-                        <div class="score-key sentiment-stats text d-flex justify-content-end gap-3">
-                            <span>
-                                <span class="dot dot-green"></span>
-                                Positive
-                            </span>
-                            <span>
-                                <span class="dot dot-yellow"></span>
-                                Neutral
-                            </span>
-                            <span>
-                                <span class="dot dot-red"></span>
-                                Negative
-                            </span>
-                        </div>
-
                     </div>
+                @endforeach
 
-                </div>
+
+                {{-- <div class="score-key sentiment-stats text d-flex justify-content-end gap-3">
+                    <span>
+                        <span class="dot dot-green"></span>
+                        Positive
+                    </span>
+                    <span>
+                        <span class="dot dot-yellow"></span>
+                        Neutral
+                    </span>
+                    <span>
+                        <span class="dot dot-red"></span>
+                        Negative
+                    </span>
+                </div> --}}
+
+
             @endif
         </main>
     </div>
