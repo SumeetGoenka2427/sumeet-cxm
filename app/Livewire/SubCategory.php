@@ -2,16 +2,9 @@
 
 namespace App\Livewire;
 
-use App\Models\Category;
-use App\Models\EscalationLevel;
-use App\Models\Survey;
-use App\Models\Team;
-use App\Models\TeamMember;
-use App\Models\TeamHierarchyMember;
-use App\Models\TeamModerator;
+
 use App\Models\MasterCategory;
-use App\Models\UserRole;
-use App\Models\VocAlert;
+
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
@@ -45,7 +38,11 @@ class SubCategory extends Component
 
     public function saveCategory()
     {
-        $this->validate(['sub_category_name' => 'required|max:255']);
+        $this->validate([
+            'sub_category_name' => 'required|max:255',
+            'keywords' => 'nullable|max:500'
+        ]);
+
         if ($this->edit_id) {
             DB::table('model_categories')->where('id', $this->edit_id)->update([
                 'name' => $this->sub_category_name,
@@ -64,35 +61,41 @@ class SubCategory extends Component
             ]);
             $this->js("toastr.success('Sub Category created successfully.')");
         }
+
         $this->resetForm();
-        $this->dispatch('close-modal');
     }
 
     public function editCategory($id)
     {
         $category = DB::table('model_categories')->find($id);
-        $this->edit_id = $category->id;
-        $this->sub_category_name = $category->name;
-        $this->modal_title = 'Edit Sub Category';
-        $this->dispatch('open-modal');
+
+        if ($category) {
+            $this->edit_id = $category->id;
+            $this->sub_category_name = $category->name;
+            $this->keywords = $category->keywords ?? ''; // Fixed: Now populating keywords
+            $this->modal_title = 'Edit Sub Category';
+        }
     }
 
     public function resetForm()
     {
-        $this->reset(['sub_category_name', 'edit_id']);
+        $this->reset(['sub_category_name', 'keywords', 'edit_id']); // Fixed: Added keywords to reset
         $this->modal_title = 'Add Sub Category';
     }
 
     public function toggleStatus($id)
     {
         $category = DB::table('model_categories')->where('id', $id)->first();
+
         if (!$category) {
             return;
         }
+
         DB::table('model_categories')->where('id', $id)->update([
             'is_active' => !$category->is_active,
             'updated_at' => now()
         ]);
+
         $this->js("toastr.success('Status updated successfully.')");
         $this->getSubCagtegoryData($this->category_id);
     }
